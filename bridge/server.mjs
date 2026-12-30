@@ -1359,6 +1359,8 @@ const server = http.createServer(async (req, res) => {
       }
     }
     await copyFile(path.join(here, "installer.mjs"), path.join(projectDir, "build-installer.mjs"));
+    // Le script copié dans le projet retrouve ainsi BERKIOS SETUP depuis build-installer.bat.
+    await writeFile(path.join(projectDir, "berkios-setup.json"), JSON.stringify({ setupDir: path.resolve(here, "..", "berkios_setup") }, null, 2), "utf8");
     await writeFile(path.join(projectDir, "source.berkios"), JSON.stringify(body?.package || body, null, 2), { flag: "wx", mode: 0o600 });
     let build = { status: "not_requested" };
     if (requestedBuild) {
@@ -1393,7 +1395,7 @@ const server = http.createServer(async (req, res) => {
         build.pythonRuntime = { bundled:true, directory:runtimeDestination, dependencies:pythonRuntimeBuild.dependencies, warnings:pythonRuntimeBuild.warnings, target:requestedBuild };
       }
       if (isWindows && buildMode === "release") {
-        const installer = await buildWindowsInstaller({ projectDir, appName: verified.project.name, version: verified.project.appVersion || "1.0.0", appId: result.appId });
+        const installer = await buildWindowsInstaller({ projectDir, appName: verified.project.name, version: verified.project.appVersion || "1.0.0", appId: result.appId, publisher: verified.project.author || undefined });
         build.installer = installer;
       } else if (isWindows) {
         build.installer = { status: "skipped", message: "L’installateur Windows est créé uniquement pour les builds Release." };
@@ -1421,7 +1423,7 @@ const server = http.createServer(async (req, res) => {
       buildConfiguration: requestedBuild ? { target: requestedBuild, mode: buildMode, clean: cleanBuild, buildName: buildName || null, buildNumber: requestedBuild.startsWith("android-") ? buildNumber : null, splitPerAbi: requestedBuild === "android-apk" && splitPerAbi, obfuscate: requestedBuild.startsWith("android-") && obfuscate } : null,
       analysis,
       build,
-      message: requestedBuild === "windows" ? (build.installer?.status === "succeeded" ? "Application Flutter compilée et installateur Setup.exe créé." : build.installer?.status === "skipped" ? "Application Flutter compilée. Inno Setup n’est pas détecté : l’installateur pourra être créé après son installation." : "Application Flutter compilée, mais la création de l’installateur a échoué.") : requestedBuild === "android-apk" ? "APK Android compilé avec succès." : requestedBuild === "android-aab" ? "Bundle Android AAB compilé avec succès." : requestedBuild === "web" ? "Application Web compilée avec succès." : "Projet Flutter généré. Sélectionnez une cible puis lancez la compilation dans le Studio."
+      message: requestedBuild === "windows" ? (build.installer?.status === "succeeded" ? "Application Flutter compilée et installateur Setup.exe créé." : build.installer?.status === "skipped" ? `Application Flutter compilée. ${build.installer.message}` : "Application Flutter compilée, mais la création de l’installateur a échoué.") : requestedBuild === "android-apk" ? "APK Android compilé avec succès." : requestedBuild === "android-aab" ? "Bundle Android AAB compilé avec succès." : requestedBuild === "web" ? "Application Web compilée avec succès." : "Projet Flutter généré. Sélectionnez une cible puis lancez la compilation dans le Studio."
     }, cors);
   } catch (error) {
     return send(res, 500, { error: "generation_failed", message: error instanceof Error ? error.message : "Erreur inconnue", projectDirectory: projectDir || null }, cors);

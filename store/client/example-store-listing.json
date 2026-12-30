@@ -1,0 +1,14 @@
+{
+  "app_id": "mon-application",
+  "title": "Mon Application",
+  "description": "Présentez ici les fonctionnalités, les utilisateurs visés et les avantages de votre application.",
+  "category": "Productivity",
+  "website": "https://example.com",
+  "support_url": "https://example.com/support",
+  "privacy_url": "https://example.com/privacy",
+  "icon_url": "",
+  "tags": [
+    "gestion",
+    "productivité"
+  ]
+}

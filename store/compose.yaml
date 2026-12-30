@@ -1,0 +1,30 @@
+# Mise en ligne : STORE_DOMAIN doit pointer (DNS) vers ce serveur ; Caddy obtient le certificat HTTPS.
+services:
+  berkios-store:
+    build: .
+    restart: unless-stopped
+    environment:
+      BKSP_REPOSITORY_API_KEY: ${BKSP_REPOSITORY_API_KEY:?Définir la clé éditeur dans .env}
+      BKSP_STORE_ADMIN_KEY: ${BKSP_STORE_ADMIN_KEY:?Définir la clé modérateur dans .env}
+      BKSP_REPOSITORY_ROOT: /data
+      BKSP_MAX_UPLOAD_BYTES: ${BKSP_MAX_UPLOAD_BYTES:-2147483648}
+      BKSP_MAX_UNCOMPRESSED_BYTES: ${BKSP_MAX_UNCOMPRESSED_BYTES:-8589934592}
+    volumes:
+      - ./repository-data:/data
+
+  https:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      STORE_DOMAIN: ${STORE_DOMAIN:?Définir le nom de domaine dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - berkios-store
+
+volumes:
+  caddy_data:

@@ -1,0 +1,48 @@
+{
+  "format": "BERKIOS_SETUP_PROJECT",
+  "configVersion": "1.0",
+  "application": {
+    "name": "MonApplication",
+    "id": "com.berkios.monapplication",
+    "version": "1.0.0",
+    "publisher": "BERKIOS",
+    "source": "../demo_app",
+    "entrypoint": "app.exe.txt",
+    "target": "windows-x64"
+  },
+  "graphic": {
+    "enabled": false,
+    "root": ""
+  },
+  "installer": {
+    "scope": "user",
+    "desktopShortcut": true,
+    "startMenuShortcut": true,
+    "createUninstaller": true
+  },
+  "prerequisites": [
+    {
+      "name": "Microsoft Visual C++ Runtime (exemple)",
+      "check": "file",
+      "value": "C:/Windows/System32/vcruntime140.dll"
+    },
+    {
+      "name": "WebView2 Runtime (exemple)",
+      "check": "command",
+      "value": "msedgewebview2.exe",
+      "installer": "",
+      "args": []
+    }
+  ],
+  "fileAssociations": [
+    {
+      "extension": ".bkdemo",
+      "description": "Document de démonstration BERKIOS"
+    }
+  ],
+  "signing": {
+    "enabled": false,
+    "certificateThumbprint": "",
+    "timestampUrl": "https://timestamp.digicert.com"
+  }
+}

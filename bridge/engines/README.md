@@ -19,7 +19,7 @@ hôte Rust ───────────────────────
 1. `engines/native/index.mjs` localise `berkios-host.exe` dans `engines/native/bin/`, dans le cache ou le compile depuis `host/` avec Cargo.
 2. `engines/native/pack.mjs` construit le payload BKSP (chemins validés, longueur et CRC32).
 3. L'exécutable Rust reçoit le lecteur compilé, le projet et `app.json`.
-4. `installer.mjs` crée un installateur si Inno Setup est disponible.
+4. `installer.mjs` crée le paquet `.bksp` et le `Setup.exe` avec BERKIOS SETUP.
 5. Les fonctions communes du lecteur, des icônes et de l'aperçu sont dans `engines/common/`. Elles ne dépendent d'aucun runtime Desktop.
 
 ### Variables d'environnement
@@ -28,7 +28,7 @@ hôte Rust ───────────────────────
 - `BERKIOS_HOST_SRC` : dossier des sources Rust `host/`.
 - `BERKIOS_ENGINE_HOME` : dossier de cache.
 - `BERKIOS_PLAYER_DIST` : lecteur déjà compilé.
-- `BERKIOS_ISCC_PATH` : chemin de `ISCC.exe`.
+- `BERKIOS_SETUP_DIR` / `BERKIOS_BKSP_PATH` : dossier `berkios_setup` ou exécutable `bksp` précompilé.
 
 ## Mode Application du Studio
 

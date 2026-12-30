@@ -70,7 +70,7 @@ Sur Windows, `test.bat`.
 
 Les projets générés déclarent `uses-material-design: true` pour embarquer MaterialIcons et ajoutent `cupertino_icons` pour CupertinoIcons. Les icônes choisies dans le Studio, au format `bg:material:HOME` ou `bg:cupertino:HEART`, sont traduites en constantes Flutter dans les interfaces génériques.
 
-Après un build Windows réussi, le Bridge recherche Inno Setup 6/7 et lance `ISCC.exe` sans fenêtre. Le fichier d’installation est créé sous `build/installer/`. Si ISCC est installé dans un emplacement non standard, définissez `BERKIOS_ISCC_PATH` vers le chemin complet de `ISCC.exe`. Installez Inno Setup depuis son site officiel sur le poste développeur ; Berkios ne télécharge pas ni n’exécute automatiquement un installateur tiers avec des privilèges élevés.
+Après un build Windows réussi, le Bridge crée l’installateur avec **BERKIOS SETUP** (`../berkios_setup/`) : un paquet `.bksp` (pour BERKIOS Store) et un `Setup.exe` sous `build/installer/`. Aucun outil tiers d’installation n’est nécessaire. Voir `../berkios_setup/README.md` pour les variables de configuration.
 
 
 ## Compilation Android intégrée (v0.3.0)

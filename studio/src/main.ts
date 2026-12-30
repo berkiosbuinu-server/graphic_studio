@@ -9728,7 +9728,7 @@ async function performBuild(target: BuildTarget, engine: EngineId, outputDir: st
     return { ok: true, title: target === "web" ? "Application Web créée" : target === "android-apk" ? "APK Android créé" : "Bundle AAB créé", lines, folder: build.artifactDirectory || result.projectDirectory, webDir: target === "web" ? build.artifactDirectory : undefined, log: build.logTail };
   }
   if (installer?.status === "succeeded") { lines.push(`Installateur : ${installer.installerPath}`); return { ok: true, title: "Application et installateur créés", lines, folder: String(installer.installerPath).replace(/[\\/][^\\/]+$/, ""), log: build.logTail }; }
-  if (installer?.status === "failed") return { ok: false, title: "Application compilée, installateur en échec", lines: [installer.message || "Inno Setup a échoué."], folder: result.projectDirectory, log: installer.logTail };
+  if (installer?.status === "failed") return { ok: false, title: "Application compilée, installateur en échec", lines: [installer.message || "BERKIOS SETUP a échoué."], folder: result.projectDirectory, log: installer.logTail };
   lines.push(installer?.message || `Compilation terminée : ${build.status || result.status}.`);
   if (build.artifactDirectory) lines.push(`Dossier de l'application : ${build.artifactDirectory}`);
   return { ok: true, title: "Application compilée", lines, folder: build.artifactDirectory || result.projectDirectory, log: build.logTail };

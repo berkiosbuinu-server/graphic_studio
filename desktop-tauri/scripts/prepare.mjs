@@ -174,6 +174,22 @@ if (!noHost && !dev && triple.includes("windows") && existsSync(path.join(root, 
   console.log("• Hôte natif : ignoré (plateforme non Windows).");
 }
 
+// 4c. BERKIOS SETUP (installateur des applications générées) : sources, et binaires compilés sous Windows.
+{
+  const setupSrc = path.join(root, "berkios_setup");
+  const setupOut = path.join(resources, "berkios_setup");
+  if (!existsSync(path.join(setupSrc, "engine", "Cargo.toml"))) fail("berkios_setup/ est introuvable ou incomplet.");
+  step("Copie de BERKIOS SETUP → src-tauri/resources/berkios_setup/");
+  cpSync(path.join(setupSrc, "engine"), path.join(setupOut, "engine"), { recursive: true, filter: (src) => path.basename(src) !== "target" });
+  if (!dev && triple.includes("windows")) {
+    const targetDir = path.join(setupSrc, "engine", "target");
+    const b = spawnSync("cargo", ["build", "--release"], { cwd: path.join(setupSrc, "engine"), stdio: "inherit", shell: isWin, env: { ...process.env, CARGO_TARGET_DIR: targetDir } });
+    if (b.status !== 0) fail("La compilation de BERKIOS SETUP a échoué (cargo build --release dans berkios_setup/engine).");
+    mkdirSync(path.join(setupOut, "bin"), { recursive: true });
+    for (const name of ["bksp.exe", "bksp-setup.exe"]) copyFileSync(path.join(targetDir, "release", name), path.join(setupOut, "bin", name));
+  }
+}
+
 // 5. Icônes.
 if (!existsSync(path.join(tauri, "icons", "icon.ico"))) {
   fail("Icônes manquantes : placez une image carrée dans app-icon.png puis lancez « npx tauri icon app-icon.png ».");

@@ -58,23 +58,11 @@
 
 # BERKIOS GRAPHIC 2026 — v0.7.306 « Code des composants, bibliothèques et compilation Bridge »
 
-## Configurer Inno Setup 7 sous Windows
+## Installateur Windows : BERKIOS SETUP
 
-Depuis PowerShell, à la racine du projet :
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\configure-inno-setup.ps1
-where.exe ISCC
-```
-
-Le script vérifie `C:\Program Files\Inno Setup 7\ISCC.exe`, ajoute le dossier au `PATH` utilisateur et enregistre `BERKIOS_ISCC_PATH` pour les prochaines sessions. Fermez puis rouvrez les autres terminaux après l’exécution.
-
-
-
-BERKIOS GRAPHIC est un studio de conception visuelle dont le Bridge local génère des applications Flutter. Depuis la v0.5.27, le runtime Flutter initial charge toutes les interfaces déclarées dans le modèle de projet, rend les widgets positionnés et exécute plusieurs actions configurées.
-
-> **État réel du prototype :** le Studio tourne encore dans un navigateur et conserve sa bibliothèque locale. La fidélité du rendu Flutter n’est pas encore pixel-parfaite ; les actions Excel nécessitent une intégration native dédiée, les icônes Windows autres que PNG/ICO demandent une conversion, et la compilation réelle du runtime doit être validée sous Windows avec Flutter et Inno Setup.
+Les applications Windows générées sont installées par notre propre installateur (`berkios_setup/`), sans Inno Setup.
+La première génération le compile avec Rust (quelques minutes) ; `berkios_setup\build-engine.bat` permet de le préparer à l’avance.
+Le marché en ligne BERKIOS Store se trouve dans `store/` (voir `store/README.md`).
 
 ## Nouveautés v0.5.15
 
@@ -118,9 +106,9 @@ La bibliothèque et la récupération sont stockées dans le `localStorage` du n
 
 ## Compilation Windows et installateur `.exe`
 
-Pour compiler une application Windows, installez Flutter stable et Visual Studio Build Tools avec la charge de travail **Développement Desktop en C++**. Pour produire un installateur, installez **Inno Setup 6** sur le poste de développement. Le Bridge recherche `ISCC.exe` dans les emplacements habituels. Si Inno Setup est installé ailleurs, définissez `BERKIOS_ISCC_PATH` avec le chemin complet vers `ISCC.exe`.
+Pour compiler une application Windows, installez Flutter stable et Visual Studio Build Tools avec la charge de travail **Développement Desktop en C++**. L’installateur est produit par BERKIOS SETUP (`berkios_setup/`).
 
-Quand le Studio demande un build Windows, le Bridge compile l’application Flutter puis lance Inno Setup en arrière-plan. L’installateur est placé dans `build/installer/` dans le dossier du projet généré. Il inclut récursivement l’exécutable Flutter, les DLL et `data/`, ainsi que les raccourcis et le désinstalleur. Si Inno Setup est absent, la compilation Flutter reste valide et le Bridge signale que l’étape installateur a été ignorée.
+Quand le Studio demande un build Windows, le Bridge compile l’application Flutter puis lance BERKIOS SETUP en arrière-plan. L’installateur est placé dans `build/installer/` dans le dossier du projet généré. Il inclut récursivement l’exécutable Flutter, les DLL et `data/`, ainsi que les raccourcis et le désinstalleur. Si BERKIOS SETUP ne peut pas être compilé, la compilation Flutter reste valide et le Bridge signale que l’étape installateur a été ignorée.
 
 Dans un projet déjà généré, `build-installer.bat` recompile puis crée le Setup.exe. Les icônes Material utilisent la police intégrée à Flutter (`uses-material-design: true`) ; les icônes Cupertino utilisent la dépendance `cupertino_icons`. Les identifiants d’icônes choisis dans le catalogue doivent correspondre à des constantes Flutter disponibles pour la famille sélectionnée.
 
@@ -170,7 +158,7 @@ Voir aussi `ROADMAP.md`.
 
 - **Données :** les projets ne sont pas synchronisés entre appareils ni stockés sur un serveur. Les applications générées gardent leurs données en mémoire ; la persistance SQLite n’est pas branchée. Les modèles de données du langage `.bk` ne sont pas encore exploités à l’exécution.
 - **Composants :** la bibliothèque compte 250 entrées, mais seuls six types de base (étiquette, bouton, champ, case à cocher, tableau, panneau) sont rendus ; les autres sont des prototypes visuels sans logique métier. Les tableaux affichent du texte statique (ou, dans l’aperçu du Studio, une réponse d’API).
-- **Génération et compilation :** le Bridge génère le code source Flutter et peut compiler Windows (avec installateur Inno Setup) et Android (APK/AAB), mais ces builds n’ont pas été validés dans l’environnement de préparation (Flutter absent). macOS, Linux et iOS ne sont pas pris en charge. Les actions Excel ne fonctionnent pas dans l’application Flutter autonome.
+- **Génération et compilation :** le Bridge génère le code source Flutter et peut compiler Windows (avec installateur BERKIOS SETUP) et Android (APK/AAB), mais ces builds n’ont pas été validés dans l’environnement de préparation (Flutter absent). macOS, Linux et iOS ne sont pas pris en charge. Les actions Excel ne fonctionnent pas dans l’application Flutter autonome.
 - **Excel :** le complément Office est un squelette de développement (manifeste, icônes et HTTPS à finaliser, non validé dans Excel). La synchronisation automatique et continue n’existe pas ; la lecture/écriture est déclenchée par l’utilisateur ou par une action.
 - **Éditions :** v0.7.82 ajoute le backend des comptes, abonnements et licences cash. Le Studio applique l’offre du compte à l’éditeur; le contrôle doit encore être appliqué côté Bridge/Code/Core pour empêcher le contournement par appels directs. Les paiements en ligne ne sont pas activés.
 - **Sécurité :** déployer le backend derrière HTTPS et configurer le secret super_admin; vérification d’e-mail/téléphone, récupération de mot de passe, limitation de débit et licences signées hors ligne restent à ajouter. Ne pas exposer le port Node directement à Internet. Le checksum des paquets `.berkios` détecte une corruption accidentelle, pas une modification malveillante. Ne mettez aucun secret dans un projet.

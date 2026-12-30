@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BERKIOS Store — Applications</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2e;--muted:#9aa8c2;--text:#edf3ff;--accent:#69e0b3;--line:#26334d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b3151 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0b1020d9;position:sticky;top:0;backdrop-filter:blur(12px);z-index:3}
+nav,.wrap{max-width:1180px;margin:auto;padding:18px 22px}nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:20px;font-weight:800;letter-spacing:.4px}.brand b{color:var(--accent)}.navtag{color:var(--muted);font-size:13px}
+.hero{padding:60px 0 32px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;margin:14px 0}.hero p{max-width:680px;color:var(--muted);font-size:17px}
+.searchbar{display:flex;gap:10px;max-width:760px;margin:28px 0 12px}.searchbar input,.filters select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font:inherit}
+.searchbar input{flex:1;min-width:0}.filters{display:flex;gap:10px;flex-wrap:wrap}.filters select{padding:10px 12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:35px 0 16px}.sectionhead h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}.app{background:linear-gradient(145deg,#17223a,#10182b);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;min-height:260px}
+.apphead{display:flex;align-items:center;gap:13px}.icon{width:54px;height:54px;border-radius:14px;background:#253653;display:grid;place-items:center;font-size:23px;font-weight:800;overflow:hidden}.icon img{width:100%;height:100%;object-fit:cover}.app h3{font-size:17px;margin:0}.meta{font-size:12px;color:var(--muted)}.desc{color:#c2cde0;font-size:13px;margin:14px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-bottom:14px}.tag{border:1px solid #34435e;border-radius:99px;padding:3px 8px;font-size:11px;color:#b8c7dd}
+.actions{display:flex;gap:8px}.btn{display:inline-block;text-decoration:none;border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px}.primary{background:var(--accent);color:#082218}.secondary{border:1px solid #3a4b69;color:var(--text)}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:60px;color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:600px){nav,.wrap{padding-left:16px;padding-right:16px}.hero{padding-top:42px}.searchbar{flex-direction:column}}
+</style></head>
+<body>
+<header><nav><div class="brand">BERKIOS <b>STORE</b></div><div class="navtag">Le catalogue des applications BERKIOS</div></nav></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Discover · Install · Create</div><h1>Vos applications.<br>Un seul endroit.</h1>
+<p>Découvrez des applications créées avec l'écosystème BERKIOS. Recherchez par nom, catégorie ou plateforme, puis téléchargez leur installateur officiel.</p>
+<div class="searchbar"><input id="q" type="search" placeholder="Rechercher une application..." autocomplete="off"><button class="btn primary" id="search">Rechercher</button></div>
+<div class="filters"><select id="category"><option value="">Toutes les catégories</option></select><select id="target"><option value="">Toutes les plateformes</option><option>windows-x64</option><option>windows-x86</option><option>windows-arm64</option><option>linux-x64</option><option>android</option><option>web</option></select></div>
+</section>
+<div class="sectionhead"><h2>Explorer les applications</h2><span class="muted" id="count">Chargement...</span></div>
+<div id="apps" class="grid"><div class="empty">Chargement du catalogue BERKIOS Store...</div></div>
+</main>
+<footer><div class="wrap"><span>© BERKIOS Store — U Software Company</span><span>Les applications sont publiées par leurs éditeurs et examinées avant publication.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function categories(){try{let r=await fetch("/v1/store/categories");let d=await r.json();for(let c of d.categories){let o=document.createElement("option");o.value=c;o.textContent=c;$("category").append(o)}}catch(e){}}
+function card(a){let icon=a.icon_url?`<img src="${esc(a.icon_url)}" alt="">`:esc((a.title||a.app_id).slice(0,1).toUpperCase());let install=a.setup_download_url||a.download_url;let label=a.setup_download_url?"Télécharger Setup":"Télécharger BKSP";return `<article class="app"><div class="apphead"><div class="icon">${icon}</div><div><h3>${esc(a.title)}</h3><div class="meta">${esc(a.publisher||"Éditeur indépendant")}</div><div class="meta">${esc(a.category)} · v${esc(a.latest_version)}</div><div class="meta">${esc(a.target)}</div></div></div><p class="desc">${esc(a.description)}</p><div class="tags">${(a.tags||[]).slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="actions"><a class="btn primary" href="${esc(install)}">${label}</a>${a.website?`<a class="btn secondary" target="_blank" rel="noopener" href="${esc(a.website)}">Site web</a>`:""}</div></article>`}
+async function load(){let p=new URLSearchParams();if($("q").value.trim())p.set("q",$("q").value.trim());if($("category").value)p.set("category",$("category").value);if($("target").value)p.set("target",$("target").value);$("apps").innerHTML='<div class="empty">Chargement...</div>';try{let r=await fetch("/v1/store/apps?"+p.toString());if(!r.ok)throw Error("HTTP "+r.status);let d=await r.json();$("count").textContent=d.count+" application(s)";$("apps").innerHTML=d.apps.length?d.apps.map(card).join(""):'<div class="empty">Aucune application ne correspond à votre recherche.</div>'}catch(e){$("count").textContent="Indisponible";$("apps").innerHTML='<div class="empty">Impossible de charger le catalogue. Réessayez plus tard.</div>'}}
+$("search").addEventListener("click",load);$("q").addEventListener("keydown",e=>{if(e.key==="Enter")load()});$("category").addEventListener("change",load);$("target").addEventListener("change",load);categories().then(load);
+</script></body></html>

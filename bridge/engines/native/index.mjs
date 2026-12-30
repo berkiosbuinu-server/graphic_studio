@@ -176,8 +176,10 @@ export async function buildWithNativeEngine({ project, envelope, outputDir, targ
   const installer = await (deps.buildWindowsInstaller || buildWindowsInstaller)({
     projectDir: root, sourceDir: appDir, outputDir: path.join(root, "installer"), executableName: exeName,
     iconPath: iconIco, appName, version, publisher: project.author || undefined,
+    appId: project.androidPackageId || undefined,
+    brandStub: (stubPath) => brandExecutable({ exePath: stubPath, iconIco, appName, version, company: project.author, rcedit }),
   });
-  const warnings = [...(icons.warning ? [icons.warning] : [])];
+  const warnings = [...(icons.warning ? [icons.warning] : []), ...(installer.warnings || [])];
   if (branding.status !== "succeeded") warnings.push(branding.message);
   const size = (await stat(exePath)).size;
   return {

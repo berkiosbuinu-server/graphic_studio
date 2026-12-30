@@ -32,3 +32,8 @@ Thumbs.db
 # Desktop
 desktop/dist/
 host/target/
+
+# BERKIOS SETUP et Store
+berkios_setup/engine/target/
+store/.env
+store/repository-data/

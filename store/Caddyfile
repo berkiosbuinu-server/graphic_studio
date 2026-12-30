@@ -1,0 +1,3 @@
+{$STORE_DOMAIN} {
+    reverse_proxy berkios-store:8080
+}

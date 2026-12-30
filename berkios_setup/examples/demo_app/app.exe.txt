@@ -1,0 +1,1 @@
+Demo BERKIOS application payload placeholder.

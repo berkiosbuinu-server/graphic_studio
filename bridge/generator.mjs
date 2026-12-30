@@ -5432,9 +5432,6 @@ cd /d "%~dp0"
 echo [1/4] Verification des outils...
 where flutter >nul 2>nul || (echo ERREUR : Flutter introuvable dans PATH. & exit /b 1)
 where node >nul 2>nul || (echo ERREUR : Node.js introuvable dans PATH. & exit /b 1)
-if not defined BERKIOS_ISCC_PATH if exist "C:\\Program Files\\Inno Setup 7\\ISCC.exe" set "BERKIOS_ISCC_PATH=C:\\Program Files\\Inno Setup 7\\ISCC.exe"
-if not defined BERKIOS_ISCC_PATH if exist "C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe" set "BERKIOS_ISCC_PATH=C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe"
-if not defined BERKIOS_ISCC_PATH if exist "C:\\Program Files\\Inno Setup 6\\ISCC.exe" set "BERKIOS_ISCC_PATH=C:\\Program Files\\Inno Setup 6\\ISCC.exe"
 echo [2/4] Verification du registre BERKIOS...
 node "%~dp0\\verify-berkios-lock.mjs" || exit /b 1
 echo [3/4] Recuperation des dependances Flutter...
@@ -5445,7 +5442,7 @@ call flutter build windows --release
 if errorlevel 1 exit /b 1
 if not exist "%CD%\\build\\windows\\x64\\runner\\Release\\${appId}.exe" (echo ERREUR : executable Flutter absent. & exit /b 1)
 if not exist "%~dp0\\build-installer.mjs" (echo ERREUR : build-installer.mjs absent. Regenerez le projet avec une version corrigee de BERKIOS GRAPHIC. & exit /b 1)
-echo Creation de l'installateur Inno Setup...
+echo Creation de l'installateur BERKIOS SETUP...
 node "%~dp0\\build-installer.mjs" --project "%CD%" --name "${String(project.name).replace(/["%&|<>^]/g, "")}" --version "${String(project.appVersion || "1.0.0").replace(/[^0-9.+-]/g, "")}" --id "${appId}"
 if errorlevel 1 (echo ERREUR : la compilation de l'installateur a echoue. & exit /b 1)
 echo Termine. Le dossier build\\installer contient le Setup.exe.
@@ -5456,9 +5453,6 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 where node >nul 2>nul || (echo ERREUR : Node.js requis pour verifier berkios.lock. & exit /b 1)
 node "%~dp0\\verify-berkios-lock.mjs" || exit /b 1
-if not defined BERKIOS_ISCC_PATH if exist "C:\\Program Files\\Inno Setup 7\\ISCC.exe" set "BERKIOS_ISCC_PATH=C:\\Program Files\\Inno Setup 7\\ISCC.exe"
-if not defined BERKIOS_ISCC_PATH if exist "C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe" set "BERKIOS_ISCC_PATH=C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe"
-if not defined BERKIOS_ISCC_PATH if exist "C:\\Program Files\\Inno Setup 6\\ISCC.exe" set "BERKIOS_ISCC_PATH=C:\\Program Files\\Inno Setup 6\\ISCC.exe"
 if not exist "%CD%\\build\\windows\\x64\\runner\\Release\\${appId}.exe" (
   echo Application compilee introuvable : lancement du build Flutter...
   where flutter >nul 2>nul || (echo ERREUR : Flutter introuvable dans PATH. & exit /b 1)
@@ -5467,7 +5461,7 @@ if not exist "%CD%\\build\\windows\\x64\\runner\\Release\\${appId}.exe" (
   call flutter build windows --release || exit /b 1
 )
 if not exist "%~dp0\\build-installer.mjs" (echo ERREUR : build-installer.mjs absent. Regenerez le projet depuis BERKIOS GRAPHIC mis a jour. & exit /b 1)
-echo Creation de l'installateur Inno Setup...
+echo Creation de l'installateur BERKIOS SETUP...
 node "%~dp0\\build-installer.mjs" --project "%CD%" --name "${String(project.name).replace(/["%&|<>^]/g, "")}" --version "${String(project.appVersion || "1.0.0").replace(/[^0-9.+-]/g, "")}" --id "${appId}"
 if errorlevel 1 (echo ERREUR : la creation du Setup.exe a echoue. & exit /b 1)
 echo Termine. Verifiez le dossier build\\installer.
