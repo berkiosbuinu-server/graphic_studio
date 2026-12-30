@@ -1,0 +1,71 @@
+/* Polices d’icônes locales BERKIOS GRAPHIC. Exécuter scripts\download-icon-fonts.ps1 une fois. */
+@font-face {
+  font-family: "BerkiosMaterialSymbols";
+  src: url("https://raw.githubusercontent.com/berkiosbuinu-server/berkios_icons/main/fonts/material/MaterialSymbolsOutlined.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "BerkiosCupertinoIcons";
+  src: url("https://raw.githubusercontent.com/berkiosbuinu-server/berkios_icons/main/fonts/cupertino/CupertinoIcons.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+}
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "BerkiosMaterialSymbols", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" var(--icon-fill, 0), "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.material-symbols-rounded { font-family: "BerkiosMaterialSymbolsRounded", "BerkiosMaterialSymbols", sans-serif; }
+.material-symbols-sharp { font-family: "BerkiosMaterialSymbolsSharp", "BerkiosMaterialSymbols", sans-serif; }
+
+.berkios-cupertino-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "BerkiosCupertinoIcons", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  font-feature-settings: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.icon-library-item > .berkios-cupertino-icon { font-size: 23px; }
+
+/* Grille du sélecteur : glyphes isolés, libellés contenus et aucune superposition. */
+.icon-library-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.icon-library-item { overflow: hidden; min-width: 0; min-height: 66px; }
+.icon-library-item .icon-library-glyph { display:flex; width:100%; height:34px; align-items:center; justify-content:center; overflow:hidden; font-size:25px; line-height:1; }
+.icon-library-item .icon-library-glyph > span { display:inline-flex; width:30px; height:30px; flex:0 0 30px; align-items:center; justify-content:center; overflow:hidden; font-size:25px; line-height:1; white-space:nowrap; }
+.icon-library-item .icon-library-glyph .material-symbols-outlined { font-family:"BerkiosMaterialSymbols",sans-serif; }
+.icon-library-item .icon-library-glyph .berkios-cupertino-icon { font-family:"BerkiosCupertinoIcons",sans-serif; }
+.icon-library-item small { display:block; max-width:100%; height:12px; line-height:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; overflow-wrap:normal; font-size:9px; }
+.icon-central-card { max-width:680px; }
+.icon-central-status { display:flex; align-items:center; gap:8px; margin:16px 0; padding:12px; border-radius:9px; background:var(--blue-soft,#eff6ff); color:var(--text,#1d2939); font-size:12px; font-weight:700; }
+.icon-central-dot { width:8px; height:8px; border-radius:50%; background:#16a34a; flex:0 0 8px; }
+.icon-central-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0; }
+.icon-central-stats article { display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--line,#e4e7ec); border-radius:9px; }
+.icon-central-stats strong { font-size:20px; color:var(--text,#101828); }
+.icon-central-stats span,.icon-central-details small { font-size:11px; color:var(--muted,#667085); }
+.icon-central-details { display:flex; flex-direction:column; gap:7px; padding:14px; border:1px solid var(--line,#e4e7ec); border-radius:9px; }
+.icon-central-details p { margin:0; font-size:12px; }
+.icon-central-details a { width:max-content; color:var(--blue,#2563eb); font-size:12px; font-weight:700; }
+@media(max-width:420px){.icon-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.icon-central-stats{grid-template-columns:1fr}}

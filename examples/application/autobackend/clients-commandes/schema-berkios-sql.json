@@ -1,0 +1,142 @@
+{
+  "tables": [
+    {
+      "name": "clients",
+      "columns": [
+        {
+          "name": "id",
+          "type": "AUTOENTIER",
+          "primary": true
+        },
+        {
+          "name": "nom",
+          "type": "TEXTE",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "TEXTE",
+          "unique": true
+        },
+        {
+          "name": "ville",
+          "type": "TEXTE"
+        }
+      ]
+    },
+    {
+      "name": "commandes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "AUTOENTIER",
+          "primary": true
+        },
+        {
+          "name": "client_id",
+          "type": "ENTIER",
+          "required": true
+        },
+        {
+          "name": "produit",
+          "type": "TEXTE",
+          "required": true
+        },
+        {
+          "name": "montant",
+          "type": "DECIMAL"
+        },
+        {
+          "name": "payee",
+          "type": "BOOLEEN",
+          "defaultValue": "FAUX"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "fromTable": "commandes",
+      "fromColumn": "client_id",
+      "toTable": "clients",
+      "toColumn": "id",
+      "onDelete": "CASCADE"
+    }
+  ],
+  "autobackend": {
+    "models": [
+      {
+        "id": "bsql_clients",
+        "name": "clients",
+        "persistence": "sqlite",
+        "fields": [
+          {
+            "name": "id",
+            "type": "AUTONUMBER",
+            "primaryKey": true
+          },
+          {
+            "name": "nom",
+            "type": "TEXT",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "TEXT",
+            "unique": true
+          },
+          {
+            "name": "ville",
+            "type": "TEXT"
+          }
+        ]
+      },
+      {
+        "id": "bsql_commandes",
+        "name": "commandes",
+        "persistence": "sqlite",
+        "fields": [
+          {
+            "name": "id",
+            "type": "AUTONUMBER",
+            "primaryKey": true
+          },
+          {
+            "name": "client_id",
+            "type": "INTEGER",
+            "required": true
+          },
+          {
+            "name": "produit",
+            "type": "TEXT",
+            "required": true
+          },
+          {
+            "name": "montant",
+            "type": "DECIMAL"
+          },
+          {
+            "name": "payee",
+            "type": "BOOLEAN",
+            "defaultValue": false
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "id": "bsql_rel_1",
+        "name": "clients_commandes",
+        "parentModelId": "bsql_clients",
+        "parentField": "id",
+        "childModelId": "bsql_commandes",
+        "childField": "client_id",
+        "type": "one-to-many",
+        "enforceIntegrity": true,
+        "cascadeUpdate": false,
+        "cascadeDelete": true,
+        "joinType": 1
+      }
+    ]
+  }
+}

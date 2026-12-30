@@ -1,0 +1,12 @@
+langue français
+
+application "Application hors ligne d'abord"
+  version 1.0
+  fenêtre
+    titre "Application hors ligne d'abord"
+    largeur 1000
+    hauteur 680
+
+interface Accueil
+  titre "Accueil"
+  étiquette message "Voir README.md : modules et CetteApplication."

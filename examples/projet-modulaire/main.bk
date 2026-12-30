@@ -1,0 +1,7 @@
+module "ApplicationModulaire"
+importer "src/screens/accueil.bk" comme Accueil
+
+fonction principale() -> Entier
+  afficher Accueil.messageBienvenue()
+  afficher Accueil.resumeSession()
+  retourner 0

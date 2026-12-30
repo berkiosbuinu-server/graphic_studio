@@ -1,0 +1,36 @@
+BERKIOS GRAPHIC - Patch "Connexion au classeur" (mode Excel)
+
+CE QUI CHANGE
+1. Creation d'un projet en mode Excel : apres "Parametres du projet", le Studio n'ouvre plus la liaison
+   de cellule/plage. Il ouvre "Connexion au classeur" : chemin du fichier Excel (bouton Parcourir),
+   mode de connexion, verification du fichier (feuilles, verrou Excel, lecture seule).
+   Le chemin est enregistre dans le projet (champ excelLink) et voyage avec le paquet .berkios.
+   Les liaisons cellule/plage restent disponibles ensuite (inspecteur, "Connexion Excel").
+2. Trois modes de connexion :
+   - Automatique (defaut) : complement Office si Excel est ouvert, sinon lecture directe du fichier.
+   - Fichier direct : le Bridge local lit le classeur EN ARRIERE-PLAN - ni Excel ni Internet.
+   - Complement Office : volet BERKIOS dans Excel (Excel ouvert).
+3. Hors ligne : le Bridge est deja local (127.0.0.1). Le volet charge maintenant office.js
+   en LOCAL d'abord (office-addin/pane/vendor/office/), puis depuis Internet en secours.
+   Pour installer la copie locale (une seule fois, avec Internet) :
+       node scripts/vendor-office-js.mjs     puis redemarrer le Bridge.
+4. Ecriture en arriere-plan : DESACTIVEE par defaut (case a cocher). Quand elle est activee, une copie
+   "<classeur>.berkios-bak" est creee a la premiere ecriture de la session. ATTENTION : la bibliotheque
+   xlsx (SheetJS communautaire) ne conserve pas la mise en forme, les images ni les graphiques.
+   Refusee si le classeur est ouvert dans Excel (fichier ~$...) ou en lecture seule.
+
+INSTALLATION
+ - Copier ce contenu par-dessus le projet (meme arborescence).
+ - excel_engine : "npm install" doit avoir ete fait (dependance xlsx, deja prevue).
+ - Studio : relancer la compilation (npm run build dans studio/, puis desktop/desktop-tauri si utilises) ;
+   le dossier studio/dist fourni n'est PAS regenere par ce patch.
+ - Redemarrer le Bridge.
+
+PAS ENCORE FAIT
+ - L'application compilee (.exe) embarque le classeur converti ; elle ne relit pas encore le fichier
+   .xlsx lie en direct. Le chemin est deja dans le projet (excelLink) : il reste a le lire dans
+   l'hote natif (host/ Rust, bridge/runtime/*.dart).
+ - Le lien du Bridge est tenu en memoire : le Studio le retablit a l'ouverture du projet.
+
+TESTS : bridge/tests/excel-workbook.test.mjs, studio/tests/excel-link.test.ts,
+        studio/tests/interface-background.test.ts (mis a jour).

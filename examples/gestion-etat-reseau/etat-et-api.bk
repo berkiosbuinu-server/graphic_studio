@@ -1,0 +1,12 @@
+# Exemple BERKIOS : état et API
+etat-notifier("statut", "pret")
+afficher(etat-observer("statut"))
+store-creer("compteur", {"valeur": 0})
+store-dispatch("compteur", {"type": "increment", "key": "valeur", "amount": 1})
+afficher(http-query-param("https://api.example.test/produits", "page", "1"))
+afficher(http-backoff(2, 250, 8000))
+
+# Requêtes avec reprises et transferts (adapter l’URL et les chemins au projet)
+afficher(http-retry("GET", "https://api.example.test/health", {"retries": 2, "backoffMs": 250}))
+# download-fichier("https://example.test/fichier.bin", "downloads/fichier.bin")
+# upload-fichier("https://api.example.test/upload", "exports/fichier.bin")

@@ -1,0 +1,12 @@
+BERKIOS GRAPHIC v0.7.122 — correctif « MyGame + Dino » (base : v0.7.121)
+
+Installation : extraire ce zip PAR-DESSUS le dossier du projet (BERKIOS_GRAPHIC_v0_7_121), en acceptant le remplacement des fichiers.
+Seuls les fichiers modifiés ou ajoutés sont fournis.
+
+Vérification :
+  cd studio && node --experimental-strip-types --test "tests/*.test.ts"      (604 tests)
+  cd bridge && node --experimental-strip-types --test "tests/*.test.mjs"     (115 tests)
+Régénérer l'exemple : node scripts/build-bibliotheque-mygame-example.mjs
+Ouvrir l'exemple : examples/bibliotheques/06-dino-chrome.berkios.json (Aperçu : espace/↑ saute, ↓ se baisse).
+Détails et limites : RELEASE_NOTES_v0.7.122-mygame-dino.md ; bibliothèque : libraries-repo/docs/mygame.md
+IMPORTANT : le Dart généré n'a pas pu être compilé ici -> flutter analyze avant diffusion.

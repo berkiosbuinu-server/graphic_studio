@@ -1,0 +1,102 @@
+#berkios-sql-workspace[hidden] { display: none !important; }
+.sql-workspace { position: fixed; inset: 0; z-index: 1250; display: flex; flex-direction: column; min-width: 0; background: #0f1724; color: #e6edf7; font-family: Inter, "Segoe UI", sans-serif; }
+.sql-workspace-header { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 18px; border-bottom: 1px solid #2b394d; background: #172235; }
+.sql-workspace-brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+.sql-brand-icon { display: grid; place-items: center; width: 44px; height: 38px; border-radius: 9px; background: linear-gradient(135deg,#167a73,#2456a6); color: white; font-size: 13px; font-weight: 800; letter-spacing: -.5px; }
+.sql-workspace-brand strong { display: block; font-size: 14px; letter-spacing: .4px; }
+.sql-workspace-brand small { display: block; margin-top: 3px; color: #91a3bc; font-size: 11px; }
+.sql-workspace-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.sql-workspace button { min-height: 34px; padding: 7px 11px; border: 1px solid #3b4b62; border-radius: 7px; background: #202e42; color: #e7eef8; font: inherit; font-size: 12px; cursor: pointer; }
+.sql-workspace button:hover { border-color: #6b8ebd; background: #2a3c55; }
+.sql-workspace button.sql-primary { border-color: #2867b2; background: #1760a8; color: #fff; font-weight: 650; }
+.sql-engine-label { display: inline-flex; align-items: center; gap: 7px; margin-right: 8px; color: #9eafc5; font-size: 11px; }
+.sql-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #36c58a; box-shadow: 0 0 0 3px #36c58a22; }
+.sql-snippet-toolbar { display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 7px 14px; overflow-x: auto; border-bottom: 1px solid #2b394d; background: #131e2d; white-space: nowrap; }
+.sql-snippet-toolbar > span { margin-right: 4px; color: #8fa2bc; font-size: 11px; }
+.sql-snippet-toolbar button { min-height: 30px; padding: 5px 9px; font-size: 11px; }
+.sql-workspace-main { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(320px,.85fr); flex: 1; min-height: 0; }
+.sql-editor-pane,.sql-output-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.sql-editor-pane { border-right: 1px solid #2b394d; }
+.sql-pane-head { display: flex; justify-content: space-between; align-items: center; min-height: 39px; padding: 0 14px; border-bottom: 1px solid #2b394d; background: #172235; color: #dce6f3; font-size: 12px; }
+.sql-pane-head span { color: #7ed8ae; font-size: 11px; }
+.sql-pane-head span[data-state="error"] { color: #ff8e8e; }
+#berkios-sql-editor { flex: 1; width: 100%; min-height: 0; resize: none; box-sizing: border-box; padding: 18px 20px; border: 0; outline: 0; background: #0f1724; color: #d7e5f5; font: 13px/1.7 "Cascadia Code", Consolas, "Courier New", monospace; tab-size: 2; white-space: pre; overflow: auto; }
+.sql-editor-footer { display: flex; justify-content: space-between; padding: 7px 14px; border-top: 1px solid #2b394d; color: #7f91a9; font-size: 10px; }
+.sql-summary { padding: 13px 15px; color: #bdcbe0; font-size: 12px; line-height: 1.5; }
+.sql-summary strong { color: #7ed8ae; }
+.sql-summary ul { margin: 7px 0 0; padding-left: 19px; color: #9fb0c6; }
+.sql-output { flex: 1; min-height: 120px; margin: 0; padding: 14px 16px; overflow: auto; border-top: 1px solid #26354a; background: #0b1320; color: #b9d8f7; font: 12px/1.65 "Cascadia Code", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sql-execution-note { margin: 12px; padding: 12px 14px; border: 1px solid #3b4a5f; border-radius: 8px; background: #172235; color: #aabbd0; font-size: 11px; line-height: 1.5; }
+.sql-execution-note strong { color: #e1eaf5; }
+.sql-execution-note p { margin: 5px 0 0; }
+.sql-workspace-footer { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-top: 1px solid #2b394d; background: #172235; color: #8294ad; font-size: 10px; }
+body.sql-workspace-open .toast, body.sql-workspace-open .modal-backdrop { z-index: 1400; }
+@media (max-width: 900px) {
+ .sql-workspace-header { align-items: flex-start; flex-direction: column; }
+ .sql-workspace-actions { justify-content: flex-start; }
+ .sql-workspace-main { grid-template-columns: 1fr; grid-template-rows: minmax(220px,1fr) minmax(180px,.8fr); }
+ .sql-editor-pane { border-right: 0; border-bottom: 1px solid #2b394d; }
+}
+
+/* BERKIOS SQL 0.5 — Database Designer */
+.sql-designer[hidden] { display:none !important; }
+.sql-designer { display:flex; flex-direction:column; flex:1; min-height:0; background:#0d1725; color:#e6edf7; }
+.sql-designer-toolbar,.sql-designer-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 14px; border-bottom:1px solid #2b394d; background:#172235; }
+.sql-designer-toolbar label,.sql-designer-meta label { color:#9fb0c6; font-size:11px; }
+.sql-designer-project,.sql-designer-actions { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.sql-designer-project { flex:1; }
+.sql-designer select,.sql-designer input { min-height:32px; max-width:190px; padding:5px 8px; border:1px solid #3b4b62; border-radius:6px; background:#0f1b2c; color:#e7eef8; font:inherit; font-size:12px; }
+.sql-designer-meta { background:#111d2d; }
+.sql-designer-meta > span { flex:1; min-width:230px; color:#90a4be; font-size:10px; }
+.sql-designer-body { display:grid; grid-template-columns:245px minmax(0,1fr); flex:1; min-height:0; }
+.sql-designer-sidebar { padding:14px; overflow:auto; border-right:1px solid #2b394d; background:#131f30; }
+.sql-designer-sidebar > strong { font-size:12px; }
+.sql-designer-sidebar p { color:#8fa2bc; font-size:11px; line-height:1.5; }
+#sql-table-list { display:flex; flex-direction:column; gap:6px; margin-top:12px; }
+.sql-table-list-item { width:100%; text-align:left; }
+.sql-relation-item { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 8px; border:1px solid #35475e; border-radius:6px; color:#a9c6e8; font-size:10px; overflow-wrap:anywhere; }
+.sql-relation-item button { min-height:24px; padding:2px 7px; }
+.sql-designer-legend { display:grid; gap:5px; margin-top:18px; color:#8297b2; font-size:10px; }
+.sql-diagram-canvas { position:relative; min-width:1600px; min-height:1200px; overflow:auto; background-color:#0c1624; background-image:radial-gradient(#30425a 1px,transparent 1px); background-size:22px 22px; }
+.sql-designer-empty { position:absolute; inset:0; display:grid; place-items:center; padding:30px; color:#8498b2; text-align:center; font-size:13px; }
+.sql-table-card { position:absolute; width:285px; margin:0; min-height:120px; margin:16px; border:1px solid #405570; border-radius:10px; background:#17263a; box-shadow:0 10px 28px #0005; overflow:hidden; }
+.sql-table-card-head { display:flex; align-items:center; gap:7px; padding:9px 10px; border-bottom:1px solid #34465d; background:#21334b; }
+.sql-table-card-head strong { flex:1; color:#f1f6fd; font-size:12px; }
+.sql-table-symbol { color:#77c9d6; }
+.sql-table-card-head button { min-height:25px; padding:2px 7px; }
+.sql-table-columns { padding:5px 10px; }
+.sql-table-column { display:flex; justify-content:space-between; gap:8px; padding:6px 1px; border-bottom:1px solid #2c3d53; font:11px "Cascadia Code",Consolas,monospace; }
+.sql-table-column small { color:#8fa5c0; font:10px Inter,"Segoe UI",sans-serif; }
+.sql-table-card footer { display:flex; justify-content:space-between; align-items:center; padding:7px 10px; color:#8ea1ba; font-size:10px; }
+.sql-table-card .sql-relation-port { min-height:25px; padding:3px 8px; border-color:#2e817b; background:#174f50; }
+.sql-table-card.sql-drop-target { outline:2px dashed #65d6b8; outline-offset:3px; }
+.sql-table-card.sql-table-focus { outline:2px solid #60a5fa; }
+.sql-designer-output { min-height:35px; padding:9px 14px; border-top:1px solid #2b394d; background:#121f30; color:#9fb5d0; font-size:11px; }
+@media(max-width:900px) {
+ .sql-designer-body { grid-template-columns:1fr; grid-template-rows:auto minmax(350px,1fr); }
+ .sql-designer-sidebar { max-height:180px; border-right:0; border-bottom:1px solid #2b394d; }
+ .sql-designer-toolbar { align-items:flex-start; flex-direction:column; }
+ .sql-table-card { position:relative !important; left:auto !important; top:auto !important; margin:12px; }
+}
+
+.sql-relation-lines { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:visible; }
+.sql-table-card { z-index:1; }
+@media(max-width:900px) { .sql-diagram-canvas { min-width:0; min-height:420px; } .sql-table-card { position:relative !important; left:auto !important; top:auto !important; margin:12px; } .sql-relation-lines { display:none; } }
+
+.sql-crud-preview { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; max-height:280px; overflow:auto; padding:12px 14px; border-top:1px solid #2b394d; background:#101c2c; }
+.sql-crud-preview[hidden] { display:none !important; }
+.sql-crud-preview-head { grid-column:1/-1; display:flex; justify-content:space-between; gap:10px; color:#dce8f6; font-size:12px; }
+.sql-crud-preview-head span { color:#8ea3be; font-size:10px; }
+.sql-crud-form-card { border:1px solid #354a63; border-radius:9px; background:#17263a; overflow:hidden; }
+.sql-crud-form-card header,.sql-crud-form-card footer { display:flex; justify-content:space-between; gap:8px; padding:9px 11px; background:#20334a; color:#dce8f6; font-size:11px; }
+.sql-crud-form-card header span,.sql-crud-form-card footer { color:#91a5bf; font-size:10px; }
+.sql-crud-form-card form { display:grid; gap:8px; padding:11px; }
+.sql-crud-form-card label { display:grid; gap:4px; color:#b9c9dc; font-size:10px; }
+.sql-crud-form-card input { width:100%; max-width:none; box-sizing:border-box; }
+.sql-crud-form-card button { justify-self:start; }
+.sql-crud-no-fields { color:#91a5bf; font-size:10px; }
+
+.sql-crud-records { display:grid; gap:5px; max-height:180px; overflow:auto; padding:0 10px 10px; }
+.sql-crud-record { display:flex; align-items:center; gap:6px; padding:6px; border:1px solid #344960; border-radius:6px; background:#101c2b; }
+.sql-crud-record code { flex:1; min-width:0; overflow-wrap:anywhere; color:#c1d4e9; font:10px/1.4 "Cascadia Code",Consolas,monospace; }
+.sql-crud-record button { min-height:25px; padding:3px 7px; font-size:10px; }

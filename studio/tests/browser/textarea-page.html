@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="textarea-view.css"><body style="font:14px sans-serif">
+<div class="widget t-input" id="host" data-widget="w1" style="left:10px;top:10px;width:360px;height:260px"></div>
+<div class="widget t-input" id="host2" data-widget="w2" style="left:400px;top:10px;width:300px;height:200px"></div>
+<script src="textarea-view.js"></script>
+<script>
+window.mk = (id, cfg, value) => {
+  const el = document.getElementById(id);
+  el.innerHTML = TA.textAreaMarkup({ id: el.dataset.widget, textArea: cfg }, { mode: "preview", bodyStyle: "background:#fff;color:#111;font-size:14px;width:100%", iconHtml: "", label: "Commentaire", value, bindingAttr: "" });
+  window.events = []; window.vals = {};
+  TA.initTextAreas(el, { onValue: (i, t) => { window.vals[i] = t; }, notify: (m) => window.events.push(m) });
+  return el;
+};
+</script>

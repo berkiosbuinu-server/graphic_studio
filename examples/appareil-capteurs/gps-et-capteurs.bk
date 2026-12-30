@@ -1,0 +1,21 @@
+langue français
+
+application "Exemple GPS et capteurs"
+  type commande
+  version 1.0
+  description "Exemples d'appels aux commandes appareil et capteurs BERKIOS"
+
+commande position
+  description "Lit la position actuelle après autorisation native"
+  action
+    afficher "Commande système : gps-position"
+
+commande scanner
+  description "Lance un scan QR avec l'autorisation caméra"
+  action
+    afficher "Commande système : scan-qr"
+
+commande verifier-biometrie
+  description "Demande une vérification biométrique locale"
+  action
+    afficher "Commande système : biometrie-verifier"

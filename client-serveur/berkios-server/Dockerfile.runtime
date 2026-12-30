@@ -1,0 +1,13 @@
+# Image des applications hébergées (ApiBerkios). Contexte de build = racine du dépôt :
+#   docker build -f client-serveur/berkios-server/Dockerfile.runtime -t berkios/api-runtime:latest .
+FROM node:22.18-bookworm-slim
+ENV NODE_ENV=production NODE_NO_WARNINGS=1
+WORKDIR /app
+COPY data-core/package.json data-core/package.json
+COPY data-core/src data-core/src
+COPY client-serveur/api-berkios/generate.mjs client-serveur/api-berkios/keys.mjs client-serveur/api-berkios/
+COPY client-serveur/api-berkios/runtime client-serveur/api-berkios/runtime
+# Aucune dépendance npm : seulement node:http et node:sqlite. Le manifeste et les clés sont montés en lecture seule à l'exécution.
+USER 10001:10001
+EXPOSE 8787
+CMD ["node", "client-serveur/api-berkios/runtime/server.mjs"]

@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Suivi de stock — DataTable",
+  "description": "Application de suivi de stock : un DataTable (tableau de données moderne) entièrement rempli et piloté par le code BERKIOS — colonnes typées, JSON, ajout, modification, suppression, filtres, sélection, totaux, export CSV.",
+  "author": "BERKIOS GRAPHIC — Exemples",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "mainInterfaceId": "main",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1200,
+    "height": 760,
+    "background": "#f3f5f9"
+  },
+  "widgets": [
+    {
+      "id": "titre",
+      "type": "label",
+      "name": "titre",
+      "text": "📦 Suivi de stock",
+      "x": 40,
+      "y": 18,
+      "width": 600,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 30,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "aide",
+      "type": "label",
+      "name": "aide",
+      "text": "Un DataTable rempli et piloté par le code : clic sur un titre pour trier, recherche, pages, sélection.",
+      "x": 40,
+      "y": 58,
+      "width": 900,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_articles_fond",
+      "type": "panel",
+      "name": "k_articles_fond",
+      "text": "",
+      "x": 40,
+      "y": 96,
+      "width": 250,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_articles_titre",
+      "type": "label",
+      "name": "k_articles_titre",
+      "text": "ARTICLES",
+      "x": 56,
+      "y": 106,
+      "width": 218,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_articles",
+      "type": "label",
+      "name": "k_articles",
+      "text": "0",
+      "x": 56,
+      "y": 128,
+      "width": 218,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_unites_fond",
+      "type": "panel",
+      "name": "k_unites_fond",
+      "text": "",
+      "x": 306,
+      "y": 96,
+      "width": 250,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_unites_titre",
+      "type": "label",
+      "name": "k_unites_titre",
+      "text": "UNITÉS EN STOCK",
+      "x": 322,
+      "y": 106,
+      "width": 218,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_unites",
+      "type": "label",
+      "name": "k_unites",
+      "text": "0",
+      "x": 322,
+      "y": 128,
+      "width": 218,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#2563eb",
+        "background": "transparent",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_alertes_fond",
+      "type": "panel",
+      "name": "k_alertes_fond",
+      "text": "",
+      "x": 572,
+      "y": 96,
+      "width": 250,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_alertes_titre",
+      "type": "label",
+      "name": "k_alertes_titre",
+      "text": "À RÉAPPROVISIONNER",
+      "x": 588,
+      "y": 106,
+      "width": 218,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_alertes",
+      "type": "label",
+      "name": "k_alertes",
+      "text": "0",
+      "x": 588,
+      "y": 128,
+      "width": 218,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#b42318",
+        "background": "transparent",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "stock",
+      "type": "datatable",
+      "name": "stock",
+      "text": "Tableau de données",
+      "x": 40,
+      "y": 190,
+      "width": 782,
+      "height": 470,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dtSelection": "multiple",
+      "dtDensity": "normal",
+      "dtStriped": true,
+      "dtSearchable": true,
+      "dtPageSize": 10,
+      "dtStickyHeader": true,
+      "dtEditable": true,
+      "script": {
+        "language": "fr",
+        "source": "quand chargement\n  demarrer\n\nquand changement\n  detail\n\nquand clic\n  detail",
+        "target": "stock"
+      }
+    },
+    {
+      "id": "detail",
+      "type": "label",
+      "name": "detail",
+      "text": "Cliquez sur une ligne pour la sélectionner.",
+      "x": 40,
+      "y": 672,
+      "width": 782,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "form_fond",
+      "type": "panel",
+      "name": "form_fond",
+      "text": "",
+      "x": 846,
+      "y": 96,
+      "width": 314,
+      "height": 276,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "form_titre",
+      "type": "label",
+      "name": "form_titre",
+      "text": "Nouvel article",
+      "x": 862,
+      "y": 106,
+      "width": 280,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "f_nom",
+      "type": "input",
+      "name": "f_nom",
+      "text": "Désignation",
+      "x": 862,
+      "y": 138,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "f_cat",
+      "type": "dropdown",
+      "name": "f_cat",
+      "text": "Catégorie",
+      "x": 862,
+      "y": 182,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      },
+      "options": [
+        "Bureau",
+        "Écrans",
+        "Câbles",
+        "Audio",
+        "Impression",
+        "Réseau"
+      ]
+    },
+    {
+      "id": "f_prix",
+      "type": "input",
+      "name": "f_prix",
+      "text": "Prix (€)",
+      "x": 862,
+      "y": 226,
+      "width": 136,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "f_qte",
+      "type": "input",
+      "name": "f_qte",
+      "text": "Quantité",
+      "x": 1008,
+      "y": 226,
+      "width": 136,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "b_ajouter",
+      "type": "button",
+      "name": "b_ajouter",
+      "text": "➕ Ajouter au tableau",
+      "x": 862,
+      "y": 276,
+      "width": 282,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  ajouter_article",
+        "target": "b_ajouter"
+      }
+    },
+    {
+      "id": "form_aide",
+      "type": "label",
+      "name": "form_aide",
+      "text": "L'article est ajouté par dt-ajouter, puis sélectionné.",
+      "x": 862,
+      "y": 326,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "act_fond",
+      "type": "panel",
+      "name": "act_fond",
+      "text": "",
+      "x": 846,
+      "y": 388,
+      "width": 314,
+      "height": 310,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "act_titre",
+      "type": "label",
+      "name": "act_titre",
+      "text": "Actions",
+      "x": 862,
+      "y": 398,
+      "width": 280,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "b_reappro",
+      "type": "button",
+      "name": "b_reappro",
+      "text": "＋10 au stock (sélection)",
+      "x": 862,
+      "y": 430,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#0b7a3e",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  reapprovisionner",
+        "target": "b_reappro"
+      }
+    },
+    {
+      "id": "b_suppr",
+      "type": "button",
+      "name": "b_suppr",
+      "text": "🗑 Supprimer la sélection",
+      "x": 862,
+      "y": 474,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#b42318",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  supprimer_selection",
+        "target": "b_suppr"
+      }
+    },
+    {
+      "id": "b_faible",
+      "type": "button",
+      "name": "b_faible",
+      "text": "Stock faible",
+      "x": 862,
+      "y": 522,
+      "width": 136,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#a65f00",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  filtrer_niveau \"Stock faible\"",
+        "target": "b_faible"
+      }
+    },
+    {
+      "id": "b_rupture",
+      "type": "button",
+      "name": "b_rupture",
+      "text": "Rupture",
+      "x": 1008,
+      "y": 522,
+      "width": 136,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#d92d20",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  filtrer_niveau \"Rupture\"",
+        "target": "b_rupture"
+      }
+    },
+    {
+      "id": "b_tous",
+      "type": "button",
+      "name": "b_tous",
+      "text": "Tout afficher",
+      "x": 862,
+      "y": 564,
+      "width": 282,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dt-filtres-effacer \"stock\"",
+        "target": "b_tous"
+      }
+    },
+    {
+      "id": "b_gen",
+      "type": "button",
+      "name": "b_gen",
+      "text": "🎲 Générer 200 articles",
+      "x": 862,
+      "y": 610,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  generer 200",
+        "target": "b_gen"
+      }
+    },
+    {
+      "id": "b_csv",
+      "type": "button",
+      "name": "b_csv",
+      "text": "⬇ Exporter en CSV",
+      "x": 862,
+      "y": 654,
+      "width": 282,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1d2433",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  exporter",
+        "target": "b_csv"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Suivi de stock",
+      "kind": "page",
+      "canvas": {
+        "width": 1200,
+        "height": 760,
+        "background": "#f3f5f9"
+      },
+      "widgets": [
+        {
+          "id": "titre",
+          "type": "label",
+          "name": "titre",
+          "text": "📦 Suivi de stock",
+          "x": 40,
+          "y": 18,
+          "width": 600,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 30,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "aide",
+          "type": "label",
+          "name": "aide",
+          "text": "Un DataTable rempli et piloté par le code : clic sur un titre pour trier, recherche, pages, sélection.",
+          "x": 40,
+          "y": 58,
+          "width": 900,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_articles_fond",
+          "type": "panel",
+          "name": "k_articles_fond",
+          "text": "",
+          "x": 40,
+          "y": 96,
+          "width": 250,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_articles_titre",
+          "type": "label",
+          "name": "k_articles_titre",
+          "text": "ARTICLES",
+          "x": 56,
+          "y": 106,
+          "width": 218,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_articles",
+          "type": "label",
+          "name": "k_articles",
+          "text": "0",
+          "x": 56,
+          "y": 128,
+          "width": 218,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_unites_fond",
+          "type": "panel",
+          "name": "k_unites_fond",
+          "text": "",
+          "x": 306,
+          "y": 96,
+          "width": 250,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_unites_titre",
+          "type": "label",
+          "name": "k_unites_titre",
+          "text": "UNITÉS EN STOCK",
+          "x": 322,
+          "y": 106,
+          "width": 218,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_unites",
+          "type": "label",
+          "name": "k_unites",
+          "text": "0",
+          "x": 322,
+          "y": 128,
+          "width": 218,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#2563eb",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_alertes_fond",
+          "type": "panel",
+          "name": "k_alertes_fond",
+          "text": "",
+          "x": 572,
+          "y": 96,
+          "width": 250,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_alertes_titre",
+          "type": "label",
+          "name": "k_alertes_titre",
+          "text": "À RÉAPPROVISIONNER",
+          "x": 588,
+          "y": 106,
+          "width": 218,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_alertes",
+          "type": "label",
+          "name": "k_alertes",
+          "text": "0",
+          "x": 588,
+          "y": 128,
+          "width": 218,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#b42318",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "stock",
+          "type": "datatable",
+          "name": "stock",
+          "text": "Tableau de données",
+          "x": 40,
+          "y": 190,
+          "width": 782,
+          "height": 470,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dtSelection": "multiple",
+          "dtDensity": "normal",
+          "dtStriped": true,
+          "dtSearchable": true,
+          "dtPageSize": 10,
+          "dtStickyHeader": true,
+          "dtEditable": true,
+          "script": {
+            "language": "fr",
+            "source": "quand chargement\n  demarrer\n\nquand changement\n  detail\n\nquand clic\n  detail",
+            "target": "stock"
+          }
+        },
+        {
+          "id": "detail",
+          "type": "label",
+          "name": "detail",
+          "text": "Cliquez sur une ligne pour la sélectionner.",
+          "x": 40,
+          "y": 672,
+          "width": 782,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "form_fond",
+          "type": "panel",
+          "name": "form_fond",
+          "text": "",
+          "x": 846,
+          "y": 96,
+          "width": 314,
+          "height": 276,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "form_titre",
+          "type": "label",
+          "name": "form_titre",
+          "text": "Nouvel article",
+          "x": 862,
+          "y": 106,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "f_nom",
+          "type": "input",
+          "name": "f_nom",
+          "text": "Désignation",
+          "x": 862,
+          "y": 138,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "f_cat",
+          "type": "dropdown",
+          "name": "f_cat",
+          "text": "Catégorie",
+          "x": 862,
+          "y": 182,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          },
+          "options": [
+            "Bureau",
+            "Écrans",
+            "Câbles",
+            "Audio",
+            "Impression",
+            "Réseau"
+          ]
+        },
+        {
+          "id": "f_prix",
+          "type": "input",
+          "name": "f_prix",
+          "text": "Prix (€)",
+          "x": 862,
+          "y": 226,
+          "width": 136,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "f_qte",
+          "type": "input",
+          "name": "f_qte",
+          "text": "Quantité",
+          "x": 1008,
+          "y": 226,
+          "width": 136,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "b_ajouter",
+          "type": "button",
+          "name": "b_ajouter",
+          "text": "➕ Ajouter au tableau",
+          "x": 862,
+          "y": 276,
+          "width": 282,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  ajouter_article",
+            "target": "b_ajouter"
+          }
+        },
+        {
+          "id": "form_aide",
+          "type": "label",
+          "name": "form_aide",
+          "text": "L'article est ajouté par dt-ajouter, puis sélectionné.",
+          "x": 862,
+          "y": 326,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "act_fond",
+          "type": "panel",
+          "name": "act_fond",
+          "text": "",
+          "x": 846,
+          "y": 388,
+          "width": 314,
+          "height": 310,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "act_titre",
+          "type": "label",
+          "name": "act_titre",
+          "text": "Actions",
+          "x": 862,
+          "y": 398,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "b_reappro",
+          "type": "button",
+          "name": "b_reappro",
+          "text": "＋10 au stock (sélection)",
+          "x": 862,
+          "y": 430,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#0b7a3e",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  reapprovisionner",
+            "target": "b_reappro"
+          }
+        },
+        {
+          "id": "b_suppr",
+          "type": "button",
+          "name": "b_suppr",
+          "text": "🗑 Supprimer la sélection",
+          "x": 862,
+          "y": 474,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#b42318",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  supprimer_selection",
+            "target": "b_suppr"
+          }
+        },
+        {
+          "id": "b_faible",
+          "type": "button",
+          "name": "b_faible",
+          "text": "Stock faible",
+          "x": 862,
+          "y": 522,
+          "width": 136,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#a65f00",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  filtrer_niveau \"Stock faible\"",
+            "target": "b_faible"
+          }
+        },
+        {
+          "id": "b_rupture",
+          "type": "button",
+          "name": "b_rupture",
+          "text": "Rupture",
+          "x": 1008,
+          "y": 522,
+          "width": 136,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#d92d20",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  filtrer_niveau \"Rupture\"",
+            "target": "b_rupture"
+          }
+        },
+        {
+          "id": "b_tous",
+          "type": "button",
+          "name": "b_tous",
+          "text": "Tout afficher",
+          "x": 862,
+          "y": 564,
+          "width": 282,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dt-filtres-effacer \"stock\"",
+            "target": "b_tous"
+          }
+        },
+        {
+          "id": "b_gen",
+          "type": "button",
+          "name": "b_gen",
+          "text": "🎲 Générer 200 articles",
+          "x": 862,
+          "y": 610,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  generer 200",
+            "target": "b_gen"
+          }
+        },
+        {
+          "id": "b_csv",
+          "type": "button",
+          "name": "b_csv",
+          "text": "⬇ Exporter en CSV",
+          "x": 862,
+          "y": 654,
+          "width": 282,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1d2433",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  exporter",
+            "target": "b_csv"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "script": {
+        "language": "fr",
+        "source": "# ───────── Suivi de stock : un DataTable rempli et piloté uniquement par le code ─────────\n$seq = 100\n$noms = \"Clavier,Souris,Écran,Câble HDMI,Hub USB,Webcam,Casque,Imprimante,Scanner,Routeur\"\n$cats = \"Bureau,Bureau,Écrans,Câbles,Bureau,Audio,Audio,Impression,Impression,Réseau\"\n\n# Niveau d'un stock : Rupture (0), Stock faible (1 à 5) ou En stock.\nfonction niveau q\n  si \"$q\" <= 0 alors renvoyer \"Rupture\"\n  si \"$q\" <= 5 alors renvoyer \"Stock faible\"\n  renvoyer \"En stock\"\n\n# Une ligne du tableau : l'état et l'alerte sont calculés, la date est celle du jour.\nfonction ligne_stock ref nom cat prix qte\n  $etat = niveau \"$qte\"\n  choisir \"$al\" \"$qte\" <= 5 \"1\" \"0\"\n  aujourdhui \"$jour\"\n  dt-ajouter \"stock\" \"{$ref}\" \"{$nom}\" \"{$cat}\" \"{$prix}\" \"{$qte}\" \"{$etat}\" \"{$jour}\" \"{$al}\"\n\n# Chargement initial : colonnes typées, puis lignes JSON.\nfonction demarrer\n  dt-colonnes \"stock\" \"ref:Référence, produit:Produit, categorie:Catégorie:badge, prix:>Prix:monnaie:EUR, stock:>Stock:nombre:0, etat:Niveau:badge, maj:Mis à jour:date, alerte:Alerte:nombre\"\n  dt-colonne-visible \"stock\" alerte faux\n  dt-remplir \"stock\" '[{\"ref\":\"A-001\",\"produit\":\"Clavier mécanique\",\"categorie\":\"Bureau\",\"prix\":89.9,\"stock\":24,\"etat\":\"En stock\",\"maj\":\"2026-11-02\",\"alerte\":0},{\"ref\":\"A-002\",\"produit\":\"Souris sans fil\",\"categorie\":\"Bureau\",\"prix\":29.5,\"stock\":0,\"etat\":\"Rupture\",\"maj\":\"2026-11-05\",\"alerte\":1},{\"ref\":\"B-014\",\"produit\":\"Écran 27 pouces\",\"categorie\":\"Écrans\",\"prix\":249,\"stock\":4,\"etat\":\"Stock faible\",\"maj\":\"2026-11-09\",\"alerte\":1},{\"ref\":\"B-020\",\"produit\":\"Câble HDMI 2 m\",\"categorie\":\"Câbles\",\"prix\":9.9,\"stock\":150,\"etat\":\"En stock\",\"maj\":\"2026-11-12\",\"alerte\":0},{\"ref\":\"C-007\",\"produit\":\"Casque audio\",\"categorie\":\"Audio\",\"prix\":59,\"stock\":12,\"etat\":\"En stock\",\"maj\":\"2026-11-14\",\"alerte\":0},{\"ref\":\"C-011\",\"produit\":\"Webcam HD\",\"categorie\":\"Audio\",\"prix\":45.5,\"stock\":3,\"etat\":\"Stock faible\",\"maj\":\"2026-11-15\",\"alerte\":1}]'\n  dt-pied \"stock\" stock somme\n  dt-trier \"stock\" produit croissant\n  actualiser\n  detail\n\n# Compteurs (cartes du haut) calculés par le tableau lui-même, sur toutes les lignes.\nfonction actualiser\n  dt-compter \"stock\" \"$n\" total\n  dt-calculer \"stock\" \"$u\" stock somme total\n  dt-calculer \"stock\" \"$a\" alerte somme total\n  set \"k_articles\" \"{$n}\"\n  set \"k_unites\" \"{$u}\"\n  set \"k_alertes\" \"{$a}\"\n\nfonction detail\n  dt-selection \"stock\" \"$id\"\n  si \"$id\" = \"\" alors set \"detail\" \"Cliquez sur une ligne pour la sélectionner.\"\n  sauf-si \"$id\" = \"\" alors detail_ligne\n\nfonction detail_ligne\n  dt-selection-valeur \"stock\" produit \"$p\"\n  dt-selection-valeur \"stock\" stock \"$q\"\n  dt-selection-valeur \"stock\" etat \"$e\"\n  set \"detail\" \"Sélection : {$p} — {$q} en stock ({$e})\"\n\n# Un article au hasard (noms, catégories, prix et quantités tirés au sort).\nfonction article_hasard\n  entier-aleatoire \"$k\" 1 10\n  liste-element \"$noms\" \"$k\" \"$nom\"\n  liste-element \"$cats\" \"$k\" \"$cat\"\n  entier-aleatoire \"$prix\" 5 400\n  entier-aleatoire \"$qte\" 0 80\n  increment \"$seq\" 1\n  ligne_stock \"R-{$seq}\" \"{$nom} {$seq}\" \"{$cat}\" \"{$prix}\" \"{$qte}\"\n\nfonction generer n\n  dt-chargement \"stock\" vrai\n  repeter 200 article_hasard\n  dt-chargement \"stock\" faux\n  actualiser\n\nfonction ajouter_article\n  obligatoire \"f_nom\" \"f_prix\" \"f_qte\"\n  est-nombre \"f_prix\" \"$okp\"\n  verifier \"$okp\" = \"true\" \"Le prix doit être un nombre.\"\n  est-nombre \"f_qte\" \"$okq\"\n  verifier \"$okq\" = \"true\" \"La quantité doit être un nombre.\"\n  verifier \"f_qte\" >= 0 \"La quantité ne peut pas être négative.\"\n  increment \"$seq\" 1\n  ligne_stock \"N-{$seq}\" \"{f_nom}\" \"{f_cat}\" \"{f_prix}\" \"{f_qte}\"\n  dt-derniere-ligne \"stock\" \"$id\"\n  dt-selectionner \"stock\" \"$id\"\n  set \"f_nom\" \"\"\n  set \"f_prix\" \"\"\n  set \"f_qte\" \"\"\n  actualiser\n  detail\n  message \"Article ajouté.\"\n\nfonction reapprovisionner\n  dt-selection \"stock\" \"$id\"\n  verifier \"$id\" != \"\" \"Sélectionnez d'abord un article dans le tableau.\"\n  dt-valeur \"stock\" \"$id\" stock \"$q\"\n  increment \"$q\" 10\n  $etat = niveau \"$q\"\n  choisir \"$al\" \"$q\" <= 5 \"1\" \"0\"\n  aujourdhui \"$jour\"\n  dt-modifier \"stock\" \"$id\" stock \"$q\"\n  dt-modifier \"stock\" \"$id\" etat \"$etat\"\n  dt-modifier \"stock\" \"$id\" alerte \"$al\"\n  dt-modifier \"stock\" \"$id\" maj \"$jour\"\n  actualiser\n  detail\n\nfonction supprimer_selection\n  dt-supprimer-selection \"stock\" \"$n\"\n  verifier \"$n\" > 0 \"Aucune ligne sélectionnée.\"\n  actualiser\n  detail\n\nfonction exporter\n  dt-exporter \"stock\" \"$csv\" csv\n  telecharger \"stock.csv\" \"$csv\"\n\nfonction filtrer_niveau niveau\n  dt-filtres-effacer \"stock\"\n  dt-filtrer \"stock\" etat \"{$niveau}\""
+      }
+    }
+  ],
+  "activeInterfaceId": "main",
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "createdAt": "2026-11-22T00:31:29.325Z",
+  "updatedAt": "2026-11-22T00:31:29.325Z"
+}

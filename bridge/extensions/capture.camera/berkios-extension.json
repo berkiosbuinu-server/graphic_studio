@@ -1,0 +1,23 @@
+{
+  "format": "berkios-extension/1",
+  "id": "capture.camera",
+  "version": "1.0.0",
+  "type": "native-component",
+  "title": "Caméra / prise de photo (justificatif, produit)",
+  "targets": {
+    "flutter": {
+      "widgetTypes": ["camera"],
+      "componentIds": ["layout.composant.camera.prise"],
+      "dependencies": {
+        "image_picker": "^1.1.2"
+      },
+      "dartImports": [
+        "package:image_picker/image_picker.dart"
+      ],
+      "dartAdapterFile": "flutter/adapter.dart",
+      "renderers": [
+        { "widgetTypes": ["camera"], "constructor": "BerkiosCameraCapture", "host": true }
+      ]
+    }
+  }
+}

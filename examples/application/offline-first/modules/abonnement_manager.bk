@@ -1,0 +1,59 @@
+module "AbonnementManager"
+
+# Cycle d'abonnement :
+#  - en ligne : le serveur donne le statut et un bail de licence SIGNÉ (valable 24 h) ;
+#  - hors ligne : on s'appuie sur le dernier bail signé tant qu'il est valide ;
+#  - bail expiré : période de grâce (le serveur fournit la date de fin) ;
+#  - après la grâce : l'application passe en « gratuit ».
+# Limite connue : un bail déjà signé ne peut pas être révoqué avant son expiration.
+# La clé de vérification (état « config.cleLicence ») doit être une clé PUBLIQUE, jamais un secret partagé.
+# Les dates sont au format ISO : leur comparaison de texte suit l'ordre du temps.
+
+fonction urlServeur() -> Texte
+  soit c = etat_observer("config.urlServeur")
+  retourner c.value
+
+# Évalue le dernier bail stocké localement et publie l'état « abonnement.* ».
+publique fonction evaluer() -> Texte
+  soit maintenant = date_maintenant()
+  soit lus = sql_lire("licence")
+  soit lignes = lus.rows
+  soit statut = "gratuit"
+  si longueur(lignes) > 0
+    soit bail = lignes[0]
+    soit cle = etat_observer("config.cleLicence")
+    soit signature = verifier_signature(bail["charge"], bail["signature"], cle.value, "hmac-sha256")
+    si signature.value == vrai
+      si maintenant < bail["expire_le"]
+        statut = "actif"
+      sinon
+        si maintenant < bail["grace_fin_le"]
+          statut = "grace"
+  soit avant = etat_observer("abonnement.statut")
+  etat_notifier("abonnement.statut", statut)
+  etat_notifier("abonnement.autorise", statut != "gratuit")
+  si avant.value != statut
+    evenement_emettre("abonnement:change", {"statut": statut, "avant": avant.value})
+  retourner statut
+
+# Demande un nouveau bail au serveur (si joignable) puis réévalue.
+publique fonction verifierAbonnement() -> Texte
+  soit reseau = etat_observer("reseau.etat")
+  si reseau.value == "en-ligne"
+    soit demande = reseau_http_post(urlServeur() + "/abonnement/bail", "{}", "application/json")
+    si demande.status == 200
+      soit bail = utilitaire_json_lire(demande.body)
+      sql_supprimer("licence", {"id": 1})
+      sql_inserer("licence", {"id": 1, "charge": bail["charge"], "signature": bail["signature"], "expire_le": bail["expireLe"], "grace_fin_le": bail["graceFinLe"]})
+  retourner evaluer()
+
+fonction initialiser() -> Vide
+  sql_executer("CREATE TABLE IF NOT EXISTS licence (id INTEGER PRIMARY KEY, charge TEXT, signature TEXT, expire_le TEXT, grace_fin_le TEXT)")
+
+fonction demarrer() -> Vide
+  evaluer()
+
+# Réaction au retour du réseau : on tente de renouveler le bail.
+fonction surChangementReseau(info: Dictionnaire<Texte, Any>) -> Vide
+  si info["etat"] == "en-ligne"
+    verifierAbonnement()

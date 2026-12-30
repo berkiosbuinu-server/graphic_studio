@@ -1,0 +1,26 @@
+{
+  "name": "@berkios/berkrypt",
+  "version": "1.0.0",
+  "description": "Compatibilit\u00e9 bcrypt inspir\u00e9e de l'API Python bcrypt (hashpw/checkpw/gensalt).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2"
+  },
+  "files": [
+    "src",
+    "berkrypt.manifest.json",
+    "README.md",
+    "COMMANDES.md"
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Excel — Galerie UserForms",
+  "description": "Démonstration des contrôles fréquemment rencontrés dans les UserForms VBA.",
+  "author": "BERKIOS GRAPHIC",
+  "targets": [
+    "excel"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#ffffff"
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Exemple de composants UserForm VBA",
+      "x": 30,
+      "y": 24,
+      "width": 800,
+      "height": 45,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 25,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "name",
+      "type": "input",
+      "name": "txtNom",
+      "text": "Nom complet",
+      "x": 32,
+      "y": 100,
+      "width": 280,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "excelBinding": {
+        "worksheet": "Formulaire",
+        "address": "B2"
+      }
+    },
+    {
+      "id": "active",
+      "type": "checkbox",
+      "name": "chkActif",
+      "text": "Adhérent actif",
+      "x": 330,
+      "y": 106,
+      "width": 180,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "excelBinding": {
+        "worksheet": "Formulaire",
+        "address": "C2"
+      }
+    },
+    {
+      "id": "type",
+      "type": "select",
+      "name": "cboCategorie",
+      "text": "Catégorie",
+      "x": 32,
+      "y": 160,
+      "width": 250,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "options": [
+        {
+          "label": "Particulier",
+          "value": "Particulier"
+        },
+        {
+          "label": "Entreprise",
+          "value": "Entreprise"
+        },
+        {
+          "label": "Association",
+          "value": "Association"
+        }
+      ],
+      "excelBinding": {
+        "worksheet": "Formulaire",
+        "address": "D2"
+      }
+    },
+    {
+      "id": "level",
+      "type": "radio",
+      "name": "optNiveau",
+      "text": "Niveau",
+      "x": 310,
+      "y": 160,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "options": [
+        {
+          "label": "Standard",
+          "value": "Standard"
+        },
+        {
+          "label": "Premium",
+          "value": "Premium"
+        }
+      ],
+      "excelBinding": {
+        "worksheet": "Formulaire",
+        "address": "E2"
+      }
+    },
+    {
+      "id": "rating",
+      "type": "slider",
+      "name": "spnScore",
+      "text": "Score (0–10)",
+      "x": 32,
+      "y": 225,
+      "width": 300,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "excelBinding": {
+        "worksheet": "Formulaire",
+        "address": "F2"
+      }
+    },
+    {
+      "id": "save",
+      "type": "button",
+      "name": "cmdValider",
+      "text": "Valider le formulaire",
+      "x": 32,
+      "y": 290,
+      "width": 240,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#175cd3",
+        "color": "#ffffff",
+        "radius": 8
+      },
+      "buttonAction": {
+        "type": "submit-form"
+      }
+    },
+    {
+      "id": "help",
+      "type": "label",
+      "name": "aide",
+      "text": "Cet exemple montre des équivalents visuels de contrôles UserForm. Il ne reproduit pas automatiquement les événements VBA ni tous les comportements ActiveX.",
+      "x": 32,
+      "y": 355,
+      "width": 1100,
+      "height": 60,
+      "visible": true,
+      "locked": false,
+      "style": {}
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Principal",
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Exemple de composants UserForm VBA",
+          "x": 30,
+          "y": 24,
+          "width": 800,
+          "height": 45,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 25,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "name",
+          "type": "input",
+          "name": "txtNom",
+          "text": "Nom complet",
+          "x": 32,
+          "y": 100,
+          "width": 280,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "excelBinding": {
+            "worksheet": "Formulaire",
+            "address": "B2"
+          }
+        },
+        {
+          "id": "active",
+          "type": "checkbox",
+          "name": "chkActif",
+          "text": "Adhérent actif",
+          "x": 330,
+          "y": 106,
+          "width": 180,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "excelBinding": {
+            "worksheet": "Formulaire",
+            "address": "C2"
+          }
+        },
+        {
+          "id": "type",
+          "type": "select",
+          "name": "cboCategorie",
+          "text": "Catégorie",
+          "x": 32,
+          "y": 160,
+          "width": 250,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "options": [
+            {
+              "label": "Particulier",
+              "value": "Particulier"
+            },
+            {
+              "label": "Entreprise",
+              "value": "Entreprise"
+            },
+            {
+              "label": "Association",
+              "value": "Association"
+            }
+          ],
+          "excelBinding": {
+            "worksheet": "Formulaire",
+            "address": "D2"
+          }
+        },
+        {
+          "id": "level",
+          "type": "radio",
+          "name": "optNiveau",
+          "text": "Niveau",
+          "x": 310,
+          "y": 160,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "options": [
+            {
+              "label": "Standard",
+              "value": "Standard"
+            },
+            {
+              "label": "Premium",
+              "value": "Premium"
+            }
+          ],
+          "excelBinding": {
+            "worksheet": "Formulaire",
+            "address": "E2"
+          }
+        },
+        {
+          "id": "rating",
+          "type": "slider",
+          "name": "spnScore",
+          "text": "Score (0–10)",
+          "x": 32,
+          "y": 225,
+          "width": 300,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "excelBinding": {
+            "worksheet": "Formulaire",
+            "address": "F2"
+          }
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "name": "cmdValider",
+          "text": "Valider le formulaire",
+          "x": 32,
+          "y": 290,
+          "width": 240,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#175cd3",
+            "color": "#ffffff",
+            "radius": 8
+          },
+          "buttonAction": {
+            "type": "submit-form"
+          }
+        },
+        {
+          "id": "help",
+          "type": "label",
+          "name": "aide",
+          "text": "Cet exemple montre des équivalents visuels de contrôles UserForm. Il ne reproduit pas automatiquement les événements VBA ni tous les comportements ActiveX.",
+          "x": 32,
+          "y": 355,
+          "width": 1100,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "createdAt": "2026-10-27T00:00:00.000Z",
+  "updatedAt": "2026-10-27T00:00:00.000Z",
+  "mode": "excel"
+}

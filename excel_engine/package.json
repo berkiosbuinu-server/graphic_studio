@@ -1,0 +1,23 @@
+{
+  "name": "@berkios/excel-engine",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Importeur Excel, extraction statique et validation des événements VBA, fusion de projets BERKIOS, composants Excel interactifs et runtime autonome",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs tests/cloud/*.test.mjs",
+    "convert": "node src/cli.mjs",
+    "runtime-example": "node src/runtime-example.mjs",
+    "import-bundle": "node src/bundle-cli.mjs",
+    "cloud:analyze": "node src/cloud/analyze-cli.mjs",
+    "cloud:plan": "node src/cloud/plan-cli.mjs",
+    "cloud:import": "node src/cloud/import-cli.mjs"
+  },
+  "dependencies": {
+    "cfb": "^1.2.2",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

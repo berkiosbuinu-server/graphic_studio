@@ -1,0 +1,33 @@
+# Exemple BERKIOS CODE orienté objet (v0.7.295) : à coller dans le code d'un composant ou de l'interface.
+abstraite classe Compte
+  champ titulaire ""
+  champ solde 0
+  prive champ code "0000"
+  statique champ total 0
+  constructeur titulaire solde
+    $self.titulaire = $titulaire
+    $self.solde = $solde
+    incrementer "$Compte.total"
+  methode deposer montant
+    calculer "$self.solde" "$self.solde" + "$montant"
+    renvoyer "{$self.solde}"
+  methode verifier code
+    si "$self.code" = $code alors renvoyer "ok"
+    renvoyer "refuse"
+  abstraite methode frais
+
+classe Epargne herite Compte
+  champ taux 2
+  constructeur titulaire solde taux
+    parent.constructeur $titulaire $solde
+    $self.taux = $taux
+  methode frais
+    renvoyer "0"
+  methode deposer montant
+    parent.deposer $montant
+    renvoyer "epargne : {$self.solde}"
+
+quand clic
+  nouveau Epargne "$e" "Awa" 100 5
+  $r = $e.deposer 50
+  message "{$r} — comptes créés : {$Compte.total}"

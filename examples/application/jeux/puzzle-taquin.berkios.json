@@ -1,0 +1,3511 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Taquin — puzzle coulissant",
+  "description": "Puzzle coulissant 4×4 : mélange toujours résoluble, compteur de coups et de temps, meilleur score mémorisé, flèches du clavier.",
+  "author": "BERKIOS GRAPHIC — Exemples",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 960,
+    "height": 660,
+    "background": "#0f172a"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Taquin",
+      "kind": "page",
+      "canvas": {
+        "width": 960,
+        "height": 660,
+        "background": "#0f172a"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "p_titre",
+          "name": "p_titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "🧩 Taquin",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 18,
+          "width": 500,
+          "height": 64,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "transparent",
+            "fontSize": 44,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_aide",
+          "name": "p_aide",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Glisse les tuiles dans l'ordre 1 → 15. Clic, ou flèches du clavier.",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 70,
+          "width": 600,
+          "height": 28,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#94a3b8",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_1",
+          "name": "p_1",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_1",
+            "source": "quand clic\n  jouer 1"
+          },
+          "text": "1",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 104,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_2",
+          "name": "p_2",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_2",
+            "source": "quand clic\n  jouer 2"
+          },
+          "text": "2",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 166,
+          "y": 104,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_3",
+          "name": "p_3",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_3",
+            "source": "quand clic\n  jouer 3"
+          },
+          "text": "3",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 292,
+          "y": 104,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_4",
+          "name": "p_4",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_4",
+            "source": "quand clic\n  jouer 4"
+          },
+          "text": "4",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 418,
+          "y": 104,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_5",
+          "name": "p_5",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_5",
+            "source": "quand clic\n  jouer 5"
+          },
+          "text": "5",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 230,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_6",
+          "name": "p_6",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_6",
+            "source": "quand clic\n  jouer 6"
+          },
+          "text": "6",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 166,
+          "y": 230,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_7",
+          "name": "p_7",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_7",
+            "source": "quand clic\n  jouer 7"
+          },
+          "text": "7",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 292,
+          "y": 230,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_8",
+          "name": "p_8",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_8",
+            "source": "quand clic\n  jouer 8"
+          },
+          "text": "8",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 418,
+          "y": 230,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_9",
+          "name": "p_9",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_9",
+            "source": "quand clic\n  jouer 9"
+          },
+          "text": "9",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 356,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_10",
+          "name": "p_10",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_10",
+            "source": "quand clic\n  jouer 10"
+          },
+          "text": "10",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 166,
+          "y": 356,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_11",
+          "name": "p_11",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_11",
+            "source": "quand clic\n  jouer 11"
+          },
+          "text": "11",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 292,
+          "y": 356,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_12",
+          "name": "p_12",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_12",
+            "source": "quand clic\n  jouer 12"
+          },
+          "text": "12",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 418,
+          "y": 356,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_13",
+          "name": "p_13",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_13",
+            "source": "quand clic\n  jouer 13"
+          },
+          "text": "13",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 482,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_14",
+          "name": "p_14",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_14",
+            "source": "quand clic\n  jouer 14"
+          },
+          "text": "14",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 166,
+          "y": 482,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_15",
+          "name": "p_15",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_15",
+            "source": "quand clic\n  jouer 15"
+          },
+          "text": "15",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 292,
+          "y": 482,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_16",
+          "name": "p_16",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_16",
+            "source": "quand clic\n  jouer 16"
+          },
+          "text": "16",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 418,
+          "y": 482,
+          "width": 118,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 54,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 18,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_coups",
+          "name": "p_coups",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Coups : 0",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 110,
+          "width": 310,
+          "height": 56,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "transparent",
+            "fontSize": 34,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_temps",
+          "name": "p_temps",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "⏱ 0 s",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 170,
+          "width": 310,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#cbd5e1",
+            "background": "transparent",
+            "fontSize": 30,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_meilleur",
+          "name": "p_meilleur",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "🏆 Meilleur : —",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 226,
+          "width": 310,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#fbbf24",
+            "background": "transparent",
+            "fontSize": 24,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_message",
+          "name": "p_message",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 290,
+          "width": 310,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#4ade80",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_nouvelle",
+          "name": "p_nouvelle",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_nouvelle",
+            "source": "quand clic\n  nouvelle_partie"
+          },
+          "text": "🔀 Nouvelle partie",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 410,
+          "width": 310,
+          "height": 64,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#16a34a",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 14,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_recommencer",
+          "name": "p_recommencer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_recommencer",
+            "source": "quand clic\n  recommencer_partie"
+          },
+          "text": "↺ Recommencer",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 486,
+          "width": 310,
+          "height": 56,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#475569",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 14,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_raz",
+          "name": "p_raz",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_raz",
+            "source": "quand clic\n  oublier \"puzzle_meilleur\"\n  set \"p_meilleur\" \"🏆 Meilleur : —\""
+          },
+          "text": "Effacer le meilleur score",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 620,
+          "y": 556,
+          "width": 310,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#94a3b8",
+            "background": "#1e293b",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 14,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p_init",
+          "name": "p_init",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "p_init",
+            "source": "quand chargement\n  demarrer\n\ntoutes les 1000 ms\n  tic\n\nquand touche haut\n  fleche_haut\n\nquand touche bas\n  fleche_bas\n\nquand touche gauche\n  fleche_gauche\n\nquand touche droite\n  fleche_droite"
+          },
+          "text": "",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 4,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#e2e8f0",
+            "background": "transparent",
+            "fontSize": 8,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ],
+      "script": {
+        "language": "fr",
+        "source": "$table = \"2,5|1,3,6|2,4,7|3,8|1,6,9|2,5,7,10|3,6,8,11|4,7,12|5,10,13|6,9,11,14|7,10,12,15|8,11,16|9,14|10,13,15|11,14,16|12,15\"\n$resolu = \"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0\"\n$etat = \"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0\"\n$depart = \"\"\n$coups = 0\n$secondes = 0\n$actif = 0\n\n# ── Affichage : texte, visibilité et couleur (vert = bien placée) de chacune des 16 cases ──\nfonction dessiner\n  liste-element \"$etat\" 1 \"$v\"\n  set \"p_1\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_1\"\n  sauf-si \"$v\" = \"0\" alors show \"p_1\"\n  couleur \"p_1\" \"#2563eb\" fond\n  si \"$v\" = \"1\" alors couleur \"p_1\" \"#16a34a\" fond\n  liste-element \"$etat\" 2 \"$v\"\n  set \"p_2\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_2\"\n  sauf-si \"$v\" = \"0\" alors show \"p_2\"\n  couleur \"p_2\" \"#2563eb\" fond\n  si \"$v\" = \"2\" alors couleur \"p_2\" \"#16a34a\" fond\n  liste-element \"$etat\" 3 \"$v\"\n  set \"p_3\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_3\"\n  sauf-si \"$v\" = \"0\" alors show \"p_3\"\n  couleur \"p_3\" \"#2563eb\" fond\n  si \"$v\" = \"3\" alors couleur \"p_3\" \"#16a34a\" fond\n  liste-element \"$etat\" 4 \"$v\"\n  set \"p_4\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_4\"\n  sauf-si \"$v\" = \"0\" alors show \"p_4\"\n  couleur \"p_4\" \"#2563eb\" fond\n  si \"$v\" = \"4\" alors couleur \"p_4\" \"#16a34a\" fond\n  liste-element \"$etat\" 5 \"$v\"\n  set \"p_5\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_5\"\n  sauf-si \"$v\" = \"0\" alors show \"p_5\"\n  couleur \"p_5\" \"#2563eb\" fond\n  si \"$v\" = \"5\" alors couleur \"p_5\" \"#16a34a\" fond\n  liste-element \"$etat\" 6 \"$v\"\n  set \"p_6\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_6\"\n  sauf-si \"$v\" = \"0\" alors show \"p_6\"\n  couleur \"p_6\" \"#2563eb\" fond\n  si \"$v\" = \"6\" alors couleur \"p_6\" \"#16a34a\" fond\n  liste-element \"$etat\" 7 \"$v\"\n  set \"p_7\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_7\"\n  sauf-si \"$v\" = \"0\" alors show \"p_7\"\n  couleur \"p_7\" \"#2563eb\" fond\n  si \"$v\" = \"7\" alors couleur \"p_7\" \"#16a34a\" fond\n  liste-element \"$etat\" 8 \"$v\"\n  set \"p_8\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_8\"\n  sauf-si \"$v\" = \"0\" alors show \"p_8\"\n  couleur \"p_8\" \"#2563eb\" fond\n  si \"$v\" = \"8\" alors couleur \"p_8\" \"#16a34a\" fond\n  liste-element \"$etat\" 9 \"$v\"\n  set \"p_9\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_9\"\n  sauf-si \"$v\" = \"0\" alors show \"p_9\"\n  couleur \"p_9\" \"#2563eb\" fond\n  si \"$v\" = \"9\" alors couleur \"p_9\" \"#16a34a\" fond\n  liste-element \"$etat\" 10 \"$v\"\n  set \"p_10\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_10\"\n  sauf-si \"$v\" = \"0\" alors show \"p_10\"\n  couleur \"p_10\" \"#2563eb\" fond\n  si \"$v\" = \"10\" alors couleur \"p_10\" \"#16a34a\" fond\n  liste-element \"$etat\" 11 \"$v\"\n  set \"p_11\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_11\"\n  sauf-si \"$v\" = \"0\" alors show \"p_11\"\n  couleur \"p_11\" \"#2563eb\" fond\n  si \"$v\" = \"11\" alors couleur \"p_11\" \"#16a34a\" fond\n  liste-element \"$etat\" 12 \"$v\"\n  set \"p_12\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_12\"\n  sauf-si \"$v\" = \"0\" alors show \"p_12\"\n  couleur \"p_12\" \"#2563eb\" fond\n  si \"$v\" = \"12\" alors couleur \"p_12\" \"#16a34a\" fond\n  liste-element \"$etat\" 13 \"$v\"\n  set \"p_13\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_13\"\n  sauf-si \"$v\" = \"0\" alors show \"p_13\"\n  couleur \"p_13\" \"#2563eb\" fond\n  si \"$v\" = \"13\" alors couleur \"p_13\" \"#16a34a\" fond\n  liste-element \"$etat\" 14 \"$v\"\n  set \"p_14\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_14\"\n  sauf-si \"$v\" = \"0\" alors show \"p_14\"\n  couleur \"p_14\" \"#2563eb\" fond\n  si \"$v\" = \"14\" alors couleur \"p_14\" \"#16a34a\" fond\n  liste-element \"$etat\" 15 \"$v\"\n  set \"p_15\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_15\"\n  sauf-si \"$v\" = \"0\" alors show \"p_15\"\n  couleur \"p_15\" \"#2563eb\" fond\n  si \"$v\" = \"15\" alors couleur \"p_15\" \"#16a34a\" fond\n  liste-element \"$etat\" 16 \"$v\"\n  set \"p_16\" \"{$v}\"\n  si \"$v\" = \"0\" alors hide \"p_16\"\n  sauf-si \"$v\" = \"0\" alors show \"p_16\"\n  couleur \"p_16\" \"#2563eb\" fond\n  si \"$v\" = \"16\" alors couleur \"p_16\" \"#16a34a\" fond\n  set \"p_coups\" \"Coups : {$coups}\"\n\n# ── Échange de deux cases de la liste $etat (a, b) ──\nfonction echanger_cases a b\n  liste-element \"$etat\" \"$a\" \"$va\"\n  liste-element \"$etat\" \"$b\" \"$vb\"\n  liste-modifier \"$etat\" \"$a\" \"{$vb}\"\n  liste-modifier \"$etat\" \"$b\" \"{$va}\"\n\n# ── Un pas de mélange : la case vide échange avec un voisin au hasard (toujours résoluble) ──\nfonction pas_melange\n  liste-position \"$etat\" \"0\" \"$e\"\n  partie \"$table\" \"|\" \"$e\" \"$nb\"\n  liste-taille \"$nb\" \"$n\"\n  aleatoire-intervalle \"$k\" 1 \"$n\"\n  liste-element \"$nb\" \"$k\" \"$j\"\n  echanger_cases \"$e\" \"$j\"\n\nfonction melanger\n  set \"$etat\" \"{$resolu}\"\n  repeter 200 pas_melange\n  liste-joindre \"$etat\" \",\" \"$s\"\n  si \"$s\" = $resolu alors melanger_encore\n\nfonction melanger_encore\n  repeter 50 pas_melange\n\nfonction nouvelle_partie\n  melanger\n  liste-joindre \"$etat\" \",\" \"$depart\"\n  recommencer_partie\n\nfonction recommencer_partie\n  set \"$etat\" \"{$depart}\"\n  set \"$coups\" \"0\"\n  set \"$secondes\" \"0\"\n  set \"$actif\" \"1\"\n  set \"p_message\" \"\"\n  set \"p_temps\" \"⏱ 0 s\"\n  dessiner\n\nfonction demarrer\n  lire \"puzzle_meilleur\" \"$m\" \"0\"\n  sauf-si \"$m\" = \"0\" alors set \"p_meilleur\" \"🏆 Meilleur : {$m} coups\"\n  nouvelle_partie\n\nfonction tic\n  si \"$actif\" = \"1\" alors increment \"$secondes\" 1\n  si \"$actif\" = \"1\" alors set \"p_temps\" \"⏱ {$secondes} s\"\n\n# ── Jouer la case i : elle glisse seulement si elle touche la case vide ──\nfonction jouer i\n  si \"$actif\" = \"1\" alors glisser_tuile \"$i\"\n\nfonction glisser_tuile i\n  liste-position \"$etat\" \"0\" \"$e\"\n  partie \"$table\" \"|\" \"$e\" \"$nb\"\n  liste-contient \"$nb\" \"{$i}\" \"$ok\"\n  si \"$ok\" = \"true\" alors faire_glisser \"$i\" \"$e\"\n\nfonction faire_glisser i e\n  echanger_cases \"$i\" \"$e\"\n  increment \"$coups\" 1\n  dessiner\n  liste-joindre \"$etat\" \",\" \"$s\"\n  si \"$s\" = $resolu alors gagne\n\nfonction gagne\n  set \"$actif\" \"0\"\n  lire \"puzzle_meilleur\" \"$m\" \"0\"\n  si \"$m\" = \"0\" alors copier \"$coups\" \"$m\"\n  minimum \"$m\" \"$coups\" \"$m\"\n  stocker \"puzzle_meilleur\" \"$m\"\n  set \"p_meilleur\" \"🏆 Meilleur : {$m} coups\"\n  set \"p_message\" \"🎉 Bravo ! {$coups} coups en {$secondes} s\"\n  bip 880 200\n\n# ── Clavier : la flèche déplace la tuile vers la case vide ; « jouer » refuse les cases non voisines ──\nfonction fleche_haut\n  liste-position \"$etat\" \"0\" \"$e\"\n  copier \"$e\" \"$i\"\n  increment \"$i\" 4\n  jouer \"$i\"\n\nfonction fleche_bas\n  liste-position \"$etat\" \"0\" \"$e\"\n  copier \"$e\" \"$i\"\n  decrement \"$i\" 4\n  jouer \"$i\"\n\nfonction fleche_gauche\n  liste-position \"$etat\" \"0\" \"$e\"\n  copier \"$e\" \"$i\"\n  increment \"$i\" 1\n  jouer \"$i\"\n\nfonction fleche_droite\n  liste-position \"$etat\" \"0\" \"$e\"\n  copier \"$e\" \"$i\"\n  decrement \"$i\" 1\n  jouer \"$i\""
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "p_titre",
+      "name": "p_titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "🧩 Taquin",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 18,
+      "width": 500,
+      "height": 64,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "transparent",
+        "fontSize": 44,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_aide",
+      "name": "p_aide",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Glisse les tuiles dans l'ordre 1 → 15. Clic, ou flèches du clavier.",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 70,
+      "width": 600,
+      "height": 28,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#94a3b8",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_1",
+      "name": "p_1",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_1",
+        "source": "quand clic\n  jouer 1"
+      },
+      "text": "1",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 104,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_2",
+      "name": "p_2",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_2",
+        "source": "quand clic\n  jouer 2"
+      },
+      "text": "2",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 166,
+      "y": 104,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_3",
+      "name": "p_3",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_3",
+        "source": "quand clic\n  jouer 3"
+      },
+      "text": "3",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 292,
+      "y": 104,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_4",
+      "name": "p_4",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_4",
+        "source": "quand clic\n  jouer 4"
+      },
+      "text": "4",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 418,
+      "y": 104,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_5",
+      "name": "p_5",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_5",
+        "source": "quand clic\n  jouer 5"
+      },
+      "text": "5",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 230,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_6",
+      "name": "p_6",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_6",
+        "source": "quand clic\n  jouer 6"
+      },
+      "text": "6",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 166,
+      "y": 230,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_7",
+      "name": "p_7",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_7",
+        "source": "quand clic\n  jouer 7"
+      },
+      "text": "7",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 292,
+      "y": 230,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_8",
+      "name": "p_8",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_8",
+        "source": "quand clic\n  jouer 8"
+      },
+      "text": "8",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 418,
+      "y": 230,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_9",
+      "name": "p_9",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_9",
+        "source": "quand clic\n  jouer 9"
+      },
+      "text": "9",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 356,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_10",
+      "name": "p_10",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_10",
+        "source": "quand clic\n  jouer 10"
+      },
+      "text": "10",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 166,
+      "y": 356,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_11",
+      "name": "p_11",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_11",
+        "source": "quand clic\n  jouer 11"
+      },
+      "text": "11",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 292,
+      "y": 356,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_12",
+      "name": "p_12",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_12",
+        "source": "quand clic\n  jouer 12"
+      },
+      "text": "12",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 418,
+      "y": 356,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_13",
+      "name": "p_13",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_13",
+        "source": "quand clic\n  jouer 13"
+      },
+      "text": "13",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 482,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_14",
+      "name": "p_14",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_14",
+        "source": "quand clic\n  jouer 14"
+      },
+      "text": "14",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 166,
+      "y": 482,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_15",
+      "name": "p_15",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_15",
+        "source": "quand clic\n  jouer 15"
+      },
+      "text": "15",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 292,
+      "y": 482,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_16",
+      "name": "p_16",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_16",
+        "source": "quand clic\n  jouer 16"
+      },
+      "text": "16",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 418,
+      "y": 482,
+      "width": 118,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 54,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 18,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_coups",
+      "name": "p_coups",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Coups : 0",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 110,
+      "width": 310,
+      "height": 56,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "transparent",
+        "fontSize": 34,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_temps",
+      "name": "p_temps",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "⏱ 0 s",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 170,
+      "width": 310,
+      "height": 50,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#cbd5e1",
+        "background": "transparent",
+        "fontSize": 30,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_meilleur",
+      "name": "p_meilleur",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "🏆 Meilleur : —",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 226,
+      "width": 310,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#fbbf24",
+        "background": "transparent",
+        "fontSize": 24,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_message",
+      "name": "p_message",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 290,
+      "width": 310,
+      "height": 100,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#4ade80",
+        "background": "transparent",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_nouvelle",
+      "name": "p_nouvelle",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_nouvelle",
+        "source": "quand clic\n  nouvelle_partie"
+      },
+      "text": "🔀 Nouvelle partie",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 410,
+      "width": 310,
+      "height": 64,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#16a34a",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 14,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_recommencer",
+      "name": "p_recommencer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_recommencer",
+        "source": "quand clic\n  recommencer_partie"
+      },
+      "text": "↺ Recommencer",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 486,
+      "width": 310,
+      "height": 56,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#475569",
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 14,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_raz",
+      "name": "p_raz",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_raz",
+        "source": "quand clic\n  oublier \"puzzle_meilleur\"\n  set \"p_meilleur\" \"🏆 Meilleur : —\""
+      },
+      "text": "Effacer le meilleur score",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 620,
+      "y": 556,
+      "width": 310,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#94a3b8",
+        "background": "#1e293b",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 14,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p_init",
+      "name": "p_init",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "p_init",
+        "source": "quand chargement\n  demarrer\n\ntoutes les 1000 ms\n  tic\n\nquand touche haut\n  fleche_haut\n\nquand touche bas\n  fleche_bas\n\nquand touche gauche\n  fleche_gauche\n\nquand touche droite\n  fleche_droite"
+      },
+      "text": "",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 0,
+      "y": 0,
+      "width": 4,
+      "height": 4,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#e2e8f0",
+        "background": "transparent",
+        "fontSize": 8,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-11-13T00:00:00.000Z",
+  "updatedAt": "2026-11-13T00:00:00.000Z"
+}

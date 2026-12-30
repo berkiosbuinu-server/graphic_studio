@@ -1,0 +1,11 @@
+langue français
+
+application "Écran des paramètres"
+  type interface
+
+interface Parametres
+  titre "Paramètres"
+  taille 900 sur 600
+  fond #ffffff
+
+  étiquette description "Cet écran possède son propre fichier BERKIOS."

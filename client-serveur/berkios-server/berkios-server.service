@@ -1,0 +1,20 @@
+# /etc/systemd/system/berkios-server.service — le plan de contrôle tourne sur l'hôte (il pilote le démon Docker).
+# Ne PAS le placer dans un conteneur avec le socket Docker monté : ce serait un accès root à la machine.
+[Unit]
+Description=berkios_server (hébergement des applications BERKIOS)
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+User=berkios
+Group=docker
+EnvironmentFile=/etc/berkios-server.env
+ExecStart=/usr/bin/node --no-warnings /opt/berkios/client-serveur/berkios-server/server.mjs
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/berkios-server
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

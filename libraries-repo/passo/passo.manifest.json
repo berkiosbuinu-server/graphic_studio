@@ -1,0 +1,240 @@
+{
+  "format": "berkios-native-library/1",
+  "id": "passo",
+  "version": "2.0.1",
+  "title": "Passo Native — mots de passe et sessions",
+  "description": "PBKDF2-HMAC-SHA256 natif (node:crypto), comptes et sessions SQLite (node:sqlite). Aucune dépendance externe. Commandes exécutées par le Bridge, non distribuées comme macros .bkl.",
+  "license": "MIT",
+  "runtime": {
+    "node": ">=22"
+  },
+  "permission": "security.password",
+  "commands": [
+    {
+      "id": "mot-de-passe-hacher",
+      "labels": {
+        "fr": "Hache un mot de passe avec Passo PBKDF2-HMAC-SHA256 et un sel aléatoire",
+        "en": "Hash a password with Passo PBKDF2-HMAC-SHA256 and a random salt",
+        "es": "Hashea una contraseña con Passo PBKDF2-HMAC-SHA256 y una sal aleatoria",
+        "sw": "Hash nenosiri kwa Passo PBKDF2-HMAC-SHA256 na chumvi nasibu"
+      },
+      "parameters": [
+        "password",
+        "algorithm?"
+      ],
+      "returns": "string",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "mot-de-passe-verifier",
+      "labels": {
+        "fr": "Vérifie un mot de passe contre une empreinte Passo",
+        "en": "Verify a password against a Passo hash",
+        "es": "Verifica una contraseña contra un hash Passo",
+        "sw": "Thibitisha nenosiri dhidi ya hash ya Passo"
+      },
+      "parameters": [
+        "password",
+        "hash"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "mot-de-passe-hacher-pbkdf2",
+      "labels": {
+        "fr": "Hache un mot de passe avec PBKDF2-HMAC-SHA256",
+        "en": "Hash a password with PBKDF2-HMAC-SHA256",
+        "es": "Hashea una contraseña con PBKDF2-HMAC-SHA256",
+        "sw": "Hash nenosiri kwa PBKDF2-HMAC-SHA256"
+      },
+      "parameters": [
+        "password"
+      ],
+      "returns": "string",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "mot-de-passe-verifier-sans-erreur",
+      "labels": {
+        "fr": "Vérifie un mot de passe et retourne faux en cas d’empreinte invalide",
+        "en": "Verify a password and return false for invalid hashes",
+        "es": "Verifica una contraseña y devuelve falso si el hash no es válido",
+        "sw": "Thibitisha nenosiri na urudishe false kwa hash batili"
+      },
+      "parameters": [
+        "password",
+        "hash"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "empreinte-mot-de-passe-valider",
+      "labels": {
+        "fr": "Valide le format d’une empreinte Passo",
+        "en": "Validate a Passo hash format",
+        "es": "Valida el formato de un hash Passo",
+        "sw": "Thibitisha muundo wa hash ya Passo"
+      },
+      "parameters": [
+        "hash"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "empreinte-mot-de-passe-inspecter",
+      "labels": {
+        "fr": "Inspecte l’algorithme et les paramètres d’une empreinte Passo",
+        "en": "Inspect algorithm and parameters of a Passo hash",
+        "es": "Inspecciona el algoritmo y los parámetros de un hash Passo",
+        "sw": "Kagua algoriti na vigezo vya hash ya Passo"
+      },
+      "parameters": [
+        "hash"
+      ],
+      "returns": "object",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "mot-de-passe-mise-a-jour-requise",
+      "labels": {
+        "fr": "Indique si une empreinte doit être mise à niveau",
+        "en": "Tell whether a hash needs upgrading",
+        "es": "Indica si un hash necesita actualizarse",
+        "sw": "Onyesha kama hash inahitaji kusasishwa"
+      },
+      "parameters": [
+        "hash"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-algorithmes",
+      "labels": {
+        "fr": "Liste les algorithmes de hachage pris en charge par Passo",
+        "en": "List password hashing algorithms supported by Passo",
+        "es": "Lista los algoritmos de hash compatibles con Passo",
+        "sw": "Orodhesha algoriti za hash zinazoungwa mkono na Passo"
+      },
+      "parameters": [],
+      "returns": "string[]",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-version",
+      "labels": {
+        "fr": "Retourne la version de Passo",
+        "en": "Return the Passo version",
+        "es": "Devuelve la versión de Passo",
+        "sw": "Rudisha toleo la Passo"
+      },
+      "parameters": [],
+      "returns": "string",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-utilisateur-enregistrer",
+      "labels": {
+        "fr": "Crée un utilisateur avec une empreinte Passo dans SQLite",
+        "en": "Create a user with a Passo hash in SQLite",
+        "es": "Crea un usuario con hash Passo en SQLite",
+        "sw": "Unda mtumiaji kwa hash ya Passo katika SQLite"
+      },
+      "parameters": [
+        "identifiant",
+        "mot-de-passe"
+      ],
+      "returns": "object",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-authentifier",
+      "labels": {
+        "fr": "Authentifie un utilisateur et crée une session SQLite",
+        "en": "Authenticate a user and create a SQLite session",
+        "es": "Autentica un usuario y crea una sesión SQLite",
+        "sw": "Thibitisha mtumiaji na uunde kipindi cha SQLite"
+      },
+      "parameters": [
+        "identifiant",
+        "mot-de-passe"
+      ],
+      "returns": "object",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-session-verifier",
+      "labels": {
+        "fr": "Vérifie un jeton de session Passo",
+        "en": "Verify a Passo session token",
+        "es": "Verifica un token de sesión Passo",
+        "sw": "Thibitisha tokeni ya kipindi cha Passo"
+      },
+      "parameters": [
+        "jeton"
+      ],
+      "returns": "object|null",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-session-revoquer",
+      "labels": {
+        "fr": "Révoque une session Passo",
+        "en": "Revoke a Passo session",
+        "es": "Revoca una sesión Passo",
+        "sw": "Batilisha kipindi cha Passo"
+      },
+      "parameters": [
+        "jeton"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-mot-de-passe-changer",
+      "labels": {
+        "fr": "Change le mot de passe d’un utilisateur Passo (ancien mot de passe requis) et révoque ses sessions",
+        "en": "Change a Passo user password (current password required) and revoke its sessions",
+        "es": "Cambia la contraseña de un usuario Passo (requiere la actual) y revoca sus sesiones",
+        "sw": "Badilisha nenosiri la mtumiaji wa Passo (nenosiri la sasa linahitajika) na ubatilishe vipindi vyake"
+      },
+      "parameters": [
+        "identifiant",
+        "ancien-mot-de-passe",
+        "nouveau-mot-de-passe"
+      ],
+      "returns": "object",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "passo-sessions-purger",
+      "labels": {
+        "fr": "Supprime les sessions Passo expirées ou révoquées et retourne leur nombre",
+        "en": "Delete expired or revoked Passo sessions and return their count",
+        "es": "Elimina las sesiones Passo caducadas o revocadas y devuelve su número",
+        "sw": "Futa vipindi vya Passo vilivyoisha muda au kubatilishwa na urudishe idadi yake"
+      },
+      "parameters": [],
+      "returns": "integer",
+      "permission": "security.password",
+      "execution": "bridge"
+    }
+  ]
+}

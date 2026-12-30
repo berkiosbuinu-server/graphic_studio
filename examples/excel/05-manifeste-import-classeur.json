@@ -1,0 +1,45 @@
+{
+  "format": "berkios-excel-bundle",
+  "version": 1,
+  "name": "Exemple Excel avec fichiers associés",
+  "description": "Manifeste d'exemple liant un classeur Excel réel, les modules VBA fournis et le projet BERKIOS converti.",
+  "files": [
+    {
+      "role": "workbook",
+      "path": "classeurs/03-ventes-et-total.xlsx",
+      "required": true
+    },
+    {
+      "role": "vba-module",
+      "path": "classeurs/modules/ModuleVentes.bas",
+      "required": false
+    },
+    {
+      "role": "vba-workbook-events",
+      "path": "classeurs/modules/ThisWorkbook.bas",
+      "required": false
+    },
+    {
+      "role": "vba-worksheet-events",
+      "path": "classeurs/modules/WorksheetVentes.bas",
+      "required": false
+    },
+    {
+      "role": "berkios-project",
+      "path": "03-ventes-et-total.berkios.json",
+      "required": true
+    },
+    {
+      "role": "userform",
+      "path": "vba/frmClient.frm",
+      "required": false
+    }
+  ],
+  "notes": [
+    "Les fichiers référencés sont inclus dans ce dossier d'exemples.",
+    "Les fichiers .bas sont des sources à analyser/importer, pas des macros exécutées automatiquement.",
+    "Les fichiers .xlsx ne contiennent pas de projet VBA incorporé ; les modules .bas sont fournis séparément.",
+    "La conversion des UserForms, ActiveX et événements VBA peut nécessiter une adaptation manuelle.",
+    "Le UserForm vba/frmClient.frm illustre la conversion de propriétés de contrôles littérales ; les événements restent en needs_review jusqu’à validation explicite."
+  ]
+}

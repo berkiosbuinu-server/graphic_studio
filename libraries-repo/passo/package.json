@@ -1,0 +1,27 @@
+{
+  "name": "@berkios/passo",
+  "version": "2.0.1",
+  "description": "Bibliothèque cryptographique native Passo pour Berkios (PBKDF2-HMAC-SHA256)",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./auth-store": "./src/auth-store.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:crypto": "node --test test/passo.test.mjs",
+    "test:auth": "node --test test/auth-store.test.mjs test/native-only.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "files": [
+    "src",
+    "passo.manifest.json",
+    "README.md",
+    "COMMANDES.md"
+  ]
+}

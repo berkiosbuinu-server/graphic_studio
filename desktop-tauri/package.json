@@ -1,0 +1,21 @@
+{
+  "name": "berkios-graphic-desktop-tauri",
+  "productName": "BERKIOS GRAPHIC STUDIO 2027",
+  "version": "0.7.310",
+  "private": true,
+  "description": "BERKIOS GRAPHIC STUDIO 2027 — application annuelle Windows Desktop Tauri v2 avec Studio et Bridge local.",
+  "scripts": {
+    "prepare:app": "node scripts/prepare.mjs",
+    "dev": "node scripts/prepare.mjs --dev && tauri dev",
+    "start": "node scripts/prepare.mjs && tauri dev --no-dev-server --config src-tauri/tauri.start.conf.json",
+    "build": "node scripts/prepare.mjs && tauri build",
+    "build:dir": "node scripts/prepare.mjs && tauri build --no-bundle",
+    "icon": "tauri icon",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build:offline": "node scripts/prepare.mjs && tauri build --config src-tauri/tauri.offline.conf.json",
+    "prepare:quick": "node scripts/prepare.mjs --no-host"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

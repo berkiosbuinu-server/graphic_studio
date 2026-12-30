@@ -1,0 +1,180 @@
+{
+  "sheets": [
+    "Accueil",
+    "Eleves",
+    "Paiements",
+    "Parametres"
+  ],
+  "userForms": [
+    {
+      "name": "frmMenu",
+      "caption": "GESTION SCOLAIRE",
+      "controls": 7,
+      "handlers": [
+        "cmdeleves_click",
+        "cmdpaiements_click",
+        "cmddashboard_click",
+        "cmdparametres_click",
+        "cmdquitter_click"
+      ]
+    },
+    {
+      "name": "frmEleve",
+      "caption": "Fiche élève",
+      "controls": 25,
+      "handlers": [
+        "userform_initialize",
+        "cmdenregistrer_click",
+        "cmdfermer_click"
+      ]
+    },
+    {
+      "name": "frmPaiement",
+      "caption": "Enregistrer un paiement",
+      "controls": 15,
+      "handlers": [
+        "userform_initialize",
+        "txtmatricule_change",
+        "cmdenregistrer_click",
+        "cmdfermer_click"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "if_accueil",
+      "name": "Accueil",
+      "kind": "page",
+      "widgets": 21,
+      "sourceForm": null
+    },
+    {
+      "id": "if_eleves",
+      "name": "Eleves",
+      "kind": "page",
+      "widgets": 26,
+      "sourceForm": null
+    },
+    {
+      "id": "if_paiements",
+      "name": "Paiements",
+      "kind": "page",
+      "widgets": 24,
+      "sourceForm": null
+    },
+    {
+      "id": "if_parametres",
+      "name": "Parametres",
+      "kind": "page",
+      "widgets": 16,
+      "sourceForm": null
+    },
+    {
+      "id": "if_frmmenu",
+      "name": "GESTION SCOLAIRE",
+      "kind": "modal",
+      "widgets": 7,
+      "sourceForm": "frmMenu"
+    },
+    {
+      "id": "if_frmeleve",
+      "name": "Fiche élève",
+      "kind": "modal",
+      "widgets": 25,
+      "sourceForm": "frmEleve"
+    },
+    {
+      "id": "if_frmpaiement",
+      "name": "Enregistrer un paiement",
+      "kind": "modal",
+      "widgets": 15,
+      "sourceForm": "frmPaiement"
+    }
+  ],
+  "dataModels": [
+    {
+      "id": "eleves",
+      "name": "Eleves",
+      "fields": [
+        "matricule",
+        "nom",
+        "postnom",
+        "prenom",
+        "sexe",
+        "date_naissance",
+        "classe",
+        "annee_scolaire",
+        "nom_parent",
+        "telephone_parent",
+        "frais_annuels",
+        "adresse"
+      ]
+    },
+    {
+      "id": "paiements",
+      "name": "Paiements",
+      "fields": [
+        "reference",
+        "date_paiement",
+        "matricule",
+        "eleve",
+        "classe",
+        "motif",
+        "montant",
+        "mode_paiement",
+        "recu_par",
+        "observation"
+      ]
+    },
+    {
+      "id": "parametres",
+      "name": "Parametres",
+      "fields": [
+        "parametre",
+        "valeur"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "USERFORM_HANDLER_REVIEW",
+      "form": "frmMenu",
+      "control": "cmdDashboard",
+      "message": "cmdDashboard_Click : 4 instruction(s) VBA non converties (à réécrire ou à valider)."
+    },
+    {
+      "code": "USERFORM_HANDLER_REVIEW",
+      "form": "frmMenu",
+      "control": "cmdParametres",
+      "message": "cmdParametres_Click : 1 instruction(s) VBA non converties (à réécrire ou à valider)."
+    },
+    {
+      "code": "USERFORM_HANDLER_REVIEW",
+      "form": "frmMenu",
+      "control": "cmdQuitter",
+      "message": "cmdQuitter_Click : 4 instruction(s) VBA non converties (à réécrire ou à valider)."
+    },
+    {
+      "code": "USERFORM_DATA_WRITE_INFERRED",
+      "form": "frmEleve",
+      "message": "frmEleve : écriture VBA traduite en création dans « eleves » (11 champ(s) déduits des colonnes). Vérifier les validations, calculs et références métier."
+    },
+    {
+      "code": "USERFORM_HANDLER_REVIEW",
+      "form": "frmEleve",
+      "control": "cmdEnregistrer",
+      "message": "cmdEnregistrer_Click : 10 instruction(s) VBA non converties (à réécrire ou à valider)."
+    },
+    {
+      "code": "USERFORM_DATA_WRITE_INFERRED",
+      "form": "frmPaiement",
+      "message": "frmPaiement : écriture VBA traduite en création dans « paiements » (9 champ(s) déduits des colonnes). Vérifier les validations, calculs et références métier."
+    },
+    {
+      "code": "USERFORM_HANDLER_REVIEW",
+      "form": "frmPaiement",
+      "control": "cmdEnregistrer",
+      "message": "cmdEnregistrer_Click : 13 instruction(s) VBA non converties (à réécrire ou à valider)."
+    }
+  ]
+}

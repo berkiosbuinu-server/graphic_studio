@@ -1,0 +1,32 @@
+PATCH BERKIOS GRAPHIC — Mode Application : vraie fenetre native
+================================================================
+Base : BERKIOS_GRAPHIC_v0_7_272 (VERSION.txt 0.7.273). Ne contient que les fichiers modifies ou ajoutes.
+
+Effet : dans le Studio, le mode « Application » ouvre l'interface dans une VRAIE fenetre native
+(meme hote Electron et meme lecteur que les applications compilees), au lieu de la fenetre modale
+dans la page. Si le Bridge ou l'hote est indisponible, le Studio retombe sur l'ancienne fenetre integree
+et affiche la raison.
+
+1. Fermez le Studio et le Bridge.
+2. Decompressez ce ZIP A LA RACINE du projet (dossier contenant bridge/, studio/, VERSION.txt), en remplacant.
+3. Recompilez le Studio (le lecteur natif est le Studio compile) :
+       cd studio
+       npm run build
+4. Relancez (start.bat, start-desktop.bat ou start-desktop-tauri.bat), puis cliquez sur le mode Application.
+   Premiere fois : le Bridge prepare l'hote Electron (npm install electron, connexion Internet requise,
+   quelques minutes), ensuite le lancement est immediat.
+5. Test : cd bridge ; node --experimental-strip-types --test tests/preview-launch.test.mjs   -> 3 tests reussis.
+
+Fichiers :
+  studio/src/main.ts                          openApp() appelle le Bridge ; openAppInStudio() = ancien comportement (repli)
+  bridge/server.mjs                           nouvelle route POST /api/launch-app (meme jeton que les autres routes)
+  bridge/engines/berkios/preview-launch.mjs   (nouveau) lance electron.exe sur un dossier d'application temporaire
+  bridge/engines/berkios/assemble.mjs         ecriture du dossier d'application factorisee (writeAppFiles, buildAppConfig)
+  bridge/engines/berkios/host/main.js         mode apercu : donnees isolees, pas de verrou d'instance unique
+  bridge/tests/preview-launch.test.mjs        (nouveau) tests avec un faux hote
+
+Notes : relancer le meme projet remplace la fenetre precedente. Les donnees de l'apercu sont dans
+%LOCALAPPDATA%\BerkiosEngine\preview\<projet>\data. Non teste ici : l'ouverture reelle de la fenetre
+Electron sous Windows (pas d'Electron ni de Windows dans l'environnement de preparation) ; le reste est
+couvert par les tests. Le test server-engine « /health » echouait deja avant ce patch (BRIDGE_VERSION 0.7.265
+face a VERSION.txt 0.7.273) : sans rapport.

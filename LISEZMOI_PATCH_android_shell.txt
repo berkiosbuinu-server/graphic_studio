@@ -1,0 +1,8 @@
+PATCH v0.7.281 — Studio responsive « Android Studio »
+
+1. Copier le dossier `studio/` de ce zip par-dessus celui du projet (4 fichiers nouveaux + index.html modifié).
+2. Dans studio/ :   npm run typecheck   puis   npm test   puis   npm run build
+   (le dossier studio/dist fourni dans le projet date d'avant ce patch : il faut le régénérer).
+3. Pour revenir en arrière : supprimer la ligne <script ... android-shell.ts> de studio/index.html.
+
+main.ts et style.css ne sont PAS modifiés.

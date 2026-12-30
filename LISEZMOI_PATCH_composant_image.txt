@@ -1,0 +1,26 @@
+PATCH BERKIOS GRAPHIC — Composant « Image » dans tous les moteurs (base : v0.7.278)
+===================================================================================
+Nouveau composant « Image » (Insertion > Affichage). Un fichier PNG/JPEG/GIF/WebP/BMP est integre au projet,
+avec un texte alternatif et un ajustement (entiere / remplir en rognant / etendue).
+
+Editeur       : palette Insertion, rendu sur le canevas, panneau Proprietes (choisir/remplacer/retirer, texte
+                alternatif, ajustement). Photos lourdes reduites automatiquement (1 600 px, WebP/JPEG) ; GIF garde son
+                animation (2 Mo max). SVG REFUSE volontairement (il peut contenir du script).
+Berkios Engine, Hote natif, Studio, apercu Application/Web : utilisent le lecteur du Studio -> images incluses.
+Flutter       : nouveau rendu Dart (Image.memory, accessibilite Semantics, ajustement) ; champs image transmis.
+Site web      : <img> avec alt, width/height (pas de saut de page), chargement differe ; images ecrites dans assets/
+                (dedupliquees) ; image cliquable si le composant a une action « ouvrir interface/lien » ;
+                og:image pour le partage si l'adresse publique est renseignee.
+Schema        : docs/berkios-project.schema.json mis a jour.
+
+1. Fermez Studio et Bridge. Decompressez a la racine du projet (remplacer).
+2. cd studio ; npm run build
+3. Relancez. Inserez un composant Image, choisissez un fichier dans Proprietes.
+4. Tests : cd studio ; node --experimental-strip-types --test tests/image-widget.test.ts           (6 tests)
+           cd bridge ; node --experimental-strip-types --test tests/image-widget.test.mjs         (6 tests)
+
+Non verifie ici : l'affichage reel dans le Studio (pas de navigateur), la compilation Flutter du code Dart genere
+(pas de SDK Flutter) et la compilation des moteurs Windows. tsc --noEmit : aucune nouvelle erreur.
+
+Fichiers : studio/src/model/project.ts, studio/src/main.ts, bridge/generator.mjs, bridge/engines/site/index.mjs,
+docs/berkios-project.schema.json, studio/tests/image-widget.test.ts (nouveau), bridge/tests/image-widget.test.mjs (nouveau).

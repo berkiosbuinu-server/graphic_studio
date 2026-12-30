@@ -1,0 +1,15 @@
+{
+  "name": "mdlab",
+  "version": "1.0.0",
+  "description": "mdLab — prise en charge des fichiers Markdown (.md) en JavaScript : lecture, écriture, génération, mise en forme, rendu HTML. Sans dépendance.",
+  "type": "module",
+  "main": "dist/mdlab.mjs",
+  "browser": "dist/mdlab.js",
+  "exports": {
+    ".": { "import": "./dist/mdlab.mjs", "default": "./dist/mdlab.js" },
+    "./src": "./src/index.mjs",
+    "./node": "./src/node.mjs"
+  },
+  "scripts": { "build": "node tools/build-bundle.mjs", "test": "node --test tests/mdlab.test.mjs" },
+  "license": "MIT"
+}

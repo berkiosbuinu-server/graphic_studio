@@ -1,0 +1,22 @@
+PATCH BERKIOS GRAPHIC — Moteur « Site web (HTML) » (base : v0.7.274 / 0.7.276 hebergement)
+==========================================================================================
+Nouveau moteur dans Deploiements > Web : « Site web (HTML) ». Il genere un vrai site statique indexable :
+une page HTML par interface de type « page » (l'accueil = index.html, les autres = <nom>/index.html), titres h1/h2/h3
+et paragraphes deduits des libelles, boutons « ouvrir interface » / « ouvrir lien » devenus de vrais liens, navigation
+commune, <title>, description, Open Graph, favicon, robots.txt, 404.html et, si l'adresse publique est renseignee,
+sitemap.xml + adresses canoniques. Mise en page : flux responsive (lignes qui se replient sur mobile), panneaux = sections.
+Sans JavaScript ni serveur : le dossier « site » se depose sur n'importe quel hebergement de fichiers.
+
+1. Fermez Studio et Bridge. Decompressez a la racine du projet (remplacer).
+2. cd studio ; npm run build
+3. Relancez. Generer > Web > moteur « Site web (HTML) » > dossier de sortie > (adresse publique facultative) > Generer.
+   Le bouton « Ouvrir dans le navigateur » sert le site en local (les pages /contact/ fonctionnent).
+4. Test : cd bridge ; node --experimental-strip-types --test tests/engine-site.test.mjs   -> 9 tests reussis.
+
+Limites (voulues, annoncees dans le resultat) : boutons sans navigation ignores, champs de saisie non relies a un
+traitement, tableaux lies a un modele non rendus, composants en onglets/fenetres et composants materiels
+(camera, QR, PDF…) non publies. Pas encore d'image ni de champs SEO par page dans l'editeur : le moteur lit deja
+interface.seo = { title, description, slug, noindex } si present dans le fichier projet.
+
+Fichiers : bridge/engines/site/index.mjs (nouveau), bridge/server.mjs, bridge/engines/berkios/preview-launch.mjs
+(index de dossier + 404), bridge/tests/engine-site.test.mjs (nouveau), studio/src/main.ts.

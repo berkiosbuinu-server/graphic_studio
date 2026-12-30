@@ -1,0 +1,219 @@
+{
+  "format": "berkios-native-library/1",
+  "id": "kconnect",
+  "version": "1.0.0",
+  "title": "KConnect — connexion et découverte Berkios",
+  "description": "Transport IP (TCP) et découverte (UDP) pour KPartage : Wi-Fi, Ethernet, point d’accès mobile, Wi-Fi Direct et partage Bluetooth une fois la liaison établie par le système. Réseau local uniquement par défaut, trames chiffrées pour les appareils vérifiés. Ne crée pas de point d’accès et ne pilote pas Bluetooth/Wi-Fi Direct (hôte requis).",
+  "license": "MIT",
+  "runtime": {
+    "node": ">=22"
+  },
+  "permissions": [
+    "connect.read",
+    "connect.manage"
+  ],
+  "requires": [
+    "kpartage"
+  ],
+  "commands": [
+    {
+      "id": "connect-version",
+      "labels": {
+        "fr": "Retourne la version de KConnect",
+        "en": "Return the KConnect version",
+        "es": "Devuelve la versión de KConnect",
+        "sw": "Rudisha toleo la KConnect"
+      },
+      "parameters": [],
+      "returns": "string",
+      "permission": "connect.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-etat",
+      "labels": {
+        "fr": "Résume l’état de KConnect (écoute, visibilité, appairage, voisins)",
+        "en": "Summarize the KConnect state (listening, visibility, pairing, neighbors)",
+        "es": "Resume el estado de KConnect (escucha, visibilidad, emparejamiento, vecinos)",
+        "sw": "Fupisha hali ya KConnect (usikilizaji, kuonekana, kuoanisha, majirani)"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "connect.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-demarrer",
+      "labels": {
+        "fr": "Démarre l’écoute réseau local et la découverte (invisible par défaut)",
+        "en": "Start local network listening and discovery (hidden by default)",
+        "es": "Inicia la escucha de red local y el descubrimiento (oculto por defecto)",
+        "sw": "Anza usikilizaji wa mtandao wa ndani na ugunduzi (umefichwa kwa chaguo-msingi)"
+      },
+      "parameters": [
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-arreter",
+      "labels": {
+        "fr": "Arrête l’écoute réseau et la découverte",
+        "en": "Stop network listening and discovery",
+        "es": "Detiene la escucha de red y el descubrimiento",
+        "sw": "Simamisha usikilizaji wa mtandao na ugunduzi"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-visibilite",
+      "labels": {
+        "fr": "Rend cet appareil visible ou invisible aux autres appareils du réseau",
+        "en": "Make this device visible or hidden to other devices on the network",
+        "es": "Hace este dispositivo visible u oculto para otros dispositivos de la red",
+        "sw": "Fanya kifaa hiki kionekane au kifichwe kwa vifaa vingine vya mtandao"
+      },
+      "parameters": [
+        "visible"
+      ],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-liaisons",
+      "labels": {
+        "fr": "Liste les interfaces réseau locales avec leur type estimé (Wi-Fi, hotspot, Wi-Fi Direct, Bluetooth, Ethernet)",
+        "en": "List local network interfaces with their estimated type (Wi-Fi, hotspot, Wi-Fi Direct, Bluetooth, Ethernet)",
+        "es": "Lista las interfaces de red locales con su tipo estimado (Wi-Fi, hotspot, Wi-Fi Direct, Bluetooth, Ethernet)",
+        "sw": "Orodhesha violesura vya mtandao vya ndani na aina vinavyokadiriwa (Wi-Fi, hotspot, Wi-Fi Direct, Bluetooth, Ethernet)"
+      },
+      "parameters": [],
+      "returns": "object[]",
+      "permission": "connect.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-liaison-instructions",
+      "labels": {
+        "fr": "Explique comment utiliser un type de liaison (wifi, ethernet, hotspot, wifi-direct, bluetooth) et ce que Berkios peut ou non faire",
+        "en": "Explain how to use a link type (wifi, ethernet, hotspot, wifi-direct, bluetooth) and what Berkios can or cannot do",
+        "es": "Explica cómo usar un tipo de enlace (wifi, ethernet, hotspot, wifi-direct, bluetooth) y qué puede o no hacer Berkios",
+        "sw": "Eleza jinsi ya kutumia aina ya muunganisho (wifi, ethernet, hotspot, wifi-direct, bluetooth) na Berkios inaweza au haiwezi kufanya nini"
+      },
+      "parameters": [
+        "type"
+      ],
+      "returns": "object",
+      "permission": "connect.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-voisins",
+      "labels": {
+        "fr": "Liste les appareils découverts ou ajoutés sur le réseau local",
+        "en": "List devices discovered or added on the local network",
+        "es": "Lista los dispositivos descubiertos o añadidos en la red local",
+        "sw": "Orodhesha vifaa vilivyogunduliwa au kuongezwa kwenye mtandao wa ndani"
+      },
+      "parameters": [],
+      "returns": "object[]",
+      "permission": "connect.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-rechercher",
+      "labels": {
+        "fr": "Lance une recherche active et retourne les voisins trouvés",
+        "en": "Run an active search and return the neighbors found",
+        "es": "Lanza una búsqueda activa y devuelve los vecinos encontrados",
+        "sw": "Anzisha utafutaji amilifu na urudishe majirani waliopatikana"
+      },
+      "parameters": [
+        "delayMs?"
+      ],
+      "returns": "object[]",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-point-ajouter",
+      "labels": {
+        "fr": "Ajoute un voisin à partir de son adresse IP et de son port (saisie manuelle ou QR code)",
+        "en": "Add a neighbor from its IP address and port (manual entry or QR code)",
+        "es": "Añade un vecino a partir de su dirección IP y puerto (entrada manual o código QR)",
+        "sw": "Ongeza jirani kutoka anwani yake ya IP na mlango (uingizaji kwa mkono au msimbo wa QR)"
+      },
+      "parameters": [
+        "adresse",
+        "port"
+      ],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-appairage-ouvrir",
+      "labels": {
+        "fr": "Ouvre une fenêtre d’appairage pendant laquelle un voisin peut échanger sa carte avec cet appareil",
+        "en": "Open a pairing window during which a neighbor can exchange its card with this device",
+        "es": "Abre una ventana de emparejamiento en la que un vecino puede intercambiar su tarjeta con este dispositivo",
+        "sw": "Fungua dirisha la kuoanisha ambamo jirani anaweza kubadilishana kadi na kifaa hiki"
+      },
+      "parameters": [
+        "duration?"
+      ],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-appairage-fermer",
+      "labels": {
+        "fr": "Ferme la fenêtre d’appairage",
+        "en": "Close the pairing window",
+        "es": "Cierra la ventana de emparejamiento",
+        "sw": "Funga dirisha la kuoanisha"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-appairer",
+      "labels": {
+        "fr": "Échange les cartes avec un voisin et retourne l’appareil avec son code à comparer",
+        "en": "Exchange cards with a neighbor and return the device with its code to compare",
+        "es": "Intercambia tarjetas con un vecino y devuelve el dispositivo con su código para comparar",
+        "sw": "Badilishana kadi na jirani na urudishe kifaa pamoja na msimbo wake wa kulinganisha"
+      },
+      "parameters": [
+        "voisin"
+      ],
+      "returns": "object",
+      "permission": "connect.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "connect-ping",
+      "labels": {
+        "fr": "Teste la joignabilité d’un appareil et mesure la latence en millisecondes",
+        "en": "Test whether a device is reachable and measure latency in milliseconds",
+        "es": "Comprueba si un dispositivo es accesible y mide la latencia en milisegundos",
+        "sw": "Jaribu kama kifaa kinapatikana na upime ucheleweshaji kwa milisekunde"
+      },
+      "parameters": [
+        "appareil"
+      ],
+      "returns": "object",
+      "permission": "connect.read",
+      "execution": "bridge"
+    }
+  ]
+}

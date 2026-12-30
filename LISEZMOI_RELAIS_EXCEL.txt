@@ -1,0 +1,19 @@
+BERKIOS GRAPHIC - Relais Excel (compatible Excel 2016 / Internet Explorer 11)
+
+Principe : le Studio tourne dans le navigateur (Edge) ou l'hote desktop ; Excel n'affiche qu'un
+petit volet ES5 qui execute, dans le classeur actif, les lectures/ecritures de cellules demandees
+par le Studio via le Bridge.
+
+Installation (a la racine du projet, la ou se trouve start.bat) :
+ 1. Copier le contenu de ce dossier par-dessus le projet.
+ 2. install-addin-certs.bat   (une seule fois, si ce n'est pas deja fait)
+ 3. Copier office-addin\manifest.xml dans \\DESKTOP-Q66CCHG\berkios_addin (remplace l'ancien)
+    puis redemarrer Excel.
+ 4. Lancer start-addin.bat  (applique le patch, demarre Bridge + Studio, copie le jeton)
+ 5. Excel : Insertion > Mes complements > DOSSIER PARTAGE > BERKIOS GRAPHIC
+ 6. Coller le jeton dans le volet > Se connecter. Le volet passe a "Connecte au Bridge".
+ 7. Dans le Studio : Connexion Excel > Lire / Ecrire.
+
+Les fichiers studio/vite.config.ts et l'ancien serveur HTTPS du Studio (patch precedent) ne
+sont plus necessaires : le Studio reste en HTTP comme avec start.bat.
+Retour arriere : restaurer bridge\server.mjs.bak-relay et studio\index.html.bak-relay.

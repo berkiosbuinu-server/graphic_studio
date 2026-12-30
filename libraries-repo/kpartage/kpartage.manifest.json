@@ -1,0 +1,556 @@
+{
+  "format": "berkios-native-library/1",
+  "id": "kpartage",
+  "version": "1.0.0",
+  "title": "KPartage — moteur de partage Berkios",
+  "description": "Moteur de partage natif : appareils appairés (X25519, code à 6 chiffres), favoris, mode de réception, offres signées, boîte de réception, historique. Fichiers, dossiers, texte, presse-papiers et applications. Aucune dépendance externe ; le transport est fourni par KConnect et KTransfer.",
+  "license": "MIT",
+  "runtime": {
+    "node": ">=22"
+  },
+  "permissions": [
+    "share.read",
+    "share.send",
+    "share.receive",
+    "share.manage",
+    "share.simulate"
+  ],
+  "commands": [
+    {
+      "id": "partage-version",
+      "labels": {
+        "fr": "Retourne la version de KPartage",
+        "en": "Return the KPartage version",
+        "es": "Devuelve la versión de KPartage",
+        "sw": "Rudisha toleo la KPartage"
+      },
+      "parameters": [],
+      "returns": "string",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-identite",
+      "labels": {
+        "fr": "Retourne la carte d’identité de cet appareil (à transmettre pour l’appairage)",
+        "en": "Return this device identity card (to share for pairing)",
+        "es": "Devuelve la tarjeta de identidad de este dispositivo (para el emparejamiento)",
+        "sw": "Rudisha kadi ya utambulisho ya kifaa hiki (kwa kuoanisha)"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-etat",
+      "labels": {
+        "fr": "Résume l’état du partage (réception, appareils, offres)",
+        "en": "Summarize the sharing state (reception, devices, offers)",
+        "es": "Resume el estado del uso compartido (recepción, dispositivos, ofertas)",
+        "sw": "Fupisha hali ya ushirikishaji (upokeaji, vifaa, ofa)"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-nom-definir",
+      "labels": {
+        "fr": "Définit le nom affiché de cet appareil",
+        "en": "Set the display name of this device",
+        "es": "Define el nombre visible de este dispositivo",
+        "sw": "Weka jina la kifaa hiki linaloonekana"
+      },
+      "parameters": [
+        "nom"
+      ],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-reception-activer",
+      "labels": {
+        "fr": "Active la réception (tous les appareils ou favoris uniquement)",
+        "en": "Turn on reception (all devices or favorites only)",
+        "es": "Activa la recepción (todos los dispositivos o solo favoritos)",
+        "sw": "Washa upokeaji (vifaa vyote au vipendwa pekee)"
+      },
+      "parameters": [
+        "mode?"
+      ],
+      "returns": "object",
+      "permission": "share.receive",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-reception-desactiver",
+      "labels": {
+        "fr": "Désactive la réception",
+        "en": "Turn off reception",
+        "es": "Desactiva la recepción",
+        "sw": "Zima upokeaji"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "share.receive",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-reception-mode",
+      "labels": {
+        "fr": "Retourne le mode de réception (inactif, favoris, tous)",
+        "en": "Return the reception mode (inactif, favoris, tous)",
+        "es": "Devuelve el modo de recepción (inactif, favoris, tous)",
+        "sw": "Rudisha hali ya upokeaji (inactif, favoris, tous)"
+      },
+      "parameters": [],
+      "returns": "string",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-element-fichier",
+      "labels": {
+        "fr": "Prépare un fichier du workspace à partager (nom, taille, SHA-256)",
+        "en": "Prepare a workspace file for sharing (name, size, SHA-256)",
+        "es": "Prepara un archivo del espacio de trabajo para compartir (nombre, tamaño, SHA-256)",
+        "sw": "Andaa faili ya eneo la kazi kushirikisha (jina, ukubwa, SHA-256)"
+      },
+      "parameters": [
+        "chemin"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-element-dossier",
+      "labels": {
+        "fr": "Prépare un dossier du workspace à partager (liste des fichiers et empreintes)",
+        "en": "Prepare a workspace folder for sharing (file list and hashes)",
+        "es": "Prepara una carpeta del espacio de trabajo para compartir (lista de archivos y huellas)",
+        "sw": "Andaa folda ya eneo la kazi kushirikisha (orodha ya faili na alama)"
+      },
+      "parameters": [
+        "chemin"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-element-texte",
+      "labels": {
+        "fr": "Prépare un texte à partager (256 Kio maximum)",
+        "en": "Prepare a text for sharing (256 KiB maximum)",
+        "es": "Prepara un texto para compartir (máximo 256 KiB)",
+        "sw": "Andaa maandishi kushirikisha (KiB 256 juu zaidi)"
+      },
+      "parameters": [
+        "texte"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-element-presse-papiers",
+      "labels": {
+        "fr": "Prépare le contenu texte du presse-papiers à partager",
+        "en": "Prepare the clipboard text content for sharing",
+        "es": "Prepara el contenido de texto del portapapeles para compartir",
+        "sw": "Andaa maandishi ya ubao wa kunakili kushirikisha"
+      },
+      "parameters": [
+        "texte"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-element-application",
+      "labels": {
+        "fr": "Prépare un paquet d’application (apk, exe, msi, dmg, deb…) à partager",
+        "en": "Prepare an application package (apk, exe, msi, dmg, deb…) for sharing",
+        "es": "Prepara un paquete de aplicación (apk, exe, msi, dmg, deb…) para compartir",
+        "sw": "Andaa kifurushi cha programu (apk, exe, msi, dmg, deb…) kushirikisha"
+      },
+      "parameters": [
+        "chemin",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-offre-creer",
+      "labels": {
+        "fr": "Crée une offre de partage à partir d’éléments préparés",
+        "en": "Create a share offer from prepared items",
+        "es": "Crea una oferta para compartir a partir de elementos preparados",
+        "sw": "Unda ofa ya kushirikisha kutoka kwa vipengee vilivyoandaliwa"
+      },
+      "parameters": [
+        "items",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-offre-envoyer",
+      "labels": {
+        "fr": "Envoie une offre à un appareil appairé",
+        "en": "Send an offer to a paired device",
+        "es": "Envía una oferta a un dispositivo emparejado",
+        "sw": "Tuma ofa kwa kifaa kilichooanishwa"
+      },
+      "parameters": [
+        "offre",
+        "appareil?"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-offre-annuler",
+      "labels": {
+        "fr": "Annule une offre envoyée",
+        "en": "Cancel a sent offer",
+        "es": "Cancela una oferta enviada",
+        "sw": "Ghairi ofa iliyotumwa"
+      },
+      "parameters": [
+        "offre"
+      ],
+      "returns": "object",
+      "permission": "share.send",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-offre-lire",
+      "labels": {
+        "fr": "Lit une offre envoyée (statut, éléments) ou null",
+        "en": "Read a sent offer (status, items) or null",
+        "es": "Lee una oferta enviada (estado, elementos) o null",
+        "sw": "Soma ofa iliyotumwa (hali, vipengee) au null"
+      },
+      "parameters": [
+        "offre"
+      ],
+      "returns": "object|null",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-offres-lister",
+      "labels": {
+        "fr": "Liste les offres envoyées, de la plus récente à la plus ancienne",
+        "en": "List sent offers, newest first",
+        "es": "Lista las ofertas enviadas, de la más reciente a la más antigua",
+        "sw": "Orodhesha ofa zilizotumwa, mpya kwanza"
+      },
+      "parameters": [
+        "statut?"
+      ],
+      "returns": "object[]",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-recu-lister",
+      "labels": {
+        "fr": "Liste les offres reçues, de la plus récente à la plus ancienne",
+        "en": "List received offers, newest first",
+        "es": "Lista las ofertas recibidas, de la más reciente a la más antigua",
+        "sw": "Orodhesha ofa zilizopokelewa, mpya kwanza"
+      },
+      "parameters": [
+        "statut?"
+      ],
+      "returns": "object[]",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-recu-accepter",
+      "labels": {
+        "fr": "Accepte une offre reçue et prépare sa destination (sans écraser)",
+        "en": "Accept a received offer and prepare its destination (no overwrite)",
+        "es": "Acepta una oferta recibida y prepara su destino (sin sobrescribir)",
+        "sw": "Kubali ofa iliyopokelewa na uandae mahali pa kuhifadhi (bila kubadilisha)"
+      },
+      "parameters": [
+        "offre",
+        "destination?"
+      ],
+      "returns": "object",
+      "permission": "share.receive",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-recu-refuser",
+      "labels": {
+        "fr": "Refuse une offre reçue",
+        "en": "Decline a received offer",
+        "es": "Rechaza una oferta recibida",
+        "sw": "Kataa ofa iliyopokelewa"
+      },
+      "parameters": [
+        "offre",
+        "raison?"
+      ],
+      "returns": "object",
+      "permission": "share.receive",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-recu-textes",
+      "labels": {
+        "fr": "Retourne les textes et contenus de presse-papiers d’une offre reçue",
+        "en": "Return the texts and clipboard contents of a received offer",
+        "es": "Devuelve los textos y contenidos del portapapeles de una oferta recibida",
+        "sw": "Rudisha maandishi na yaliyomo ya ubao wa kunakili wa ofa iliyopokelewa"
+      },
+      "parameters": [
+        "offre"
+      ],
+      "returns": "object[]",
+      "permission": "share.receive",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-recu-element-terminer",
+      "labels": {
+        "fr": "Signale qu’un élément accepté est arrivé et vérifie sa taille et son SHA-256",
+        "en": "Report that an accepted item has arrived and verify its size and SHA-256",
+        "es": "Indica que un elemento aceptado ha llegado y verifica su tamaño y SHA-256",
+        "sw": "Ripoti kuwa kipengee kilichokubaliwa kimefika na uhakiki ukubwa na SHA-256"
+      },
+      "parameters": [
+        "offre",
+        "element",
+        "chemin?"
+      ],
+      "returns": "object",
+      "permission": "share.receive",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-appareil-enregistrer",
+      "labels": {
+        "fr": "Enregistre la carte d’un appareil et retourne son code d’appairage à comparer",
+        "en": "Register a device card and return its pairing code to compare",
+        "es": "Registra la tarjeta de un dispositivo y devuelve su código de emparejamiento",
+        "sw": "Sajili kadi ya kifaa na urudishe msimbo wa kuoanisha wa kulinganisha"
+      },
+      "parameters": [
+        "carte"
+      ],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-appareil-lire",
+      "labels": {
+        "fr": "Lit un appareil connu, avec son code d’appairage s’il n’est pas encore vérifié",
+        "en": "Read a known device, with its pairing code if not yet verified",
+        "es": "Lee un dispositivo conocido, con su código de emparejamiento si aún no está verificado",
+        "sw": "Soma kifaa kinachojulikana, pamoja na msimbo wa kuoanisha ikiwa bado hakijathibitishwa"
+      },
+      "parameters": [
+        "appareil"
+      ],
+      "returns": "object",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-appareil-confirmer",
+      "labels": {
+        "fr": "Confirme l’appairage avec le code affiché sur l’autre appareil",
+        "en": "Confirm pairing with the code shown on the other device",
+        "es": "Confirma el emparejamiento con el código mostrado en el otro dispositivo",
+        "sw": "Thibitisha kuoanisha kwa msimbo unaoonyeshwa kwenye kifaa kingine"
+      },
+      "parameters": [
+        "appareil",
+        "code"
+      ],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-appareil-oublier",
+      "labels": {
+        "fr": "Oublie un appareil (supprime son appairage)",
+        "en": "Forget a device (remove its pairing)",
+        "es": "Olvida un dispositivo (elimina su emparejamiento)",
+        "sw": "Sahau kifaa (ondoa kuoanishwa kwake)"
+      },
+      "parameters": [
+        "appareil"
+      ],
+      "returns": "boolean",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-appareil-bloquer",
+      "labels": {
+        "fr": "Bloque ou débloque un appareil",
+        "en": "Block or unblock a device",
+        "es": "Bloquea o desbloquea un dispositivo",
+        "sw": "Zuia au fungulia kifaa"
+      },
+      "parameters": [
+        "appareil",
+        "bloquer?"
+      ],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-appareils-lister",
+      "labels": {
+        "fr": "Liste les appareils connus (tous, verifies, favoris, bloques)",
+        "en": "List known devices (tous, verifies, favoris, bloques)",
+        "es": "Lista los dispositivos conocidos (tous, verifies, favoris, bloques)",
+        "sw": "Orodhesha vifaa vinavyojulikana (tous, verifies, favoris, bloques)"
+      },
+      "parameters": [
+        "filtre?"
+      ],
+      "returns": "object[]",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-favori-ajouter",
+      "labels": {
+        "fr": "Ajoute un appareil vérifié aux favoris",
+        "en": "Add a verified device to favorites",
+        "es": "Añade un dispositivo verificado a favoritos",
+        "sw": "Ongeza kifaa kilichothibitishwa kwenye vipendwa"
+      },
+      "parameters": [
+        "appareil"
+      ],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-favori-retirer",
+      "labels": {
+        "fr": "Retire un appareil des favoris",
+        "en": "Remove a device from favorites",
+        "es": "Quita un dispositivo de favoritos",
+        "sw": "Ondoa kifaa kwenye vipendwa"
+      },
+      "parameters": [
+        "appareil"
+      ],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-favoris-lister",
+      "labels": {
+        "fr": "Liste les appareils favoris",
+        "en": "List favorite devices",
+        "es": "Lista los dispositivos favoritos",
+        "sw": "Orodhesha vifaa vipendwa"
+      },
+      "parameters": [],
+      "returns": "object[]",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-historique-lister",
+      "labels": {
+        "fr": "Liste l’historique du partage, du plus récent au plus ancien",
+        "en": "List the sharing history, newest first",
+        "es": "Lista el historial de uso compartido, del más reciente al más antiguo",
+        "sw": "Orodhesha historia ya ushirikishaji, mpya kwanza"
+      },
+      "parameters": [
+        "limit?",
+        "evenement?"
+      ],
+      "returns": "object[]",
+      "permission": "share.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-historique-effacer",
+      "labels": {
+        "fr": "Efface l’historique du partage et retourne le nombre d’entrées supprimées",
+        "en": "Clear the sharing history and return the number of removed entries",
+        "es": "Borra el historial de uso compartido y devuelve el número de entradas eliminadas",
+        "sw": "Futa historia ya ushirikishaji na urudishe idadi ya rekodi zilizofutwa"
+      },
+      "parameters": [],
+      "returns": "integer",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-purger",
+      "labels": {
+        "fr": "Expire les offres périmées et nettoie les éléments et offres terminées anciennes",
+        "en": "Expire stale offers and clean up old items and finished offers",
+        "es": "Expira las ofertas caducadas y limpia elementos y ofertas terminadas antiguas",
+        "sw": "Maliza muda wa ofa zilizopitwa na uondoe vipengee na ofa zilizokamilika za zamani"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "share.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-simulation-creer",
+      "labels": {
+        "fr": "Crée un appareil de test appairé qui répond automatiquement (développement)",
+        "en": "Create a paired test device that answers automatically (development)",
+        "es": "Crea un dispositivo de prueba emparejado que responde automáticamente (desarrollo)",
+        "sw": "Unda kifaa cha majaribio kilichooanishwa kinachojibu kiotomatiki (uundaji)"
+      },
+      "parameters": [
+        "nom",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "share.simulate",
+      "execution": "bridge"
+    },
+    {
+      "id": "partage-simulation-envoyer",
+      "labels": {
+        "fr": "Fait envoyer du texte par un appareil de test vers cet appareil (développement)",
+        "en": "Make a test device send text to this device (development)",
+        "es": "Hace que un dispositivo de prueba envíe texto a este dispositivo (desarrollo)",
+        "sw": "Fanya kifaa cha majaribio kitume maandishi kwa kifaa hiki (uundaji)"
+      },
+      "parameters": [
+        "appareil",
+        "items"
+      ],
+      "returns": "object",
+      "permission": "share.simulate",
+      "execution": "bridge"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 1,
+  "theme": {
+    "name": "Océan",
+    "mode": "auto",
+    "color": {
+      "primary": "#2563eb",
+      "onPrimary": "#ffffff",
+      "surface": "#ffffff",
+      "surfaceAlt": "#f5f7fb",
+      "text": "#172033",
+      "textMuted": "#566074",
+      "border": "#e2e6f0",
+      "success": "#0f7a57",
+      "warning": "#a45f0a",
+      "danger": "#c8312f",
+      "focusRing": "#2563eb"
+    },
+    "colorDark": {
+      "primary": "#7aa2ff",
+      "onPrimary": "#101a33",
+      "surface": "#111827",
+      "surfaceAlt": "#1f2937",
+      "text": "#f3f4f6",
+      "textMuted": "#c0c8d5",
+      "border": "#374151",
+      "success": "#55d6a0",
+      "warning": "#f6c56b",
+      "danger": "#ff8585",
+      "focusRing": "#9bb8ff"
+    },
+    "space": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "radius": {
+      "sm": 6,
+      "md": 10,
+      "lg": 16,
+      "pill": 999
+    },
+    "elevation": {
+      "0": "none",
+      "1": "0 1px 2px #1319341a",
+      "2": "0 8px 24px -8px #13193440"
+    },
+    "font": {
+      "family": "Inter, system-ui, sans-serif",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32,
+        44
+      ],
+      "lineHeight": 1.5
+    },
+    "motion": {
+      "fast": 120,
+      "base": 200,
+      "easing": "cubic-bezier(.2,.8,.2,1)"
+    }
+  }
+}

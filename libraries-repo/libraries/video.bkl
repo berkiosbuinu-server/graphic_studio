@@ -1,0 +1,399 @@
+{
+  "format": "berkios-library/1",
+  "id": "video",
+  "version": "1.0.0",
+  "title": "Lecteur vidéo",
+  "description": "Commandes simples pour piloter un lecteur vidéo : ouvrir un fichier ou une adresse, lecture/pause, sauts, volume, vitesse, boucle, plein écran et lecture de l’état.",
+  "author": "BERKIOS",
+  "license": "MIT",
+  "permissions": [
+    "video"
+  ],
+  "commands": [
+    {
+      "id": "ouvrir-video",
+      "names": [
+        "ouvrir-video",
+        "open-video",
+        "abrir-video",
+        "fungua-video"
+      ],
+      "usage": "ouvrir-video \"lecteur\"",
+      "summary": "Choisit la vidéo (composant Lecteur vidéo, sélecteur de fichier ou adresse https) et la lance aussitôt.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video source %1",
+        "video jouer"
+      ]
+    },
+    {
+      "id": "charger-video",
+      "names": [
+        "charger-video",
+        "load-video",
+        "cargar-video",
+        "pakia-video"
+      ],
+      "usage": "charger-video \"choix_fichier\"",
+      "summary": "Choisit la vidéo sans la lancer (composant Lecteur vidéo, sélecteur de fichier ou adresse https).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video source %1"
+      ]
+    },
+    {
+      "id": "lecture-pause-video",
+      "names": [
+        "lecture-pause-video",
+        "play-pause-video",
+        "reproducir-pausar-video",
+        "cheza-simamisha-video"
+      ],
+      "usage": "lecture-pause-video",
+      "summary": "Lance la vidéo si elle est en pause, la met en pause si elle est en lecture.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video basculer"
+      ]
+    },
+    {
+      "id": "arreter-video",
+      "names": [
+        "arreter-video",
+        "stop-video",
+        "detener-video",
+        "acha-video"
+      ],
+      "usage": "arreter-video",
+      "summary": "Arrête la vidéo et revient au début.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video arreter"
+      ]
+    },
+    {
+      "id": "avancer-video",
+      "names": [
+        "avancer-video",
+        "forward-video",
+        "adelantar-video",
+        "songa-video"
+      ],
+      "usage": "avancer-video 30",
+      "summary": "Avance de N secondes.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video avancer %1"
+      ]
+    },
+    {
+      "id": "reculer-video",
+      "names": [
+        "reculer-video",
+        "rewind-video",
+        "retroceder-video",
+        "rudi-nyuma-video"
+      ],
+      "usage": "reculer-video 30",
+      "summary": "Recule de N secondes.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video reculer %1"
+      ]
+    },
+    {
+      "id": "avancer-10s-video",
+      "names": [
+        "avancer-10s-video",
+        "forward-10s-video",
+        "adelantar-10s-video",
+        "songa-10s-video"
+      ],
+      "usage": "avancer-10s-video",
+      "summary": "Avance de 10 secondes.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video avancer 10"
+      ]
+    },
+    {
+      "id": "reculer-10s-video",
+      "names": [
+        "reculer-10s-video",
+        "rewind-10s-video",
+        "retroceder-10s-video",
+        "rudi-10s-video"
+      ],
+      "usage": "reculer-10s-video",
+      "summary": "Recule de 10 secondes.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video reculer 10"
+      ]
+    },
+    {
+      "id": "debut-video",
+      "names": [
+        "debut-video",
+        "start-video",
+        "inicio-video",
+        "mwanzo-video"
+      ],
+      "usage": "debut-video",
+      "summary": "Revient au début sans arrêter la lecture.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video position 0"
+      ]
+    },
+    {
+      "id": "fin-video",
+      "names": [
+        "fin-video",
+        "end-video",
+        "final-video",
+        "mwisho-video"
+      ],
+      "usage": "fin-video",
+      "summary": "Saute à la fin de la vidéo.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video position 100%"
+      ]
+    },
+    {
+      "id": "aller-a-video",
+      "names": [
+        "aller-a-video",
+        "seek-video",
+        "ir-a-video",
+        "nenda-video"
+      ],
+      "usage": "aller-a-video \"1:30\"",
+      "summary": "Va à une position : secondes (90), m:ss (1:30), h:mm:ss ou pourcentage (50%).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video position %1"
+      ]
+    },
+    {
+      "id": "volume-video",
+      "names": [
+        "volume-video",
+        "set-volume-video",
+        "volumen-video",
+        "sauti-video"
+      ],
+      "usage": "volume-video 70",
+      "summary": "Règle le volume de 0 à 100 (+10 ou -10 pour un réglage relatif).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video volume %1"
+      ]
+    },
+    {
+      "id": "volume-plus-video",
+      "names": [
+        "volume-plus-video",
+        "volume-up-video",
+        "subir-volumen-video",
+        "ongeza-sauti-video"
+      ],
+      "usage": "volume-plus-video",
+      "summary": "Augmente le volume de 10.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video volume +10"
+      ]
+    },
+    {
+      "id": "volume-moins-video",
+      "names": [
+        "volume-moins-video",
+        "volume-down-video",
+        "bajar-volumen-video",
+        "punguza-sauti-video"
+      ],
+      "usage": "volume-moins-video",
+      "summary": "Baisse le volume de 10.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video volume -10"
+      ]
+    },
+    {
+      "id": "muet-video",
+      "names": [
+        "muet-video",
+        "mute-video",
+        "silenciar-video",
+        "nyamazisha-video"
+      ],
+      "usage": "muet-video",
+      "summary": "Coupe ou rétablit le son.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video muet basculer"
+      ]
+    },
+    {
+      "id": "vitesse-video",
+      "names": [
+        "vitesse-video",
+        "speed-video",
+        "velocidad-video",
+        "kasi-video"
+      ],
+      "usage": "vitesse-video 1.5",
+      "summary": "Règle la vitesse de lecture de 0,25 à 4 (+0.25 ou -0.25 pour un réglage relatif).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video vitesse %1"
+      ]
+    },
+    {
+      "id": "plus-rapide-video",
+      "names": [
+        "plus-rapide-video",
+        "faster-video",
+        "mas-rapido-video",
+        "haraka-zaidi-video"
+      ],
+      "usage": "plus-rapide-video",
+      "summary": "Accélère la lecture de 0,25.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video vitesse +0.25"
+      ]
+    },
+    {
+      "id": "plus-lent-video",
+      "names": [
+        "plus-lent-video",
+        "slower-video",
+        "mas-lento-video",
+        "polepole-zaidi-video"
+      ],
+      "usage": "plus-lent-video",
+      "summary": "Ralentit la lecture de 0,25.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video vitesse -0.25"
+      ]
+    },
+    {
+      "id": "vitesse-normale-video",
+      "names": [
+        "vitesse-normale-video",
+        "normal-speed-video",
+        "velocidad-normal-video",
+        "kasi-ya-kawaida-video"
+      ],
+      "usage": "vitesse-normale-video",
+      "summary": "Remet la vitesse de lecture à 1.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video vitesse normal"
+      ]
+    },
+    {
+      "id": "boucle-video",
+      "names": [
+        "boucle-video",
+        "loop-video",
+        "bucle-video",
+        "rudia-video"
+      ],
+      "usage": "boucle-video oui",
+      "summary": "Active (oui), désactive (non) ou inverse (basculer) la lecture en boucle.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "video boucle %1"
+      ]
+    },
+    {
+      "id": "plein-ecran-video",
+      "names": [
+        "plein-ecran-video",
+        "fullscreen-video",
+        "pantalla-completa-video",
+        "skrini-nzima-video"
+      ],
+      "usage": "plein-ecran-video",
+      "summary": "Passe en plein écran ou en sort (à lancer depuis un clic).",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "video plein-ecran basculer"
+      ]
+    },
+    {
+      "id": "temps-video",
+      "names": [
+        "temps-video",
+        "time-video",
+        "tiempo-video",
+        "muda-video"
+      ],
+      "usage": "temps-video \"$temps\"",
+      "summary": "Écrit « position / durée » (ex. 1:05 / 3:20) dans la variable ou le composant cible.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "set %1 \"{video.temps} / {video.duree}\""
+      ]
+    },
+    {
+      "id": "etat-video",
+      "names": [
+        "etat-video",
+        "state-video",
+        "estado-video",
+        "hali-video"
+      ],
+      "usage": "etat-video \"$etat\"",
+      "summary": "Écrit l’état (Aucune vidéo, En lecture, En pause, Arrêtée, Terminée, Erreur) dans la variable ou le composant cible.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "set %1 \"{video.etat}\""
+      ]
+    },
+    {
+      "id": "progression-video",
+      "names": [
+        "progression-video",
+        "progress-video",
+        "progreso-video",
+        "maendeleo-video"
+      ],
+      "usage": "progression-video \"$pourcent\"",
+      "summary": "Écrit l’avancement en pourcentage (0 à 100) dans la variable ou le composant cible, par exemple pour une barre de progression.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "set %1 \"{video.progression}\""
+      ]
+    }
+  ]
+}

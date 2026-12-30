@@ -1,0 +1,23 @@
+PATCH BERKIOS GRAPHIC — Moteur BRP (étape 2) : BERKIOS CODE branché sur le protocole
+À appliquer par-dessus l'étape 1 (protocole BRP v1), sur la v0.7.278/280.
+Fichiers NOUVEAUX : protocol/engine.mjs, protocol/engine-backend.mjs, protocol/tests/engine.test.mjs
+Fichiers REMPLACÉS (tous issus de l'étape 1) : protocol/berkios-protocol.mjs, docs/PROTOCOLE_RUNTIME_v1.md,
+  runtime_flutter/berkios_client/lib/src/renderer.dart, .../lib/src/tree.dart, .../test/protocol_vectors_test.dart
+Aucun autre fichier n'est modifié (VERSION.txt et CHANGELOG.md non touchés).
+
+Prérequis : Node.js >= 22.18 (le moteur importe studio/src/model/component-script.ts directement).
+  Node 22.6 à 22.17 : ajoutez --experimental-strip-types aux commandes node ci-dessous.
+
+1. Décompressez à la racine du projet (là où se trouvent studio/, bridge/, protocol/).
+2. Tests (22 attendus, tous réussis) :
+     node --test protocol/tests/engine.test.mjs protocol/tests/protocol.test.mjs
+3. Moteur complet sur stdin/stdout :
+     node protocol/engine-backend.mjs examples/brique-qui-avance.berkios.json --store stockage.json
+   puis tapez : {"t":"hello","v":1,"client":"manuel","platform":"windows"}
+   (le moteur répond « init » puis exécute les « quand chargement » ; envoyez des événements, p. ex.
+    {"t":"event","iface":"main","id":"mon_bouton","name":"click"} )
+4. Client Flutter (NON compilé ici) : voir LISEZMOI_PATCH_protocole_runtime.txt, mais lancez le moteur complet :
+     --dart-define=BRP_ARGS="C:/chemin/protocol/engine-backend.mjs;C:/chemin/examples/votre_projet.berkios.json"
+   puis flutter analyze et flutter test dans runtime_flutter/berkios_client.
+
+Spécification mise à jour : docs/PROTOCOLE_RUNTIME_v1.md

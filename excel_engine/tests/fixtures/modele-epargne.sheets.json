@@ -1,0 +1,276 @@
+{
+ "sheets": [
+  {
+   "name": "Accueil",
+   "range": "A1:F9",
+   "cells": {
+    "A1": {
+     "value": "APPLICATION DE GESTION D'ÉPARGNE",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A3": {
+     "value": "Mode d'emploi",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A4": {
+     "value": "1. Enregistrer ce fichier sous le format Classeur Excel prenant en charge les macros (*.xlsm).",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A5": {
+     "value": "2. Appuyer sur ALT+F11, puis importer les fichiers .bas du dossier VBA.",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A6": {
+     "value": "3. Créer les UserForms selon les spécifications du dossier VBA.",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A7": {
+     "value": "4. Lancer la macro InitialiserApplication, puis ouvrir frmMenu.",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A8": {
+     "value": "5. Les opérations sont enregistrées dans les feuilles Clients et Transactions.",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A9": {
+     "value": "6. Tester d'abord avec des données fictives et sauvegarder régulièrement.",
+     "type": "s",
+     "numberFormat": null
+    }
+   },
+   "state": "visible",
+   "merges": [
+    "A1:F1",
+    "A5:F5",
+    "A9:F9",
+    "A8:F8",
+    "A6:F6",
+    "A4:F4",
+    "A7:F7"
+   ]
+  },
+  {
+   "name": "TableauDeBord",
+   "range": "A1:D6",
+   "cells": {
+    "A1": {
+     "value": "TABLEAU DE BORD — ÉPARGNE",
+     "type": "s",
+     "numberFormat": null
+    },
+    "A3": {
+     "value": "Nombre de clients",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B3": {
+     "value": {
+      "value": null,
+      "formula": "=MAX(0,COUNTA(Clients!A:A)-1)"
+     },
+     "type": "n",
+     "numberFormat": "#,##0.00"
+    },
+    "A4": {
+     "value": "Total des dépôts",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B4": {
+     "value": {
+      "value": null,
+      "formula": "=SUMIF(Transactions!D:D,\"DEPOT\",Transactions!E:E)"
+     },
+     "type": "n",
+     "numberFormat": "#,##0.00"
+    },
+    "A5": {
+     "value": "Total des retraits",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B5": {
+     "value": {
+      "value": null,
+      "formula": "=SUMIF(Transactions!D:D,\"RETRAIT\",Transactions!E:E)"
+     },
+     "type": "n",
+     "numberFormat": "#,##0.00"
+    },
+    "A6": {
+     "value": "Solde global",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B6": {
+     "value": {
+      "value": null,
+      "formula": "=B3-B4"
+     },
+     "type": "n",
+     "numberFormat": "#,##0.00"
+    }
+   },
+   "state": "visible",
+   "merges": [
+    "A1:D1"
+   ]
+  },
+  {
+   "name": "Clients",
+   "range": "A1:J1",
+   "cells": {
+    "A1": {
+     "value": "ID_Client",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B1": {
+     "value": "Date_Inscription",
+     "type": "s",
+     "numberFormat": null
+    },
+    "C1": {
+     "value": "Nom",
+     "type": "s",
+     "numberFormat": null
+    },
+    "D1": {
+     "value": "Postnom",
+     "type": "s",
+     "numberFormat": null
+    },
+    "E1": {
+     "value": "Prenom",
+     "type": "s",
+     "numberFormat": null
+    },
+    "F1": {
+     "value": "Téléphone",
+     "type": "s",
+     "numberFormat": null
+    },
+    "G1": {
+     "value": "Adresse",
+     "type": "s",
+     "numberFormat": null
+    },
+    "H1": {
+     "value": "Date_Naissance",
+     "type": "s",
+     "numberFormat": null
+    },
+    "I1": {
+     "value": "Sexe",
+     "type": "s",
+     "numberFormat": null
+    },
+    "J1": {
+     "value": "Statut",
+     "type": "s",
+     "numberFormat": null
+    }
+   },
+   "state": "visible",
+   "merges": []
+  },
+  {
+   "name": "Transactions",
+   "range": "A1:H1",
+   "cells": {
+    "A1": {
+     "value": "ID_Transaction",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B1": {
+     "value": "Date_Heure",
+     "type": "s",
+     "numberFormat": null
+    },
+    "C1": {
+     "value": "ID_Client",
+     "type": "s",
+     "numberFormat": null
+    },
+    "D1": {
+     "value": "Type",
+     "type": "s",
+     "numberFormat": null
+    },
+    "E1": {
+     "value": "Montant",
+     "type": "s",
+     "numberFormat": null
+    },
+    "F1": {
+     "value": "Motif",
+     "type": "s",
+     "numberFormat": null
+    },
+    "G1": {
+     "value": "Agent",
+     "type": "s",
+     "numberFormat": null
+    },
+    "H1": {
+     "value": "Solde_Apres",
+     "type": "s",
+     "numberFormat": null
+    }
+   },
+   "state": "visible",
+   "merges": []
+  },
+  {
+   "name": "Rapport",
+   "range": "A1:G1",
+   "cells": {
+    "A1": {
+     "value": "Date début",
+     "type": "s",
+     "numberFormat": null
+    },
+    "B1": {
+     "value": "Date fin",
+     "type": "s",
+     "numberFormat": null
+    },
+    "C1": {
+     "value": "ID client",
+     "type": "s",
+     "numberFormat": null
+    },
+    "D1": {
+     "value": "Type",
+     "type": "s",
+     "numberFormat": null
+    },
+    "E1": {
+     "value": "Total dépôts",
+     "type": "s",
+     "numberFormat": null
+    },
+    "F1": {
+     "value": "Total retraits",
+     "type": "s",
+     "numberFormat": null
+    },
+    "G1": {
+     "value": "Solde net",
+     "type": "s",
+     "numberFormat": null
+    }
+   },
+   "state": "visible",
+   "merges": []
+  }
+ ]
+}

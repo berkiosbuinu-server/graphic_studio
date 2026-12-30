@@ -1,0 +1,684 @@
+TAP version 13
+# (node:10384) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bibliothèque : groupes repliables et composants en colonnes
+ok 1 - bibliothèque : groupes repliables et composants en colonnes
+  ---
+  duration_ms: 1.334596
+  type: 'test'
+  ...
+# Subtest: bibliothèque : commandes globales et repères visuels par catégorie
+ok 2 - bibliothèque : commandes globales et repères visuels par catégorie
+  ---
+  duration_ms: 0.515277
+  type: 'test'
+  ...
+# Subtest: bibliothèque : recherche fonctionnelle et descriptions
+ok 3 - bibliothèque : recherche fonctionnelle et descriptions
+  ---
+  duration_ms: 0.470147
+  type: 'test'
+  ...
+# Subtest: bibliothèque : glisser-déposer vers le canevas et ajout partagé
+ok 4 - bibliothèque : glisser-déposer vers le canevas et ajout partagé
+  ---
+  duration_ms: 0.464492
+  type: 'test'
+  ...
+# (node:10395) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: le catalogue contient 280 composants avec une icône non vide chacun
+ok 5 - le catalogue contient 280 composants avec une icône non vide chacun
+  ---
+  duration_ms: 1.463836
+  type: 'test'
+  ...
+# Subtest: les noms de composants du catalogue sont uniques
+ok 6 - les noms de composants du catalogue sont uniques
+  ---
+  duration_ms: 0.169486
+  type: 'test'
+  ...
+# Subtest: chaque entrée du registre a un identifiant stable et un statut explicite
+ok 7 - chaque entrée du registre a un identifiant stable et un statut explicite
+  ---
+  duration_ms: 0.940611
+  type: 'test'
+  ...
+# Subtest: les contrôles natifs principaux utilisent une base cohérente
+ok 8 - les contrôles natifs principaux utilisent une base cohérente
+  ---
+  duration_ms: 0.194871
+  type: 'test'
+  ...
+# Subtest: chaque composant a une description utile pour l'info-bulle
+ok 9 - chaque composant a une description utile pour l'info-bulle
+  ---
+  duration_ms: 0.656233
+  type: 'test'
+  ...
+# Subtest: aucun identifiant ne contient de fragment issu d'une suppression d'accent
+ok 10 - aucun identifiant ne contient de fragment issu d'une suppression d'accent
+  ---
+  duration_ms: 1.337023
+  type: 'test'
+  ...
+# Subtest: les anciens identifiants sont migrés vers des identifiants existants et ne masquent aucun identifiant actuel
+ok 11 - les anciens identifiants sont migrés vers des identifiants existants et ne masquent aucun identifiant actuel
+  ---
+  duration_ms: 0.490077
+  type: 'test'
+  ...
+# Subtest: les composants natifs déclarent un vrai type et une configuration cohérente
+ok 12 - les composants natifs déclarent un vrai type et une configuration cohérente
+  ---
+  duration_ms: 0.291437
+  type: 'test'
+  ...
+# Subtest: un projet enregistré avec un ancien componentId est migré à l'ouverture
+ok 13 - un projet enregistré avec un ancien componentId est migré à l'ouverture
+  ---
+  duration_ms: 3.061267
+  type: 'test'
+  ...
+# Subtest: chaque composant a une icône qui lui est propre
+ok 14 - chaque composant a une icône qui lui est propre
+  ---
+  duration_ms: 2.045856
+  type: 'test'
+  ...
+# (node:10409) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: normalise les tableaux JSON et les enveloppes courantes
+ok 15 - normalise les tableaux JSON et les enveloppes courantes
+  ---
+  duration_ms: 1.958574
+  type: 'test'
+  ...
+# Subtest: remplace les variables de formulaire en échappant le contenu
+ok 16 - remplace les variables de formulaire en échappant le contenu
+  ---
+  duration_ms: 0.980104
+  type: 'test'
+  ...
+# Subtest: signale un champ manquant dans un modèle
+ok 17 - signale un champ manquant dans un modèle
+  ---
+  duration_ms: 0.87869
+  type: 'test'
+  ...
+# Subtest: formate les cellules et objets JSON
+ok 18 - formate les cellules et objets JSON
+  ---
+  duration_ms: 0.241703
+  type: 'test'
+  ...
+# Subtest: encode les variables intégrées dans une URL
+ok 19 - encode les variables intégrées dans une URL
+  ---
+  duration_ms: 0.244468
+  type: 'test'
+  ...
+# (node:10420) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Free refuse le tableau et plafonne le nombre de composants
+ok 20 - Free refuse le tableau et plafonne le nombre de composants
+  ---
+  duration_ms: 3.37781
+  type: 'test'
+  ...
+# Subtest: Pro autorise le tableau, Premium est sans plafond
+ok 21 - Pro autorise le tableau, Premium est sans plafond
+  ---
+  duration_ms: 4.584041
+  type: 'test'
+  ...
+# Subtest: la limite de composants s'applique à toutes les interfaces confondues
+ok 22 - la limite de composants s'applique à toutes les interfaces confondues
+  ---
+  duration_ms: 14.978978
+  type: 'test'
+  ...
+# Subtest: les limites de démonstration du backend restent alignées sur celles du Studio
+ok 23 - les limites de démonstration du backend restent alignées sur celles du Studio
+  ---
+  duration_ms: 5.735814
+  type: 'test'
+  ...
+# (node:10431) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: les actions de fichiers utilisent le pont natif Electron en desktop
+ok 24 - les actions de fichiers utilisent le pont natif Electron en desktop
+  ---
+  duration_ms: 1.385301
+  type: 'test'
+  ...
+# (node:10442) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: snap aligne sur la grille ou arrondit
+ok 25 - snap aligne sur la grille ou arrondit
+  ---
+  duration_ms: 1.430692
+  type: 'test'
+  ...
+# Subtest: clamp gère un maximum inférieur au minimum
+ok 26 - clamp gère un maximum inférieur au minimum
+  ---
+  duration_ms: 0.190805
+  type: 'test'
+  ...
+# Subtest: moveRect déplace et conserve la taille
+ok 27 - moveRect déplace et conserve la taille
+  ---
+  duration_ms: 1.031636
+  type: 'test'
+  ...
+# Subtest: moveRect garde le composant dans le canevas
+ok 28 - moveRect garde le composant dans le canevas
+  ---
+  duration_ms: 0.539318
+  type: 'test'
+  ...
+# Subtest: moveRect applique la grille
+ok 29 - moveRect applique la grille
+  ---
+  duration_ms: 0.296569
+  type: 'test'
+  ...
+# Subtest: resizeRect depuis se / nw / e / n
+ok 30 - resizeRect depuis se / nw / e / n
+  ---
+  duration_ms: 0.317246
+  type: 'test'
+  ...
+# Subtest: resizeRect respecte la taille minimale
+ok 31 - resizeRect respecte la taille minimale
+  ---
+  duration_ms: 0.300607
+  type: 'test'
+  ...
+# Subtest: resizeRect ne dépasse pas le canevas
+ok 32 - resizeRect ne dépasse pas le canevas
+  ---
+  duration_ms: 0.123928
+  type: 'test'
+  ...
+# (node:10453) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: annuler / rétablir
+ok 33 - annuler / rétablir
+  ---
+  duration_ms: 1.549819
+  type: 'test'
+  ...
+# Subtest: un nouvel état vide la pile de rétablissement ; un état identique est ignoré
+ok 34 - un nouvel état vide la pile de rétablissement ; un état identique est ignoré
+  ---
+  duration_ms: 0.212023
+  type: 'test'
+  ...
+# Subtest: merge remplace l'état courant sans créer d'étape
+ok 35 - merge remplace l'état courant sans créer d'étape
+  ---
+  duration_ms: 0.133996
+  type: 'test'
+  ...
+# Subtest: la limite d'historique est respectée
+ok 36 - la limite d'historique est respectée
+  ---
+  duration_ms: 0.139751
+  type: 'test'
+  ...
+# Subtest: reset repart de zéro
+ok 37 - reset repart de zéro
+  ---
+  duration_ms: 0.132444
+  type: 'test'
+  ...
+# (node:10464) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: isValidIconDataUrl accepte les images en base64 et refuse le reste
+ok 38 - isValidIconDataUrl accepte les images en base64 et refuse le reste
+  ---
+  duration_ms: 1.962809
+  type: 'test'
+  ...
+# Subtest: isValidIconDataUrl refuse une icône trop volumineuse
+ok 39 - isValidIconDataUrl refuse une icône trop volumineuse
+  ---
+  duration_ms: 0.14264
+  type: 'test'
+  ...
+# Subtest: iconKindOf reconnaît png, ico et svg par type MIME ou extension
+ok 40 - iconKindOf reconnaît png, ico et svg par type MIME ou extension
+  ---
+  duration_ms: 0.234351
+  type: 'test'
+  ...
+# Subtest: la bibliothèque BERKIOS contient des icônes nommées, catégorisées et sans doublons
+ok 41 - la bibliothèque BERKIOS contient des icônes nommées, catégorisées et sans doublons
+  ---
+  duration_ms: 0.277244
+  type: 'test'
+  ...
+# Subtest: le catalogue Flet intègre les familles Material et Cupertino du PDF
+ok 42 - le catalogue Flet intègre les familles Material et Cupertino du PDF
+  ---
+  duration_ms: 1.427568
+  type: 'test'
+  ...
+# (node:10475) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: un nouveau projet contient une interface active
+ok 43 - un nouveau projet contient une interface active
+  ---
+  duration_ms: 2.608544
+  type: 'test'
+  ...
+# Subtest: addInterface crée une interface vide de même taille, sans changer d'interface active
+ok 44 - addInterface crée une interface vide de même taille, sans changer d'interface active
+  ---
+  duration_ms: 1.508487
+  type: 'test'
+  ...
+# Subtest: switchInterface conserve les modifications de chaque interface
+ok 45 - switchInterface conserve les modifications de chaque interface
+  ---
+  duration_ms: 1.180018
+  type: 'test'
+  ...
+# Subtest: cloneProject recopie l'interface active (même si l'entrée est en retard)
+ok 46 - cloneProject recopie l'interface active (même si l'entrée est en retard)
+  ---
+  duration_ms: 0.713572
+  type: 'test'
+  ...
+# Subtest: renameInterface rend le nom unique et refuse un nom vide
+ok 47 - renameInterface rend le nom unique et refuse un nom vide
+  ---
+  duration_ms: 0.708339
+  type: 'test'
+  ...
+# Subtest: duplicateInterface copie les composants avec de nouveaux identifiants et recale les cibles d'actions
+ok 48 - duplicateInterface copie les composants avec de nouveaux identifiants et recale les cibles d'actions
+  ---
+  duration_ms: 1.015179
+  type: 'test'
+  ...
+# Subtest: deleteInterface : la dernière interface est protégée, la voisine devient active
+ok 49 - deleteInterface : la dernière interface est protégée, la voisine devient active
+  ---
+  duration_ms: 0.736611
+  type: 'test'
+  ...
+# Subtest: les interfaces ont un type : page par défaut, modale et panneau avec leurs dimensions
+ok 50 - les interfaces ont un type : page par défaut, modale et panneau avec leurs dimensions
+  ---
+  duration_ms: 1.745653
+  type: 'test'
+  ...
+# Subtest: duplicateInterface conserve le type ; setInterfaceKind le modifie
+ok 51 - duplicateInterface conserve le type ; setInterfaceKind le modifie
+  ---
+  duration_ms: 0.724806
+  type: 'test'
+  ...
+# (node:10486) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: clampPanelWidth borne la largeur et arrondit
+ok 52 - clampPanelWidth borne la largeur et arrondit
+  ---
+  duration_ms: 0.757668
+  type: 'test'
+  ...
+# Subtest: clampPanelWidth respecte l'espace disponible sans passer sous le minimum
+ok 53 - clampPanelWidth respecte l'espace disponible sans passer sous le minimum
+  ---
+  duration_ms: 0.121922
+  type: 'test'
+  ...
+# Subtest: clampPanelWidth remplace une valeur non numérique par la valeur par défaut
+ok 54 - clampPanelWidth remplace une valeur non numérique par la valeur par défaut
+  ---
+  duration_ms: 0.26786
+  type: 'test'
+  ...
+# Subtest: maxPanelWidth préserve la largeur minimale de l'éditeur
+ok 55 - maxPanelWidth préserve la largeur minimale de l'éditeur
+  ---
+  duration_ms: 0.147197
+  type: 'test'
+  ...
+# Subtest: normalizeLayout : valeurs par défaut pour une entrée invalide
+ok 56 - normalizeLayout : valeurs par défaut pour une entrée invalide
+  ---
+  duration_ms: 1.151476
+  type: 'test'
+  ...
+# Subtest: normalizeLayout conserve et borne les valeurs valides
+ok 57 - normalizeLayout conserve et borne les valeurs valides
+  ---
+  duration_ms: 0.152694
+  type: 'test'
+  ...
+# (node:10497) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: overlayBaseIndex : une page seule est sa propre base
+ok 58 - overlayBaseIndex : une page seule est sa propre base
+  ---
+  duration_ms: 1.485664
+  type: 'test'
+  ...
+# Subtest: overlayBaseIndex : une modale s'ouvre au-dessus de la page qui l'a appelée
+ok 59 - overlayBaseIndex : une modale s'ouvre au-dessus de la page qui l'a appelée
+  ---
+  duration_ms: 0.200715
+  type: 'test'
+  ...
+# Subtest: overlayBaseIndex : modale ouverte depuis une modale, jusqu'à la page de base
+ok 60 - overlayBaseIndex : modale ouverte depuis une modale, jusqu'à la page de base
+  ---
+  duration_ms: 0.159654
+  type: 'test'
+  ...
+# Subtest: overlayBaseIndex : une pile qui commence par une modale prend la première comme base
+ok 61 - overlayBaseIndex : une pile qui commence par une modale prend la première comme base
+  ---
+  duration_ms: 0.100894
+  type: 'test'
+  ...
+# Subtest: placeOverlay centre une modale (barre de titre comprise)
+ok 62 - placeOverlay centre une modale (barre de titre comprise)
+  ---
+  duration_ms: 0.226225
+  type: 'test'
+  ...
+# Subtest: placeOverlay colle un panneau à droite sur toute la hauteur
+ok 63 - placeOverlay colle un panneau à droite sur toute la hauteur
+  ---
+  duration_ms: 0.14905
+  type: 'test'
+  ...
+# Subtest: placeOverlay ne sort pas à gauche / en haut quand la modale dépasse la page
+ok 64 - placeOverlay ne sort pas à gauche / en haut quand la modale dépasse la page
+  ---
+  duration_ms: 0.099666
+  type: 'test'
+  ...
+# (node:10508) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: un paquet .berkios préserve le projet et ses cibles avec checksum
+ok 65 - un paquet .berkios préserve le projet et ses cibles avec checksum
+  ---
+  duration_ms: 15.847829
+  type: 'test'
+  ...
+# Subtest: le paquet .berkios détecte une altération accidentelle du contenu
+ok 66 - le paquet .berkios détecte une altération accidentelle du contenu
+  ---
+  duration_ms: 3.130843
+  type: 'test'
+  ...
+# Subtest: le paquet refuse les enveloppes d’un format inconnu
+ok 67 - le paquet refuse les enveloppes d’un format inconnu
+  ---
+  duration_ms: 0.484765
+  type: 'test'
+  ...
+# Subtest: l’exemple empaqueté dashboard-commercial.berkios est lisible et vérifié
+ok 68 - l’exemple empaqueté dashboard-commercial.berkios est lisible et vérifié
+  ---
+  duration_ms: 7.05121
+  type: 'test'
+  ...
+# (node:10519) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: l'exemple v1.1 est valide et conserve ses paramètres
+ok 69 - l'exemple v1.1 est valide et conserve ses paramètres
+  ---
+  duration_ms: 14.008299
+  type: 'test'
+  ...
+# Subtest: un projet v1.0 (v0.1) est migré vers le schéma courant
+ok 70 - un projet v1.0 (v0.1) est migré vers le schéma courant
+  ---
+  duration_ms: 1.803404
+  type: 'test'
+  ...
+# Subtest: target 'standalone' (v1.0) devient la liste des plateformes autonomes
+ok 71 - target 'standalone' (v1.0) devient la liste des plateformes autonomes
+  ---
+  duration_ms: 0.30286
+  type: 'test'
+  ...
+# Subtest: sauvegarde puis réouverture : aucun composant ni propriété perdu
+ok 72 - sauvegarde puis réouverture : aucun composant ni propriété perdu
+  ---
+  duration_ms: 1.43705
+  type: 'test'
+  ...
+# Subtest: normalise les liaisons de données et leur direction
+ok 73 - normalise les liaisons de données et leur direction
+  ---
+  duration_ms: 1.156387
+  type: 'test'
+  ...
+# Subtest: la langue de syntaxe du code est enregistrée séparément de la langue de l'interface
+ok 74 - la langue de syntaxe du code est enregistrée séparément de la langue de l'interface
+  ---
+  duration_ms: 1.471699
+  type: 'test'
+  ...
+# Subtest: entrées invalides rejetées avec un message
+ok 75 - entrées invalides rejetées avec un message
+  ---
+  duration_ms: 0.349268
+  type: 'test'
+  ...
+# Subtest: identifiants dupliqués, noms dupliqués et tailles trop petites sont corrigés
+ok 76 - identifiants dupliqués, noms dupliqués et tailles trop petites sont corrigés
+  ---
+  duration_ms: 1.132233
+  type: 'test'
+  ...
+# Subtest: canevas et couleurs sont normalisés
+ok 77 - canevas et couleurs sont normalisés
+  ---
+  duration_ms: 0.684121
+  type: 'test'
+  ...
+# Subtest: noms internes : accents, caractères spéciaux, unicité
+ok 78 - noms internes : accents, caractères spéciaux, unicité
+  ---
+  duration_ms: 0.818441
+  type: 'test'
+  ...
+# Subtest: un nouveau composant reste dans le canevas
+ok 79 - un nouveau composant reste dans le canevas
+  ---
+  duration_ms: 0.330575
+  type: 'test'
+  ...
+# Subtest: une liaison Excel est conservée à l'export et normalisée à l'import
+ok 80 - une liaison Excel est conservée à l'export et normalisée à l'import
+  ---
+  duration_ms: 0.736291
+  type: 'test'
+  ...
+# Subtest: les noms de groupe sont conservés à l'export et à l'import
+ok 81 - les noms de groupe sont conservés à l'export et à l'import
+  ---
+  duration_ms: 0.409054
+  type: 'test'
+  ...
+# Subtest: les icônes personnalisées sont conservées à l'export/import et bornées à 16 caractères
+ok 82 - les icônes personnalisées sont conservées à l'export/import et bornées à 16 caractères
+  ---
+  duration_ms: 1.409137
+  type: 'test'
+  ...
+# Subtest: les actions de bouton sont conservées à l’export et normalisées à l’import
+ok 83 - les actions de bouton sont conservées à l’export et normalisées à l’import
+  ---
+  duration_ms: 0.693522
+  type: 'test'
+  ...
+# Subtest: les actions inconnues sont ignorées et les messages trop longs sont tronqués
+ok 84 - les actions inconnues sont ignorées et les messages trop longs sont tronqués
+  ---
+  duration_ms: 0.231575
+  type: 'test'
+  ...
+# Subtest: les règles de validation des champs sont conservées à l’export/import
+ok 85 - les règles de validation des champs sont conservées à l’export/import
+  ---
+  duration_ms: 0.351765
+  type: 'test'
+  ...
+# Subtest: les règles de validation importées sont bornées et les expressions longues ignorées
+ok 86 - les règles de validation importées sont bornées et les expressions longues ignorées
+  ---
+  duration_ms: 0.604003
+  type: 'test'
+  ...
+# Subtest: les types de champ et messages de validation survivent à l'export/import
+ok 87 - les types de champ et messages de validation survivent à l'export/import
+  ---
+  duration_ms: 0.473755
+  type: 'test'
+  ...
+# Subtest: les actions de soumission et de réinitialisation survivent à l’export/import
+ok 88 - les actions de soumission et de réinitialisation survivent à l’export/import
+  ---
+  duration_ms: 0.701068
+  type: 'test'
+  ...
+# Subtest: un projet 1.1 devient un projet à une seule interface « Interface 1 »
+ok 89 - un projet 1.1 devient un projet à une seule interface « Interface 1 »
+  ---
+  duration_ms: 17.179738
+  type: 'test'
+  ...
+# Subtest: schéma 1.2 : plusieurs interfaces, interface active et noms uniques
+ok 90 - schéma 1.2 : plusieurs interfaces, interface active et noms uniques
+  ---
+  duration_ms: 0.439944
+  type: 'test'
+  ...
+# Subtest: schéma 1.2 : interface active inconnue → première interface ; liste vide refusée
+ok 91 - schéma 1.2 : interface active inconnue → première interface ; liste vide refusée
+  ---
+  duration_ms: 0.406786
+  type: 'test'
+  ...
+# Subtest: une erreur dans un composant cite l'interface concernée
+ok 92 - une erreur dans un composant cite l'interface concernée
+  ---
+  duration_ms: 0.23789
+  type: 'test'
+  ...
+# Subtest: sauvegarde/réouverture d'un projet à plusieurs interfaces sans perte
+ok 93 - sauvegarde/réouverture d'un projet à plusieurs interfaces sans perte
+  ---
+  duration_ms: 12.212626
+  type: 'test'
+  ...
+# Subtest: l'exemple multi-interfaces est valide
+ok 94 - l'exemple multi-interfaces est valide
+  ---
+  duration_ms: 2.156501
+  type: 'test'
+  ...
+# Subtest: le type d'interface est lu (page par défaut) et refusé s'il est inconnu
+ok 95 - le type d'interface est lu (page par défaut) et refusé s'il est inconnu
+  ---
+  duration_ms: 0.563379
+  type: 'test'
+  ...
+# Subtest: les actions « ouvrir / fermer une interface » sont conservées
+ok 96 - les actions « ouvrir / fermer une interface » sont conservées
+  ---
+  duration_ms: 0.259864
+  type: 'test'
+  ...
+# Subtest: l'icône du projet est conservée si valide, ignorée sinon
+ok 97 - l'icône du projet est conservée si valide, ignorée sinon
+  ---
+  duration_ms: 0.553318
+  type: 'test'
+  ...
+# Subtest: les cinq exemples de la bibliothèque sont importables et documentent les actions API
+ok 98 - les cinq exemples de la bibliothèque sont importables et documentent les actions API
+  ---
+  duration_ms: 19.472264
+  type: 'test'
+  ...
+# Subtest: les paramètres API REST survivent à l’export/import et les URL trop longues sont bornées
+ok 99 - les paramètres API REST survivent à l’export/import et les URL trop longues sont bornées
+  ---
+  duration_ms: 0.924456
+  type: 'test'
+  ...
+# Subtest: le mode autonome est conservé et déduit pour les anciens projets sans cible Excel
+ok 100 - le mode autonome est conservé et déduit pour les anciens projets sans cible Excel
+  ---
+  duration_ms: 0.383713
+  type: 'test'
+  ...
+# Subtest: les effets de survol sont conservés et les valeurs sont bornées
+ok 101 - les effets de survol sont conservés et les valeurs sont bornées
+  ---
+  duration_ms: 0.598934
+  type: 'test'
+  ...
+# Subtest: conserve un identifiant Android valide et ignore un identifiant invalide
+ok 102 - conserve un identifiant Android valide et ignore un identifiant invalide
+  ---
+  duration_ms: 0.620463
+  type: 'test'
+  ...
+# Subtest: la version de l'application est conservée si elle est valide, sinon 1.0.0
+ok 103 - la version de l'application est conservée si elle est valide, sinon 1.0.0
+  ---
+  duration_ms: 0.342263
+  type: 'test'
+  ...
+# Subtest: schéma 1.3 conserve modèles métier, layout et événements multiples
+ok 104 - schéma 1.3 conserve modèles métier, layout et événements multiples
+  ---
+  duration_ms: 1.114115
+  type: 'test'
+  ...
+# Subtest: schéma 1.3 accepte les contrôles natifs dropdown, switch et slider avec leurs propriétés
+ok 105 - schéma 1.3 accepte les contrôles natifs dropdown, switch et slider avec leurs propriétés
+  ---
+  duration_ms: 3.885829
+  type: 'test'
+  ...
+# Subtest: les graphiques et KPI configurables survivent à la sauvegarde et à la réouverture
+ok 106 - les graphiques et KPI configurables survivent à la sauvegarde et à la réouverture
+  ---
+  duration_ms: 0.695481
+  type: 'test'
+  ...
+# Subtest: les données initiales (seed) d'un modèle survivent à l'import/export et ignorent les champs non déclarés
+ok 107 - les données initiales (seed) d'un modèle survivent à l'import/export et ignorent les champs non déclarés
+  ---
+  duration_ms: 0.470165
+  type: 'test'
+  ...
+# Subtest: les actions de lecture et d’export de fichiers sont conservées à l’export/import
+ok 108 - les actions de lecture et d’export de fichiers sont conservées à l’export/import
+  ---
+  duration_ms: 1.3221
+  type: 'test'
+  ...
+1..108
+# tests 108
+# suites 0
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2831.291738

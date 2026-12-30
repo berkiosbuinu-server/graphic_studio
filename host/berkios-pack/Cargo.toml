@@ -1,0 +1,7 @@
+[package]
+name = "berkios-pack"
+version = "0.1.0"
+edition = "2021"
+description = "Format de paquet BERKIOS (ressources du lecteur + projet) ajouté à la fin d'un exécutable. Aucune dépendance."
+
+[dependencies]

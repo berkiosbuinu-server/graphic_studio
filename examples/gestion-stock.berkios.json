@@ -1,0 +1,665 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Gestion de stock",
+  "description": "Exemple de gestion de stock : modèle de données SQLite avec données initiales, tableau lié (recherche, tri, modification, suppression), indicateurs et formulaire d’ajout.",
+  "author": "BERKIOS GRAPHIC",
+  "appVersion": "1.0.0",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [
+    {
+      "id": "produit",
+      "name": "Produit",
+      "persistence": "sqlite",
+      "fields": [
+        {
+          "name": "sku",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "nom",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "categorie",
+          "type": "string"
+        },
+        {
+          "name": "quantite",
+          "type": "number",
+          "required": true,
+          "defaultValue": 0
+        },
+        {
+          "name": "seuil",
+          "type": "number",
+          "defaultValue": 5
+        },
+        {
+          "name": "prixUnitaire",
+          "type": "number"
+        }
+      ],
+      "seed": [
+        {
+          "sku": "SKU-1001",
+          "nom": "Clavier sans fil",
+          "categorie": "Informatique",
+          "quantite": 24,
+          "seuil": 8,
+          "prixUnitaire": 29.99
+        },
+        {
+          "sku": "SKU-1002",
+          "nom": "Souris optique",
+          "categorie": "Informatique",
+          "quantite": 6,
+          "seuil": 10,
+          "prixUnitaire": 14.5
+        },
+        {
+          "sku": "SKU-1003",
+          "nom": "Écran 24 pouces",
+          "categorie": "Écrans",
+          "quantite": 12,
+          "seuil": 5,
+          "prixUnitaire": 149
+        },
+        {
+          "sku": "SKU-1004",
+          "nom": "Hub USB-C",
+          "categorie": "Accessoires",
+          "quantite": 3,
+          "seuil": 6,
+          "prixUnitaire": 34.9
+        },
+        {
+          "sku": "SKU-1005",
+          "nom": "Clé USB 64 Go",
+          "categorie": "Stockage",
+          "quantite": 42,
+          "seuil": 12,
+          "prixUnitaire": 9.9
+        },
+        {
+          "sku": "SKU-1006",
+          "nom": "Webcam HD",
+          "categorie": "Informatique",
+          "quantite": 9,
+          "seuil": 5,
+          "prixUnitaire": 39
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Gestion du stock",
+      "x": 28,
+      "y": 24,
+      "width": 500,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "kpi-refs",
+      "type": "kpi",
+      "name": "kpi_references",
+      "text": "Références",
+      "x": 28,
+      "y": 88,
+      "width": 260,
+      "height": 96,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "kpiDataModelId": "produit",
+      "kpiAggregation": "count",
+      "kpiUnit": "réf."
+    },
+    {
+      "id": "kpi-units",
+      "type": "kpi",
+      "name": "kpi_unites",
+      "text": "Unités en stock",
+      "x": 308,
+      "y": 88,
+      "width": 260,
+      "height": 96,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "kpiDataModelId": "produit",
+      "kpiField": "quantite",
+      "kpiAggregation": "sum",
+      "kpiUnit": "u."
+    },
+    {
+      "id": "kpi-price",
+      "type": "kpi",
+      "name": "kpi_prix_moyen",
+      "text": "Prix unitaire moyen",
+      "x": 588,
+      "y": 88,
+      "width": 260,
+      "height": 96,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "kpiDataModelId": "produit",
+      "kpiField": "prixUnitaire",
+      "kpiAggregation": "avg",
+      "kpiUnit": "USD"
+    },
+    {
+      "id": "table",
+      "type": "table",
+      "name": "catalogue",
+      "text": "Catalogue des produits",
+      "x": 28,
+      "y": 204,
+      "width": 820,
+      "height": 420,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "tableColumns": [
+        "sku",
+        "nom",
+        "categorie",
+        "quantite",
+        "seuil",
+        "prixUnitaire"
+      ],
+      "tableSearchable": true,
+      "tableSortable": true,
+      "binding": {
+        "modelId": "produit",
+        "field": "nom",
+        "direction": "read"
+      }
+    },
+    {
+      "id": "form-title",
+      "type": "label",
+      "name": "titre_ajout",
+      "text": "Ajouter un produit",
+      "x": 890,
+      "y": 204,
+      "width": 300,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "sku",
+      "type": "input",
+      "name": "nouveau_sku",
+      "text": "SKU",
+      "x": 890,
+      "y": 252,
+      "width": 300,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "validation": {
+        "required": true,
+        "minLength": 3,
+        "message": "Saisissez un SKU."
+      }
+    },
+    {
+      "id": "product",
+      "type": "input",
+      "name": "nouveau_produit",
+      "text": "Nom du produit",
+      "x": 890,
+      "y": 302,
+      "width": 300,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "category",
+      "type": "input",
+      "name": "nouvelle_categorie",
+      "text": "Catégorie",
+      "x": 890,
+      "y": 352,
+      "width": 300,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text"
+    },
+    {
+      "id": "quantity",
+      "type": "input",
+      "name": "nouvelle_quantite",
+      "text": "Quantité",
+      "x": 890,
+      "y": 402,
+      "width": 300,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "number",
+      "validation": {
+        "required": true,
+        "min": 0
+      }
+    },
+    {
+      "id": "threshold",
+      "type": "input",
+      "name": "seuil_alerte",
+      "text": "Seuil d’alerte",
+      "x": 890,
+      "y": 452,
+      "width": 300,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "number",
+      "validation": {
+        "required": true,
+        "min": 0
+      }
+    },
+    {
+      "id": "price",
+      "type": "input",
+      "name": "nouveau_prix",
+      "text": "Prix unitaire",
+      "x": 890,
+      "y": 502,
+      "width": 300,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "number",
+      "validation": {
+        "min": 0
+      }
+    },
+    {
+      "id": "add",
+      "type": "button",
+      "name": "ajouter_produit",
+      "text": "Ajouter au stock",
+      "x": 890,
+      "y": 560,
+      "width": 300,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#1570ef",
+        "color": "#ffffff",
+        "radius": 8,
+        "fontWeight": "bold",
+        "align": "center"
+      },
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "data-create",
+              "modelId": "produit",
+              "values": {
+                "sku": "{{nouveau_sku}}",
+                "nom": "{{nouveau_produit}}",
+                "categorie": "{{nouvelle_categorie}}",
+                "quantite": "{{nouvelle_quantite}}",
+                "seuil": "{{seuil_alerte}}",
+                "prixUnitaire": "{{nouveau_prix}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "type": "label",
+      "name": "note",
+      "text": "Les produits sont enregistrés dans une base SQLite locale à l’appareil.",
+      "x": 890,
+      "y": 616,
+      "width": 300,
+      "height": 60,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 12,
+        "color": "#667085"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Stock",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Gestion du stock",
+          "x": 28,
+          "y": 24,
+          "width": 500,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "kpi-refs",
+          "type": "kpi",
+          "name": "kpi_references",
+          "text": "Références",
+          "x": 28,
+          "y": 88,
+          "width": 260,
+          "height": 96,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "kpiDataModelId": "produit",
+          "kpiAggregation": "count",
+          "kpiUnit": "réf."
+        },
+        {
+          "id": "kpi-units",
+          "type": "kpi",
+          "name": "kpi_unites",
+          "text": "Unités en stock",
+          "x": 308,
+          "y": 88,
+          "width": 260,
+          "height": 96,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "kpiDataModelId": "produit",
+          "kpiField": "quantite",
+          "kpiAggregation": "sum",
+          "kpiUnit": "u."
+        },
+        {
+          "id": "kpi-price",
+          "type": "kpi",
+          "name": "kpi_prix_moyen",
+          "text": "Prix unitaire moyen",
+          "x": 588,
+          "y": 88,
+          "width": 260,
+          "height": 96,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "kpiDataModelId": "produit",
+          "kpiField": "prixUnitaire",
+          "kpiAggregation": "avg",
+          "kpiUnit": "USD"
+        },
+        {
+          "id": "table",
+          "type": "table",
+          "name": "catalogue",
+          "text": "Catalogue des produits",
+          "x": 28,
+          "y": 204,
+          "width": 820,
+          "height": 420,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "tableColumns": [
+            "sku",
+            "nom",
+            "categorie",
+            "quantite",
+            "seuil",
+            "prixUnitaire"
+          ],
+          "tableSearchable": true,
+          "tableSortable": true,
+          "binding": {
+            "modelId": "produit",
+            "field": "nom",
+            "direction": "read"
+          }
+        },
+        {
+          "id": "form-title",
+          "type": "label",
+          "name": "titre_ajout",
+          "text": "Ajouter un produit",
+          "x": 890,
+          "y": 204,
+          "width": 300,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "sku",
+          "type": "input",
+          "name": "nouveau_sku",
+          "text": "SKU",
+          "x": 890,
+          "y": 252,
+          "width": 300,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "validation": {
+            "required": true,
+            "minLength": 3,
+            "message": "Saisissez un SKU."
+          }
+        },
+        {
+          "id": "product",
+          "type": "input",
+          "name": "nouveau_produit",
+          "text": "Nom du produit",
+          "x": 890,
+          "y": 302,
+          "width": 300,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "category",
+          "type": "input",
+          "name": "nouvelle_categorie",
+          "text": "Catégorie",
+          "x": 890,
+          "y": 352,
+          "width": 300,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "quantity",
+          "type": "input",
+          "name": "nouvelle_quantite",
+          "text": "Quantité",
+          "x": 890,
+          "y": 402,
+          "width": 300,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number",
+          "validation": {
+            "required": true,
+            "min": 0
+          }
+        },
+        {
+          "id": "threshold",
+          "type": "input",
+          "name": "seuil_alerte",
+          "text": "Seuil d’alerte",
+          "x": 890,
+          "y": 452,
+          "width": 300,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number",
+          "validation": {
+            "required": true,
+            "min": 0
+          }
+        },
+        {
+          "id": "price",
+          "type": "input",
+          "name": "nouveau_prix",
+          "text": "Prix unitaire",
+          "x": 890,
+          "y": 502,
+          "width": 300,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number",
+          "validation": {
+            "min": 0
+          }
+        },
+        {
+          "id": "add",
+          "type": "button",
+          "name": "ajouter_produit",
+          "text": "Ajouter au stock",
+          "x": 890,
+          "y": 560,
+          "width": 300,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 8,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "data-create",
+                  "modelId": "produit",
+                  "values": {
+                    "sku": "{{nouveau_sku}}",
+                    "nom": "{{nouveau_produit}}",
+                    "categorie": "{{nouvelle_categorie}}",
+                    "quantite": "{{nouvelle_quantite}}",
+                    "seuil": "{{seuil_alerte}}",
+                    "prixUnitaire": "{{nouveau_prix}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "type": "label",
+          "name": "note",
+          "text": "Les produits sont enregistrés dans une base SQLite locale à l’appareil.",
+          "x": 890,
+          "y": 616,
+          "width": 300,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 12,
+            "color": "#667085"
+          }
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "mainInterfaceId": "main",
+  "createdAt": "2026-10-16T00:00:00.000Z",
+  "updatedAt": "2026-10-18T00:00:00.000Z"
+}

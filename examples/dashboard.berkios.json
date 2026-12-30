@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.1",
+  "name": "Suivi commercial",
+  "description": "Exemple de tableau de bord (la connexion à un classeur Excel est prévue en v0.4).",
+  "author": "BERKIOS",
+  "targets": [
+    "excel",
+    "windows",
+    "android"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "background": "#f8fafc"
+  },
+  "createdAt": "2026-10-13T00:00:00.000Z",
+  "updatedAt": "2026-10-13T00:00:00.000Z",
+  "widgets": [
+    {
+      "id": "panel-header",
+      "type": "panel",
+      "name": "bandeau",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 88,
+      "visible": true,
+      "locked": true,
+      "style": {
+        "background": "#ffffff",
+        "borderColor": "#e2e8f0",
+        "borderWidth": 1,
+        "radius": 0
+      }
+    },
+    {
+      "id": "sales-title",
+      "type": "label",
+      "name": "titre_principal",
+      "text": "Suivi commercial",
+      "x": 32,
+      "y": 24,
+      "width": 360,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "fontSize": 26,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "refresh-sales",
+      "type": "button",
+      "name": "actualiser",
+      "text": "Actualiser les données",
+      "x": 32,
+      "y": 112,
+      "width": 210,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#2563eb",
+        "color": "#ffffff",
+        "radius": 10,
+        "fontWeight": "bold",
+        "align": "center"
+      }
+    },
+    {
+      "id": "only-open",
+      "type": "checkbox",
+      "name": "seulement_ouverts",
+      "text": "Dossiers ouverts uniquement",
+      "x": 270,
+      "y": 118,
+      "width": 280,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "fontSize": 14
+      }
+    },
+    {
+      "id": "sales-table",
+      "type": "table",
+      "name": "tableau_ventes",
+      "text": "Aperçu des ventes",
+      "x": 32,
+      "y": 184,
+      "width": 760,
+      "height": 260,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "radius": 10,
+        "background": "#ffffff",
+        "borderWidth": 1
+      }
+    }
+  ],
+  "mode": "excel"
+}

@@ -1,0 +1,496 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Exemple multi-interfaces",
+  "description": "Connexion, page d’accueil et fenêtre modale « À propos »",
+  "author": "",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 480,
+    "height": 420,
+    "background": "#f8fafc"
+  },
+  "createdAt": "2026-10-15T03:36:35.279Z",
+  "updatedAt": "2026-10-15T03:36:35.279Z",
+  "widgets": [
+    {
+      "id": "w_mv8zlsk93wgb6",
+      "type": "label",
+      "name": "titre",
+      "text": "Connexion",
+      "x": 40,
+      "y": 32,
+      "width": 300,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w_mv8zlska4cgjt",
+      "type": "input",
+      "name": "identifiant",
+      "text": "Identifiant",
+      "x": 40,
+      "y": 108,
+      "width": 400,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#475467",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "w_mv8zlskao5lj9",
+      "type": "input",
+      "name": "mot_de_passe",
+      "text": "Mot de passe",
+      "x": 40,
+      "y": 172,
+      "width": 400,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#475467",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "validation": {
+        "required": true,
+        "minLength": 6
+      }
+    },
+    {
+      "id": "w_mv8zlskabzsyr",
+      "type": "button",
+      "name": "valider",
+      "text": "Se connecter",
+      "x": 40,
+      "y": 248,
+      "width": 190,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "i_mv8zlsk9g39rm"
+      }
+    },
+    {
+      "id": "w_mv8zlskaed8ve",
+      "type": "button",
+      "name": "effacer",
+      "text": "Effacer",
+      "x": 250,
+      "y": 248,
+      "width": 190,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "buttonAction": {
+        "type": "reset-form"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "i_mv8zlsk0fctb3",
+      "name": "Connexion",
+      "kind": "page",
+      "canvas": {
+        "width": 480,
+        "height": 420,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "w_mv8zlsk93wgb6",
+          "type": "label",
+          "name": "titre",
+          "text": "Connexion",
+          "x": 40,
+          "y": 32,
+          "width": 300,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mv8zlska4cgjt",
+          "type": "input",
+          "name": "identifiant",
+          "text": "Identifiant",
+          "x": 40,
+          "y": 108,
+          "width": 400,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#475467",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "w_mv8zlskao5lj9",
+          "type": "input",
+          "name": "mot_de_passe",
+          "text": "Mot de passe",
+          "x": 40,
+          "y": 172,
+          "width": 400,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#475467",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "validation": {
+            "required": true,
+            "minLength": 6
+          }
+        },
+        {
+          "id": "w_mv8zlskabzsyr",
+          "type": "button",
+          "name": "valider",
+          "text": "Se connecter",
+          "x": 40,
+          "y": 248,
+          "width": 190,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mv8zlsk9g39rm"
+          }
+        },
+        {
+          "id": "w_mv8zlskaed8ve",
+          "type": "button",
+          "name": "effacer",
+          "text": "Effacer",
+          "x": 250,
+          "y": 248,
+          "width": 190,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "reset-form"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_mv8zlsk9g39rm",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 800,
+        "height": 500,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w_mv8zlskayfv3o",
+          "type": "label",
+          "name": "titre_accueil",
+          "text": "Bienvenue",
+          "x": 40,
+          "y": 32,
+          "width": 400,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mv8zlska78hoy",
+          "type": "panel",
+          "name": "carte",
+          "text": "",
+          "x": 40,
+          "y": 100,
+          "width": 720,
+          "height": 120,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "#f1f5f9",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w_mv8zlskaqc007",
+          "type": "label",
+          "name": "info",
+          "text": "Votre tableau de bord apparaît ici.",
+          "x": 60,
+          "y": 140,
+          "width": 600,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 20,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mv8zlskasrug6",
+          "type": "button",
+          "name": "apropos",
+          "text": "À propos",
+          "x": 40,
+          "y": 260,
+          "width": 190,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mv8zlsk9xf9n8"
+          }
+        },
+        {
+          "id": "w_mv8zlskawee6g",
+          "type": "button",
+          "name": "deconnexion",
+          "text": "Déconnexion",
+          "x": 250,
+          "y": 260,
+          "width": 190,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "close-interface"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_mv8zlsk9xf9n8",
+      "name": "À propos",
+      "kind": "modal",
+      "canvas": {
+        "width": 520,
+        "height": 380,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w_mv8zlskajhqsd",
+          "type": "label",
+          "name": "texte",
+          "text": "BERKIOS GRAPHIC — exemple d’application",
+          "x": 24,
+          "y": 28,
+          "width": 470,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 18,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mv8zlskajtv0j",
+          "type": "label",
+          "name": "version",
+          "text": "Fenêtre modale ouverte depuis Accueil.",
+          "x": 24,
+          "y": 80,
+          "width": 470,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 20,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mv8zlskao0wis",
+          "type": "button",
+          "name": "fermer",
+          "text": "Fermer",
+          "x": 24,
+          "y": 300,
+          "width": 160,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "close-interface"
+          }
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "i_mv8zlsk0fctb3",
+  "mode": "standalone"
+}

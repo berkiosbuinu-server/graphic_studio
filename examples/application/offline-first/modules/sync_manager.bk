@@ -1,0 +1,63 @@
+module "SyncManager"
+
+# Offline-first : l'application écrit TOUJOURS dans la base locale, puis ce module envoie les
+# changements au serveur quand le réseau et l'abonnement le permettent.
+#  - file d'attente durable dans la table « file_sync » (survit à un redémarrage) ;
+#  - reprise : une écriture non envoyée reste en attente et est retentée au passage suivant ;
+#  - conflits : versionnement par ligne. Si le serveur refuse (version plus récente), l'écriture
+#    passe en « conflit » et l'événement « sync:conflit » est publié : l'application décide.
+
+fonction urlServeur() -> Texte
+  soit c = etat_observer("config.urlServeur")
+  retourner c.value
+
+fonction compterEnAttente() -> Entier
+  soit lus = sql_lire("file_sync", {"statut": "en-attente"})
+  soit nombre = longueur(lus.rows)
+  etat_notifier("sync.enAttente", nombre)
+  retourner nombre
+
+fonction initialiser() -> Vide
+  sql_executer("CREATE TABLE IF NOT EXISTS file_sync (id INTEGER PRIMARY KEY AUTOINCREMENT, table_cible TEXT, operation TEXT, charge TEXT, version INTEGER, tentatives INTEGER, statut TEXT)")
+
+fonction demarrer() -> Vide
+  compterEnAttente()
+
+# À appeler à la place d'une écriture directe sur le serveur.
+publique fonction enregistrerEcriture(tableCible: Texte, operation: Texte, donnees: Dictionnaire<Texte, Any>, version: Entier) -> Entier
+  sql_inserer("file_sync", {"table_cible": tableCible, "operation": operation, "charge": utilitaire_json_ecrire(donnees), "version": version, "tentatives": 0, "statut": "en-attente"})
+  retourner compterEnAttente()
+
+# Envoie la file d'attente. Retourne le nombre d'écritures acceptées par le serveur.
+publique fonction synchroniser() -> Entier
+  soit reseau = etat_observer("reseau.etat")
+  soit autorise = etat_observer("abonnement.autorise")
+  soit envoyees = 0
+  si reseau.value == "en-ligne"
+    si autorise.value == vrai
+      soit lus = sql_lire("file_sync", {"statut": "en-attente"})
+      pour ligne dans lus.rows
+        soit corps = utilitaire_json_ecrire({"table": ligne["table_cible"], "operation": ligne["operation"], "charge": ligne["charge"], "version": ligne["version"]})
+        soit reponse = reseau_http_post(urlServeur() + "/sync", corps, "application/json")
+        si reponse.status == 200
+          sql_mettre_a_jour("file_sync", {"statut": "envoye"}, {"id": ligne["id"]})
+          envoyees = envoyees + 1
+        sinon
+          si reponse.status == 409
+            sql_mettre_a_jour("file_sync", {"statut": "conflit"}, {"id": ligne["id"]})
+            evenement_emettre("sync:conflit", {"id": ligne["id"], "table": ligne["table_cible"]})
+          sinon
+            sql_mettre_a_jour("file_sync", {"tentatives": ligne["tentatives"] + 1}, {"id": ligne["id"]})
+      etat_notifier("sync.derniere", date_maintenant())
+  compterEnAttente()
+  si envoyees > 0
+    evenement_emettre("sync:termine", {"envoyees": envoyees})
+  retourner envoyees
+
+fonction surChangementReseau(info: Dictionnaire<Texte, Any>) -> Vide
+  si info["etat"] == "en-ligne"
+    synchroniser()
+
+fonction surAbonnement(info: Dictionnaire<Texte, Any>) -> Vide
+  si info["statut"] != "gratuit"
+    synchroniser()

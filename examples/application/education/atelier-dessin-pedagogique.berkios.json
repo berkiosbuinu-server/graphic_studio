@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Atelier de dessin pédagogique",
+  "designTheme": {
+    "name": "Océan",
+    "mode": "auto",
+    "color": {
+      "primary": "#2563eb",
+      "onPrimary": "#ffffff",
+      "surface": "#ffffff",
+      "surfaceAlt": "#f5f7fb",
+      "text": "#172033",
+      "textMuted": "#566074",
+      "border": "#e2e6f0",
+      "success": "#0f7a57",
+      "warning": "#a45f0a",
+      "danger": "#c8312f",
+      "focusRing": "#2563eb"
+    },
+    "colorDark": {
+      "primary": "#7aa2ff",
+      "onPrimary": "#101a33",
+      "surface": "#111827",
+      "surfaceAlt": "#1f2937",
+      "text": "#f3f4f6",
+      "textMuted": "#c0c8d5",
+      "border": "#374151",
+      "success": "#55d6a0",
+      "warning": "#f6c56b",
+      "danger": "#ff8585",
+      "focusRing": "#9bb8ff"
+    },
+    "typography": {
+      "fontFamily": "Roboto",
+      "baseSize": 14,
+      "headingScale": 1.25,
+      "lineHeight": 1.4
+    },
+    "spacing": {
+      "unit": 8,
+      "radius": 10,
+      "controlHeight": 44
+    },
+    "states": {
+      "hover": "#1d4ed8",
+      "disabledOpacity": 0.55,
+      "focusWidth": 2
+    }
+  },
+  "description": "Quatre activités construites avec la catégorie « Dessin & cartographie » : exercice de légendes, carte à repères, traceur de fonctions et tableau blanc.",
+  "author": "",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1320,
+    "height": 920,
+    "background": "#f8fafc"
+  },
+  "createdAt": "2026-11-14T21:18:47.237Z",
+  "updatedAt": "2026-11-14T21:18:47.237Z",
+  "widgets": [
+    {
+      "id": "w_mwgwrcg6o5lp3",
+      "type": "label",
+      "name": "titre",
+      "text": "Atelier de dessin pédagogique",
+      "x": 20,
+      "y": 12,
+      "width": 900,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 26,
+        "fontWeight": "700",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w_mwgwrcg6dgf68",
+      "type": "label",
+      "name": "consigne",
+      "text": "Glissez les étiquettes de la cellule, explorez la carte, modifiez les formules et dessinez sur le tableau blanc (aperçu).",
+      "x": 20,
+      "y": 54,
+      "width": 1280,
+      "height": 28,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w_mwgwrcg8jioru",
+      "type": "drawing",
+      "name": "cellule_legendes",
+      "text": "Légendes à placer : la cellule",
+      "x": 20,
+      "y": 90,
+      "width": 640,
+      "height": 420,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "drawing": {
+        "version": 1,
+        "width": 640,
+        "height": 420,
+        "fit": "meet",
+        "background": "#f8fafc",
+        "grid": {
+          "kind": "none",
+          "size": 20,
+          "color": "#e2e8f0",
+          "snap": false
+        },
+        "interaction": {
+          "freehand": false,
+          "penColor": "#111827",
+          "penWidth": 3,
+          "palette": [
+            "#111827",
+            "#2563eb",
+            "#dc2626",
+            "#16a34a",
+            "#ea580c",
+            "#7c3aed"
+          ],
+          "check": true
+        },
+        "shapes": [
+          {
+            "id": "s1",
+            "stroke": "#16a34a",
+            "fill": "#dcfce7",
+            "strokeWidth": 3,
+            "tip": "Membrane : l'enveloppe de la cellule.",
+            "kind": "ellipse",
+            "x": 120,
+            "y": 50,
+            "w": 400,
+            "h": 300
+          },
+          {
+            "id": "s2",
+            "stroke": "#15803d",
+            "fill": "#bbf7d0",
+            "strokeWidth": 2,
+            "tip": "Noyau : il contient l'ADN.",
+            "kind": "ellipse",
+            "x": 258,
+            "y": 144,
+            "w": 124,
+            "h": 112
+          },
+          {
+            "id": "s3",
+            "stroke": "none",
+            "fill": "#15803d",
+            "strokeWidth": 2,
+            "tip": "Nucléole : fabrique les ribosomes.",
+            "kind": "ellipse",
+            "x": 302,
+            "y": 182,
+            "w": 36,
+            "h": 36
+          },
+          {
+            "id": "s4",
+            "stroke": "#ea580c",
+            "fill": "#fed7aa",
+            "strokeWidth": 2,
+            "tip": "Mitochondrie : produit l'énergie de la cellule.",
+            "kind": "ellipse",
+            "x": 180,
+            "y": 136,
+            "w": 60,
+            "h": 28
+          },
+          {
+            "id": "s5",
+            "stroke": "#ea580c",
+            "fill": "#fed7aa",
+            "strokeWidth": 2,
+            "tip": "Mitochondrie : produit l'énergie de la cellule.",
+            "kind": "ellipse",
+            "x": 400,
+            "y": 251,
+            "w": 60,
+            "h": 28
+          },
+          {
+            "id": "s6",
+            "stroke": "#2563eb",
+            "fill": "#bfdbfe",
+            "strokeWidth": 2,
+            "tip": "Vacuole : stocke de l'eau et des réserves.",
+            "kind": "ellipse",
+            "x": 400,
+            "y": 120,
+            "w": 80,
+            "h": 60
+          },
+          {
+            "id": "s7",
+            "stroke": "#f59e0b",
+            "fill": "#111827",
+            "strokeWidth": 1.5,
+            "tip": "Glissez cette étiquette sur le bon élément.",
+            "draggable": true,
+            "answer": {
+              "x": 150,
+              "y": 112,
+              "tol": 34
+            },
+            "kind": "text",
+            "x": 30,
+            "y": 396,
+            "text": "Membrane",
+            "size": 16,
+            "anchor": "start",
+            "bold": true,
+            "bg": "#fef3c7"
+          },
+          {
+            "id": "s8",
+            "stroke": "#f59e0b",
+            "fill": "#111827",
+            "strokeWidth": 1.5,
+            "tip": "Glissez cette étiquette sur le bon élément.",
+            "draggable": true,
+            "answer": {
+              "x": 320,
+              "y": 125,
+              "tol": 34
+            },
+            "kind": "text",
+            "x": 150,
+            "y": 396,
+            "text": "Noyau",
+            "size": 16,
+            "anchor": "start",
+            "bold": true,
+            "bg": "#fef3c7"
+          },
+          {
+            "id": "s9",
+            "stroke": "#f59e0b",
+            "fill": "#111827",
+            "strokeWidth": 1.5,
+            "tip": "Glissez cette étiquette sur le bon élément.",
+            "draggable": true,
+            "answer": {
+              "x": 320,
+              "y": 200,
+              "tol": 34
+            },
+            "kind": "text",
+            "x": 250,
+            "y": 396,
+            "text": "Nucléole",
+            "size": 16,
+            "anchor": "start",
+            "bold": true,
+            "bg": "#fef3c7"
+          },
+          {
+            "id": "s10",
+            "stroke": "#f59e0b",
+            "fill": "#111827",
+            "strokeWidth": 1.5,
+            "tip": "Glissez cette étiquette sur le bon élément.",
+            "draggable": true,
+            "answer": {
+              "x": 210,
+              "y": 150,
+              "tol": 34
+            },
+            "kind": "text",
+            "x": 370,
+            "y": 396,
+            "text": "Mitochondrie",
+            "size": 16,
+            "anchor": "start",
+            "bold": true,
+            "bg": "#fef3c7"
+          },
+          {
+            "id": "s11",
+            "stroke": "#f59e0b",
+            "fill": "#111827",
+            "strokeWidth": 1.5,
+            "tip": "Glissez cette étiquette sur le bon élément.",
+            "draggable": true,
+            "answer": {
+              "x": 440,
+              "y": 150,
+              "tol": 34
+            },
+            "kind": "text",
+            "x": 525,
+            "y": 396,
+            "text": "Vacuole",
+            "size": 16,
+            "anchor": "start",
+            "bold": true,
+            "bg": "#fef3c7"
+          }
+        ],
+        "alt": "Exercice : glisser les étiquettes Membrane, Noyau, Nucléole, Mitochondrie et Vacuole sur le schéma d'une cellule."
+      }
+    },
+    {
+      "id": "w_mwgwrcg8dl97i",
+      "type": "drawing",
+      "name": "carte_reperes",
+      "text": "Carte à repères",
+      "x": 680,
+      "y": 90,
+      "width": 620,
+      "height": 420,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "drawing": {
+        "version": 1,
+        "width": 640,
+        "height": 420,
+        "fit": "meet",
+        "background": "#bfdbfe",
+        "grid": {
+          "kind": "none",
+          "size": 20,
+          "color": "#e2e8f0",
+          "snap": false
+        },
+        "interaction": {
+          "freehand": false,
+          "penColor": "#111827",
+          "penWidth": 3,
+          "palette": [
+            "#111827",
+            "#2563eb",
+            "#dc2626",
+            "#16a34a",
+            "#ea580c",
+            "#7c3aed"
+          ],
+          "check": false
+        },
+        "shapes": [
+          {
+            "id": "s1",
+            "stroke": "#86efac",
+            "fill": "#dcfce7",
+            "strokeWidth": 3,
+            "kind": "polygon",
+            "points": [
+              [
+                40,
+                60
+              ],
+              [
+                200,
+                30
+              ],
+              [
+                380,
+                50
+              ],
+              [
+                520,
+                40
+              ],
+              [
+                610,
+                110
+              ],
+              [
+                600,
+                260
+              ],
+              [
+                540,
+                380
+              ],
+              [
+                380,
+                400
+              ],
+              [
+                220,
+                380
+              ],
+              [
+                90,
+                330
+              ],
+              [
+                30,
+                200
+              ]
+            ]
+          },
+          {
+            "id": "s2",
+            "stroke": "#60a5fa",
+            "fill": "#93c5fd",
+            "strokeWidth": 3,
+            "tip": "Lac",
+            "kind": "ellipse",
+            "x": 250,
+            "y": 150,
+            "w": 110,
+            "h": 70
+          },
+          {
+            "id": "s3",
+            "stroke": "#3b82f6",
+            "fill": "none",
+            "strokeWidth": 5,
+            "tip": "Rivière",
+            "kind": "polyline",
+            "points": [
+              [
+                305,
+                220
+              ],
+              [
+                312,
+                270
+              ],
+              [
+                290,
+                320
+              ],
+              [
+                302,
+                370
+              ],
+              [
+                310,
+                405
+              ]
+            ]
+          },
+          {
+            "id": "s4",
+            "stroke": "#a16207",
+            "fill": "none",
+            "strokeWidth": 3,
+            "dash": "dashed",
+            "tip": "Route",
+            "kind": "polyline",
+            "points": [
+              [
+                70,
+                150
+              ],
+              [
+                170,
+                190
+              ],
+              [
+                260,
+                262
+              ],
+              [
+                400,
+                280
+              ],
+              [
+                520,
+                230
+              ]
+            ]
+          },
+          {
+            "id": "s5",
+            "stroke": "#ffffff",
+            "fill": "#dc2626",
+            "strokeWidth": 2,
+            "tip": "Point de départ",
+            "kind": "pin",
+            "x": 170,
+            "y": 190,
+            "label": "École"
+          },
+          {
+            "id": "s6",
+            "stroke": "#ffffff",
+            "fill": "#2563eb",
+            "strokeWidth": 2,
+            "kind": "pin",
+            "x": 400,
+            "y": 280,
+            "label": "Marché"
+          },
+          {
+            "id": "s7",
+            "stroke": "#ffffff",
+            "fill": "#16a34a",
+            "strokeWidth": 2,
+            "kind": "pin",
+            "x": 520,
+            "y": 230,
+            "label": "Gare"
+          },
+          {
+            "id": "s8",
+            "stroke": "#1f2937",
+            "fill": "none",
+            "strokeWidth": 3,
+            "kind": "arrow",
+            "x1": 580,
+            "y1": 96,
+            "x2": 580,
+            "y2": 46
+          },
+          {
+            "id": "s9",
+            "stroke": "none",
+            "fill": "#1f2937",
+            "strokeWidth": 1,
+            "kind": "text",
+            "x": 580,
+            "y": 36,
+            "text": "N",
+            "size": 18,
+            "anchor": "middle",
+            "bold": true
+          },
+          {
+            "id": "s10",
+            "stroke": "#1f2937",
+            "fill": "none",
+            "strokeWidth": 3,
+            "kind": "line",
+            "x1": 40,
+            "y1": 392,
+            "x2": 140,
+            "y2": 392
+          },
+          {
+            "id": "s11",
+            "stroke": "#1f2937",
+            "fill": "none",
+            "strokeWidth": 2,
+            "kind": "line",
+            "x1": 40,
+            "y1": 384,
+            "x2": 40,
+            "y2": 400
+          },
+          {
+            "id": "s12",
+            "stroke": "#1f2937",
+            "fill": "none",
+            "strokeWidth": 2,
+            "kind": "line",
+            "x1": 140,
+            "y1": 384,
+            "x2": 140,
+            "y2": 400
+          },
+          {
+            "id": "s13",
+            "stroke": "none",
+            "fill": "#1f2937",
+            "strokeWidth": 1,
+            "kind": "text",
+            "x": 90,
+            "y": 378,
+            "text": "Échelle",
+            "size": 13,
+            "anchor": "middle",
+            "bold": true
+          }
+        ],
+        "alt": "Carte schématique avec trois repères : l'école, le marché et la gare."
+      }
+    },
+    {
+      "id": "w_mwgwrcg8z2lt0",
+      "type": "drawing",
+      "name": "traceur_fonctions",
+      "text": "Traceur de fonctions",
+      "x": 20,
+      "y": 530,
+      "width": 620,
+      "height": 370,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "drawing": {
+        "version": 1,
+        "width": 520,
+        "height": 360,
+        "fit": "meet",
+        "background": "#ffffff",
+        "grid": {
+          "kind": "none",
+          "size": 20,
+          "color": "#e2e8f0",
+          "snap": false
+        },
+        "interaction": {
+          "freehand": false,
+          "penColor": "#111827",
+          "penWidth": 3,
+          "palette": [
+            "#111827",
+            "#2563eb",
+            "#dc2626",
+            "#16a34a",
+            "#ea580c",
+            "#7c3aed"
+          ],
+          "check": false
+        },
+        "shapes": [],
+        "plot": {
+          "xmin": -8,
+          "xmax": 8,
+          "ymin": -5,
+          "ymax": 5,
+          "xstep": 2,
+          "ystep": 1,
+          "axes": true,
+          "grid": true,
+          "labels": true,
+          "xLabel": "x",
+          "yLabel": "y",
+          "functions": [
+            {
+              "expr": "x^2/4 - 2",
+              "color": "#2563eb",
+              "width": 2.5
+            },
+            {
+              "expr": "2*sin(x)",
+              "color": "#dc2626",
+              "width": 2.5
+            }
+          ],
+          "points": []
+        }
+      }
+    },
+    {
+      "id": "w_mwgwrcg89o2mr",
+      "type": "drawing",
+      "name": "tableau_blanc",
+      "text": "Tableau blanc",
+      "x": 660,
+      "y": 530,
+      "width": 640,
+      "height": 370,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "drawing": {
+        "version": 1,
+        "width": 640,
+        "height": 400,
+        "fit": "meet",
+        "background": "#ffffff",
+        "grid": {
+          "kind": "none",
+          "size": 20,
+          "color": "#e2e8f0",
+          "snap": false
+        },
+        "interaction": {
+          "freehand": true,
+          "penColor": "#111827",
+          "penWidth": 4,
+          "palette": [
+            "#111827",
+            "#2563eb",
+            "#dc2626",
+            "#16a34a",
+            "#ea580c",
+            "#7c3aed"
+          ],
+          "check": false
+        },
+        "shapes": [],
+        "alt": "Tableau blanc : dessinez à main levée avec la souris ou le doigt."
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "i_mwgwrcg5aqm4b",
+      "name": "Atelier",
+      "kind": "page",
+      "canvas": {
+        "width": 1320,
+        "height": 920,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "w_mwgwrcg6o5lp3",
+          "type": "label",
+          "name": "titre",
+          "text": "Atelier de dessin pédagogique",
+          "x": 20,
+          "y": 12,
+          "width": 900,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 26,
+            "fontWeight": "700",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mwgwrcg6dgf68",
+          "type": "label",
+          "name": "consigne",
+          "text": "Glissez les étiquettes de la cellule, explorez la carte, modifiez les formules et dessinez sur le tableau blanc (aperçu).",
+          "x": 20,
+          "y": 54,
+          "width": 1280,
+          "height": 28,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w_mwgwrcg8jioru",
+          "type": "drawing",
+          "name": "cellule_legendes",
+          "text": "Légendes à placer : la cellule",
+          "x": 20,
+          "y": 90,
+          "width": 640,
+          "height": 420,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "drawing": {
+            "version": 1,
+            "width": 640,
+            "height": 420,
+            "fit": "meet",
+            "background": "#f8fafc",
+            "grid": {
+              "kind": "none",
+              "size": 20,
+              "color": "#e2e8f0",
+              "snap": false
+            },
+            "interaction": {
+              "freehand": false,
+              "penColor": "#111827",
+              "penWidth": 3,
+              "palette": [
+                "#111827",
+                "#2563eb",
+                "#dc2626",
+                "#16a34a",
+                "#ea580c",
+                "#7c3aed"
+              ],
+              "check": true
+            },
+            "shapes": [
+              {
+                "id": "s1",
+                "stroke": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 3,
+                "tip": "Membrane : l'enveloppe de la cellule.",
+                "kind": "ellipse",
+                "x": 120,
+                "y": 50,
+                "w": 400,
+                "h": 300
+              },
+              {
+                "id": "s2",
+                "stroke": "#15803d",
+                "fill": "#bbf7d0",
+                "strokeWidth": 2,
+                "tip": "Noyau : il contient l'ADN.",
+                "kind": "ellipse",
+                "x": 258,
+                "y": 144,
+                "w": 124,
+                "h": 112
+              },
+              {
+                "id": "s3",
+                "stroke": "none",
+                "fill": "#15803d",
+                "strokeWidth": 2,
+                "tip": "Nucléole : fabrique les ribosomes.",
+                "kind": "ellipse",
+                "x": 302,
+                "y": 182,
+                "w": 36,
+                "h": 36
+              },
+              {
+                "id": "s4",
+                "stroke": "#ea580c",
+                "fill": "#fed7aa",
+                "strokeWidth": 2,
+                "tip": "Mitochondrie : produit l'énergie de la cellule.",
+                "kind": "ellipse",
+                "x": 180,
+                "y": 136,
+                "w": 60,
+                "h": 28
+              },
+              {
+                "id": "s5",
+                "stroke": "#ea580c",
+                "fill": "#fed7aa",
+                "strokeWidth": 2,
+                "tip": "Mitochondrie : produit l'énergie de la cellule.",
+                "kind": "ellipse",
+                "x": 400,
+                "y": 251,
+                "w": 60,
+                "h": 28
+              },
+              {
+                "id": "s6",
+                "stroke": "#2563eb",
+                "fill": "#bfdbfe",
+                "strokeWidth": 2,
+                "tip": "Vacuole : stocke de l'eau et des réserves.",
+                "kind": "ellipse",
+                "x": 400,
+                "y": 120,
+                "w": 80,
+                "h": 60
+              },
+              {
+                "id": "s7",
+                "stroke": "#f59e0b",
+                "fill": "#111827",
+                "strokeWidth": 1.5,
+                "tip": "Glissez cette étiquette sur le bon élément.",
+                "draggable": true,
+                "answer": {
+                  "x": 150,
+                  "y": 112,
+                  "tol": 34
+                },
+                "kind": "text",
+                "x": 30,
+                "y": 396,
+                "text": "Membrane",
+                "size": 16,
+                "anchor": "start",
+                "bold": true,
+                "bg": "#fef3c7"
+              },
+              {
+                "id": "s8",
+                "stroke": "#f59e0b",
+                "fill": "#111827",
+                "strokeWidth": 1.5,
+                "tip": "Glissez cette étiquette sur le bon élément.",
+                "draggable": true,
+                "answer": {
+                  "x": 320,
+                  "y": 125,
+                  "tol": 34
+                },
+                "kind": "text",
+                "x": 150,
+                "y": 396,
+                "text": "Noyau",
+                "size": 16,
+                "anchor": "start",
+                "bold": true,
+                "bg": "#fef3c7"
+              },
+              {
+                "id": "s9",
+                "stroke": "#f59e0b",
+                "fill": "#111827",
+                "strokeWidth": 1.5,
+                "tip": "Glissez cette étiquette sur le bon élément.",
+                "draggable": true,
+                "answer": {
+                  "x": 320,
+                  "y": 200,
+                  "tol": 34
+                },
+                "kind": "text",
+                "x": 250,
+                "y": 396,
+                "text": "Nucléole",
+                "size": 16,
+                "anchor": "start",
+                "bold": true,
+                "bg": "#fef3c7"
+              },
+              {
+                "id": "s10",
+                "stroke": "#f59e0b",
+                "fill": "#111827",
+                "strokeWidth": 1.5,
+                "tip": "Glissez cette étiquette sur le bon élément.",
+                "draggable": true,
+                "answer": {
+                  "x": 210,
+                  "y": 150,
+                  "tol": 34
+                },
+                "kind": "text",
+                "x": 370,
+                "y": 396,
+                "text": "Mitochondrie",
+                "size": 16,
+                "anchor": "start",
+                "bold": true,
+                "bg": "#fef3c7"
+              },
+              {
+                "id": "s11",
+                "stroke": "#f59e0b",
+                "fill": "#111827",
+                "strokeWidth": 1.5,
+                "tip": "Glissez cette étiquette sur le bon élément.",
+                "draggable": true,
+                "answer": {
+                  "x": 440,
+                  "y": 150,
+                  "tol": 34
+                },
+                "kind": "text",
+                "x": 525,
+                "y": 396,
+                "text": "Vacuole",
+                "size": 16,
+                "anchor": "start",
+                "bold": true,
+                "bg": "#fef3c7"
+              }
+            ],
+            "alt": "Exercice : glisser les étiquettes Membrane, Noyau, Nucléole, Mitochondrie et Vacuole sur le schéma d'une cellule."
+          }
+        },
+        {
+          "id": "w_mwgwrcg8dl97i",
+          "type": "drawing",
+          "name": "carte_reperes",
+          "text": "Carte à repères",
+          "x": 680,
+          "y": 90,
+          "width": 620,
+          "height": 420,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "drawing": {
+            "version": 1,
+            "width": 640,
+            "height": 420,
+            "fit": "meet",
+            "background": "#bfdbfe",
+            "grid": {
+              "kind": "none",
+              "size": 20,
+              "color": "#e2e8f0",
+              "snap": false
+            },
+            "interaction": {
+              "freehand": false,
+              "penColor": "#111827",
+              "penWidth": 3,
+              "palette": [
+                "#111827",
+                "#2563eb",
+                "#dc2626",
+                "#16a34a",
+                "#ea580c",
+                "#7c3aed"
+              ],
+              "check": false
+            },
+            "shapes": [
+              {
+                "id": "s1",
+                "stroke": "#86efac",
+                "fill": "#dcfce7",
+                "strokeWidth": 3,
+                "kind": "polygon",
+                "points": [
+                  [
+                    40,
+                    60
+                  ],
+                  [
+                    200,
+                    30
+                  ],
+                  [
+                    380,
+                    50
+                  ],
+                  [
+                    520,
+                    40
+                  ],
+                  [
+                    610,
+                    110
+                  ],
+                  [
+                    600,
+                    260
+                  ],
+                  [
+                    540,
+                    380
+                  ],
+                  [
+                    380,
+                    400
+                  ],
+                  [
+                    220,
+                    380
+                  ],
+                  [
+                    90,
+                    330
+                  ],
+                  [
+                    30,
+                    200
+                  ]
+                ]
+              },
+              {
+                "id": "s2",
+                "stroke": "#60a5fa",
+                "fill": "#93c5fd",
+                "strokeWidth": 3,
+                "tip": "Lac",
+                "kind": "ellipse",
+                "x": 250,
+                "y": 150,
+                "w": 110,
+                "h": 70
+              },
+              {
+                "id": "s3",
+                "stroke": "#3b82f6",
+                "fill": "none",
+                "strokeWidth": 5,
+                "tip": "Rivière",
+                "kind": "polyline",
+                "points": [
+                  [
+                    305,
+                    220
+                  ],
+                  [
+                    312,
+                    270
+                  ],
+                  [
+                    290,
+                    320
+                  ],
+                  [
+                    302,
+                    370
+                  ],
+                  [
+                    310,
+                    405
+                  ]
+                ]
+              },
+              {
+                "id": "s4",
+                "stroke": "#a16207",
+                "fill": "none",
+                "strokeWidth": 3,
+                "dash": "dashed",
+                "tip": "Route",
+                "kind": "polyline",
+                "points": [
+                  [
+                    70,
+                    150
+                  ],
+                  [
+                    170,
+                    190
+                  ],
+                  [
+                    260,
+                    262
+                  ],
+                  [
+                    400,
+                    280
+                  ],
+                  [
+                    520,
+                    230
+                  ]
+                ]
+              },
+              {
+                "id": "s5",
+                "stroke": "#ffffff",
+                "fill": "#dc2626",
+                "strokeWidth": 2,
+                "tip": "Point de départ",
+                "kind": "pin",
+                "x": 170,
+                "y": 190,
+                "label": "École"
+              },
+              {
+                "id": "s6",
+                "stroke": "#ffffff",
+                "fill": "#2563eb",
+                "strokeWidth": 2,
+                "kind": "pin",
+                "x": 400,
+                "y": 280,
+                "label": "Marché"
+              },
+              {
+                "id": "s7",
+                "stroke": "#ffffff",
+                "fill": "#16a34a",
+                "strokeWidth": 2,
+                "kind": "pin",
+                "x": 520,
+                "y": 230,
+                "label": "Gare"
+              },
+              {
+                "id": "s8",
+                "stroke": "#1f2937",
+                "fill": "none",
+                "strokeWidth": 3,
+                "kind": "arrow",
+                "x1": 580,
+                "y1": 96,
+                "x2": 580,
+                "y2": 46
+              },
+              {
+                "id": "s9",
+                "stroke": "none",
+                "fill": "#1f2937",
+                "strokeWidth": 1,
+                "kind": "text",
+                "x": 580,
+                "y": 36,
+                "text": "N",
+                "size": 18,
+                "anchor": "middle",
+                "bold": true
+              },
+              {
+                "id": "s10",
+                "stroke": "#1f2937",
+                "fill": "none",
+                "strokeWidth": 3,
+                "kind": "line",
+                "x1": 40,
+                "y1": 392,
+                "x2": 140,
+                "y2": 392
+              },
+              {
+                "id": "s11",
+                "stroke": "#1f2937",
+                "fill": "none",
+                "strokeWidth": 2,
+                "kind": "line",
+                "x1": 40,
+                "y1": 384,
+                "x2": 40,
+                "y2": 400
+              },
+              {
+                "id": "s12",
+                "stroke": "#1f2937",
+                "fill": "none",
+                "strokeWidth": 2,
+                "kind": "line",
+                "x1": 140,
+                "y1": 384,
+                "x2": 140,
+                "y2": 400
+              },
+              {
+                "id": "s13",
+                "stroke": "none",
+                "fill": "#1f2937",
+                "strokeWidth": 1,
+                "kind": "text",
+                "x": 90,
+                "y": 378,
+                "text": "Échelle",
+                "size": 13,
+                "anchor": "middle",
+                "bold": true
+              }
+            ],
+            "alt": "Carte schématique avec trois repères : l'école, le marché et la gare."
+          }
+        },
+        {
+          "id": "w_mwgwrcg8z2lt0",
+          "type": "drawing",
+          "name": "traceur_fonctions",
+          "text": "Traceur de fonctions",
+          "x": 20,
+          "y": 530,
+          "width": 620,
+          "height": 370,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "drawing": {
+            "version": 1,
+            "width": 520,
+            "height": 360,
+            "fit": "meet",
+            "background": "#ffffff",
+            "grid": {
+              "kind": "none",
+              "size": 20,
+              "color": "#e2e8f0",
+              "snap": false
+            },
+            "interaction": {
+              "freehand": false,
+              "penColor": "#111827",
+              "penWidth": 3,
+              "palette": [
+                "#111827",
+                "#2563eb",
+                "#dc2626",
+                "#16a34a",
+                "#ea580c",
+                "#7c3aed"
+              ],
+              "check": false
+            },
+            "shapes": [],
+            "plot": {
+              "xmin": -8,
+              "xmax": 8,
+              "ymin": -5,
+              "ymax": 5,
+              "xstep": 2,
+              "ystep": 1,
+              "axes": true,
+              "grid": true,
+              "labels": true,
+              "xLabel": "x",
+              "yLabel": "y",
+              "functions": [
+                {
+                  "expr": "x^2/4 - 2",
+                  "color": "#2563eb",
+                  "width": 2.5
+                },
+                {
+                  "expr": "2*sin(x)",
+                  "color": "#dc2626",
+                  "width": 2.5
+                }
+              ],
+              "points": []
+            }
+          }
+        },
+        {
+          "id": "w_mwgwrcg89o2mr",
+          "type": "drawing",
+          "name": "tableau_blanc",
+          "text": "Tableau blanc",
+          "x": 660,
+          "y": 530,
+          "width": 640,
+          "height": 370,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "drawing": {
+            "version": 1,
+            "width": 640,
+            "height": 400,
+            "fit": "meet",
+            "background": "#ffffff",
+            "grid": {
+              "kind": "none",
+              "size": 20,
+              "color": "#e2e8f0",
+              "snap": false
+            },
+            "interaction": {
+              "freehand": true,
+              "penColor": "#111827",
+              "penWidth": 4,
+              "palette": [
+                "#111827",
+                "#2563eb",
+                "#dc2626",
+                "#16a34a",
+                "#ea580c",
+                "#7c3aed"
+              ],
+              "check": false
+            },
+            "shapes": [],
+            "alt": "Tableau blanc : dessinez à main levée avec la souris ou le doigt."
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    }
+  ],
+  "activeInterfaceId": "i_mwgwrcg5aqm4b"
+}

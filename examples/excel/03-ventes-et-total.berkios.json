@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Excel — Ventes et total",
+  "description": "Formulaire de vente relié à la feuille Ventes et à une cellule de total calculé.",
+  "author": "BERKIOS GRAPHIC",
+  "targets": [
+    "excel"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#ffffff"
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Saisie des ventes",
+      "x": 30,
+      "y": 24,
+      "width": 600,
+      "height": 45,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 26,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "date",
+      "type": "input",
+      "name": "date_vente",
+      "text": "Date de vente",
+      "x": 32,
+      "y": 100,
+      "width": 220,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "date",
+      "excelBinding": {
+        "worksheet": "Ventes",
+        "address": "A2"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "client",
+      "type": "input",
+      "name": "client",
+      "text": "Client",
+      "x": 270,
+      "y": 100,
+      "width": 280,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "excelBinding": {
+        "worksheet": "Ventes",
+        "address": "B2"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "amount",
+      "type": "input",
+      "name": "montant",
+      "text": "Montant",
+      "x": 570,
+      "y": 100,
+      "width": 180,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "number",
+      "excelBinding": {
+        "worksheet": "Ventes",
+        "address": "C2"
+      },
+      "validation": {
+        "required": true,
+        "min": 0
+      }
+    },
+    {
+      "id": "paid",
+      "type": "checkbox",
+      "name": "payee",
+      "text": "Payée",
+      "x": 32,
+      "y": 160,
+      "width": 150,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "excelBinding": {
+        "worksheet": "Ventes",
+        "address": "D2"
+      }
+    },
+    {
+      "id": "save",
+      "type": "button",
+      "name": "valider",
+      "text": "Ajouter la vente",
+      "x": 32,
+      "y": 210,
+      "width": 220,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#175cd3",
+        "color": "#ffffff",
+        "radius": 8
+      },
+      "buttonAction": {
+        "type": "submit-form"
+      }
+    },
+    {
+      "id": "total-title",
+      "type": "label",
+      "name": "label_total",
+      "text": "Total (cellule C10)",
+      "x": 32,
+      "y": 280,
+      "width": 240,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {}
+    },
+    {
+      "id": "total",
+      "type": "input",
+      "name": "total",
+      "text": "Total des ventes",
+      "x": 270,
+      "y": 274,
+      "width": 220,
+      "height": 42,
+      "visible": true,
+      "locked": true,
+      "style": {},
+      "inputKind": "number",
+      "excelBinding": {
+        "worksheet": "Ventes",
+        "address": "C10"
+      }
+    },
+    {
+      "id": "help",
+      "type": "label",
+      "name": "instructions",
+      "text": "Feuille Ventes : A=date, B=client, C=montant, D=payée. En C10, ajoutez =SUM(C2:C9) selon la structure de votre classeur.",
+      "x": 32,
+      "y": 345,
+      "width": 1100,
+      "height": 50,
+      "visible": true,
+      "locked": false,
+      "style": {}
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Principal",
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Saisie des ventes",
+          "x": 30,
+          "y": 24,
+          "width": 600,
+          "height": 45,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "date",
+          "type": "input",
+          "name": "date_vente",
+          "text": "Date de vente",
+          "x": 32,
+          "y": 100,
+          "width": 220,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "date",
+          "excelBinding": {
+            "worksheet": "Ventes",
+            "address": "A2"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "client",
+          "type": "input",
+          "name": "client",
+          "text": "Client",
+          "x": 270,
+          "y": 100,
+          "width": 280,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "excelBinding": {
+            "worksheet": "Ventes",
+            "address": "B2"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "amount",
+          "type": "input",
+          "name": "montant",
+          "text": "Montant",
+          "x": 570,
+          "y": 100,
+          "width": 180,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number",
+          "excelBinding": {
+            "worksheet": "Ventes",
+            "address": "C2"
+          },
+          "validation": {
+            "required": true,
+            "min": 0
+          }
+        },
+        {
+          "id": "paid",
+          "type": "checkbox",
+          "name": "payee",
+          "text": "Payée",
+          "x": 32,
+          "y": 160,
+          "width": 150,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "excelBinding": {
+            "worksheet": "Ventes",
+            "address": "D2"
+          }
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "name": "valider",
+          "text": "Ajouter la vente",
+          "x": 32,
+          "y": 210,
+          "width": 220,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#175cd3",
+            "color": "#ffffff",
+            "radius": 8
+          },
+          "buttonAction": {
+            "type": "submit-form"
+          }
+        },
+        {
+          "id": "total-title",
+          "type": "label",
+          "name": "label_total",
+          "text": "Total (cellule C10)",
+          "x": 32,
+          "y": 280,
+          "width": 240,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "total",
+          "type": "input",
+          "name": "total",
+          "text": "Total des ventes",
+          "x": 270,
+          "y": 274,
+          "width": 220,
+          "height": 42,
+          "visible": true,
+          "locked": true,
+          "style": {},
+          "inputKind": "number",
+          "excelBinding": {
+            "worksheet": "Ventes",
+            "address": "C10"
+          }
+        },
+        {
+          "id": "help",
+          "type": "label",
+          "name": "instructions",
+          "text": "Feuille Ventes : A=date, B=client, C=montant, D=payée. En C10, ajoutez =SUM(C2:C9) selon la structure de votre classeur.",
+          "x": 32,
+          "y": 345,
+          "width": 1100,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "createdAt": "2026-10-27T00:00:00.000Z",
+  "updatedAt": "2026-10-27T00:00:00.000Z",
+  "mode": "excel"
+}

@@ -1,0 +1,1054 @@
+
+> berkios-code@0.8.7 test
+> node --experimental-strip-types --test "tests/*.test.mjs"
+
+TAP version 13
+# Subtest: le registre des langues correspond aux fichiers du dossier lexicons
+ok 1 - le registre des langues correspond aux fichiers du dossier lexicons
+  ---
+  duration_ms: 13.789652
+  type: 'test'
+  ...
+# Subtest: l'entrée navigateur n'importe aucun module Node.js (directement ou indirectement)
+ok 2 - l'entrée navigateur n'importe aucun module Node.js (directement ou indirectement)
+  ---
+  duration_ms: 7.091064
+  type: 'test'
+  ...
+# Subtest: compiler, traduire et exécuter fonctionnent via l'entrée navigateur
+ok 3 - compiler, traduire et exécuter fonctionnent via l'entrée navigateur
+  ---
+  duration_ms: 154.938865
+  type: 'test'
+  ...
+# Subtest: le fichier d'exemples du terrain de jeu est à jour
+ok 4 - le fichier d'exemples du terrain de jeu est à jour
+  ---
+  duration_ms: 176.067981
+  type: 'test'
+  ...
+# Subtest: la version affichée par la CLI correspond à package.json
+ok 5 - la version affichée par la CLI correspond à package.json
+  ---
+  duration_ms: 822.484783
+  type: 'test'
+  ...
+# Subtest: une application en ligne de commande se compile en représentation « cli »
+ok 6 - une application en ligne de commande se compile en représentation « cli »
+  ---
+  duration_ms: 189.060799
+  type: 'test'
+  ...
+# Subtest: le même programme en français et en anglais donne la même représentation
+ok 7 - le même programme en français et en anglais donne la même représentation
+  ---
+  duration_ms: 17.923215
+  type: 'test'
+  ...
+# Subtest: traduire fr → en → fr est sans perte, expressions et conditions comprises
+ok 8 - traduire fr → en → fr est sans perte, expressions et conditions comprises
+  ---
+  duration_ms: 12.200275
+  type: 'test'
+  ...
+# Subtest: une traduction qui changerait le sens est refusée (nom devenu mot vide dans l'autre langue)
+ok 9 - une traduction qui changerait le sens est refusée (nom devenu mot vide dans l'autre langue)
+  ---
+  duration_ms: 1.742921
+  type: 'test'
+  ...
+# Subtest: l'exemple anglais natif se compile et s'exécute avec ses messages en anglais
+ok 10 - l'exemple anglais natif se compile et s'exécute avec ses messages en anglais
+  ---
+  duration_ms: 5.394172
+  type: 'test'
+  ...
+# Subtest: saluer : arguments, options et booléens
+ok 11 - saluer : arguments, options et booléens
+  ---
+  duration_ms: 13.095194
+  type: 'test'
+  ...
+# Subtest: calculer : priorités, décimaux, négatifs, division par zéro
+ok 12 - calculer : priorités, décimaux, négatifs, division par zéro
+  ---
+  duration_ms: 40.617124
+  type: 'test'
+  ...
+# Subtest: compter : variables modifiées dans une boucle et parenthèses
+ok 13 - compter : variables modifiées dans une boucle et parenthèses
+  ---
+  duration_ms: 1.899708
+  type: 'test'
+  ...
+# Subtest: expressions : priorité des opérateurs, concaténation, booléens, comparaisons
+ok 14 - expressions : priorité des opérateurs, concaténation, booléens, comparaisons
+  ---
+  duration_ms: 3.498387
+  type: 'test'
+  ...
+# Subtest: « arrêter » renvoie le code de sortie demandé
+ok 15 - « arrêter » renvoie le code de sortie demandé
+  ---
+  duration_ms: 2.467332
+  type: 'test'
+  ...
+# Subtest: erreurs d'utilisation : code 2 et message localisé
+ok 16 - erreurs d'utilisation : code 2 et message localisé
+  ---
+  duration_ms: 24.308898
+  type: 'test'
+  ...
+# Subtest: « -- » termine les options : la valeur suivante est un argument
+ok 17 - « -- » termine les options : la valeur suivante est un argument
+  ---
+  duration_ms: 1.657852
+  type: 'test'
+  ...
+# Subtest: aide de l'application et de chaque commande
+ok 18 - aide de l'application et de chaque commande
+  ---
+  duration_ms: 6.268029
+  type: 'test'
+  ...
+# Subtest: garde-fou : une boucle démesurée est arrêtée avec une erreur claire
+ok 19 - garde-fou : une boucle démesurée est arrêtée avec une erreur claire
+  ---
+  duration_ms: 1392.390936
+  type: 'test'
+  ...
+# Subtest: erreurs d'exécution : texte non numérique, condition non booléenne
+ok 20 - erreurs d'exécution : texte non numérique, condition non booléenne
+  ---
+  duration_ms: 1.16471
+  type: 'test'
+  ...
+# Subtest: variable inconnue : suggestion ; argument non redéfinissable
+ok 21 - variable inconnue : suggestion ; argument non redéfinissable
+  ---
+  duration_ms: 1.3428
+  type: 'test'
+  ...
+# Subtest: une variable définie dans un bloc n'existe pas après ce bloc
+ok 22 - une variable définie dans un bloc n'existe pas après ce bloc
+  ---
+  duration_ms: 4.980197
+  type: 'test'
+  ...
+# Subtest: structure : sinon seul, action manquante, valeur par défaut incohérente, doublons
+ok 23 - structure : sinon seul, action manquante, valeur par défaut incohérente, doublons
+  ---
+  duration_ms: 0.972039
+  type: 'test'
+  ...
+# Subtest: commandes et interfaces ne se mélangent pas dans une même application
+ok 24 - commandes et interfaces ne se mélangent pas dans une même application
+  ---
+  duration_ms: 1.270514
+  type: 'test'
+  ...
+# Subtest: un mot-clé d'une autre langue dans une action est refusé (un fichier = une langue)
+ok 25 - un mot-clé d'une autre langue dans une action est refusé (un fichier = une langue)
+  ---
+  duration_ms: 0.657045
+  type: 'test'
+  ...
+# Subtest: le script exporté tourne avec Node seul et propage le code de sortie
+ok 26 - le script exporté tourne avec Node seul et propage le code de sortie
+  ---
+  duration_ms: 1169.902146
+  type: 'test'
+  ...
+# Subtest: CLI : « nouveau --type commande » crée une application valide et exécutable, dans chaque langue
+ok 27 - CLI : « nouveau --type commande » crée une application valide et exécutable, dans chaque langue
+  ---
+  duration_ms: 16.687819
+  type: 'test'
+  ...
+# Subtest: CLI : « lancer » transmet --aide et les options à l'application ; compiler/exporter écrivent leurs fichiers
+ok 28 - CLI : « lancer » transmet --aide et les options à l'application ; compiler/exporter écrivent leurs fichiers
+  ---
+  duration_ms: 68.918907
+  type: 'test'
+  ...
+# Subtest: CLI : construire/build produit un artefact dans dist/ avec les alias des deux langues
+ok 29 - CLI : construire/build produit un artefact dans dist/ avec les alias des deux langues
+  ---
+  duration_ms: 11.719844
+  type: 'test'
+  ...
+# Subtest: CLI : build de projet depuis un manifeste copie les ressources et écrit le manifeste de build
+ok 30 - CLI : build de projet depuis un manifeste copie les ressources et écrit le manifeste de build
+  ---
+  duration_ms: 100.015414
+  type: 'test'
+  ...
+# Subtest: CLI : le build résout les imports déclarés, compile les modules et les embarque dans l’artefact
+ok 31 - CLI : le build résout les imports déclarés, compile les modules et les embarque dans l’artefact
+  ---
+  duration_ms: 111.436668
+  type: 'test'
+  ...
+# Subtest: CLI : le build refuse un contrat d’exports invalide ou contenant des doublons
+ok 32 - CLI : le build refuse un contrat d’exports invalide ou contenant des doublons
+  ---
+  duration_ms: 10.818043
+  type: 'test'
+  ...
+# Subtest: CLI : le build résout les dépendances locales transitives et produit un lockfile reproductible
+ok 33 - CLI : le build résout les dépendances locales transitives et produit un lockfile reproductible
+  ---
+  duration_ms: 65.246369
+  type: 'test'
+  ...
+# Subtest: CLI : le build refuse une dépendance qui sort du dossier projet
+ok 34 - CLI : le build refuse une dépendance qui sort du dossier projet
+  ---
+  duration_ms: 8.627316
+  type: 'test'
+  ...
+# Subtest: les lexiques espagnol et swahili sont disponibles et compilent une application minimale
+ok 35 - les lexiques espagnol et swahili sont disponibles et compilent une application minimale
+  ---
+  duration_ms: 63.513336
+  type: 'test'
+  ...
+# Subtest: chaque langue définit exactement les mêmes mots-clés et les mêmes messages
+ok 36 - chaque langue définit exactement les mêmes mots-clés et les mêmes messages
+  ---
+  duration_ms: 0.604422
+  type: 'test'
+  ...
+# Subtest: la configuration de fenêtre native est compilée et transmise au projet
+ok 37 - la configuration de fenêtre native est compilée et transmise au projet
+  ---
+  duration_ms: 6.437599
+  type: 'test'
+  ...
+# Subtest: aucune ambiguïté : dans un même contexte, deux mots-clés ne partagent jamais la même forme
+ok 38 - aucune ambiguïté : dans un même contexte, deux mots-clés ne partagent jamais la même forme
+  ---
+  duration_ms: 2.067086
+  type: 'test'
+  ...
+# Subtest: le même programme en français et en anglais donne exactement le même projet
+ok 39 - le même programme en français et en anglais donne exactement le même projet
+  ---
+  duration_ms: 15.32379
+  type: 'test'
+  ...
+# Subtest: traduire fr → en → fr est sans perte
+ok 40 - traduire fr → en → fr est sans perte
+  ---
+  duration_ms: 7.814783
+  type: 'test'
+  ...
+# Subtest: la sortie est déterministe
+ok 41 - la sortie est déterministe
+  ---
+  duration_ms: 11.021699
+  type: 'test'
+  ...
+# Subtest: un mot-clé d'une autre langue est refusé avec un message explicite (fichier français)
+ok 42 - un mot-clé d'une autre langue est refusé avec un message explicite (fichier français)
+  ---
+  duration_ms: 3.246854
+  type: 'test'
+  ...
+# Subtest: un mot-clé d'une autre langue est refusé avec un message explicite (fichier anglais)
+ok 43 - un mot-clé d'une autre langue est refusé avec un message explicite (fichier anglais)
+  ---
+  duration_ms: 31.77402
+  type: 'test'
+  ...
+# Subtest: sans déclaration de langue : la langue par défaut est utilisée, sinon erreur
+ok 44 - sans déclaration de langue : la langue par défaut est utilisée, sinon erreur
+  ---
+  duration_ms: 2.279261
+  type: 'test'
+  ...
+# Subtest: une langue inconnue dans la déclaration est signalée
+ok 45 - une langue inconnue dans la déclaration est signalée
+  ---
+  duration_ms: 0.272342
+  type: 'test'
+  ...
+# Subtest: accents et majuscules sont facultatifs dans les mots-clés
+ok 46 - accents et majuscules sont facultatifs dans les mots-clés
+  ---
+  duration_ms: 0.286741
+  type: 'test'
+  ...
+# Subtest: référence inconnue : erreur avec suggestion
+ok 47 - référence inconnue : erreur avec suggestion
+  ---
+  duration_ms: 1.678308
+  type: 'test'
+  ...
+# Subtest: mot-clé mal écrit : suggestion
+ok 48 - mot-clé mal écrit : suggestion
+  ---
+  duration_ms: 8.210794
+  type: 'test'
+  ...
+# Subtest: plusieurs erreurs de syntaxe sont rapportées en une seule passe, triées par ligne
+ok 49 - plusieurs erreurs de syntaxe sont rapportées en une seule passe, triées par ligne
+  ---
+  duration_ms: 0.6308
+  type: 'test'
+  ...
+# Subtest: plusieurs erreurs de sens sont rapportées en une seule passe, et seulement quand la syntaxe est correcte
+ok 50 - plusieurs erreurs de sens sont rapportées en une seule passe, et seulement quand la syntaxe est correcte
+  ---
+  duration_ms: 2.652117
+  type: 'test'
+  ...
+# Subtest: tabulation et indentation incorrecte sont refusées
+ok 51 - tabulation et indentation incorrecte sont refusées
+  ---
+  duration_ms: 0.259786
+  type: 'test'
+  ...
+# Subtest: les règles sont explicitement « pas encore pris en charge »
+ok 52 - les règles sont explicitement « pas encore pris en charge »
+  ---
+  duration_ms: 0.200731
+  type: 'test'
+  ...
+# Subtest: les commentaires, guillemets français et apostrophes sont acceptés
+ok 53 - les commentaires, guillemets français et apostrophes sont acceptés
+  ---
+  duration_ms: 1.437957
+  type: 'test'
+  ...
+# Subtest: application Excel : mode, cibles et liaisons de cellules
+ok 54 - application Excel : mode, cibles et liaisons de cellules
+  ---
+  duration_ms: 1.419173
+  type: 'test'
+  ...
+# Subtest: les actions Excel sont refusées hors application Excel ou sans cellule liée
+ok 55 - les actions Excel sont refusées hors application Excel ou sans cellule liée
+  ---
+  duration_ms: 0.329739
+  type: 'test'
+  ...
+# (node:31751) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: le projet généré est accepté par le Studio (parseProject) sans perte de structure
+ok 56 - le projet généré est accepté par le Studio (parseProject) sans perte de structure
+  ---
+  duration_ms: 621.514067
+  type: 'test'
+  ...
+# Subtest: le projet généré est accepté par le Bridge et produit un projet Flutter
+ok 57 - le projet généré est accepté par le Bridge et produit un projet Flutter
+  ---
+  duration_ms: 93.761259
+  type: 'test'
+  ...
+# Subtest: mise en page automatique : rien ne se chevauche et tout reste dans l'interface
+ok 58 - mise en page automatique : rien ne se chevauche et tout reste dans l'interface
+  ---
+  duration_ms: 1.426174
+  type: 'test'
+  ...
+# Subtest: édition Free : le tableau est refusé
+ok 59 - édition Free : le tableau est refusé
+  ---
+  duration_ms: 1.057665
+  type: 'test'
+  ...
+# Subtest: CLI : --lg configure, refuse de changer sans -m, -m bascule
+ok 60 - CLI : --lg configure, refuse de changer sans -m, -m bascule
+  ---
+  duration_ms: 2.524021
+  type: 'test'
+  ...
+# Subtest: CLI : « nouveau » crée un fichier valide dans la langue configurée, jamais mélangé
+ok 61 - CLI : « nouveau » crée un fichier valide dans la langue configurée, jamais mélangé
+  ---
+  duration_ms: 3.996814
+  type: 'test'
+  ...
+# Subtest: CLI : les commandes existent en français et en anglais
+ok 62 - CLI : les commandes existent en français et en anglais
+  ---
+  duration_ms: 3.649436
+  type: 'test'
+  ...
+# Subtest: berkios valider affiche le nom fautif dans le message d'erreur
+ok 63 - berkios valider affiche le nom fautif dans le message d'erreur
+  ---
+  duration_ms: 1.069041
+  type: 'test'
+  ...
+# Subtest: les diagnostics publiés conservent leurs paramètres
+ok 64 - les diagnostics publiés conservent leurs paramètres
+  ---
+  duration_ms: 0.457257
+  type: 'test'
+  ...
+# Subtest: afficher le message : type, affichage modal, titre, boutons, danger et cible de saisie
+ok 65 - afficher le message : type, affichage modal, titre, boutons, danger et cible de saisie
+  ---
+  duration_ms: 0.830997
+  type: 'test'
+  ...
+# Subtest: les messages typés donnent le même projet dans les quatre langues (traduction aller-retour)
+ok 66 - les messages typés donnent le même projet dans les quatre langues (traduction aller-retour)
+  ---
+  duration_ms: 6.30254
+  type: 'test'
+  ...
+# Subtest: messages typés : erreurs claires (type en double, bandeau + confirmation, oui/non sans question, dans sans saisie, question imbriquée)
+ok 67 - messages typés : erreurs claires (type en double, bandeau + confirmation, oui/non sans question, dans sans saisie, question imbriquée)
+  ---
+  duration_ms: 1.156355
+  type: 'test'
+  ...
+# Subtest: messages typés : la forme sur deux lignes (quand on clique : puis l'action indentée) accepte aussi oui / non
+ok 68 - messages typés : la forme sur deux lignes (quand on clique : puis l'action indentée) accepte aussi oui / non
+  ---
+  duration_ms: 0.48738
+  type: 'test'
+  ...
+# Subtest: les exemples messages.fr.bk et messages.en.bk compilent sans avertissement et donnent le même projet
+ok 69 - les exemples messages.fr.bk et messages.en.bk compilent sans avertissement et donnent le même projet
+  ---
+  duration_ms: 2.304444
+  type: 'test'
+  ...
+# Subtest: les actions BERKIOS peuvent créer, fermer, redimensionner et déplacer des fenêtres natives
+ok 70 - les actions BERKIOS peuvent créer, fermer, redimensionner et déplacer des fenêtres natives
+  ---
+  duration_ms: 0.721138
+  type: 'test'
+  ...
+# Subtest: parse le bloc natif .bk et résout les références de variables
+ok 71 - parse le bloc natif .bk et résout les références de variables
+  ---
+  duration_ms: 2.379306
+  type: 'test'
+  ...
+# Subtest: exécute async-executer puis await-resultat dans un .bk
+ok 72 - exécute async-executer puis await-resultat dans un .bk
+  ---
+  duration_ms: 12.05101
+  type: 'test'
+  ...
+# Subtest: refuse une commande hors liste blanche
+ok 73 - refuse une commande hors liste blanche
+  ---
+  duration_ms: 0.54049
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core parses and statically checks typed functions and declared data types
+ok 74 - BERKIOS Core parses and statically checks typed functions and declared data types
+  ---
+  duration_ms: 227.590748
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core executes functions, typed lists, built-ins, and recoverable errors
+ok 75 - BERKIOS Core executes functions, typed lists, built-ins, and recoverable errors
+  ---
+  duration_ms: 40.751872
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core rejects an undeclared variable before execution
+ok 76 - BERKIOS Core rejects an undeclared variable before execution
+  ---
+  duration_ms: 10.287911
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core rejects incompatible typed assignments
+ok 77 - BERKIOS Core rejects incompatible typed assignments
+  ---
+  duration_ms: 0.824959
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core catches a division-by-zero runtime error
+ok 78 - BERKIOS Core catches a division-by-zero runtime error
+  ---
+  duration_ms: 2.143717
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core enforces the recursion safety limit
+ok 79 - BERKIOS Core enforces the recursion safety limit
+  ---
+  duration_ms: 6.410287
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core accepts declared record types and rejects unknown types
+ok 80 - BERKIOS Core accepts declared record types and rejects unknown types
+  ---
+  duration_ms: 1.593473
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core accepts equivalent French, English, Spanish, and Swahili syntax
+ok 81 - BERKIOS Core accepts equivalent French, English, Spanish, and Swahili syntax
+  ---
+  duration_ms: 17.268852
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core applique la langue configurée et refuse les mots-clés étrangers
+ok 82 - BERKIOS Core applique la langue configurée et refuse les mots-clés étrangers
+  ---
+  duration_ms: 9.796914
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core signale une langue de projet non prise en charge
+ok 83 - BERKIOS Core signale une langue de projet non prise en charge
+  ---
+  duration_ms: 5.699732
+  type: 'test'
+  ...
+# Subtest: la commande Core applique codeLanguage depuis le fichier projet
+ok 84 - la commande Core applique codeLanguage depuis le fichier projet
+  ---
+  duration_ms: 53.328445
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core complet: fonctions, types localisés, conditions, listes, calculs et exceptions dans les quatre langues
+ok 85 - BERKIOS Core complet: fonctions, types localisés, conditions, listes, calculs et exceptions dans les quatre langues
+  ---
+  duration_ms: 8.419497
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core importe des modules locaux et réutilise leurs fonctions et types
+ok 86 - BERKIOS Core importe des modules locaux et réutilise leurs fonctions et types
+  ---
+  duration_ms: 7.343771
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core signale clairement un import introuvable et les cycles
+ok 87 - BERKIOS Core signale clairement un import introuvable et les cycles
+  ---
+  duration_ms: 0.888699
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core valide les types génériques déclarés et leurs arguments
+ok 88 - BERKIOS Core valide les types génériques déclarés et leurs arguments
+  ---
+  duration_ms: 5.4816
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core construit des valeurs typées et vérifie leurs champs
+ok 89 - BERKIOS Core construit des valeurs typées et vérifie leurs champs
+  ---
+  duration_ms: 8.744348
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse les constructeurs avec un nombre de champs incorrect
+ok 90 - BERKIOS Core refuse les constructeurs avec un nombre de champs incorrect
+  ---
+  duration_ms: 1.729197
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core signale un champ inconnu sur une valeur typée
+ok 91 - BERKIOS Core signale un champ inconnu sur une valeur typée
+  ---
+  duration_ms: 0.390948
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core vérifie les classes et leurs interfaces structurelles
+ok 92 - BERKIOS Core vérifie les classes et leurs interfaces structurelles
+  ---
+  duration_ms: 0.87513
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse une classe qui ne respecte pas une interface
+ok 93 - BERKIOS Core refuse une classe qui ne respecte pas une interface
+  ---
+  duration_ms: 0.513288
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse une interface inexistante
+ok 94 - BERKIOS Core refuse une interface inexistante
+  ---
+  duration_ms: 0.549588
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core exécute les méthodes d'instance et modifie les champs de l'objet
+ok 95 - BERKIOS Core exécute les méthodes d'instance et modifie les champs de l'objet
+  ---
+  duration_ms: 6.694945
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core vérifie les arguments et les méthodes inconnues
+ok 96 - BERKIOS Core vérifie les arguments et les méthodes inconnues
+  ---
+  duration_ms: 0.805697
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core vérifie les méthodes obligatoires des interfaces
+ok 97 - BERKIOS Core vérifie les méthodes obligatoires des interfaces
+  ---
+  duration_ms: 1.401699
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse une classe sans méthode d'interface
+ok 98 - BERKIOS Core refuse une classe sans méthode d'interface
+  ---
+  duration_ms: 0.485371
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse une signature de méthode incompatible avec une interface
+ok 99 - BERKIOS Core refuse une signature de méthode incompatible avec une interface
+  ---
+  duration_ms: 4.647179
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core exécute les fonctions génériques avec inférence de type
+ok 100 - BERKIOS Core exécute les fonctions génériques avec inférence de type
+  ---
+  duration_ms: 0.772803
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse des arguments incompatibles pour une fonction générique
+ok 101 - BERKIOS Core refuse des arguments incompatibles pour une fonction générique
+  ---
+  duration_ms: 0.317166
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core détecte les types génériques incohérents dans une même fonction
+ok 102 - BERKIOS Core détecte les types génériques incohérents dans une même fonction
+  ---
+  duration_ms: 0.211169
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core hérite des champs et méthodes, avec redéfinition polymorphe
+ok 103 - BERKIOS Core hérite des champs et méthodes, avec redéfinition polymorphe
+  ---
+  duration_ms: 0.507349
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse les cycles et les redéfinitions incompatibles
+ok 104 - BERKIOS Core refuse les cycles et les redéfinitions incompatibles
+  ---
+  duration_ms: 0.49988
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core expose des fonctions système portables depuis le langage
+ok 105 - BERKIOS Core expose des fonctions système portables depuis le langage
+  ---
+  duration_ms: 0.895595
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse les appels inconnus dans l’espace de noms système
+ok 106 - BERKIOS Core refuse les appels inconnus dans l’espace de noms système
+  ---
+  duration_ms: 37.771525
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core résout et exécute les fonctions importées via un alias de module
+ok 107 - BERKIOS Core résout et exécute les fonctions importées via un alias de module
+  ---
+  duration_ms: 0.880793
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core ne fusionne qu'une seule fois un module importé sous plusieurs alias
+ok 108 - BERKIOS Core ne fusionne qu'une seule fois un module importé sous plusieurs alias
+  ---
+  duration_ms: 0.611868
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core refuse un symbole absent du module importé
+ok 109 - BERKIOS Core refuse un symbole absent du module importé
+  ---
+  duration_ms: 0.526557
+  type: 'test'
+  ...
+# Subtest: résout une icône SVG embarquée sans accès réseau et libère les URLs
+ok 110 - résout une icône SVG embarquée sans accès réseau et libère les URLs
+  ---
+  duration_ms: 8.908545
+  type: 'test'
+  ...
+# Subtest: enregistre la police et résout le codepoint déclaré
+ok 111 - enregistre la police et résout le codepoint déclaré
+  ---
+  duration_ms: 0.869315
+  type: 'test'
+  ...
+# Subtest: refuse les chemins qui tentent de sortir du dossier de ressources
+ok 112 - refuse les chemins qui tentent de sortir du dossier de ressources
+  ---
+  duration_ms: 1.003321
+  type: 'test'
+  ...
+# Subtest: module screens are connected to real declarative project interfaces
+ok 113 - module screens are connected to real declarative project interfaces
+  ---
+  duration_ms: 12.575431
+  type: 'test'
+  ...
+# Subtest: module setup can share state and services with screen lifecycle
+ok 114 - module setup can share state and services with screen lifecycle
+  ---
+  duration_ms: 1.123421
+  type: 'test'
+  ...
+# Subtest: unknown interface references are rejected during module startup
+ok 115 - unknown interface references are rejected during module startup
+  ---
+  duration_ms: 9.294394
+  type: 'test'
+  ...
+# Subtest: invalid module and screen definitions are rejected
+ok 116 - invalid module and screen definitions are rejected
+  ---
+  duration_ms: 1.010252
+  type: 'test'
+  ...
+# Subtest: les fonctions Core des modules sont appelables depuis le runtime UI
+ok 117 - les fonctions Core des modules sont appelables depuis le runtime UI
+  ---
+  duration_ms: 102.734004
+  type: 'test'
+  ...
+# Subtest: modules start dependencies before dependants and only once
+ok 118 - modules start dependencies before dependants and only once
+  ---
+  duration_ms: 7.961691
+  type: 'test'
+  ...
+# Subtest: shared state and event bus communicate between modules
+ok 119 - shared state and event bus communicate between modules
+  ---
+  duration_ms: 9.658216
+  type: 'test'
+  ...
+# Subtest: services are registered and consumed across modules
+ok 120 - services are registered and consumed across modules
+  ---
+  duration_ms: 0.803062
+  type: 'test'
+  ...
+# Subtest: screens call lifecycle hooks and renderer adapter
+ok 121 - screens call lifecycle hooks and renderer adapter
+  ---
+  duration_ms: 0.584361
+  type: 'test'
+  ...
+# Subtest: module dependency cycles and duplicate registrations are rejected
+ok 122 - module dependency cycles and duplicate registrations are rejected
+  ---
+  duration_ms: 3.41506
+  type: 'test'
+  ...
+# Subtest: stopping a module releases its services and screens
+ok 123 - stopping a module releases its services and screens
+  ---
+  duration_ms: 0.439486
+  type: 'test'
+  ...
+# Subtest: l'aperçu sert la page, le projet compilé et les fichiers du moteur
+ok 124 - l'aperçu sert la page, le projet compilé et les fichiers du moteur
+  ---
+  duration_ms: 124.64828
+  type: 'test'
+  ...
+# Subtest: sécurité : mauvais Host refusé, chemins hors liste refusés, méthodes non GET refusées
+ok 125 - sécurité : mauvais Host refusé, chemins hors liste refusés, méthodes non GET refusées
+  ---
+  duration_ms: 70.61123
+  type: 'test'
+  ...
+# Subtest: une modification du fichier est détectée : nouvelle version et projet recompilé
+ok 126 - une modification du fichier est détectée : nouvelle version et projet recompilé
+  ---
+  duration_ms: 332.602971
+  type: 'test'
+  ...
+# Subtest: erreurs de compilation et applications en ligne de commande
+ok 127 - erreurs de compilation et applications en ligne de commande
+  ---
+  duration_ms: 41.252014
+  type: 'test'
+  ...
+# Subtest: le compilateur procédural construit un IR pour variables, conditions et écritures Excel
+ok 128 - le compilateur procédural construit un IR pour variables, conditions et écritures Excel
+  ---
+  duration_ms: 6.402554
+  type: 'test'
+  ...
+# Subtest: une instruction non prise en charge échoue explicitement
+ok 129 - une instruction non prise en charge échoue explicitement
+  ---
+  duration_ms: 0.926903
+  type: 'test'
+  ...
+# Subtest: le mode procédural ne change pas le compilateur déclaratif historique
+ok 130 - le mode procédural ne change pas le compilateur déclaratif historique
+  ---
+  duration_ms: 14.596602
+  type: 'test'
+  ...
+# Subtest: charge les modules Core déclarés et valide leurs écrans
+ok 131 - charge les modules Core déclarés et valide leurs écrans
+  ---
+  duration_ms: 110.464785
+  type: 'test'
+  ...
+# Subtest: refuse les modules hors du dossier projet
+ok 132 - refuse les modules hors du dossier projet
+  ---
+  duration_ms: 4.815712
+  type: 'test'
+  ...
+# Subtest: refuse les références d’écran inexistantes
+ok 133 - refuse les références d’écran inexistantes
+  ---
+  duration_ms: 5.407685
+  type: 'test'
+  ...
+# Subtest: compileForPreview charge le manifeste modulaire et suit les fichiers Core importés
+ok 134 - compileForPreview charge le manifeste modulaire et suit les fichiers Core importés
+  ---
+  duration_ms: 189.403134
+  type: 'test'
+  ...
+# Subtest: validates a component/library manifest
+ok 135 - validates a component/library manifest
+  ---
+  duration_ms: 34.076735
+  type: 'test'
+  ...
+# Subtest: loads manifests and computes a stable transitive lock
+ok 136 - loads manifests and computes a stable transitive lock
+  ---
+  duration_ms: 102.742286
+  type: 'test'
+  ...
+# Subtest: rejects missing dependencies and unsupported targets
+ok 137 - rejects missing dependencies and unsupported targets
+  ---
+  duration_ms: 1.166473
+  type: 'test'
+  ...
+# Subtest: rejects dependency cycles
+ok 138 - rejects dependency cycles
+  ---
+  duration_ms: 0.319672
+  type: 'test'
+  ...
+# Subtest: run sans argument : lit berkios.project.json et son entrée
+ok 139 - run sans argument : lit berkios.project.json et son entrée
+  ---
+  duration_ms: 5.387103
+  type: 'test'
+  ...
+# Subtest: run sans manifeste : main.bk puis main.bks
+ok 140 - run sans manifeste : main.bk puis main.bks
+  ---
+  duration_ms: 1.585962
+  type: 'test'
+  ...
+# Subtest: run : dossier vide, fichier absent, extension inconnue, entrée hors projet
+ok 141 - run : dossier vide, fichier absent, extension inconnue, entrée hors projet
+  ---
+  duration_ms: 1.315668
+  type: 'test'
+  ...
+# Subtest: run : les options avant le fichier sont lues, ce qui suit va au programme
+ok 142 - run : les options avant le fichier sont lues, ce qui suit va au programme
+  ---
+  duration_ms: 4.068027
+  type: 'test'
+  ...
+# Subtest: run --target : auto/desktop/web/windows acceptés, plateformes non implémentées refusées
+ok 143 - run --target : auto/desktop/web/windows acceptés, plateformes non implémentées refusées
+  ---
+  duration_ms: 5.191599
+  type: 'test'
+  ...
+# Subtest: run (interface) ouvre l'hôte natif avec l'adresse locale, le titre et la taille, puis arrête le serveur
+ok 144 - run (interface) ouvre l'hôte natif avec l'adresse locale, le titre et la taille, puis arrête le serveur
+  ---
+  duration_ms: 441.404888
+  type: 'test'
+  ...
+# Subtest: run --target windows sans hôte : erreur claire, rien n'est simulé
+ok 145 - run --target windows sans hôte : erreur claire, rien n'est simulé
+  ---
+  duration_ms: 4.514858
+  type: 'test'
+  ...
+# Subtest: run : un hôte qui s'arrête en erreur fait échouer la commande
+ok 146 - run : un hôte qui s'arrête en erreur fait échouer la commande
+  ---
+  duration_ms: 40.948857
+  type: 'test'
+  ...
+# Subtest: run : une source avec erreur n'ouvre aucune fenêtre
+ok 147 - run : une source avec erreur n'ouvre aucune fenêtre
+  ---
+  duration_ms: 8.563642
+  type: 'test'
+  ...
+# Subtest: findNativeHost : BERKIOS_HOST puis dossiers par défaut
+ok 148 - findNativeHost : BERKIOS_HOST puis dossiers par défaut
+  ---
+  duration_ms: 1.189342
+  type: 'test'
+  ...
+# Subtest: run exécute une application commande (.bk) dans un projet
+ok 149 - run exécute une application commande (.bk) dans un projet
+  ---
+  duration_ms: 137.479377
+  type: 'test'
+  ...
+# Subtest: run exécute un programme Core (.bks) sans passer par « core »
+ok 150 - run exécute un programme Core (.bks) sans passer par « core »
+  ---
+  duration_ms: 250.994602
+  type: 'test'
+  ...
+# Subtest: run --target desktop délègue exclusivement à l'hôte de fenêtre Rust
+ok 151 - run --target desktop délègue exclusivement à l'hôte de fenêtre Rust
+  ---
+  duration_ms: 47.101301
+  type: 'test'
+  ...
+# Subtest: run --target desktop échoue clairement si l'hôte Rust n'est pas compilé
+ok 152 - run --target desktop échoue clairement si l'hôte Rust n'est pas compilé
+  ---
+  duration_ms: 7.454934
+  type: 'test'
+  ...
+# Subtest: registre compilateur : commandes uniques et quatre langues
+ok 153 - registre compilateur : commandes uniques et quatre langues
+  ---
+  duration_ms: 53.5573
+  type: 'test'
+  ...
+# Subtest: CLI affiche le catalogue en français et en anglais
+ok 154 - CLI affiche le catalogue en français et en anglais
+  ---
+  duration_ms: 33.735033
+  type: 'test'
+  ...
+# Subtest: CLI expose le contrat et refuse les commandes inconnues
+ok 155 - CLI expose le contrat et refuse les commandes inconnues
+  ---
+  duration_ms: 16.416129
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core calls application commands directly by underscore alias
+ok 156 - BERKIOS Core calls application commands directly by underscore alias
+  ---
+  duration_ms: 119.097635
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core can invoke a command by its registry identifier
+ok 157 - BERKIOS Core can invoke a command by its registry identifier
+  ---
+  duration_ms: 13.079929
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core passes record-like maps to data commands as plain objects
+ok 158 - BERKIOS Core passes record-like maps to data commands as plain objects
+  ---
+  duration_ms: 1.72937
+  type: 'test'
+  ...
+# Subtest: BERKIOS Core allows a host to handle interface commands
+ok 159 - BERKIOS Core allows a host to handle interface commands
+  ---
+  duration_ms: 8.659183
+  type: 'test'
+  ...
+# Subtest: enregistrement valide : valeurs typées et ligne ajoutée
+ok 160 - enregistrement valide : valeurs typées et ligne ajoutée
+  ---
+  duration_ms: 6.666681
+  type: 'test'
+  ...
+# Subtest: erreurs : obligatoire, minimum, entier, nombre, unicité insensible à la casse et aux accents
+ok 161 - erreurs : obligatoire, minimum, entier, nombre, unicité insensible à la casse et aux accents
+  ---
+  duration_ms: 0.734788
+  type: 'test'
+  ...
+# Subtest: le modèle est reconnu d'après les champs de saisie
+ok 162 - le modèle est reconnu d'après les champs de saisie
+  ---
+  duration_ms: 0.215133
+  type: 'test'
+  ...
+# Subtest: persistance : rechargement, réinitialisation, stockage corrompu ou indisponible
+ok 163 - persistance : rechargement, réinitialisation, stockage corrompu ou indisponible
+  ---
+  duration_ms: 0.944126
+  type: 'test'
+  ...
+# Subtest: validation des champs d'après la propriété validation du widget
+ok 164 - validation des champs d'après la propriété validation du widget
+  ---
+  duration_ms: 0.237251
+  type: 'test'
+  ...
+# Subtest: messages : français, anglais, espagnol complets ; repli sur l'anglais
+ok 165 - messages : français, anglais, espagnol complets ; repli sur l'anglais
+  ---
+  duration_ms: 0.318003
+  type: 'test'
+  ...
+# Subtest: commandes de tableau côté navigateur
+ok 166 - commandes de tableau côté navigateur
+  ---
+  duration_ms: 12.514403
+  type: 'test'
+  ...
+# Subtest: stocker, charger et oublier conservent les valeurs JSON dans le stockage web
+ok 167 - stocker, charger et oublier conservent les valeurs JSON dans le stockage web
+  ---
+  duration_ms: 0.43089
+  type: 'test'
+  ...
+# Subtest: SQL et fonctions appareil ne prétendent pas fonctionner sans hôte
+ok 168 - SQL et fonctions appareil ne prétendent pas fonctionner sans hôte
+  ---
+  duration_ms: 1.186678
+  type: 'test'
+  ...
+# Subtest: commandes de gestion des fenêtres natives produisent des actions validées
+ok 169 - commandes de gestion des fenêtres natives produisent des actions validées
+  ---
+  duration_ms: 0.273153
+  type: 'test'
+  ...
+# Subtest: le lanceur de bureau utilise le host natif Rust et non Electron
+ok 170 - le lanceur de bureau utilise le host natif Rust et non Electron
+  ---
+  duration_ms: 6.674832
+  type: 'test'
+  ...
+# Subtest: l'hôte Rust affiche une WebView système en mode développement
+ok 171 - l'hôte Rust affiche une WebView système en mode développement
+  ---
+  duration_ms: 0.308624
+  type: 'test'
+  ...
+# Subtest: le mode développement Rust refuse les URL distantes
+ok 172 - le mode développement Rust refuse les URL distantes
+  ---
+  duration_ms: 0.204986
+  type: 'test'
+  ...
+# Subtest: l'hôte Rust expose un pont IPC limité aux commandes de fenêtres
+ok 173 - l'hôte Rust expose un pont IPC limité aux commandes de fenêtres
+  ---
+  duration_ms: 0.386345
+  type: 'test'
+  ...
+1..173
+# tests 173
+# suites 0
+# pass 173
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19095.977814

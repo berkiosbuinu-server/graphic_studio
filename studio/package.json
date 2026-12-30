@@ -1,0 +1,25 @@
+{
+  "name": "berkios-graphic-studio",
+  "version": "0.7.344",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --open",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
+    "test:icons": "node --experimental-strip-types --test tests/icon.test.ts",
+    "icons:sync-central": "node scripts/sync-central-icon-catalog.mjs"
+  },
+  "dependencies": {
+    "cfb": "^1.2.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

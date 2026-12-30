@@ -1,0 +1,13 @@
+BERKIOS GRAPHIC STUDIO — correctif sur la base v0.7.346 (contenu 0.7.344)
+
+Contenu : 20 fichiers, chemins relatifs à la racine du projet (BERKIOS_GRAPHIC_STUDIO_2026_v0_7_344).
+Copiez-les par-dessus le projet en conservant les dossiers.
+
+1. Champ de texte / zone de texte : en création, les contrôles internes ne captent plus la souris (textfield.css, textarea.css).
+2. Messages : message.info / succes / avertir / erreur s'ouvrent en fenêtre modale ; « bandeau » redonne le bandeau.
+   (studio : message-command.ts ; Flutter : bridge/runtime/berkios_script.dart)
+3. Bouton de bascule de thème (layout.clair.sombre) : model/theme-toggle.ts, theme-toggle.css, inspecteur « BOUTON DE THÈME »,
+   commandes theme / theme-actuel / theme-bouton, variable $theme. Application Flutter : theme commutable + bascule au clic.
+4. Fichiers générés régénérés : bridge/engines/site/*.generated.mjs, tables Dart, formation/08 (841 commandes).
+
+Non vérifié : compilation Dart/Flutter (SDK absent) ; le composant n'est pas encore rendu en Flutter avec ses réglages (style, textes, icônes).

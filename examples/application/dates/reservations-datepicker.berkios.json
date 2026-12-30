@@ -1,0 +1,2601 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Réservations — Sélecteurs de date",
+  "description": "Application de réservation : les 5 styles du sélecteur de date moderne (déroulant, calendrier, bande de semaine, molettes, listes) pilotés par le code BERKIOS (dp-definir, dp-lire, dp-plage, dp-limites, dp-marquer, dp-style…).",
+  "author": "BERKIOS GRAPHIC — Exemples",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "mainInterfaceId": "main",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 830,
+    "background": "#f3f5f9"
+  },
+  "widgets": [
+    {
+      "id": "titre",
+      "type": "label",
+      "name": "titre",
+      "text": "🏨 Réservations & rendez-vous",
+      "x": 40,
+      "y": 18,
+      "width": 800,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 30,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "aide",
+      "type": "label",
+      "name": "aide",
+      "text": "Les 5 styles du sélecteur de date (déroulant, calendrier, bande de semaine, molettes, listes), tous pilotés par le code BERKIOS.",
+      "x": 40,
+      "y": 58,
+      "width": 1200,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "c_sejour_fond",
+      "type": "panel",
+      "name": "c_sejour_fond",
+      "text": "",
+      "x": 40,
+      "y": 96,
+      "width": 380,
+      "height": 704,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 14,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "c_sejour_titre",
+      "type": "label",
+      "name": "c_sejour_titre",
+      "text": "🏨 Séjour (calendrier, plage)",
+      "x": 60,
+      "y": 106,
+      "width": 340,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "sejour",
+      "type": "datepicker",
+      "name": "sejour",
+      "text": "",
+      "x": 60,
+      "y": 140,
+      "width": 340,
+      "height": 392,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#f9fafb",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dpStyle": "inline",
+      "dpMode": "range",
+      "dpMin": "aujourd'hui",
+      "dpTodayButton": false,
+      "dpShortcuts": false,
+      "dpDisabledDates": "2026-12-25, 2027-01-01",
+      "dpMarks": "2026-12-25|Noël (fermé)|rouge\n2027-01-01|Jour de l'An (fermé)|rouge",
+      "script": {
+        "language": "fr",
+        "source": "quand chargement\n  demarrer\n\nquand changement\n  maj_sejour",
+        "target": "sejour"
+      }
+    },
+    {
+      "id": "chambre",
+      "type": "dropdown",
+      "name": "chambre",
+      "text": "Chambre",
+      "x": 60,
+      "y": 548,
+      "width": 340,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      },
+      "options": [
+        "Standard",
+        "Suite"
+      ],
+      "script": {
+        "language": "fr",
+        "source": "quand changement\n  maj_sejour",
+        "target": "chambre"
+      }
+    },
+    {
+      "id": "r_periode",
+      "type": "label",
+      "name": "r_periode",
+      "text": "Choisissez vos dates d'arrivée et de départ.",
+      "x": 60,
+      "y": 596,
+      "width": 340,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "r_nuits",
+      "type": "label",
+      "name": "r_nuits",
+      "text": "—",
+      "x": 60,
+      "y": 644,
+      "width": 340,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "r_total",
+      "type": "label",
+      "name": "r_total",
+      "text": "—",
+      "x": 60,
+      "y": 670,
+      "width": 340,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#2563eb",
+        "background": "transparent",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "b_reserver",
+      "type": "button",
+      "name": "b_reserver",
+      "text": "Réserver",
+      "x": 60,
+      "y": 732,
+      "width": 190,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  reserver",
+        "target": "b_reserver"
+      }
+    },
+    {
+      "id": "b_3nuits",
+      "type": "button",
+      "name": "b_3nuits",
+      "text": "3 nuits dès demain",
+      "x": 260,
+      "y": 732,
+      "width": 140,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  trois_nuits",
+        "target": "b_3nuits"
+      }
+    },
+    {
+      "id": "c_livr_fond",
+      "type": "panel",
+      "name": "c_livr_fond",
+      "text": "",
+      "x": 440,
+      "y": 96,
+      "width": 380,
+      "height": 224,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 14,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "c_livr_titre",
+      "type": "label",
+      "name": "c_livr_titre",
+      "text": "🚚 Livraison (deux champs liés)",
+      "x": 460,
+      "y": 106,
+      "width": 340,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "commande",
+      "type": "datepicker",
+      "name": "commande",
+      "text": "Date de commande",
+      "x": 460,
+      "y": 130,
+      "width": 340,
+      "height": 74,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#f9fafb",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dpStyle": "popup",
+      "dpValue": "aujourd'hui",
+      "dpFormat": "long",
+      "script": {
+        "language": "fr",
+        "source": "quand changement\n  maj_livraison",
+        "target": "commande"
+      }
+    },
+    {
+      "id": "livraison",
+      "type": "datepicker",
+      "name": "livraison",
+      "text": "Date de livraison",
+      "x": 460,
+      "y": 206,
+      "width": 340,
+      "height": 74,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#f9fafb",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dpStyle": "popup",
+      "dpFormat": "long",
+      "dpPlaceholder": "Choisir la livraison",
+      "dpDisabledDays": "dimanche",
+      "script": {
+        "language": "fr",
+        "source": "quand changement\n  afficher_livraison",
+        "target": "livraison"
+      }
+    },
+    {
+      "id": "l_info",
+      "type": "label",
+      "name": "l_info",
+      "text": "",
+      "x": 460,
+      "y": 286,
+      "width": 340,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "c_rdv_fond",
+      "type": "panel",
+      "name": "c_rdv_fond",
+      "text": "",
+      "x": 440,
+      "y": 336,
+      "width": 380,
+      "height": 280,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 14,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "c_rdv_titre",
+      "type": "label",
+      "name": "c_rdv_titre",
+      "text": "📅 Rendez-vous (bande de semaine)",
+      "x": 460,
+      "y": 346,
+      "width": 340,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "rdv",
+      "type": "datepicker",
+      "name": "rdv",
+      "text": "",
+      "x": 460,
+      "y": 370,
+      "width": 340,
+      "height": 168,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#f9fafb",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dpStyle": "strip",
+      "dpMin": "aujourd'hui",
+      "dpAccent": "#059669",
+      "dpDisabledDays": "weekend",
+      "dpStripDays": 5,
+      "script": {
+        "language": "fr",
+        "source": "quand changement\n  maj_rdv",
+        "target": "rdv"
+      }
+    },
+    {
+      "id": "rdv_info",
+      "type": "label",
+      "name": "rdv_info",
+      "text": "",
+      "x": 460,
+      "y": 542,
+      "width": 340,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "b_rdv1",
+      "type": "button",
+      "name": "b_rdv1",
+      "text": "Demain",
+      "x": 460,
+      "y": 574,
+      "width": 104,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#059669",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  rdv_demain",
+        "target": "b_rdv1"
+      }
+    },
+    {
+      "id": "b_rdv2",
+      "type": "button",
+      "name": "b_rdv2",
+      "text": "Dans 1 semaine",
+      "x": 578,
+      "y": 574,
+      "width": 104,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#059669",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  rdv_semaine",
+        "target": "b_rdv2"
+      }
+    },
+    {
+      "id": "b_rdv3",
+      "type": "button",
+      "name": "b_rdv3",
+      "text": "Effacer",
+      "x": 696,
+      "y": 574,
+      "width": 104,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  rdv_effacer",
+        "target": "b_rdv3"
+      }
+    },
+    {
+      "id": "c_naiss_fond",
+      "type": "panel",
+      "name": "c_naiss_fond",
+      "text": "",
+      "x": 440,
+      "y": 632,
+      "width": 380,
+      "height": 168,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 14,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "c_naiss_titre",
+      "type": "label",
+      "name": "c_naiss_titre",
+      "text": "🎂 Date de naissance (listes)",
+      "x": 460,
+      "y": 642,
+      "width": 340,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "naissance",
+      "type": "datepicker",
+      "name": "naissance",
+      "text": "Date de naissance",
+      "x": 460,
+      "y": 666,
+      "width": 340,
+      "height": 96,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#f9fafb",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dpStyle": "fields",
+      "dpMax": "aujourd'hui",
+      "dpYearMin": 1920,
+      "script": {
+        "language": "fr",
+        "source": "quand changement\n  maj_naissance",
+        "target": "naissance"
+      }
+    },
+    {
+      "id": "age_info",
+      "type": "label",
+      "name": "age_info",
+      "text": "",
+      "x": 460,
+      "y": 768,
+      "width": 340,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "c_demo_fond",
+      "type": "panel",
+      "name": "c_demo_fond",
+      "text": "",
+      "x": 840,
+      "y": 96,
+      "width": 400,
+      "height": 704,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 14,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "c_demo_titre",
+      "type": "label",
+      "name": "c_demo_titre",
+      "text": "🎛 Boîte à outils (le code change le style)",
+      "x": 860,
+      "y": 106,
+      "width": 360,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "demo",
+      "type": "datepicker",
+      "name": "demo",
+      "text": "",
+      "x": 860,
+      "y": 140,
+      "width": 360,
+      "height": 392,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#f9fafb",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dpStyle": "wheel",
+      "script": {
+        "language": "fr",
+        "source": "quand changement\n  lire_demo",
+        "target": "demo"
+      }
+    },
+    {
+      "id": "s_popup",
+      "type": "button",
+      "name": "s_popup",
+      "text": "Champ",
+      "x": 860,
+      "y": 548,
+      "width": 68,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  style_demo deroulant \"Champ déroulant\"",
+        "target": "s_popup"
+      }
+    },
+    {
+      "id": "s_inline",
+      "type": "button",
+      "name": "s_inline",
+      "text": "Calendrier",
+      "x": 933,
+      "y": 548,
+      "width": 68,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  style_demo calendrier \"Calendrier intégré\"",
+        "target": "s_inline"
+      }
+    },
+    {
+      "id": "s_strip",
+      "type": "button",
+      "name": "s_strip",
+      "text": "Bande",
+      "x": 1006,
+      "y": 548,
+      "width": 68,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  style_demo bande \"Bande de semaine\"",
+        "target": "s_strip"
+      }
+    },
+    {
+      "id": "s_wheel",
+      "type": "button",
+      "name": "s_wheel",
+      "text": "Molette",
+      "x": 1079,
+      "y": 548,
+      "width": 68,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  style_demo molette \"Molettes\"",
+        "target": "s_wheel"
+      }
+    },
+    {
+      "id": "s_fields",
+      "type": "button",
+      "name": "s_fields",
+      "text": "Listes",
+      "x": 1152,
+      "y": 548,
+      "width": 68,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  style_demo listes \"Listes jour / mois / année\"",
+        "target": "s_fields"
+      }
+    },
+    {
+      "id": "o_we",
+      "type": "button",
+      "name": "o_we",
+      "text": "Sans week-end",
+      "x": 860,
+      "y": 588,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-jours-desactives \"demo\" \"weekend\"\n  lire_demo",
+        "target": "o_we"
+      }
+    },
+    {
+      "id": "o_all",
+      "type": "button",
+      "name": "o_all",
+      "text": "Tout autoriser",
+      "x": 952,
+      "y": 588,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-jours-desactives \"demo\" \"aucun\"",
+        "target": "o_all"
+      }
+    },
+    {
+      "id": "o_sem",
+      "type": "button",
+      "name": "o_sem",
+      "text": "N° de semaine",
+      "x": 1044,
+      "y": 588,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" semaines vrai",
+        "target": "o_sem"
+      }
+    },
+    {
+      "id": "o_nosem",
+      "type": "button",
+      "name": "o_nosem",
+      "text": "Sans n°",
+      "x": 1136,
+      "y": 588,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" semaines faux",
+        "target": "o_nosem"
+      }
+    },
+    {
+      "id": "o_fr",
+      "type": "button",
+      "name": "o_fr",
+      "text": "Français",
+      "x": 860,
+      "y": 628,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#0b7a3e",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" langue fr-FR",
+        "target": "o_fr"
+      }
+    },
+    {
+      "id": "o_en",
+      "type": "button",
+      "name": "o_en",
+      "text": "English",
+      "x": 952,
+      "y": 628,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#0b7a3e",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" langue en-US",
+        "target": "o_en"
+      }
+    },
+    {
+      "id": "o_single",
+      "type": "button",
+      "name": "o_single",
+      "text": "Date seule",
+      "x": 1044,
+      "y": 628,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#0b7a3e",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-mode \"demo\" simple",
+        "target": "o_single"
+      }
+    },
+    {
+      "id": "o_range",
+      "type": "button",
+      "name": "o_range",
+      "text": "Plage",
+      "x": 1136,
+      "y": 628,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#0b7a3e",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-mode \"demo\" plage",
+        "target": "o_range"
+      }
+    },
+    {
+      "id": "a_bleu",
+      "type": "button",
+      "name": "a_bleu",
+      "text": "Bleu",
+      "x": 860,
+      "y": 668,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" accent bleu",
+        "target": "a_bleu"
+      }
+    },
+    {
+      "id": "a_vert",
+      "type": "button",
+      "name": "a_vert",
+      "text": "Vert",
+      "x": 952,
+      "y": 668,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#059669",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" accent vert",
+        "target": "a_vert"
+      }
+    },
+    {
+      "id": "a_violet",
+      "type": "button",
+      "name": "a_violet",
+      "text": "Violet",
+      "x": 1044,
+      "y": 668,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" accent violet",
+        "target": "a_violet"
+      }
+    },
+    {
+      "id": "a_orange",
+      "type": "button",
+      "name": "a_orange",
+      "text": "Orange",
+      "x": 1136,
+      "y": 668,
+      "width": 84,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#ea580c",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dp-option \"demo\" accent orange",
+        "target": "a_orange"
+      }
+    },
+    {
+      "id": "demo_style",
+      "type": "label",
+      "name": "demo_style",
+      "text": "Style : Molettes",
+      "x": 860,
+      "y": 710,
+      "width": 360,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "demo_valeur",
+      "type": "label",
+      "name": "demo_valeur",
+      "text": "Aucune date choisie.",
+      "x": 860,
+      "y": 734,
+      "width": 360,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "demo_aide",
+      "type": "label",
+      "name": "demo_aide",
+      "text": "Chaque bouton ci-dessous est une ligne de code : dp-style, dp-jours-desactives, dp-option, dp-mode…",
+      "x": 860,
+      "y": 758,
+      "width": 360,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 11,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Réservations",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 830,
+        "background": "#f3f5f9"
+      },
+      "widgets": [
+        {
+          "id": "titre",
+          "type": "label",
+          "name": "titre",
+          "text": "🏨 Réservations & rendez-vous",
+          "x": 40,
+          "y": 18,
+          "width": 800,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 30,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "aide",
+          "type": "label",
+          "name": "aide",
+          "text": "Les 5 styles du sélecteur de date (déroulant, calendrier, bande de semaine, molettes, listes), tous pilotés par le code BERKIOS.",
+          "x": 40,
+          "y": 58,
+          "width": 1200,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "c_sejour_fond",
+          "type": "panel",
+          "name": "c_sejour_fond",
+          "text": "",
+          "x": 40,
+          "y": 96,
+          "width": 380,
+          "height": 704,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 14,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "c_sejour_titre",
+          "type": "label",
+          "name": "c_sejour_titre",
+          "text": "🏨 Séjour (calendrier, plage)",
+          "x": 60,
+          "y": 106,
+          "width": 340,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "sejour",
+          "type": "datepicker",
+          "name": "sejour",
+          "text": "",
+          "x": 60,
+          "y": 140,
+          "width": 340,
+          "height": 392,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#f9fafb",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dpStyle": "inline",
+          "dpMode": "range",
+          "dpMin": "aujourd'hui",
+          "dpTodayButton": false,
+          "dpShortcuts": false,
+          "dpDisabledDates": "2026-12-25, 2027-01-01",
+          "dpMarks": "2026-12-25|Noël (fermé)|rouge\n2027-01-01|Jour de l'An (fermé)|rouge",
+          "script": {
+            "language": "fr",
+            "source": "quand chargement\n  demarrer\n\nquand changement\n  maj_sejour",
+            "target": "sejour"
+          }
+        },
+        {
+          "id": "chambre",
+          "type": "dropdown",
+          "name": "chambre",
+          "text": "Chambre",
+          "x": 60,
+          "y": 548,
+          "width": 340,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          },
+          "options": [
+            "Standard",
+            "Suite"
+          ],
+          "script": {
+            "language": "fr",
+            "source": "quand changement\n  maj_sejour",
+            "target": "chambre"
+          }
+        },
+        {
+          "id": "r_periode",
+          "type": "label",
+          "name": "r_periode",
+          "text": "Choisissez vos dates d'arrivée et de départ.",
+          "x": 60,
+          "y": 596,
+          "width": 340,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "r_nuits",
+          "type": "label",
+          "name": "r_nuits",
+          "text": "—",
+          "x": 60,
+          "y": 644,
+          "width": 340,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "r_total",
+          "type": "label",
+          "name": "r_total",
+          "text": "—",
+          "x": 60,
+          "y": 670,
+          "width": 340,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#2563eb",
+            "background": "transparent",
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "b_reserver",
+          "type": "button",
+          "name": "b_reserver",
+          "text": "Réserver",
+          "x": 60,
+          "y": 732,
+          "width": 190,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  reserver",
+            "target": "b_reserver"
+          }
+        },
+        {
+          "id": "b_3nuits",
+          "type": "button",
+          "name": "b_3nuits",
+          "text": "3 nuits dès demain",
+          "x": 260,
+          "y": 732,
+          "width": 140,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  trois_nuits",
+            "target": "b_3nuits"
+          }
+        },
+        {
+          "id": "c_livr_fond",
+          "type": "panel",
+          "name": "c_livr_fond",
+          "text": "",
+          "x": 440,
+          "y": 96,
+          "width": 380,
+          "height": 224,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 14,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "c_livr_titre",
+          "type": "label",
+          "name": "c_livr_titre",
+          "text": "🚚 Livraison (deux champs liés)",
+          "x": 460,
+          "y": 106,
+          "width": 340,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "commande",
+          "type": "datepicker",
+          "name": "commande",
+          "text": "Date de commande",
+          "x": 460,
+          "y": 130,
+          "width": 340,
+          "height": 74,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#f9fafb",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dpStyle": "popup",
+          "dpValue": "aujourd'hui",
+          "dpFormat": "long",
+          "script": {
+            "language": "fr",
+            "source": "quand changement\n  maj_livraison",
+            "target": "commande"
+          }
+        },
+        {
+          "id": "livraison",
+          "type": "datepicker",
+          "name": "livraison",
+          "text": "Date de livraison",
+          "x": 460,
+          "y": 206,
+          "width": 340,
+          "height": 74,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#f9fafb",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dpStyle": "popup",
+          "dpFormat": "long",
+          "dpPlaceholder": "Choisir la livraison",
+          "dpDisabledDays": "dimanche",
+          "script": {
+            "language": "fr",
+            "source": "quand changement\n  afficher_livraison",
+            "target": "livraison"
+          }
+        },
+        {
+          "id": "l_info",
+          "type": "label",
+          "name": "l_info",
+          "text": "",
+          "x": 460,
+          "y": 286,
+          "width": 340,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "c_rdv_fond",
+          "type": "panel",
+          "name": "c_rdv_fond",
+          "text": "",
+          "x": 440,
+          "y": 336,
+          "width": 380,
+          "height": 280,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 14,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "c_rdv_titre",
+          "type": "label",
+          "name": "c_rdv_titre",
+          "text": "📅 Rendez-vous (bande de semaine)",
+          "x": 460,
+          "y": 346,
+          "width": 340,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "rdv",
+          "type": "datepicker",
+          "name": "rdv",
+          "text": "",
+          "x": 460,
+          "y": 370,
+          "width": 340,
+          "height": 168,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#f9fafb",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dpStyle": "strip",
+          "dpMin": "aujourd'hui",
+          "dpAccent": "#059669",
+          "dpDisabledDays": "weekend",
+          "dpStripDays": 5,
+          "script": {
+            "language": "fr",
+            "source": "quand changement\n  maj_rdv",
+            "target": "rdv"
+          }
+        },
+        {
+          "id": "rdv_info",
+          "type": "label",
+          "name": "rdv_info",
+          "text": "",
+          "x": 460,
+          "y": 542,
+          "width": 340,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "b_rdv1",
+          "type": "button",
+          "name": "b_rdv1",
+          "text": "Demain",
+          "x": 460,
+          "y": 574,
+          "width": 104,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#059669",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  rdv_demain",
+            "target": "b_rdv1"
+          }
+        },
+        {
+          "id": "b_rdv2",
+          "type": "button",
+          "name": "b_rdv2",
+          "text": "Dans 1 semaine",
+          "x": 578,
+          "y": 574,
+          "width": 104,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#059669",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  rdv_semaine",
+            "target": "b_rdv2"
+          }
+        },
+        {
+          "id": "b_rdv3",
+          "type": "button",
+          "name": "b_rdv3",
+          "text": "Effacer",
+          "x": 696,
+          "y": 574,
+          "width": 104,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  rdv_effacer",
+            "target": "b_rdv3"
+          }
+        },
+        {
+          "id": "c_naiss_fond",
+          "type": "panel",
+          "name": "c_naiss_fond",
+          "text": "",
+          "x": 440,
+          "y": 632,
+          "width": 380,
+          "height": 168,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 14,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "c_naiss_titre",
+          "type": "label",
+          "name": "c_naiss_titre",
+          "text": "🎂 Date de naissance (listes)",
+          "x": 460,
+          "y": 642,
+          "width": 340,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "naissance",
+          "type": "datepicker",
+          "name": "naissance",
+          "text": "Date de naissance",
+          "x": 460,
+          "y": 666,
+          "width": 340,
+          "height": 96,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#f9fafb",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dpStyle": "fields",
+          "dpMax": "aujourd'hui",
+          "dpYearMin": 1920,
+          "script": {
+            "language": "fr",
+            "source": "quand changement\n  maj_naissance",
+            "target": "naissance"
+          }
+        },
+        {
+          "id": "age_info",
+          "type": "label",
+          "name": "age_info",
+          "text": "",
+          "x": 460,
+          "y": 768,
+          "width": 340,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "c_demo_fond",
+          "type": "panel",
+          "name": "c_demo_fond",
+          "text": "",
+          "x": 840,
+          "y": 96,
+          "width": 400,
+          "height": 704,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 14,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "c_demo_titre",
+          "type": "label",
+          "name": "c_demo_titre",
+          "text": "🎛 Boîte à outils (le code change le style)",
+          "x": 860,
+          "y": 106,
+          "width": 360,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "demo",
+          "type": "datepicker",
+          "name": "demo",
+          "text": "",
+          "x": 860,
+          "y": 140,
+          "width": 360,
+          "height": 392,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#f9fafb",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dpStyle": "wheel",
+          "script": {
+            "language": "fr",
+            "source": "quand changement\n  lire_demo",
+            "target": "demo"
+          }
+        },
+        {
+          "id": "s_popup",
+          "type": "button",
+          "name": "s_popup",
+          "text": "Champ",
+          "x": 860,
+          "y": 548,
+          "width": 68,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  style_demo deroulant \"Champ déroulant\"",
+            "target": "s_popup"
+          }
+        },
+        {
+          "id": "s_inline",
+          "type": "button",
+          "name": "s_inline",
+          "text": "Calendrier",
+          "x": 933,
+          "y": 548,
+          "width": 68,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  style_demo calendrier \"Calendrier intégré\"",
+            "target": "s_inline"
+          }
+        },
+        {
+          "id": "s_strip",
+          "type": "button",
+          "name": "s_strip",
+          "text": "Bande",
+          "x": 1006,
+          "y": 548,
+          "width": 68,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  style_demo bande \"Bande de semaine\"",
+            "target": "s_strip"
+          }
+        },
+        {
+          "id": "s_wheel",
+          "type": "button",
+          "name": "s_wheel",
+          "text": "Molette",
+          "x": 1079,
+          "y": 548,
+          "width": 68,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  style_demo molette \"Molettes\"",
+            "target": "s_wheel"
+          }
+        },
+        {
+          "id": "s_fields",
+          "type": "button",
+          "name": "s_fields",
+          "text": "Listes",
+          "x": 1152,
+          "y": 548,
+          "width": 68,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  style_demo listes \"Listes jour / mois / année\"",
+            "target": "s_fields"
+          }
+        },
+        {
+          "id": "o_we",
+          "type": "button",
+          "name": "o_we",
+          "text": "Sans week-end",
+          "x": 860,
+          "y": 588,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-jours-desactives \"demo\" \"weekend\"\n  lire_demo",
+            "target": "o_we"
+          }
+        },
+        {
+          "id": "o_all",
+          "type": "button",
+          "name": "o_all",
+          "text": "Tout autoriser",
+          "x": 952,
+          "y": 588,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-jours-desactives \"demo\" \"aucun\"",
+            "target": "o_all"
+          }
+        },
+        {
+          "id": "o_sem",
+          "type": "button",
+          "name": "o_sem",
+          "text": "N° de semaine",
+          "x": 1044,
+          "y": 588,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" semaines vrai",
+            "target": "o_sem"
+          }
+        },
+        {
+          "id": "o_nosem",
+          "type": "button",
+          "name": "o_nosem",
+          "text": "Sans n°",
+          "x": 1136,
+          "y": 588,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" semaines faux",
+            "target": "o_nosem"
+          }
+        },
+        {
+          "id": "o_fr",
+          "type": "button",
+          "name": "o_fr",
+          "text": "Français",
+          "x": 860,
+          "y": 628,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#0b7a3e",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" langue fr-FR",
+            "target": "o_fr"
+          }
+        },
+        {
+          "id": "o_en",
+          "type": "button",
+          "name": "o_en",
+          "text": "English",
+          "x": 952,
+          "y": 628,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#0b7a3e",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" langue en-US",
+            "target": "o_en"
+          }
+        },
+        {
+          "id": "o_single",
+          "type": "button",
+          "name": "o_single",
+          "text": "Date seule",
+          "x": 1044,
+          "y": 628,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#0b7a3e",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-mode \"demo\" simple",
+            "target": "o_single"
+          }
+        },
+        {
+          "id": "o_range",
+          "type": "button",
+          "name": "o_range",
+          "text": "Plage",
+          "x": 1136,
+          "y": 628,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#0b7a3e",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-mode \"demo\" plage",
+            "target": "o_range"
+          }
+        },
+        {
+          "id": "a_bleu",
+          "type": "button",
+          "name": "a_bleu",
+          "text": "Bleu",
+          "x": 860,
+          "y": 668,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" accent bleu",
+            "target": "a_bleu"
+          }
+        },
+        {
+          "id": "a_vert",
+          "type": "button",
+          "name": "a_vert",
+          "text": "Vert",
+          "x": 952,
+          "y": 668,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#059669",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" accent vert",
+            "target": "a_vert"
+          }
+        },
+        {
+          "id": "a_violet",
+          "type": "button",
+          "name": "a_violet",
+          "text": "Violet",
+          "x": 1044,
+          "y": 668,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" accent violet",
+            "target": "a_violet"
+          }
+        },
+        {
+          "id": "a_orange",
+          "type": "button",
+          "name": "a_orange",
+          "text": "Orange",
+          "x": 1136,
+          "y": 668,
+          "width": 84,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#ea580c",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dp-option \"demo\" accent orange",
+            "target": "a_orange"
+          }
+        },
+        {
+          "id": "demo_style",
+          "type": "label",
+          "name": "demo_style",
+          "text": "Style : Molettes",
+          "x": 860,
+          "y": 710,
+          "width": 360,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "demo_valeur",
+          "type": "label",
+          "name": "demo_valeur",
+          "text": "Aucune date choisie.",
+          "x": 860,
+          "y": 734,
+          "width": 360,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "demo_aide",
+          "type": "label",
+          "name": "demo_aide",
+          "text": "Chaque bouton ci-dessous est une ligne de code : dp-style, dp-jours-desactives, dp-option, dp-mode…",
+          "x": 860,
+          "y": 758,
+          "width": 360,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 11,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "script": {
+        "language": "fr",
+        "source": "# ───────── Réservations & rendez-vous : les 5 styles du sélecteur de date, pilotés par le code ─────────\n# Chaque sélecteur est un composant ; le code lit sa valeur (dp-lire, dp-debut, dp-fin, dp-duree…) et le règle (dp-definir, dp-limites, dp-marquer…).\n\nfonction demarrer\n  # Jours complets du carnet de rendez-vous : repérés en orange et désactivés, à partir d'aujourd'hui.\n  aujourdhui \"$j1\"\n  ajouter-jours \"$j1\" 2\n  $j2 = \"{$j1}\"\n  ajouter-jours \"$j2\" 2\n  dp-marquer \"rdv\" \"{$j1}, {$j2}\" \"Complet\" orange\n  dp-dates-desactivees \"rdv\" \"{$j1}, {$j2}\"\n  maj_sejour\n  maj_livraison\n  maj_rdv\n  maj_naissance\n  lire_demo\n\n# ── 1. Séjour : calendrier intégré en mode plage ──\nfonction maj_sejour\n  dp-etat \"sejour\" \"$e\"\n  si \"$e\" = \"vide\" alors reinit_sejour\n  si \"$e\" = \"debut\" alors attente_depart\n  si \"$e\" = \"plage\" alors afficher_sejour\n\nfonction reinit_sejour\n  set \"r_periode\" \"Choisissez vos dates d'arrivée et de départ.\"\n  set \"r_nuits\" \"—\"\n  set \"r_total\" \"—\"\n\nfonction attente_depart\n  dp-debut \"sejour\" \"$a\" \"dddd d MMMM\"\n  set \"r_periode\" \"Arrivée le {$a} : choisissez maintenant le départ.\"\n  set \"r_nuits\" \"—\"\n  set \"r_total\" \"—\"\n\nfonction afficher_sejour\n  dp-debut \"sejour\" \"$a\" \"ddd d MMM\"\n  dp-fin \"sejour\" \"$b\" \"ddd d MMM yyyy\"\n  dp-duree \"sejour\" \"$n\" nuits\n  choisir \"$tarif\" \"{chambre}\" = \"Suite\" \"140\" \"85\"\n  produit \"$total\" \"$n\" \"$tarif\"\n  set \"r_periode\" \"Du {$a} au {$b}\"\n  set \"r_nuits\" \"{$n} nuit(s) × {$tarif} €\"\n  set \"r_total\" \"{$total}\"\n  monnaie \"r_total\" \"EUR\"\n  si \"$n\" = \"0\" alors une_nuit_minimum\n\nfonction une_nuit_minimum\n  set \"r_periode\" \"Choisissez deux jours différents : une nuit minimum.\"\n  set \"r_nuits\" \"—\"\n  set \"r_total\" \"—\"\n\nfonction reserver\n  dp-etat \"sejour\" \"$e\"\n  verifier \"$e\" = \"plage\" \"Choisissez d'abord vos dates (arrivée puis départ).\"\n  dp-duree \"sejour\" \"$n\" nuits\n  verifier \"$n\" > 0 \"Le séjour doit durer au moins une nuit.\"\n  dp-lire \"sejour\" \"$p\" \"d MMMM yyyy\"\n  message \"Séjour réservé : {$p} ({$n} nuits).\"\n  dp-effacer \"sejour\"\n  maj_sejour\n\nfonction trois_nuits\n  dp-plage \"sejour\" \"demain\" \"+4\"\n  maj_sejour\n\n# ── 2. Livraison : deux sélecteurs déroulants liés (la livraison ne peut pas précéder commande + 3 jours) ──\nfonction maj_livraison\n  dp-lire \"commande\" \"$d\"\n  verifier \"$d\" != \"\" \"Choisissez d'abord la date de commande.\"\n  ajouter-jours \"$d\" 3\n  dp-limites \"livraison\" \"{$d}\" \"\"\n  formater-date \"$d\" \"JJ/MM/AAAA\"\n  set \"l_info\" \"Livraison possible dès le {$d} (hors dimanche).\"\n  dp-rempli \"livraison\" \"$ok\"\n  si \"$ok\" = \"oui\" alors afficher_livraison\n\nfonction afficher_livraison\n  dp-lire \"livraison\" \"$x\" long\n  set \"l_info\" \"Livraison prévue : {$x}\"\n\n# ── 3. Rendez-vous : bande de semaine (week-ends et jours complets désactivés) ──\nfonction maj_rdv\n  dp-rempli \"rdv\" \"$ok\"\n  si \"$ok\" = \"oui\" alors afficher_rdv\n  si \"$ok\" = \"non\" alors set \"rdv_info\" \"Choisissez un jour ouvré (les jours oranges sont complets).\"\n\nfonction afficher_rdv\n  dp-lire \"rdv\" \"$x\" long\n  set \"rdv_info\" \"Rendez-vous : {$x}\"\n\nfonction rdv_demain\n  dp-definir \"rdv\" \"demain\"\n  maj_rdv\n\nfonction rdv_semaine\n  dp-definir \"rdv\" \"+7\"\n  maj_rdv\n\nfonction rdv_effacer\n  dp-effacer \"rdv\"\n  maj_rdv\n\n# ── 4. Date de naissance : trois listes jour / mois / année ──\nfonction maj_naissance\n  dp-rempli \"naissance\" \"$ok\"\n  si \"$ok\" = \"non\" alors set \"age_info\" \"Choisissez le jour, le mois et l'année.\"\n  si \"$ok\" = \"oui\" alors calculer_age\n\nfonction calculer_age\n  dp-lire \"naissance\" \"$n\"\n  age \"$n\" \"$ans\"\n  set \"age_info\" \"Vous avez {$ans} ans.\"\n  si \"$ans\" < 18 alors set \"age_info\" \"Mineur : {$ans} ans — autorisation parentale requise.\"\n\n# ── 5. Boîte à outils : le même composant change de style et d'options par le code ──\nfonction lire_demo\n  dp-etat \"demo\" \"$e\"\n  si \"$e\" = \"vide\" alors set \"demo_valeur\" \"Aucune date choisie.\"\n  sauf-si \"$e\" = \"vide\" alors valeur_demo\n\nfonction valeur_demo\n  dp-lire \"demo\" \"$v\" long\n  set \"demo_valeur\" \"{$v}\"\n\nfonction style_demo s nom\n  dp-style \"demo\" \"{$s}\"\n  set \"demo_style\" \"Style : {$nom}\"\n  lire_demo"
+      }
+    }
+  ],
+  "activeInterfaceId": "main",
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "createdAt": "2026-11-23T12:27:48.661Z",
+  "updatedAt": "2026-11-23T12:27:48.661Z"
+}

@@ -1,0 +1,13 @@
+Patch offre Free (v0.7.336 -> limites Free) — à copier dans le projet (mêmes sous-dossiers, en remplaçant).
+
+Offre Free :
+  - 50 composants maximum PAR INTERFACE (chaque interface a son propre quota).
+  - 2 h de travail actif par fenêtre de 24 h ; ensuite écran de blocage :
+    « Vous avez atteint votre limite d’offre Free ; mettre à niveau ou réessayez demain à {heure} ».
+  - Pas de développement client-serveur (réservé à Pro et Premium) : accueil, nouveau projet,
+    ouverture/import d'un projet client-serveur, Bridge (403 plan_does_not_allow_client_server).
+
+Nouveaux fichiers : studio/src/free-usage.ts, free-limit-screen.ts, free-limit.css, studio/tests/free-usage.test.ts
+Modifiés : studio/src/main.ts, account.ts, model/editions.ts, model/plan-access.ts(+test), studio/tests/editions.test.ts,
+           bridge/server.mjs (+test), backend/server.js (capacités clientServer, dailyWorkMinutes)
+Puis : redémarrer le Bridge et le backend, relancer le Studio.

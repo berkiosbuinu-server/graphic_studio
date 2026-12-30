@@ -1,0 +1,49 @@
+# Exemple BERKIOS CODE orienté objet (v0.7.303) : interfaces, propriétés, est / nomclasse.
+# À coller dans le code d'un composant (ou de l'interface pour partager les classes).
+interface Imprimable
+  methode imprimer entete
+
+interface Taxable herite Imprimable
+  methode taxe
+
+classe Facture implemente Taxable
+  champ _ht 0
+  champ numero 1
+  constructeur numero ht
+    $self.numero = $numero
+    $self._ht = $ht
+  # propriété : $facture.ht se lit et s'écrit comme un champ, mais passe par les accesseurs
+  propriete ht
+    lire
+      renvoyer "{$self._ht}"
+    ecrire valeur
+      si "$valeur" < 0 alors message.erreur "Le montant ne peut pas être négatif"
+      si "$valeur" >= 0 alors set "$self._ht" "{$valeur}"
+  # propriété calculée, en lecture seule
+  propriete ttc
+    lire
+      set "$tva" "1.18"
+      calculer "$t" "$self._ht" * "$tva"
+      renvoyer "{$t}"
+  methode taxe
+    set "$tva" "0.18"
+    calculer "$t" "$self._ht" * "$tva"
+    renvoyer "{$t}"
+  methode imprimer entete
+    renvoyer "{$entete} n°{$self.numero} : {$self.ttc}"
+
+classe Devis implemente Imprimable
+  methode imprimer entete
+    renvoyer "{$entete} (devis)"
+
+quand clic
+  nouveau Facture "$f" 7 1000
+  $f.ht = 2000
+  $ligne = $f.imprimer "FACTURE"
+  $d = ""
+  nouveau Devis "$d"
+  $a = $f.est Taxable
+  $b = $d.est Taxable
+  $c = $d.nomclasse
+  $tx = $f.taxe
+  message "{$ligne} — taxe {$tx} — Facture taxable : {$a} — Devis taxable : {$b} ({$c})"

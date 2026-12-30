@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="TaskPaneApp">
+  <Id>4b6ed8ef-b0d9-4a53-9c3e-1ab91c4c3a11</Id>
+  <Version>0.7.310.1</Version>
+  <ProviderName>BERKIOS GRAPHIC</ProviderName>
+  <DefaultLocale>fr-FR</DefaultLocale>
+  <DisplayName DefaultValue="BERKIOS GRAPHIC"/>
+  <Description DefaultValue="Liaison Excel du Studio BERKIOS GRAPHIC (lecture et écriture de cellules)."/>
+  <IconUrl DefaultValue="https://localhost:3443/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3443/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://localhost:3443/"/>
+  <AppDomains>
+    <AppDomain>https://localhost:3443</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3443/"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

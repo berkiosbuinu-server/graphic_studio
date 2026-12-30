@@ -1,0 +1,18 @@
+PATCH BERKIOS GRAPHIC — Propriétés du projet « Site web » + PWA
+================================================================
+Quand le projet est de type « site web » (créé via « Créer un site web »), le panneau Propriétés du projet n'affiche
+plus que ce qui concerne le site et la PWA :
+  - SITE WEB : nom, description, auteur, adresse publique, langue principale, langues disponibles, page d'accueil
+  - ICÔNE DU SITE (favicon / icône PWA)
+  - PWA : activée/désactivée, nom court, mode d'affichage, orientation, couleur du thème, couleur de fond, hors ligne
+Masqués en mode site web : identifiant Android, image de démarrage, langue du code BERKIOS, version d'application,
+capacités du compte. Les autres modes (autonome, Excel, client-serveur) sont inchangés.
+
+Moteur « Site web (HTML) » : si la PWA est activée, génère manifest.webmanifest, sw.js (cache hors ligne),
+pwa-register.js, <link rel="manifest">, theme-color et apple-touch-icon, avec avertissements (icône PNG carrée 512 px, HTTPS).
+
+Installation : décompressez à la racine du projet (remplacer), puis  cd studio ; npm run build
+Fichiers : studio/src/model/project.ts, studio/src/main.ts, bridge/engines/site/index.mjs,
+           bridge/tests/engine-site.test.mjs, studio/tests/nouveau-projet-parametres.test.ts
+Note : les projets site web créés avant ce patch n'ont pas la marque « site-web » ; recréez-les ou ajoutez
+"architecture": "site-web" dans le fichier projet.

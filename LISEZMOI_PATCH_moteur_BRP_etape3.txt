@@ -1,0 +1,25 @@
+PATCH BERKIOS GRAPHIC — Moteur BRP, étapes 2 + 3 (CUMULATIF) : BERKIOS CODE et classeur Excel sur le protocole
+À appliquer sur la v0.7.278/280 (qui contient déjà l'étape 1). Cumulatif : remplace le patch « étape 2 ».
+Fichiers NOUVEAUX : protocol/engine.mjs, protocol/engine-backend.mjs,
+  protocol/tests/engine.test.mjs, protocol/tests/engine-excel.test.mjs
+Fichiers REMPLACÉS (issus de l'étape 1) : protocol/berkios-protocol.mjs, docs/PROTOCOLE_RUNTIME_v1.md,
+  runtime_flutter/berkios_client/lib/src/{renderer,tree}.dart, runtime_flutter/berkios_client/test/protocol_vectors_test.dart
+Aucun autre fichier n'est modifié (VERSION.txt et CHANGELOG.md non touchés).
+
+Prérequis : Node.js >= 22.18 (import direct de studio/src/model/component-script.ts).
+  Node 22.6 à 22.17 : ajoutez --experimental-strip-types aux commandes node.
+  Les modules excel_engine utilisés se chargent sans « npm install ».
+
+1. Décompressez à la racine du projet.
+2. Tests (31 attendus, tous réussis) :
+     node --test protocol/tests/protocol.test.mjs protocol/tests/engine.test.mjs protocol/tests/engine-excel.test.mjs
+3. Moteur sur stdin/stdout :
+     node protocol/engine-backend.mjs votre_projet.berkios.json [--store stockage.json] [--workbook-out sortie.berkios.json]
+   puis : {"t":"hello","v":1,"client":"manuel","platform":"windows"}
+4. Client Flutter (NON compilé ici) : voir LISEZMOI_PATCH_protocole_runtime.txt ; lancez le moteur avec
+     --dart-define=BRP_ARGS="C:/chemin/protocol/engine-backend.mjs;C:/chemin/votre_projet.berkios.json"
+   puis flutter analyze et flutter test dans runtime_flutter/berkios_client.
+
+À savoir : une saisie liée à une cellule numérique est écrite comme NOMBRE (virgule acceptée) ; le Studio écrit la chaîne
+telle quelle (SUM l'ignore alors). Les grilles/tableaux Excel ne sont pas encore rendus par le client.
+Spécification : docs/PROTOCOLE_RUNTIME_v1.md (§6 bis)

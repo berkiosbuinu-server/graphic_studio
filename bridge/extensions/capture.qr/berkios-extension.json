@@ -1,0 +1,23 @@
+{
+  "format": "berkios-extension/1",
+  "id": "capture.qr",
+  "version": "1.0.0",
+  "type": "native-component",
+  "title": "Lecteur de code QR natif (décodage instantané)",
+  "targets": {
+    "flutter": {
+      "widgetTypes": ["qrscanner"],
+      "componentIds": ["layout.lecteur.code.qr"],
+      "dependencies": {
+        "mobile_scanner": "^5.2.3"
+      },
+      "dartImports": [
+        "package:mobile_scanner/mobile_scanner.dart"
+      ],
+      "dartAdapterFile": "flutter/adapter.dart",
+      "renderers": [
+        { "widgetTypes": ["qrscanner"], "constructor": "BerkiosQrScanner", "host": true }
+      ]
+    }
+  }
+}

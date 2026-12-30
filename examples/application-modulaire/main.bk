@@ -1,0 +1,11 @@
+langue français
+
+application "Application modulaire"
+  version 1.1
+  fenêtre
+    titre "Application modulaire BERKIOS"
+    largeur 1100
+    hauteur 720
+
+interface Racine
+  titre "Application modulaire"

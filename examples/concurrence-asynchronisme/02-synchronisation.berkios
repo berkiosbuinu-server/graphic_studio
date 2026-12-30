@@ -1,0 +1,17 @@
+# Mutex : toujours libérer le verrou après la section critique.
+verrou = verrou-acquerir("factures", 5000)
+# ... section critique ...
+verrou-liberer("factures", verrou.token)
+
+# Sémaphore : semaphore(nom, action, capacité)
+semaphore("telechargements", "acquerir", 3)
+semaphore("telechargements", "etat", 3)
+semaphore("telechargements", "liberer", 3)
+
+# Compteur atomique
+atomique-incrementer("visites", 1)
+
+# File bornée (ajout inclus comme commande auxiliaire)
+file-attente-creer("emails", [])
+file-attente-ajouter("emails", { destinataire: "demo@example.invalid" })
+email = file-attente-traiter("emails")

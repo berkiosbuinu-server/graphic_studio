@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: trouve un .berkios et le rend absolu
+ok 1 - trouve un .berkios et le rend absolu
+  ---
+  duration_ms: 1.429086
+  type: 'test'
+  ...
+# Subtest: ignore options et autres fichiers
+ok 2 - ignore options et autres fichiers
+  ---
+  duration_ms: 0.22277
+  type: 'test'
+  ...
+# Subtest: jeton aléatoire de 64 hex, différent à chaque appel
+ok 3 - jeton aléatoire de 64 hex, différent à chaque appel
+  ---
+  duration_ms: 1.389373
+  type: 'test'
+  ...
+# Subtest: findFreePort retombe sur un autre port si le préféré est pris
+ok 4 - findFreePort retombe sur un autre port si le préféré est pris
+  ---
+  duration_ms: 12.627263
+  type: 'test'
+  ...
+# Subtest: le vrai Bridge démarre, exige le jeton et n'accepte que l'origine du Studio
+ok 5 - le vrai Bridge démarre, exige le jeton et n'accepte que l'origine du Studio
+  ---
+  duration_ms: 289.591747
+  type: 'test'
+  ...
+# Subtest: l'environnement du Bridge désactive le support asar d'Electron (fs.cp de l'hôte Engine)
+ok 6 - l'environnement du Bridge désactive le support asar d'Electron (fs.cp de l'hôte Engine)
+  ---
+  duration_ms: 0.556236
+  type: 'test'
+  ...
+# Subtest: le preload expose les API de lecture et écriture sans exposer fs
+ok 7 - le preload expose les API de lecture et écriture sans exposer fs
+  ---
+  duration_ms: 1.324025
+  type: 'test'
+  ...
+# Subtest: les gestionnaires valident taille, formats et écriture UTF-8
+ok 8 - les gestionnaires valident taille, formats et écriture UTF-8
+  ---
+  duration_ms: 0.47492
+  type: 'test'
+  ...
+# Subtest: racine → index.html
+ok 9 - racine → index.html
+  ---
+  duration_ms: 1.045141
+  type: 'test'
+  ...
+# Subtest: assets résolus dans la racine
+ok 10 - assets résolus dans la racine
+  ---
+  duration_ms: 0.242572
+  type: 'test'
+  ...
+# Subtest: refuse la traversée de dossier
+ok 11 - refuse la traversée de dossier
+  ---
+  duration_ms: 0.254516
+  type: 'test'
+  ...
+# Subtest: refuse un autre hôte ou protocole
+ok 12 - refuse un autre hôte ou protocole
+  ---
+  duration_ms: 0.163201
+  type: 'test'
+  ...
+# Subtest: types MIME
+ok 13 - types MIME
+  ---
+  duration_ms: 0.524274
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 603.755819

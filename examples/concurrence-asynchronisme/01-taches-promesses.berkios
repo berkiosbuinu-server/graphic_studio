@@ -1,0 +1,15 @@
+# Exemples de syntaxe illustrative BERKIOS — adapter les blocs selon le parseur du projet.
+
+# Lance une opération asynchrone autorisée puis attend son résultat.
+tache = async-executer("somme", [[10, 20, 30]])
+resultat = await-resultat(tache.taskId, 5000)
+
+# Lance un calcul dans un worker thread isolé.
+calcul = tache-lancer("hachage-sha256", ["bonjour BERKIOS"])
+hash = promesse-attendre(calcul.taskId, 5000)
+
+# Fork-join : plusieurs opérations indépendantes.
+lot = parallele-executer([
+  { operation: "somme", args: [[1, 2, 3]] },
+  { operation: "concatener", args: [["BER", "KIOS"]] }
+])

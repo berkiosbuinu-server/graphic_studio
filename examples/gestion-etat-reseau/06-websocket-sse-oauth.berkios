@@ -1,0 +1,27 @@
+# Exemples réseau avancé BERKIOS
+# Configurez des endpoints de test et stockez les secrets dans le gestionnaire de secrets de l'application.
+
+# OAuth 2.0 client credentials : utilisez uniquement un endpoint HTTPS de confiance.
+# Le résultat contient accessToken; ne l'affichez pas dans les logs.
+jeton = oauth-obtenir-jeton("mon-fournisseur", {
+  "tokenUrl": "https://auth.example.test/oauth/token",
+  "clientId": "${OAUTH_CLIENT_ID}",
+  "clientSecret": "${OAUTH_CLIENT_SECRET}",
+  "scope": "api.read"
+})
+
+# WebSocket sécurisé : la connexion retourne un connectionId.
+connexion = websocket-connecter("wss://api.example.test/events", {"timeoutMs": 10000})
+websocket-envoyer(connexion.connectionId, {"type": "ping"})
+websocket-fermer(connexion.connectionId)
+
+# SSE lit les événements disponibles dans une réponse bornée.
+evenements = sse-connecter("https://api.example.test/stream", {"maxBytes": 65536, "timeoutMs": 5000})
+
+# gRPC et réception de webhooks requièrent un adaptateur hôte dédié.
+# gRPC unary : options.address, protoPath, packageName, serviceName
+# grpc-appeler({"address":"127.0.0.1:50051","protoPath":"protos/catalogue.proto","packageName":"catalogue.v1","serviceName":"Catalogue"}, "Lister", {"limit":10})
+# Webhook local : les événements sont récupérés avec webhook-lire
+# webhook-recevoir("paiements", {"host":"127.0.0.1","port":0})
+# webhook-lire("paiements", 20)
+# webhook-fermer("paiements")

@@ -1,0 +1,48 @@
+/* BERKIOS GRAPHIC — zone de texte multiligne à saisie enrichie (TextArea). */
+.ta-root { gap: 6px; min-height: 0; }
+.ta-root > .w-text { flex: 0 0 auto; }
+
+.ta-toolbar { flex: 0 0 auto; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; align-items: center; gap: 3px; padding: 3px 4px; border: 1px solid #d0d5dd; border-radius: 8px; background: #f8fafc; color: #344054; font-size: 12px; }
+.ta-toolbar > * { flex: 0 0 auto; }
+.ta-toolbar .ta-btn { min-width: 26px; height: 26px; padding: 0 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; font: inherit; line-height: 1; cursor: pointer; }
+.ta-toolbar .ta-btn:hover:not(:disabled) { background: #eaecf0; }
+.ta-toolbar .ta-btn[aria-pressed="true"] { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+.ta-toolbar .ta-btn:focus-visible, .ta-toolbar .ta-select:focus-visible, .ta-toolbar .ta-color:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+.ta-toolbar .ta-btn:disabled, .ta-toolbar .ta-select:disabled, .ta-toolbar .ta-color:disabled { opacity: .45; cursor: not-allowed; }
+.ta-toolbar .ta-sep { width: 1px; height: 18px; background: #d0d5dd; margin: 0 2px; }
+.ta-toolbar .ta-select { height: 26px; max-width: 84px; padding: 0 2px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; color: inherit; font-size: 12px; }
+.ta-toolbar .ta-color { width: 22px; height: 22px; padding: 0; border: 1px solid #d0d5dd; border-radius: 6px; background: none; cursor: pointer; }
+.ta-toolbar .ta-hl { background: #fff59d; padding: 0 2px; border-radius: 2px; }
+.ta-toolbar .ta-fc { color: #dc2626; font-weight: 700; }
+
+.ta-frame { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 48px; min-width: 0; box-sizing: border-box; overflow: hidden; background: #fff; color: #101828; }
+.ta-frame:focus-within { outline: 2px solid color-mix(in srgb, var(--ta-accent, #2563eb) 60%, transparent); outline-offset: 1px; }
+.ta-frame.is-invalid { outline: 2px solid #d92d20; outline-offset: 1px; }
+.ta-scroll { flex: 1 1 auto; min-height: 0; min-width: 0; cursor: text; }
+.ta-thin .ta-scroll { scrollbar-width: thin; }
+.ta-scroll-hidden .ta-scroll { scrollbar-width: none; }
+.ta-scroll-hidden .ta-scroll::-webkit-scrollbar { display: none; }
+
+.ta-editor { font: inherit; color: inherit; }
+.ta-editor[contenteditable="false"] { cursor: default; user-select: text; }
+.ta-editor.is-empty::before { content: attr(data-placeholder); color: #98a2b3; pointer-events: none; }
+.ta-editor mark { background: #fff59d; color: inherit; padding: 0; }
+.ta-editor ul, .ta-editor ol { margin: .25em 0; padding-inline-start: 1.6em; }
+.ta-editor p { margin: 0; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-studio-palette]) .ta-toolbar { background: #1d2939; border-color: #475467; color: #e4e7ec; }
+  :root:not([data-studio-palette]) .ta-toolbar .ta-btn:hover:not(:disabled) { background: #344054; }
+  :root:not([data-studio-palette]) .ta-toolbar .ta-select { background: #101828; border-color: #475467; }
+}
+
+/* Éditeur autonome de l'inspecteur (contenu initial). */
+.ta-designer { margin: 4px 0 8px; }
+.ta-designer .ta-root { padding: 0; height: 190px; }
+
+/* La façade <textarea> reste dans le DOM pour les liaisons, jamais à l'écran (le CSS des champs natifs ne doit pas la réafficher). */
+.ta-root > textarea.ta-shadow { display: none !important; }
+
+/* v0.7.345 — en création, la zone de texte se déplace à la souris comme les autres composants. */
+.canvas:not(.preview) .ta-frame,
+.canvas:not(.preview) .ta-frame * { pointer-events: none; }

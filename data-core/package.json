@@ -1,0 +1,12 @@
+{
+  "name": "berkios-data",
+  "version": "0.1.0",
+  "description": "Couche de données BERKIOS : bases SQLite nommées, tables typées générées depuis les modèles, migrations additives, emplacement configurable. Partagée par le Studio desktop, le Bridge et ApiBerkios.",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/index.cjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "test": "node --no-warnings --test \"tests/*.test.cjs\""
+  }
+}

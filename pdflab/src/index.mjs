@@ -1,0 +1,21 @@
+// pdfLab — point d'entrée : API calquée sur ReportLab (pdfgen, platypus, lib, graphics).
+export { PdfLabError, LayoutError, base64Encode, base64Decode, toBytes } from "./utils.mjs";
+export { deflate, inflate, adler32, crc32 } from "./flate.mjs";
+export { Color, CMYKColor, HexColor, colors, toColor, linearlyInterpolatedColor } from "./colors.mjs";
+export * from "./units.mjs";
+export { StdFont, Font, registerFont, registerFontFamily, getFont, stringWidth, getAscentDescent, fontVariant, pdfmetrics, STANDARD_FONT_NAMES, getRegisteredFontNames } from "./fonts.mjs";
+export { TTFont, registerTTFont } from "./ttf.mjs";
+export { PdfImage, loadImage, imageFromRGBA, encodePng } from "./images.mjs";
+export { Canvas, PDFPathObject, PDFTextObject, FILL_EVEN_ODD, FILL_NON_ZERO, bezierArc } from "./canvas.mjs";
+export { pdfToBlob, pdfToDataUri, pdfToObjectUrl, downloadPdf, openPdf, printPdf, sharePdf, loadImageAsync, pdfFileName } from "./browser.mjs";
+export { ParagraphStyle, StyleSheet1, getSampleStyleSheet, TableStyle, TA_LEFT, TA_CENTER, TA_RIGHT, TA_JUSTIFY } from "./styles.mjs";
+export { Flowable, Spacer, PageBreak, PageBreakIfNotEmpty, FrameBreak, CondPageBreak, NextPageTemplate, Indenter, ActionFlowable, KeepTogether, HRFlowable, Image, Preformatted, XPreformatted, DrawingFlowable } from "./flowables.mjs";
+export { Paragraph, ListFlowable, escapeMarkup } from "./paragraph.mjs";
+export { Table, paragraphCells } from "./tables.mjs";
+export { Frame, PageTemplate, BaseDocTemplate, SimpleDocTemplate, TableOfContents } from "./doctemplate.mjs";
+export * from "./graphics.mjs";
+export { Code128, code128Encode } from "./barcode.mjs";
+export { QrCode, qrMatrix } from "./qrcode.mjs";
+export { PdfSession, buildDocument, PDFLAB_VERSION } from "./session.mjs";
+export { Encryption, PERMISSIONS, md5 } from "./encrypt.mjs";
+export { FormField } from "./forms.mjs";

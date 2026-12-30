@@ -1,0 +1,25 @@
+// À fusionner dans android/app/build.gradle.kts du projet Flutter généré.
+// Version Chaquopy documentée : 17.2 (AGP 7.3 à 9.5).
+// Dans android/settings.gradle.kts, pluginManagement.repositories doit inclure mavenCentral().
+// Dans le bloc plugins du module app :
+id("com.chaquo.python") version "17.2.0"
+
+// Puis, au niveau racine du fichier app/build.gradle.kts :
+chaquopy {
+    defaultConfig {
+        version = "3.13"
+        // Commencer par arm64-v8a et x86_64. Python 3.12+ est 64 bits.
+        // Ajouter seulement les wheels vérifiés pour chaque ABI.
+        pip {
+            install("numpy")
+            // Décommenter après validation de la wheel Android :
+            // install("pandas")
+            // install("pillow")
+            // install("matplotlib")
+        }
+    }
+}
+
+// Dans defaultConfig, minSdk doit être au moins 24.
+// Pour des builds reproductibles, épingler les versions pip dans un requirements-android.txt
+// et utiliser install("-r", "requirements-android.txt") au lieu de versions flottantes.

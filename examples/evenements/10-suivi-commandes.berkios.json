@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Suivi de commande",
+  "description": "Consultation et mise à jour du statut d’une commande.",
+  "author": "BERKIOS GRAPHIC",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 900,
+    "height": 620,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Suivi de commande",
+      "kind": "page",
+      "canvas": {
+        "width": 900,
+        "height": 620,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "name": "titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Suivi de commande",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 20,
+          "width": 500,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "order",
+          "name": "numero",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Numéro de commande",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "status",
+          "name": "statut",
+          "type": "select",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Statut",
+          "options": [
+            "Reçue",
+            "En préparation",
+            "Expédiée",
+            "Livrée"
+          ],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 320,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "check",
+          "name": "verifier",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Vérifier le statut",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 160,
+          "width": 220,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Vérifiez les valeurs saisies.",
+                    "en": "Check the entered values.",
+                    "es": "Compruebe los valores introducidos.",
+                    "sw": "Kagua thamani ulizoingiza.",
+                    "ar": "تحقق من القيم المدخلة."
+                  },
+                  "when": {
+                    "widgetId": "order",
+                    "operator": "empty",
+                    "value": ""
+                  }
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Enregistrement réussi.",
+                    "en": "Saved successfully.",
+                    "es": "Guardado correctamente.",
+                    "sw": "Imehifadhiwa vizuri.",
+                    "ar": "تم الحفظ بنجاح."
+                  },
+                  "when": {
+                    "widgetId": "order",
+                    "operator": "truthy",
+                    "value": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "ship",
+          "name": "marquer_expediee",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Marquer expédiée",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 260,
+          "y": 160,
+          "width": 220,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "set-value",
+                  "targetWidgetId": "status",
+                  "value": "Expédiée"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Confirmation enregistrée.",
+                    "en": "Confirmation saved.",
+                    "es": "Confirmación guardada.",
+                    "sw": "Uthibitisho umehifadhiwa.",
+                    "ar": "تم حفظ التأكيد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "deliver",
+          "name": "marquer_livree",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Marquer livrée",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 496,
+          "y": 160,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "set-value",
+                  "targetWidgetId": "status",
+                  "value": "Livrée"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Confirmation enregistrée.",
+                    "en": "Confirmation saved.",
+                    "es": "Confirmación guardada.",
+                    "sw": "Uthibitisho umehifadhiwa.",
+                    "ar": "تم حفظ التأكيد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "name": "titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Suivi de commande",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 20,
+      "width": 500,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "order",
+      "name": "numero",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Numéro de commande",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "status",
+      "name": "statut",
+      "type": "select",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Statut",
+      "options": [
+        "Reçue",
+        "En préparation",
+        "Expédiée",
+        "Livrée"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 320,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "check",
+      "name": "verifier",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Vérifier le statut",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 160,
+      "width": 220,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Vérifiez les valeurs saisies.",
+                "en": "Check the entered values.",
+                "es": "Compruebe los valores introducidos.",
+                "sw": "Kagua thamani ulizoingiza.",
+                "ar": "تحقق من القيم المدخلة."
+              },
+              "when": {
+                "widgetId": "order",
+                "operator": "empty",
+                "value": ""
+              }
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Enregistrement réussi.",
+                "en": "Saved successfully.",
+                "es": "Guardado correctamente.",
+                "sw": "Imehifadhiwa vizuri.",
+                "ar": "تم الحفظ بنجاح."
+              },
+              "when": {
+                "widgetId": "order",
+                "operator": "truthy",
+                "value": ""
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "ship",
+      "name": "marquer_expediee",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Marquer expédiée",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 260,
+      "y": 160,
+      "width": 220,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "set-value",
+              "targetWidgetId": "status",
+              "value": "Expédiée"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Confirmation enregistrée.",
+                "en": "Confirmation saved.",
+                "es": "Confirmación guardada.",
+                "sw": "Uthibitisho umehifadhiwa.",
+                "ar": "تم حفظ التأكيد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "deliver",
+      "name": "marquer_livree",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Marquer livrée",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 496,
+      "y": 160,
+      "width": 200,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "set-value",
+              "targetWidgetId": "status",
+              "value": "Livrée"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Confirmation enregistrée.",
+                "en": "Confirmation saved.",
+                "es": "Confirmación guardada.",
+                "sw": "Uthibitisho umehifadhiwa.",
+                "ar": "تم حفظ التأكيد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-20T00:00:00.000Z",
+  "updatedAt": "2026-10-20T00:00:00.000Z"
+}

@@ -1,0 +1,20 @@
+PATCH BERKIOS GRAPHIC — Python + BERKIOS ensemble (base : BERKIOS_GRAPHIC_STUDIO_2026_v0_7_336.zip)
+===============================================================================================
+Contenu
+  - examples/application/python/ : 2 applications (Analyse des ventes NumPy+pandas ; Atelier de facturation Pillow+ReportLab+openpyxl) + README
+  - bridge/python-engine.mjs      : 2 corrections (dossier de travail du projet appliqué ; code Python transmis par stdin, plus de limite de ligne de commande)
+  - scripts/build-python-*.mjs    : générateurs des deux applications
+  - studio/tests/example-python-*.test.ts, bridge/tests/python-engine.test.mjs : tests avec le VRAI Python
+  - CHANGELOG.md, examples/INDEX.md : entrées ajoutées (CHANGELOG.md et examples/INDEX.md REMPLACENT les fichiers existants : fusionnez si vous les avez modifiés)
+
+Installation
+  1. Fermez le Studio et le Bridge. Décompressez à la racine du projet (remplacer).
+  2. Redémarrez le Bridge (la correction est dans bridge/python-engine.mjs).
+  3. Studio : Fichier -> Importer -> examples/application/python/*.berkios.json -> Aperçu.
+
+Tests
+  cd studio ; node --experimental-strip-types --test tests/example-python-analyse-ventes.test.ts tests/example-python-facturation.test.ts
+  cd bridge ; node --experimental-strip-types --test tests/python-engine.test.mjs
+  (Python 3.10+ avec numpy, pandas, Pillow, reportlab, openpyxl ; pdftotext facultatif pour relire le PDF.)
+
+Non vérifié ici : Studio lancé à l'écran, build Flutter/Tauri, Windows. Détails : examples/application/python/README.md

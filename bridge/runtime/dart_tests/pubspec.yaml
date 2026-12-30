@@ -1,0 +1,7 @@
+name: berkios_runtime_tests
+description: Tests Dart purs du runtime embarqué (sans Flutter). Lancer : dart pub get && dart test
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dev_dependencies:
+  test: ^1.25.0

@@ -1,0 +1,6 @@
+{
+	email admin@votre-domaine.tld
+}
+
+# Une application = un fichier /etc/caddy/apps/<id>.caddy écrit par berkios_server.
+import /etc/caddy/apps/*.caddy

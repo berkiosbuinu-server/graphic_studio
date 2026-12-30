@@ -1,0 +1,40 @@
+module "CetteApplication"
+
+# CetteApplication : le code que toutes les interfaces du projet partagent.
+# Ce fichier est OPTIONNEL. Chaque procédure ci-dessous est aussi optionnelle :
+# l'hôte appelle seulement celles qui existent.
+#
+# Ordre d'appel :
+#   configurerTheme -> auDemarrage -> (modules, dans l'ordre de leurs dépendances) -> quandPret
+#   ... l'application vit ... surChangementReseau / apresConnexion / surErreur à l'occasion ...
+#   avantFermeture -> (arrêt des modules dans l'ordre inverse)
+
+# Thème commun à toutes les interfaces (lu par elles via l'état « theme.* »).
+fonction configurerTheme() -> Vide
+  etat_notifier("theme.nom", "clair")
+  etat_notifier("theme.couleurPrincipale", "#0f766e")
+  etat_notifier("theme.rayon", 8)
+
+# Avant les modules : réglages dont ils auront besoin à leur initialisation.
+fonction auDemarrage() -> Vide
+  etat_notifier("config.urlServeur", "https://api.exemple.test")
+  etat_notifier("config.cleLicence", "demo-secret-a-remplacer-par-une-cle-publique")
+
+# Après les modules : tout est prêt (base locale, réseau, abonnement).
+fonction quandPret() -> Vide
+  soit abo = etat_observer("abonnement.statut")
+  si abo.value == "gratuit"
+    etat_notifier("interface.initiale", "abonnement-expire")
+  sinon
+    etat_notifier("interface.initiale", "accueil")
+
+# Appelée à chaque changement réseau (événement « reseau:change »).
+fonction surChangementReseau(info: Dictionnaire<Texte, Any>) -> Vide
+  etat_notifier("interface.bandeauReseau", info["etat"])
+
+# Appelée pour toute erreur levée par un module ou une tâche.
+fonction surErreur(erreur: Dictionnaire<Texte, Any>) -> Vide
+  etat_notifier("interface.derniereErreur", erreur["message"])
+
+fonction avantFermeture() -> Vide
+  etat_notifier("interface.initiale", "")

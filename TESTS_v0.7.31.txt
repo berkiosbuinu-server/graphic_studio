@@ -1,0 +1,25 @@
+BERKIOS GRAPHIC v0.7.31 — Résultats de vérification
+
+Studio
+- npm test: 150 réussis, 0 échec
+- npm run typecheck: réussi
+
+Desktop / SQLite
+- node --test desktop/tests/*.test.cjs: 22 réussis, 0 échec
+- Inclut un test sur une base SQLite réelle en fichier temporaire, fermeture/réouverture, lecture des pièces jointes et signature sérialisées, modification et suppression.
+
+Bridge
+- node --test bridge/tests/*.test.mjs: 64 réussis, 0 échec
+
+Compiler
+- node --experimental-strip-types --test tests/*.test.mjs: 63 réussis, 0 échec
+
+Syntaxe
+- node --check backend/server.js: réussi
+- node --check compiler/src/cli.mjs: réussi
+- node --check bridge/server.mjs: réussi
+
+Limites
+- Ces tests ne lancent pas une version Electron packagée et ne certifient pas une exécution réelle dans tous les navigateurs ou sur Android.
+- Le test de persistance SQLite exerce un fichier SQLite réel et le schéma correspondant, mais simule le redémarrage en fermant puis rouvrant une connexion Node ; il ne redémarre pas l'application Electron complète.
+- La version Web utilise le stockage du navigateur et non SQLite.

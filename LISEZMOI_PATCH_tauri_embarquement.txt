@@ -1,0 +1,13 @@
+PATCH v0.7.296 - embarquement desktop Tauri
+
+Probleme corrige : l'application Tauri embarquait le Bridge SANS libraries-repo/ ; le Bridge importe kpartage, kconnect et ftplab
+statiquement et s'arretait au demarrage (« Bridge indisponible » chez l'utilisateur).
+
+Modifie / ajoute (a copier a la racine du projet, en ecrasant) :
+  desktop-tauri/scripts/lib.mjs, scripts/prepare.mjs, tests/prepare.test.mjs, package.json, README.md
+  desktop-tauri/src-tauri/tauri.offline.conf.json   (nouveau : WebView2 inclus)
+  build-desktop-tauri.bat
+
+Embarque desormais : libraries-repo (+ bcryptjs), runtime_flutter/lib, volet Excel, hote natif (Windows + Rust), et controle
+final : le Bridge embarque est demarre et /health doit repondre, sinon la fabrication s'arrete avec la liste des manques.
+Rien de Rust/Tauri n'a ete modifie : seules la preparation et la fabrication changent.

@@ -1,0 +1,19 @@
+{
+  "name": "berkios-bridge",
+  "version": "0.7.344",
+  "private": true,
+  "type": "module",
+  "description": "BERKIOS Bridge — moteur local sécurisé et services de données BERKIOS SQL",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "start:build": "node --env-file-if-exists=.env server.mjs --build",
+    "check": "node --check server.mjs",
+    "test": "node --experimental-strip-types --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

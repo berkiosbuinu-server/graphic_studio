@@ -1,0 +1,139 @@
+{
+  "library": {
+    "format": "berkios-library/1",
+    "id": "systeme",
+    "version": "1.0.0",
+    "title": "Système",
+    "permissions": [
+      "presse-papiers",
+      "fichiers"
+    ],
+    "commands": [
+      {
+        "id": "copier-valeur",
+        "names": [
+          "copier-valeur",
+          "copy-value"
+        ],
+        "usage": "copier-valeur \"Source\"",
+        "summary": "Copie la valeur d'un composant dans le presse-papiers",
+        "minArgs": 1,
+        "maxArgs": 1,
+        "body": [
+          "copier-presse-papiers %1",
+          "message \"Copié\""
+        ]
+      },
+      {
+        "id": "exporter-texte",
+        "names": [
+          "exporter-texte",
+          "export-text"
+        ],
+        "usage": "exporter-texte \"nom.txt\" \"Source\"",
+        "summary": "Enregistre un texte dans un fichier",
+        "minArgs": 2,
+        "maxArgs": 2,
+        "body": [
+          "telecharger %1 %2"
+        ]
+      },
+      {
+        "id": "saluer",
+        "names": [
+          "saluer"
+        ],
+        "usage": "saluer \"nom\"",
+        "summary": "Message de bienvenue",
+        "minArgs": 1,
+        "maxArgs": 1,
+        "body": [
+          "message \"Bonjour %1 !\""
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "script": "copier-valeur Resultat",
+      "expect": [
+        [
+          "clipboardcopy",
+          [
+            "Resultat"
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          "message",
+          [
+            "Copié"
+          ],
+          [
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "script": "systeme.exporter-texte \"a.txt\" Zone",
+      "expect": [
+        [
+          "download",
+          [
+            "a.txt",
+            "Zone"
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "script": "saluer \"Ada\"",
+      "expect": [
+        [
+          "message",
+          [
+            "Bonjour Ada !"
+          ],
+          [
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "script": "saluer",
+      "diagnostic": "Syntaxe : saluer \"nom\""
+    },
+    {
+      "script": "si \"X\" = \"1\" alors copier-valeur Resultat",
+      "expect": [
+        [
+          "if",
+          [
+            "X",
+            "=",
+            "1",
+            "alors",
+            "copier-valeur",
+            "Resultat"
+          ],
+          [
+            true,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    }
+  ]
+}

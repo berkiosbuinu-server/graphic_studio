@@ -1,0 +1,411 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Ventes Excel",
+  "description": "Interface de saisie reliée à une feuille Ventes. Les écritures Excel ne fonctionnent que dans le complément Office chargé dans un classeur compatible.",
+  "author": "BERKIOS GRAPHIC",
+  "targets": [
+    "excel"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#ffffff"
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Ventes — connecteur Excel",
+      "x": 30,
+      "y": 24,
+      "width": 600,
+      "height": 45,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "intro",
+      "type": "label",
+      "name": "intro",
+      "text": "Connectez ces composants aux cellules de votre classeur.",
+      "x": 32,
+      "y": 76,
+      "width": 700,
+      "height": 28,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 14,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "date",
+      "type": "input",
+      "name": "date_vente",
+      "text": "Date de vente",
+      "x": 32,
+      "y": 136,
+      "width": 240,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "date",
+      "excelBinding": {
+        "address": "A2",
+        "worksheet": "Ventes"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "client",
+      "type": "input",
+      "name": "client_vente",
+      "text": "Client",
+      "x": 292,
+      "y": 136,
+      "width": 300,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "excelBinding": {
+        "address": "B2",
+        "worksheet": "Ventes"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "amount",
+      "type": "input",
+      "name": "montant_vente",
+      "text": "Montant",
+      "x": 612,
+      "y": 136,
+      "width": 220,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "number",
+      "excelBinding": {
+        "address": "C2",
+        "worksheet": "Ventes"
+      },
+      "validation": {
+        "required": true,
+        "min": 0
+      }
+    },
+    {
+      "id": "status",
+      "type": "checkbox",
+      "name": "vente_confirmee",
+      "text": "Vente confirmée",
+      "x": 32,
+      "y": 198,
+      "width": 220,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "excelBinding": {
+        "address": "D2",
+        "worksheet": "Ventes"
+      }
+    },
+    {
+      "id": "save",
+      "type": "button",
+      "name": "enregistrer_vente",
+      "text": "Valider et écrire dans Excel",
+      "x": 32,
+      "y": 252,
+      "width": 270,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#175cd3",
+        "color": "#ffffff",
+        "radius": 9,
+        "fontWeight": "bold",
+        "align": "center"
+      },
+      "buttonAction": {
+        "type": "submit-form"
+      }
+    },
+    {
+      "id": "total-label",
+      "type": "label",
+      "name": "titre_total",
+      "text": "Total des ventes",
+      "x": 32,
+      "y": 342,
+      "width": 240,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 18,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "total",
+      "type": "label",
+      "name": "total_ventes",
+      "text": "À connecter à C10",
+      "x": 32,
+      "y": 384,
+      "width": 360,
+      "height": 48,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "color": "#175cd3"
+      },
+      "excelBinding": {
+        "address": "C10",
+        "worksheet": "Ventes"
+      }
+    },
+    {
+      "id": "instructions",
+      "type": "label",
+      "name": "instructions",
+      "text": "Feuille attendue : Ventes. A2 = date, B2 = client, C2 = montant, D2 = statut ; C10 = total calculé. Créez la feuille et les en-têtes avant de tester.",
+      "x": 32,
+      "y": 465,
+      "width": 820,
+      "height": 90,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 13,
+        "color": "#475467"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Ventes — connecteur Excel",
+          "x": 30,
+          "y": 24,
+          "width": 600,
+          "height": 45,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "intro",
+          "type": "label",
+          "name": "intro",
+          "text": "Connectez ces composants aux cellules de votre classeur.",
+          "x": 32,
+          "y": 76,
+          "width": 700,
+          "height": 28,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 14,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "date",
+          "type": "input",
+          "name": "date_vente",
+          "text": "Date de vente",
+          "x": 32,
+          "y": 136,
+          "width": 240,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "date",
+          "excelBinding": {
+            "address": "A2",
+            "worksheet": "Ventes"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "client",
+          "type": "input",
+          "name": "client_vente",
+          "text": "Client",
+          "x": 292,
+          "y": 136,
+          "width": 300,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "excelBinding": {
+            "address": "B2",
+            "worksheet": "Ventes"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "amount",
+          "type": "input",
+          "name": "montant_vente",
+          "text": "Montant",
+          "x": 612,
+          "y": 136,
+          "width": 220,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number",
+          "excelBinding": {
+            "address": "C2",
+            "worksheet": "Ventes"
+          },
+          "validation": {
+            "required": true,
+            "min": 0
+          }
+        },
+        {
+          "id": "status",
+          "type": "checkbox",
+          "name": "vente_confirmee",
+          "text": "Vente confirmée",
+          "x": 32,
+          "y": 198,
+          "width": 220,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "excelBinding": {
+            "address": "D2",
+            "worksheet": "Ventes"
+          }
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "name": "enregistrer_vente",
+          "text": "Valider et écrire dans Excel",
+          "x": 32,
+          "y": 252,
+          "width": 270,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#175cd3",
+            "color": "#ffffff",
+            "radius": 9,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "buttonAction": {
+            "type": "submit-form"
+          }
+        },
+        {
+          "id": "total-label",
+          "type": "label",
+          "name": "titre_total",
+          "text": "Total des ventes",
+          "x": 32,
+          "y": 342,
+          "width": 240,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 18,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "total",
+          "type": "label",
+          "name": "total_ventes",
+          "text": "À connecter à C10",
+          "x": 32,
+          "y": 384,
+          "width": 360,
+          "height": 48,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "color": "#175cd3"
+          },
+          "excelBinding": {
+            "address": "C10",
+            "worksheet": "Ventes"
+          }
+        },
+        {
+          "id": "instructions",
+          "type": "label",
+          "name": "instructions",
+          "text": "Feuille attendue : Ventes. A2 = date, B2 = client, C2 = montant, D2 = statut ; C10 = total calculé. Créez la feuille et les en-têtes avant de tester.",
+          "x": 32,
+          "y": 465,
+          "width": 820,
+          "height": 90,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 13,
+            "color": "#475467"
+          }
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "createdAt": "2026-10-15T00:00:00.000Z",
+  "updatedAt": "2026-10-15T00:00:00.000Z",
+  "mode": "excel"
+}

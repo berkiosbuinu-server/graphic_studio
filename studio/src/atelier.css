@@ -1,0 +1,15 @@
+.at-backdrop { position: fixed; inset: 0; z-index: 9000; background: rgba(8, 12, 24, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.at-backdrop[hidden] { display: none; }
+.at-modal { width: min(820px, 96vw); max-height: 90vh; overflow: auto; background: var(--panel, #fff); color: var(--text, #16202e); border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); padding: 18px 20px; }
+.at-modal h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.at-modal h3 { margin: 16px 0 6px; font-size: .95rem; }
+.at-modal p, .at-modal small { color: var(--muted, #5b6b80); }
+.at-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.at-modal label { display: block; margin: 10px 0; font-size: .85rem; }
+.at-modal input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line, #ccd5e0); border-radius: 8px; background: transparent; color: inherit; }
+.at-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line, #e3e9f1); }
+.at-row > span { min-width: 0; }
+.at-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.at-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+.at-pill.ok { background: #dff5e6; color: #14693a; } .at-pill.bad { background: #fde3e1; color: #a32018; } .at-pill.warn { background: #fff1d6; color: #8a5a00; }
+.at-error { color: #a32018; margin: 8px 0 0; }

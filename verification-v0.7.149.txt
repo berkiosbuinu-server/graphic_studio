@@ -1,0 +1,4 @@
+TypeScript: tsc --noEmit passed
+Studio tests: 848 passed
+Excel Engine tests: 13 passed
+Vite production build: not run (local dependencies unavailable; CDN used for browser Excel parser)

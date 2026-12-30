@@ -1,0 +1,4 @@
+pdfLab (sur BERKIOS_GRAPHIC v0.7.295, base easyapi/volumes/flutter)
+Contenu : pdflab/, commande native `pdf`, bibliothèque libraries-repo/libraries/pdflab.bkl (44 commandes), moteur du protocole + client Flutter (services pdf.*), application examples/application/pdf/ et exemple pdflab-facture.berkios.json.
+Après application : reconstruire le Studio (npm run build) et, pour Flutter, `flutter pub get` (paquet printing).
+Limites : interpréteur Dart natif des apps Flutter exportées non raccordé ; pas de signature numérique ni AES-256 ; client Flutter non compilé ici.

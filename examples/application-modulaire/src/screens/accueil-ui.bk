@@ -1,0 +1,15 @@
+langue français
+
+application "Écran d'accueil"
+  type interface
+
+interface Accueil
+  titre "Bienvenue dans BERKIOS"
+  taille 900 sur 600
+  fond #f8fafc
+
+  étiquette bienvenue "Bienvenue dans l'application modulaire !"
+    taille du texte 24
+    gras
+
+  étiquette description "Cet écran est compilé depuis src/screens/accueil-ui.bk."

@@ -1,0 +1,5 @@
+Patch TextArea riche (base v0.7.341) — copier dans le projet en respectant les sous-dossiers (remplacer les fichiers existants).
+Nouveaux : studio/src/model/textarea.ts, studio/src/textarea-view.ts, studio/src/textarea.css, studio/tests/textarea.test.ts,
+           studio/tests/browser/*, bridge/tests/flutter-textarea.test.mjs, RELEASE_NOTES_v0.7.342_textarea_riche.md
+Modifiés : studio/src/main.ts, studio/src/model/project.ts, bridge/generator.mjs
+Détails : RELEASE_NOTES_v0.7.342_textarea_riche.md. Version portée à 0.7.342.

@@ -1,0 +1,23 @@
+PATCH v0.7.307 - BERKIOS Editor (editeur des applications en ligne de commande)
+
+Nouveau : dossier editor/ (editeur BERKIOS CODE .bk / BERKIOS Core .bks : executer, emuler, debogueur, bibliotheques).
+Le bouton « Ligne de commande » de l'accueil du Studio ouvre l'editeur (fenetre dediee dans l'application de bureau).
+
+A copier a la racine du projet, en ecrasant :
+  editor/                                  (nouveau dossier complet)
+  bridge/editor-routes.mjs                 (nouveau)  bridge/server.mjs  bridge/tests/editor-routes.test.mjs (nouveau)
+  compiler/src/compile.mjs, core-language.mjs, runtime.mjs   compiler/tests/debug-hooks.test.mjs (nouveau)
+  desktop-tauri/src-tauri/src/main.rs, shim.js   desktop-tauri/src-tauri/capabilities/default.json
+  desktop-tauri/scripts/lib.mjs, prepare.mjs     desktop-tauri/tests/shim.test.mjs, editor-integration.test.mjs (nouveau)
+  studio/src/main.ts, studio/vite.config.ts, studio/editor-plugin.ts (nouveau)
+  CHANGELOG.md, RELEASE_NOTES_editor.md, LISEZMOI_PATCH_editor.txt
+
+Verification apres copie :
+  cd editor && npm test                      -> 40 tests
+  cd compiler && npm test                    -> 228 tests
+  cd bridge && node --test tests/editor-routes.test.mjs   -> 10 tests
+  cd desktop-tauri && npm test               -> 26 tests
+  cd editor && npm run build                 (a faire AVANT « npm run build » du Studio : le plugin Vite copie editor/dist)
+  build-desktop-tauri.bat                    (compile le Rust : si « cargo build » echoue, envoyer la sortie)
+
+Voir RELEASE_NOTES_editor.md : ce qui est verifie, ce qui ne l'est pas (Rust, build Vite, fenetre Tauri, WebKit) et les limites.

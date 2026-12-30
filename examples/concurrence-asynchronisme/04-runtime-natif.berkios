@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "kind": "berkios-concurrency-program",
+  "name": "Premier programme asynchrone BERKIOS",
+  "steps": [
+    {
+      "id": "calcul",
+      "command": "async-executer",
+      "args": ["somme", [[10, 20, 30]]]
+    },
+    {
+      "id": "resultat",
+      "command": "await-resultat",
+      "args": ["${calcul.taskId}", 5000]
+    },
+    {
+      "id": "lot",
+      "command": "parallele-executer",
+      "args": [[
+        { "operation": "somme", "args": [[1, 2, 3]] },
+        { "operation": "concatener", "args": [["BER", "KIOS"]] }
+      ]]
+    }
+  ]
+}

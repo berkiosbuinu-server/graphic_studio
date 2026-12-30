@@ -1,0 +1,1038 @@
+{
+ "id": "if_facture",
+ "name": "FACTURE",
+ "kind": "page",
+ "canvas": {
+  "width": 1280,
+  "height": 874,
+  "background": "#ffffff"
+ },
+ "widgets": [
+  {
+   "id": "if_facture__cellule_e2",
+   "type": "label",
+   "name": "cellule_e2",
+   "text": "MA BOUTIKA",
+   "x": 250,
+   "y": 25,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 16,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 81,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E2"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e3",
+   "type": "label",
+   "name": "cellule_e3",
+   "text": "AV. NYANGWE N° 269",
+   "x": 250,
+   "y": 50,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 16,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 81,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E3"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e4",
+   "type": "label",
+   "name": "cellule_e4",
+   "text": "TEL : 0836751072",
+   "x": 250,
+   "y": 75,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 16,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 81,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E4"
+   }
+  },
+  {
+   "id": "if_facture__cadre_5_5",
+   "type": "label",
+   "name": "cadre_5_5",
+   "text": "",
+   "x": 250,
+   "y": 100,
+   "width": 420,
+   "height": 26,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 99,
+    "background": "transparent",
+    "borderWidth": 2,
+    "borderColor": "#000000",
+    "borderStyle": "dashed",
+    "borderSides": "b"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E5"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e7",
+   "type": "label",
+   "name": "cellule_e7",
+   "text": "N° facture ",
+   "x": 250,
+   "y": 151,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "top",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E7"
+   }
+  },
+  {
+   "id": "if_facture__saisie_n_facture",
+   "type": "input",
+   "name": "saisie_n_facture",
+   "text": "",
+   "x": 490,
+   "y": 151,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 9,
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "G7",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G7"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e8",
+   "type": "label",
+   "name": "cellule_e8",
+   "text": "Date",
+   "x": 250,
+   "y": 176,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "top",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E8"
+   }
+  },
+  {
+   "id": "if_facture__saisie_date",
+   "type": "input",
+   "name": "saisie_date",
+   "text": "",
+   "x": 490,
+   "y": 176,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 9,
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "date",
+   "excelBinding": {
+    "address": "G8",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G8"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e9",
+   "type": "label",
+   "name": "cellule_e9",
+   "text": "Numéro de téléphone ",
+   "x": 250,
+   "y": 201,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E9"
+   }
+  },
+  {
+   "id": "if_facture__saisie_numero_de_telephone",
+   "type": "input",
+   "name": "saisie_numero_de_telephone",
+   "text": "",
+   "x": 490,
+   "y": 201,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 9,
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "G9",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G9"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e10",
+   "type": "label",
+   "name": "cellule_e10",
+   "text": "Nom du client ",
+   "x": 250,
+   "y": 226,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E10"
+   }
+  },
+  {
+   "id": "if_facture__saisie_nom_du_client",
+   "type": "input",
+   "name": "saisie_nom_du_client",
+   "text": "",
+   "x": 490,
+   "y": 226,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 9,
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "G10",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G10"
+   }
+  },
+  {
+   "id": "if_facture__cadre_11_5",
+   "type": "label",
+   "name": "cadre_11_5",
+   "text": "",
+   "x": 250,
+   "y": 251,
+   "width": 420,
+   "height": 26,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent",
+    "borderWidth": 2,
+    "borderColor": "#000000",
+    "borderStyle": "dashed",
+    "borderSides": "b"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E11"
+   }
+  },
+  {
+   "id": "if_facture__cellule_b13",
+   "type": "label",
+   "name": "cellule_b13",
+   "text": "Code",
+   "x": 29,
+   "y": 289,
+   "width": 123,
+   "height": 32,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "fontWeight": "bold",
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "B13"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e13",
+   "type": "label",
+   "name": "cellule_e13",
+   "text": "Article description",
+   "x": 250,
+   "y": 289,
+   "width": 240,
+   "height": 32,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "fontWeight": "bold",
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "top",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E13"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e14",
+   "type": "label",
+   "name": "cellule_e14",
+   "text": "Qte",
+   "x": 250,
+   "y": 321,
+   "width": 74,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E14"
+   }
+  },
+  {
+   "id": "if_facture__cellule_f14",
+   "type": "label",
+   "name": "cellule_f14",
+   "text": "Prix unitaire",
+   "x": 324,
+   "y": 321,
+   "width": 166,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "F14"
+   }
+  },
+  {
+   "id": "if_facture__cellule_g14",
+   "type": "label",
+   "name": "cellule_g14",
+   "text": "Prix total",
+   "x": 490,
+   "y": 321,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "paddingLeft": 9,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G14"
+   }
+  },
+  {
+   "id": "if_facture__cadre_15_5",
+   "type": "label",
+   "name": "cadre_15_5",
+   "text": "",
+   "x": 250,
+   "y": 346,
+   "width": 420,
+   "height": 11,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "transparent",
+    "borderWidth": 2,
+    "borderColor": "#000000",
+    "borderStyle": "dashed",
+    "borderSides": "b"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E15"
+   }
+  },
+  {
+   "id": "if_facture__saisie_code",
+   "type": "input",
+   "name": "saisie_code",
+   "text": "Code",
+   "x": 29,
+   "y": 367,
+   "width": 123,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "B17",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "B17"
+   }
+  },
+  {
+   "id": "if_facture__saisie_code_2",
+   "type": "input",
+   "name": "saisie_code_2",
+   "text": "Code",
+   "x": 29,
+   "y": 417,
+   "width": 123,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "B19",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "B19"
+   }
+  },
+  {
+   "id": "if_facture__saisie_code_3",
+   "type": "input",
+   "name": "saisie_code_3",
+   "text": "Code",
+   "x": 29,
+   "y": 467,
+   "width": 123,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "B21",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "B21"
+   }
+  },
+  {
+   "id": "if_facture__saisie_code_4",
+   "type": "input",
+   "name": "saisie_code_4",
+   "text": "Code",
+   "x": 29,
+   "y": 517,
+   "width": 123,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "B23",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "B23"
+   }
+  },
+  {
+   "id": "if_facture__saisie_code_5",
+   "type": "input",
+   "name": "saisie_code_5",
+   "text": "Code",
+   "x": 29,
+   "y": 567,
+   "width": 123,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "#ffffff",
+    "radius": 0,
+    "borderWidth": 1,
+    "borderColor": "#000000",
+    "borderStyle": "solid",
+    "borderSides": "trbl"
+   },
+   "inputKind": "text",
+   "excelBinding": {
+    "address": "B25",
+    "worksheet": "FACTURE"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "B25"
+   }
+  },
+  {
+   "id": "if_facture__cadre_27_5",
+   "type": "label",
+   "name": "cadre_27_5",
+   "text": "",
+   "x": 250,
+   "y": 617,
+   "width": 420,
+   "height": 13,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "background": "transparent",
+    "borderWidth": 2,
+    "borderColor": "#000000",
+    "borderStyle": "dashed",
+    "borderSides": "b"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E27"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e29",
+   "type": "label",
+   "name": "cellule_e29",
+   "text": "TOTAL HT",
+   "x": 250,
+   "y": 641,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E29"
+   }
+  },
+  {
+   "id": "if_facture__cellule_g29",
+   "type": "label",
+   "name": "cellule_g29",
+   "text": "0",
+   "x": 490,
+   "y": 641,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "paddingLeft": 9,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G29",
+    "formula": "=SUM(G18,G20,G22,G24,G26)"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e30",
+   "type": "label",
+   "name": "cellule_e30",
+   "text": "REMISE",
+   "x": 250,
+   "y": 666,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E30"
+   }
+  },
+  {
+   "id": "if_facture__cellule_g30",
+   "type": "label",
+   "name": "cellule_g30",
+   "text": "0",
+   "x": 490,
+   "y": 666,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "paddingLeft": 9,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G30",
+    "formula": "=IF(G29&gt;=25000,G29*5%,0)"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e31",
+   "type": "label",
+   "name": "cellule_e31",
+   "text": "NET COM",
+   "x": 250,
+   "y": 691,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E31"
+   }
+  },
+  {
+   "id": "if_facture__cellule_g31",
+   "type": "label",
+   "name": "cellule_g31",
+   "text": "0",
+   "x": 490,
+   "y": 691,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "paddingLeft": 9,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G31",
+    "formula": "=G29-G30"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e32",
+   "type": "label",
+   "name": "cellule_e32",
+   "text": "TVA",
+   "x": 250,
+   "y": 716,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E32"
+   }
+  },
+  {
+   "id": "if_facture__cellule_g32",
+   "type": "label",
+   "name": "cellule_g32",
+   "text": "0",
+   "x": 490,
+   "y": 716,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "paddingLeft": 9,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G32",
+    "formula": "=G31*16%"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e33",
+   "type": "label",
+   "name": "cellule_e33",
+   "text": "TTC",
+   "x": 250,
+   "y": 741,
+   "width": 240,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E33"
+   }
+  },
+  {
+   "id": "if_facture__cellule_g33",
+   "type": "label",
+   "name": "cellule_g33",
+   "text": "0",
+   "x": 490,
+   "y": 741,
+   "width": 180,
+   "height": 25,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "center",
+    "paddingLeft": 9,
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "G33",
+    "formula": "=G31+G32"
+   }
+  },
+  {
+   "id": "if_facture__cadre_34_5",
+   "type": "label",
+   "name": "cadre_34_5",
+   "text": "",
+   "x": 250,
+   "y": 766,
+   "width": 420,
+   "height": 26,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "color": "#000000",
+    "fontFamily": "Calibri",
+    "align": "left",
+    "verticalAlign": "bottom",
+    "background": "transparent",
+    "borderWidth": 2,
+    "borderColor": "#000000",
+    "borderStyle": "dashed",
+    "borderSides": "b"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E34"
+   }
+  },
+  {
+   "id": "if_facture__cellule_e35",
+   "type": "label",
+   "name": "cellule_e35",
+   "text": "MERCI BEAUCOUP !!!",
+   "x": 250,
+   "y": 792,
+   "width": 420,
+   "height": 50,
+   "visible": true,
+   "locked": false,
+   "style": {
+    "fontSize": 19,
+    "fontWeight": "bold",
+    "color": "#000000",
+    "fontFamily": "MV Boli",
+    "align": "center",
+    "verticalAlign": "center",
+    "background": "transparent"
+   },
+   "excelCell": {
+    "sheet": "FACTURE",
+    "address": "E35"
+   }
+  }
+ ],
+ "layout": {
+  "mode": "absolute"
+ },
+ "navigation": {
+  "mode": "manual"
+ }
+}

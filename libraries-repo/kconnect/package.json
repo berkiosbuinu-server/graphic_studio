@@ -1,0 +1,12 @@
+{
+  "name": "kconnect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KConnect — transport IP et découverte pour KPartage",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": { "manifest": "node scripts/generate-manifest.mjs", "docs": "node scripts/generate-docs.mjs", "test": "node --test \"test/*.test.mjs\"" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

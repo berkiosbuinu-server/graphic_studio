@@ -1,0 +1,287 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   BERKIOS GRAPHIC Studio — coque « Android Studio » responsive (v0.7.281)
+
+   Trois classes de fenêtre (mêmes seuils que model/shell-layout.ts) :
+     > 1180 px   expanded : rails d'outils + fenêtres d'outils ancrées à gauche et à droite
+     601–1180 px medium   : rail à gauche, fenêtres d'outils en tiroirs superposés
+     ≤ 600 px    compact  : barre de navigation basse + feuilles du bas, ruban « à la demande »
+
+   Toutes les règles sont préfixées `body.as-shell` : elles l'emportent sur style.css quel que soit
+   l'ordre de chargement, et le Studio d'origine reste intact tant que la classe n'est pas posée.
+   Les couleurs viennent des variables des thèmes du Studio (--surface, --line, --blue…).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+body.as-shell {
+  --as-rail-w: 44px;
+  --as-nav-h: 60px;
+  --as-tb-h: 40px;
+  --as-dir: 1;
+  --as-bg: var(--surface, #fff);
+  --as-bg-2: var(--surface-2, #f7f9fc);
+}
+html[dir="rtl"] body.as-shell { --as-dir: -1; }
+
+@supports (height: 100dvh) {
+  body.as-shell #app { height: 100dvh; }
+}
+
+/* éléments propres à une classe de fenêtre : masqués par défaut */
+body.as-shell .as-rail,
+body.as-shell .as-bottom-nav,
+body.as-shell .as-sheet-head,
+body.as-shell .as-more,
+body.as-shell .as-overflow-panel,
+body.as-shell .as-medium-only { display: none; }
+
+/* ───────── Rails de fenêtres d'outils ───────── */
+body.as-shell .as-rail {
+  width: var(--as-rail-w); min-height: 0; flex-direction: column; justify-content: space-between;
+  background: var(--as-bg-2); overflow: hidden auto; scrollbar-width: none; z-index: 35; position: relative;
+}
+body.as-shell .as-rail::-webkit-scrollbar { display: none; }
+body.as-shell .as-rail-left { border-inline-end: 1px solid var(--line); }
+body.as-shell .as-rail-right { border-inline-start: 1px solid var(--line); }
+body.as-shell .as-rail-group { display: flex; flex-direction: column; align-items: stretch; }
+body.as-shell .as-rail-btn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px;
+  padding: 10px 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-weight: 600;
+}
+body.as-shell .as-rail-btn.as-medium-only { display: none; }
+body.as-shell .as-rail-btn:hover:not(:disabled) { background: var(--blue-soft); color: var(--ink); border-color: transparent; }
+body.as-shell .as-rail-btn .as-ico { display: grid; place-items: center; }
+body.as-shell .as-rail-btn .as-lbl { writing-mode: vertical-rl; font-size: 11.5px; letter-spacing: .02em; white-space: nowrap; }
+/* gauche : le texte se lit de bas en haut, comme dans Android Studio ; droite : de haut en bas */
+body.as-shell .as-rail-left .as-lbl { transform: rotate(180deg); }
+body.as-shell .as-rail-btn.active { background: var(--blue-soft); color: var(--blue); }
+body.as-shell .as-rail-btn.active::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--blue);
+}
+body.as-shell .as-rail-right .as-rail-btn.active::before { inset-inline-start: auto; inset-inline-end: 0; }
+body.as-shell .as-rail-btn:focus-visible, body.as-shell .as-nav-btn:focus-visible,
+body.as-shell .as-sheet-tab:focus-visible, body.as-shell .as-tw-hide:focus-visible,
+body.as-shell .as-more:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* ───────── Fenêtre d'outils : une seule par côté ───────── */
+body.as-shell #sidebar > .palette { display: none; }
+body.as-shell[data-as-left="explorer"] #sidebar > #pal-explorer,
+body.as-shell[data-as-left="interfaces"] #sidebar > #pal-interfaces,
+body.as-shell[data-as-left="library"] #sidebar > #pal-library,
+body.as-shell[data-as-left="layers"] #sidebar > #pal-layers {
+  display: flex; flex: 1 1 auto; min-height: 0; border-bottom: 0;
+}
+body.as-shell #sidebar > .palette .palette-body { display: block; }
+body.as-shell #sidebar .palette-head { min-height: 36px; padding-inline-end: 6px; background: var(--as-bg-2); }
+body.as-shell #sidebar .palette-toggle { cursor: default; padding: 9px 12px; }
+body.as-shell #sidebar .palette-toggle .chev { display: none; }
+body.as-shell .as-tw-hide {
+  flex: none; width: 26px; height: 26px; padding: 0; display: grid; place-items: center;
+  border-color: transparent; background: transparent; color: var(--muted); font-size: 14px; line-height: 1;
+}
+body.as-shell .as-tw-hide:hover:not(:disabled) { background: var(--blue-soft); color: var(--ink); border-color: transparent; }
+
+/* ───────── Éditeur : onglet de document + barre d'outils ───────── */
+body.as-shell .editor-head {
+  align-items: stretch; justify-content: flex-start; gap: 0; padding: 0;
+  background: var(--as-bg-2); border-bottom: 1px solid var(--line);
+}
+body.as-shell .editor-head > div { display: flex; align-items: stretch; gap: 14px; min-width: 0; width: 100%; }
+body.as-shell .editor-head h1 {
+  display: flex; align-items: center; margin: 0; padding: 8px 16px; font-size: 13px; font-weight: 600;
+  background: var(--as-bg); border-bottom: 2px solid var(--blue); border-inline-end: 1px solid var(--line);
+  max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+body.as-shell .editor-head p {
+  align-self: center; flex: 1 1 auto; min-width: 0; margin: 0; font-size: 11.5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+body.as-shell .as-editor-toolbar {
+  flex: none; display: flex; align-items: center; gap: 8px; min-height: var(--as-tb-h); padding: 4px 10px;
+  background: var(--as-bg); border-bottom: 1px solid var(--line);
+  overflow-x: auto; scrollbar-width: none;
+}
+body.as-shell .as-editor-toolbar::-webkit-scrollbar { display: none; }
+body.as-shell .as-editor-toolbar [hidden] { display: none !important; }
+body.as-shell .as-tb-group { flex: none; display: flex; align-items: center; gap: 6px; }
+body.as-shell .as-tb-group + .as-tb-group { padding-inline-start: 8px; border-inline-start: 1px solid var(--line); }
+body.as-shell .as-editor-toolbar .view-switch button { padding: 4px 11px; }
+body.as-shell .as-editor-toolbar .btn-group button { padding: 5px 9px; }
+body.as-shell .as-editor-toolbar .device-select { max-width: 180px; padding: 5px 8px; }
+body.as-shell .as-editor-toolbar .rb-btn {
+  flex-direction: row; min-width: 0; gap: 6px; padding: 5px 10px; font-size: 12px; border-color: var(--line);
+}
+body.as-shell .as-editor-toolbar .rb-btn .rb-ico { font-size: 14px; }
+body.as-shell .as-tb-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; }
+body.as-shell .as-tb-btn .as-ico { display: grid; place-items: center; }
+body.as-shell .as-tb-btn svg { width: 16px; height: 16px; }
+body.as-shell .as-tb-code { display: none; }
+
+/* barre d'état façon Android Studio */
+body.as-shell .status-bar {
+  min-height: 26px; padding: 4px 12px; font-size: 11.5px; background: var(--as-bg-2);
+  border-top: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ═════════ EXPANDED (> 1180 px) : rails + fenêtres d'outils ancrées ═════════ */
+@media (min-width: 1181px) {
+  body.as-shell .workspace {
+    grid-template-columns: var(--as-rail-w) var(--sb-eff) var(--sbs) minmax(0, 1fr) var(--ins) var(--in-eff) var(--as-rail-w);
+  }
+  body.as-shell .as-rail { display: flex; }
+  body.as-shell .editor > .zoom-fab { display: none; }
+}
+
+/* ═════════ MEDIUM (≤ 1180 px) : rail à gauche, tiroirs ═════════ */
+@media (max-width: 1180px) {
+  body.as-shell #btn-sidebar, body.as-shell #btn-inspector { display: none; }
+  body.as-shell .workspace { grid-template-columns: var(--as-rail-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  body.as-shell .as-rail-left { display: flex; grid-column: 1; grid-row: 1; }
+  body.as-shell .as-rail-btn.as-medium-only { display: flex; }
+  body.as-shell .workspace > .editor { grid-column: 2; grid-row: 1; }
+
+  body.as-shell .sidebar, body.as-shell .inspector {
+    top: 0; bottom: 0; left: auto; right: auto; background: var(--as-bg);
+    box-shadow: 0 0 36px rgba(16, 24, 40, .28);
+    transition: transform .2s ease, visibility 0s linear 0s;
+  }
+  body.as-shell .sidebar {
+    inset-inline-start: var(--as-rail-w);
+    width: min(var(--sb-w, 260px), calc(100vw - var(--as-rail-w) - 48px));
+  }
+  body.as-shell .inspector {
+    inset-inline-end: 0;
+    width: min(var(--in-w, 290px), calc(100vw - var(--as-rail-w) - 24px));
+  }
+  body.as-shell:not(.sidebar-collapsed) .sidebar,
+  body.as-shell:not(.inspector-collapsed) .inspector { transform: none; visibility: visible; }
+  body.as-shell.sidebar-collapsed .sidebar {
+    visibility: hidden; transform: translateX(calc(var(--as-dir) * -102%));
+    transition: transform .2s ease, visibility 0s linear .2s;
+  }
+  body.as-shell.inspector-collapsed .inspector {
+    visibility: hidden; transform: translateX(calc(var(--as-dir) * 102%));
+    transition: transform .2s ease, visibility 0s linear .2s;
+  }
+  /* le fond assombri couvre l'éditeur, pas le rail (qui reste cliquable) */
+  body.as-shell .workspace::before { inset-inline-start: var(--as-rail-w); }
+  body.as-shell .editor > .zoom-fab { display: none; }
+}
+
+/* ═════════ COMPACT (≤ 600 px) : navigation basse + feuilles du bas ═════════ */
+@media (max-width: 600px) {
+  body.as-shell .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  body.as-shell .as-rail-left, body.as-shell .as-rail-btn.as-medium-only { display: none; }
+  body.as-shell .workspace > .editor { grid-column: 1; grid-row: 1; }
+  body.as-shell .workspace::before { inset-inline-start: 0; }
+
+  /* barre de navigation basse (Material 3) */
+  body.as-shell .as-bottom-nav {
+    display: grid; grid-column: 1; grid-row: 2; grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: relative; z-index: 35; background: var(--as-bg); border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body.as-shell .as-nav-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; min-height: var(--as-nav-h); padding: 6px 2px; border: 0; border-radius: 0;
+    background: transparent; color: var(--muted); font-size: 11px; font-weight: 600;
+  }
+  body.as-shell .as-nav-btn:hover:not(:disabled) { background: transparent; border-color: transparent; color: var(--ink); }
+  body.as-shell .as-nav-pill { display: grid; place-items: center; width: 56px; height: 28px; border-radius: 14px; transition: background .15s ease; }
+  body.as-shell .as-nav-btn.active { color: var(--ink); }
+  body.as-shell .as-nav-btn.active .as-nav-pill { background: var(--blue-soft); color: var(--blue); }
+  body.as-shell .as-nav-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* feuilles du bas */
+  body.as-shell .sidebar, body.as-shell .inspector {
+    top: auto; bottom: calc(var(--as-nav-h) + env(safe-area-inset-bottom, 0px));
+    inset-inline: 0; width: auto; height: min(74%, 560px); max-height: calc(100% - 8px);
+    border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(16, 24, 40, .3);
+  }
+  body.as-shell.sidebar-collapsed .sidebar,
+  body.as-shell.inspector-collapsed .inspector { transform: translateY(105%); }
+  body.as-shell .sidebar { z-index: 30; }
+  body.as-shell .inspector { z-index: 30; }
+  body.as-shell .as-sheet-head { display: block; flex: none; background: var(--as-bg); border-bottom: 1px solid var(--line); }
+  body.as-shell .as-grip { position: relative; height: 22px; cursor: grab; touch-action: none; }
+  body.as-shell .as-grip::before {
+    content: ""; position: absolute; inset-block-start: 9px; inset-inline-start: 50%; width: 40px; height: 4px;
+    margin-inline-start: -20px; border-radius: 2px; background: var(--line); filter: brightness(.85);
+  }
+  body.as-shell .as-sheet-head-lite { border-bottom: 0; }
+  body.as-shell .as-sheet-tabs { display: flex; gap: 6px; padding: 0 10px 8px; overflow-x: auto; scrollbar-width: none; }
+  body.as-shell .as-sheet-tabs::-webkit-scrollbar { display: none; }
+  body.as-shell .as-sheet-tab {
+    flex: none; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: transparent;
+    border-color: var(--line); color: var(--muted);
+  }
+  body.as-shell .as-sheet-tab.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  body.as-shell .as-tw-hide { display: none; }
+
+  /* barre de titre sur une seule ligne + menu ⋮ */
+  body.as-shell .titlebar {
+    height: 48px; flex-wrap: nowrap; overflow: visible; row-gap: 0; gap: 4px; padding: 0 6px; position: relative; z-index: 45;
+  }
+  body.as-shell .titlebar::after { display: none; }
+  body.as-shell .titlebar .brand, body.as-shell .titlebar .brand-mark { display: none; }
+  body.as-shell .titlebar .save-state {
+    order: 0; flex: 1 1 0; min-width: 0; margin: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  body.as-shell .as-more {
+    flex: none; width: 40px; height: 40px; padding: 0; display: grid; place-items: center;
+    border-color: transparent; background: transparent; color: var(--ink);
+  }
+  body.as-shell .as-more[aria-expanded="true"] { background: var(--blue-soft); color: var(--blue); }
+  body.as-shell .as-overflow-panel {
+    position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 6px; z-index: 60;
+    width: min(320px, calc(100vw - 12px)); flex-direction: column; gap: 8px; padding: 12px;
+    background: var(--as-bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(16, 24, 40, .28);
+  }
+  body.as-shell .titlebar.as-menu-open .as-overflow-panel { display: flex; }
+  body.as-shell .as-overflow-panel > * { width: 100%; margin: 0 !important; flex: none !important; max-width: none !important; }
+  body.as-shell .as-overflow-panel > label {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px !important; color: var(--muted);
+  }
+  body.as-shell .as-overflow-panel select { flex: 1; min-width: 0; max-width: none; width: auto; }
+  body.as-shell .as-overflow-panel > button { min-height: 44px; justify-content: flex-start; text-align: start; padding: 10px 12px; }
+
+  /* éditeur */
+  body.as-shell .editor-head p { display: none; }
+  body.as-shell .editor-head h1 { max-width: 100%; padding: 7px 12px; font-size: 12.5px; }
+  body.as-shell .as-tb-zoom { display: none; }
+  body.as-shell .as-tb-code { display: flex; }
+  body.as-shell .editor > .zoom-fab { display: flex; bottom: 38px; }
+  body.as-shell .status-bar { font-size: 11px; }
+}
+
+/* ───────── Ruban « à la demande » (téléphone ou fenêtre très basse) ─────────
+   Les onglets font office de barre de menus ; le contenu du ruban s'ouvre par-dessus le canevas. */
+body.as-shell.as-ribbon-demand .ribbon { position: relative; z-index: 40; }
+body.as-shell.as-ribbon-demand:not(.as-ribbon-open) .ribbon-body { display: none; }
+body.as-shell.as-ribbon-demand .ribbon-body {
+  position: absolute; inset-inline: 0; top: 100%; z-index: 50; max-height: 60dvh; overflow: auto;
+  background: var(--as-bg); border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px rgba(16, 24, 40, .22);
+}
+body.as-shell.as-ribbon-demand .ribbon-collapse { display: none; }
+
+/* écrans peu hauts : rail plus dense pour que Code et Déployer restent visibles */
+@media (max-height: 760px) and (min-width: 601px) {
+  body.as-shell .as-rail-btn { padding: 7px 0; gap: 5px; }
+  body.as-shell .as-rail-btn .as-lbl { font-size: 11px; }
+}
+/* tablette basse : Code et Déployer restent accessibles par les onglets du ruban */
+@media (max-height: 760px) and (min-width: 601px) and (max-width: 1180px) {
+  body.as-shell .as-rail-bottom { display: none; }
+}
+
+/* ───────── Toucher ───────── */
+@media (pointer: coarse) {
+  body.as-shell .as-rail-btn { padding: 14px 0; }
+  body.as-shell .as-tw-hide { width: 36px; height: 36px; }
+  body.as-shell .as-editor-toolbar { min-height: 46px; }
+  body.as-shell .as-editor-toolbar :is(button, select) { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.as-shell .sidebar, body.as-shell .inspector, body.as-shell .as-nav-pill { transition: none !important; }
+}
+@media print { body.as-shell .as-rail, body.as-shell .as-bottom-nav, body.as-shell .as-editor-toolbar { display: none !important; } }

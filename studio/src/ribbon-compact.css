@@ -1,0 +1,137 @@
+/* Ruban compact, dans l'esprit de Microsoft Word.
+   Objectif : rendre à l'éditeur (canevas) toute la hauteur possible.
+   - petites icônes (16 px) + libellé sur une ligne, empilés sur 3 rangées ;
+   - grands boutons (icône 24 px) uniquement pour l'action principale d'un groupe : classe .rb-btn-lg,
+     ou automatiquement quand un groupe ne contient qu'un ou deux boutons ;
+   - onglets plus bas, titres de groupe discrets, pied du Studio réduit.
+   Chargé après ribbon-modern.css. Tout passe par les variables du thème du Studio.
+   Sur écran tactile (pointer: coarse) et sur téléphone, le ruban garde ses cibles de toucher généreuses. */
+
+@media (pointer: fine) and (min-width: 701px) {
+  .ribbon {
+    --rc-row: 22px;     /* hauteur d'un petit bouton ; 3 rangées = 66 px */
+    --rc-ico: 16px;
+    --rb-radius: 4px;
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  /* ───────── Onglets : 42 px → 28 px ───────── */
+  .ribbon .ribbon-tabs { height: 28px; gap: 0; padding: 0 6px 0 6px; }
+  .ribbon .ribbon-tab { height: 24px; padding: 0 11px; border-radius: 4px 4px 0 0; font-size: 12px; font-weight: 500; }
+  .ribbon .ribbon-tab.active:not(.file-tab) { background: var(--surface); box-shadow: inset 0 -2px 0 var(--blue); }
+  .ribbon .ribbon-tab.active:not(.file-tab)::after { display: none; }
+  .ribbon .ribbon-tab.file-tab { height: 24px; margin-inline-end: 6px; padding: 0 14px; border-radius: 4px; font-weight: 600; box-shadow: none; }
+  .ribbon .ribbon-collapse { width: 22px; height: 22px; font-size: 12px; border-radius: 4px; }
+
+  /* Bouton Exécuter (à droite de Fichier) */
+  .rb-menu { height: 24px; margin-inline-end: 6px; border-radius: 5px; box-shadow: none; }
+  .rb-menu .rb-menu-main, .rb-menu .rb-menu-toggle { height: 24px; font-size: 12px; }
+  .rb-menu .rb-menu-main { gap: 4px; padding: 0 9px 0 7px; border-radius: 5px 0 0 5px; }
+  .rb-menu .rb-menu-toggle { width: 20px; border-radius: 0 5px 5px 0; }
+  html[dir="rtl"] .rb-menu .rb-menu-main { border-radius: 0 5px 5px 0; }
+  html[dir="rtl"] .rb-menu .rb-menu-toggle { border-radius: 5px 0 0 5px; }
+  .rb-menu .rb-menu-ico svg { width: 14px; height: 14px; }
+  .rb-menu .rb-menu-toggle svg { width: 12px; height: 12px; }
+
+  /* ───────── Corps : ~150 px → ~104 px ───────── */
+  .ribbon .ribbon-body { min-height: 0; padding: 3px 6px 2px; }
+  .ribbon .rb-group { padding: 0 6px; }
+  .ribbon .rb-group::after { top: 2px; bottom: 14px; }
+  .ribbon .rb-title {
+    padding-top: 1px; font-size: 10px; font-weight: 400; line-height: 13px; letter-spacing: 0; text-transform: none; opacity: 1;
+  }
+
+  /* Un groupe = 3 rangées de petits boutons, remplies colonne par colonne (comme Word) */
+  .ribbon .rb-items:not(.rb-inline):not(.deploy-targets):not(.deploy-settings):not(#rb-add-items):not(#rb-draw-items) {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, var(--rc-row));
+    grid-auto-columns: max-content; column-gap: 2px; row-gap: 0; align-content: center; justify-content: start;
+  }
+  .ribbon .rb-items.rb-inline { min-height: calc(var(--rc-row) * 3); }
+
+  /* ───────── Petit bouton : icône 16 px + libellé sur une ligne ───────── */
+  .ribbon .rb-btn {
+    flex-direction: row; justify-content: flex-start; gap: 6px; min-width: 0; height: var(--rc-row);
+    padding: 0 8px 0 4px; border-radius: 3px; font-size: 11.5px; font-weight: 400; line-height: 1; text-align: start; white-space: nowrap;
+  }
+  .ribbon .rb-btn:hover:not(:disabled) { transform: none; box-shadow: none; background: var(--surface-hover); border-color: color-mix(in srgb, var(--blue) 30%, var(--line)); }
+  .ribbon .rb-btn:active:not(:disabled) { background: var(--blue-soft); }
+  .ribbon .ribbon-panel .rb-btn .rb-ico,
+  .ribbon .ribbon-panel .rb-btn:hover:not(:disabled):not(.rb-btn-compact) .rb-ico,
+  .ribbon .ribbon-panel .rb-btn.on:not(.rb-btn-compact) .rb-ico {
+    width: var(--rc-ico); height: var(--rc-ico); flex: none; display: grid; place-items: center;
+    font-size: 14px; line-height: 1; background: none; border: 0; border-radius: 0;
+  }
+  /* Icônes SVG : taille 18 px par défaut (style.css), 24 px sur les grands boutons */
+  .ribbon .ribbon-panel .rb-btn.rb-btn-lg .rb-ico-svg svg,
+  .ribbon .ribbon-panel .rb-items:has(> .rb-btn:only-child) > .rb-btn .rb-ico-svg svg,
+  .ribbon .ribbon-panel .rb-items:has(> .rb-btn:nth-child(2):last-child) > .rb-btn .rb-ico-svg svg { width: 24px; height: 24px; }
+  .ribbon .rb-btn.rb-btn-compact .rb-ico-svg svg { width: 16px; height: 16px; }
+  .ribbon .rb-btn .rb-sub { display: none; }
+  .ribbon .rb-btn.on { border-color: color-mix(in srgb, var(--blue) 40%, var(--line)); }
+
+  /* ───────── Grand bouton : action principale du groupe (icône 24 px au-dessus du libellé) ───────── */
+  .ribbon .rb-btn.rb-btn-lg,
+  .ribbon .rb-items:not(.rb-inline):not(.deploy-targets):not(.deploy-settings):not(#rb-add-items):not(#rb-draw-items):has(> .rb-btn:only-child) > .rb-btn,
+  .ribbon .rb-items:not(.rb-inline):not(.deploy-targets):not(.deploy-settings):not(#rb-add-items):not(#rb-draw-items):has(> .rb-btn:nth-child(2):last-child) > .rb-btn {
+    grid-row: 1 / span 3; height: auto; min-width: 50px; max-width: 96px; flex-direction: column; justify-content: center; gap: 3px;
+    padding: 2px 6px; text-align: center; white-space: normal; line-height: 1.15; font-size: 11px;
+  }
+  .ribbon .ribbon-panel .rb-btn.rb-btn-lg .rb-ico,
+  .ribbon .ribbon-panel .rb-items:has(> .rb-btn:only-child) > .rb-btn .rb-ico,
+  .ribbon .ribbon-panel .rb-items:has(> .rb-btn:nth-child(2):last-child) > .rb-btn .rb-ico,
+  .ribbon .ribbon-panel .rb-btn.rb-btn-lg:hover:not(:disabled):not(.rb-btn-compact) .rb-ico,
+  .ribbon .ribbon-panel .rb-items:has(> .rb-btn:only-child) > .rb-btn:hover:not(:disabled):not(.rb-btn-compact) .rb-ico,
+  .ribbon .ribbon-panel .rb-items:has(> .rb-btn:nth-child(2):last-child) > .rb-btn:hover:not(:disabled):not(.rb-btn-compact) .rb-ico {
+    width: 32px; height: 28px; font-size: 22px;
+  }
+  .ribbon .rb-btn.rb-btn-lg .rb-sub,
+  .ribbon .rb-items:has(> .rb-btn:only-child) > .rb-btn .rb-sub,
+  .ribbon .rb-items:has(> .rb-btn:nth-child(2):last-child) > .rb-btn .rb-sub { display: block; font-size: 9.5px; }
+
+  /* ───────── Composants de base et Dessin : colonnes de 3 petits boutons ───────── */
+  #rb-add-items, #rb-draw-items { display: flex; align-items: center; gap: 0; }
+  .ribbon .rb-col {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, var(--rc-row)); grid-auto-columns: max-content;
+    gap: 0 2px; min-width: 0; padding: 0 4px; border-right: 0; align-content: center;
+  }
+  .ribbon .rb-btn.rb-btn-compact { width: auto; padding: 0 8px 0 4px; gap: 6px; font-size: 11.5px; }
+  .ribbon .rb-btn.rb-btn-compact .rb-ico { width: var(--rc-ico); font-size: 14px; }
+
+  /* ───────── Disposition : grille d'alignement sur 2 colonnes × 3 rangées ───────── */
+  .ribbon .rb-arrange-grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(3, var(--rc-row)); gap: 0 2px; }
+  .ribbon .ribbon-panel .rb-items.rb-arrange-grid.rb-arrange-2rows { grid-template-rows: repeat(2, var(--rc-row)) !important; }
+  [data-panel="arrange"] .rb-btn { min-width: 0; }
+  [data-panel="arrange"] .rb-items:has(> .rb-btn:nth-child(2):last-child) > .rb-btn { min-width: 72px; }
+
+  /* ───────── Affichage : zoom, mode, appareil simulé ───────── */
+  .ribbon .rb-inline .btn-group button, .ribbon .rb-inline .view-switch button { padding-block: 2px; font-size: 11.5px; }
+  .ribbon .rb-inline .device-select { height: 24px; padding-block: 0; font-size: 11.5px; }
+
+  /* ───────── Déploiements : listes déroulantes + boutons de génération ───────── */
+  .deploy-ribbon-panel > .rb-group { padding: 0 8px; }
+  .deploy-ribbon-panel > .deploy-actions-group { width: auto; min-width: 280px; }
+  .deploy-build-actions { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(3, var(--rc-row)); grid-auto-rows: var(--rc-row); grid-auto-columns: max-content; gap: 0 4px; }
+  .deploy-build-actions .rb-btn { padding: 0 8px 0 4px; }
+  .deploy-build-actions { display: grid; align-items: normal; }
+  .deploy-build-actions > .deploy-combos { grid-row: 1 / span 3; grid-column: 1; gap: 4px; width: 190px; justify-content: center; }
+  .deploy-combos .deploy-combo-btn { height: 24px; }
+  .deploy-combo-btn { height: var(--rc-row); padding: 0 6px; font-size: 11.5px; border-radius: 3px; }
+  .deploy-combo-pop { font-size: 11.5px; }
+  .deploy-combo-pop .deploy-target { padding: 3px 6px; font-size: 11.5px; }
+  .deploy-combo-pop .deploy-setting { font-size: 11.5px; }
+  .deploy-combo-pop .deploy-setting input[type="text"], .deploy-combo-pop .deploy-setting input[type="number"] { height: 24px; padding: 1px 6px; font-size: 11.5px; border-radius: 4px; }
+  .deploy-combo-pop .deploy-setting.deploy-check { align-items: center; }
+
+  /* ───────── Zone d'édition : en-tête, canevas et barre d'état plus fins ───────── */
+  .editor-head { padding: 5px 14px 4px; gap: 10px; }
+  .editor-head h1 { font-size: 15px; line-height: 1.2; }
+  .editor-head p { margin: 1px 0 0; font-size: 11px; }
+  .canvas-wrap { padding: 12px; }
+  .status-bar { padding: 3px 14px; min-height: 24px; font-size: 11.5px; }
+
+  /* ───────── Pied du Studio ───────── */
+  .studio-footer { min-height: 22px; gap: 8px; font-size: 11.5px; }
+  .studio-footer .save-state { padding: 0 6px; }
+}
+
+@media print { .ribbon { display: none !important; } }

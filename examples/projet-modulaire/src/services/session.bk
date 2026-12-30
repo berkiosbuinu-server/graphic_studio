@@ -1,0 +1,7 @@
+module "SessionService"
+
+fonction utilisateurActuel() -> Texte
+  retourner "Amina"
+
+fonction estConnecte() -> Bool
+  retourner vrai

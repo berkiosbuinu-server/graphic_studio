@@ -1,0 +1,550 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Dashboard commercial",
+  "description": "Tableau de bord autonome avec KPI, filtre de période et liste de ventes fictives. Aucun compte ni connexion externe requis.",
+  "author": "BERKIOS GRAPHIC",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#f5f7fb"
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Sales Analytics",
+      "x": 32,
+      "y": 22,
+      "width": 500,
+      "height": 48,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 30,
+        "fontWeight": "bold",
+        "color": "#172033"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "label",
+      "name": "sous_titre",
+      "text": "Vue de démonstration · données fictives",
+      "x": 34,
+      "y": 70,
+      "width": 500,
+      "height": 28,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 13,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "period",
+      "type": "input",
+      "name": "periode",
+      "text": "Période : 30 derniers jours",
+      "x": 930,
+      "y": 30,
+      "width": 290,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text"
+    },
+    {
+      "id": "revenue-card",
+      "type": "panel",
+      "name": "carte_ca",
+      "text": "",
+      "x": 32,
+      "y": 125,
+      "width": 280,
+      "height": 130,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#ffffff",
+        "radius": 16,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "revenue-label",
+      "type": "label",
+      "name": "label_ca",
+      "text": "Chiffre d’affaires",
+      "x": 52,
+      "y": 145,
+      "width": 220,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 14,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "revenue-value",
+      "type": "label",
+      "name": "valeur_ca",
+      "text": "48 290 €",
+      "x": 52,
+      "y": 177,
+      "width": 220,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "color": "#175cd3"
+      }
+    },
+    {
+      "id": "orders-card",
+      "type": "panel",
+      "name": "carte_commandes",
+      "text": "",
+      "x": 330,
+      "y": 125,
+      "width": 280,
+      "height": 130,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#ffffff",
+        "radius": 16,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "orders-label",
+      "type": "label",
+      "name": "label_commandes",
+      "text": "Commandes",
+      "x": 350,
+      "y": 145,
+      "width": 220,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 14,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "orders-value",
+      "type": "label",
+      "name": "valeur_commandes",
+      "text": "1 284",
+      "x": 350,
+      "y": 177,
+      "width": 220,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "color": "#039855"
+      }
+    },
+    {
+      "id": "avg-card",
+      "type": "panel",
+      "name": "carte_panier",
+      "text": "",
+      "x": 628,
+      "y": 125,
+      "width": 280,
+      "height": 130,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#ffffff",
+        "radius": 16,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "avg-label",
+      "type": "label",
+      "name": "label_panier",
+      "text": "Panier moyen",
+      "x": 648,
+      "y": 145,
+      "width": 220,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 14,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "avg-value",
+      "type": "label",
+      "name": "valeur_panier",
+      "text": "37,61 €",
+      "x": 648,
+      "y": 177,
+      "width": 220,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "color": "#7f56d9"
+      }
+    },
+    {
+      "id": "sales-title",
+      "type": "label",
+      "name": "titre_ventes",
+      "text": "Ventes récentes",
+      "x": 32,
+      "y": 290,
+      "width": 400,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "sales-table",
+      "type": "table",
+      "name": "table_ventes",
+      "text": "15/10 · CMD-1042 · 1 250 €\n14/10 · CMD-1041 · 890 €\n13/10 · CMD-1040 · 2 410 €\n12/10 · CMD-1039 · 430 €",
+      "x": 32,
+      "y": 340,
+      "width": 850,
+      "height": 260,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#ffffff",
+        "radius": 12,
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "refresh",
+      "type": "button",
+      "name": "charger_ventes",
+      "text": "Charger les ventes fictives",
+      "x": 930,
+      "y": 340,
+      "width": 260,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#175cd3",
+        "color": "#ffffff",
+        "radius": 10,
+        "fontWeight": "bold",
+        "align": "center"
+      },
+      "buttonAction": {
+        "type": "message",
+        "message": "Les données affichées sont fictives. Connectez une source réelle pour actualiser les ventes."
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f5f7fb"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Sales Analytics",
+          "x": 32,
+          "y": 22,
+          "width": 500,
+          "height": 48,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 30,
+            "fontWeight": "bold",
+            "color": "#172033"
+          }
+        },
+        {
+          "id": "subtitle",
+          "type": "label",
+          "name": "sous_titre",
+          "text": "Vue de démonstration · données fictives",
+          "x": 34,
+          "y": 70,
+          "width": 500,
+          "height": 28,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 13,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "period",
+          "type": "input",
+          "name": "periode",
+          "text": "Période : 30 derniers jours",
+          "x": 930,
+          "y": 30,
+          "width": 290,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "revenue-card",
+          "type": "panel",
+          "name": "carte_ca",
+          "text": "",
+          "x": 32,
+          "y": 125,
+          "width": 280,
+          "height": 130,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#ffffff",
+            "radius": 16,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "revenue-label",
+          "type": "label",
+          "name": "label_ca",
+          "text": "Chiffre d’affaires",
+          "x": 52,
+          "y": 145,
+          "width": 220,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 14,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "revenue-value",
+          "type": "label",
+          "name": "valeur_ca",
+          "text": "48 290 €",
+          "x": 52,
+          "y": 177,
+          "width": 220,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "color": "#175cd3"
+          }
+        },
+        {
+          "id": "orders-card",
+          "type": "panel",
+          "name": "carte_commandes",
+          "text": "",
+          "x": 330,
+          "y": 125,
+          "width": 280,
+          "height": 130,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#ffffff",
+            "radius": 16,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "orders-label",
+          "type": "label",
+          "name": "label_commandes",
+          "text": "Commandes",
+          "x": 350,
+          "y": 145,
+          "width": 220,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 14,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "orders-value",
+          "type": "label",
+          "name": "valeur_commandes",
+          "text": "1 284",
+          "x": 350,
+          "y": 177,
+          "width": 220,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "color": "#039855"
+          }
+        },
+        {
+          "id": "avg-card",
+          "type": "panel",
+          "name": "carte_panier",
+          "text": "",
+          "x": 628,
+          "y": 125,
+          "width": 280,
+          "height": 130,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#ffffff",
+            "radius": 16,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "avg-label",
+          "type": "label",
+          "name": "label_panier",
+          "text": "Panier moyen",
+          "x": 648,
+          "y": 145,
+          "width": 220,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 14,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "avg-value",
+          "type": "label",
+          "name": "valeur_panier",
+          "text": "37,61 €",
+          "x": 648,
+          "y": 177,
+          "width": 220,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "color": "#7f56d9"
+          }
+        },
+        {
+          "id": "sales-title",
+          "type": "label",
+          "name": "titre_ventes",
+          "text": "Ventes récentes",
+          "x": 32,
+          "y": 290,
+          "width": 400,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "sales-table",
+          "type": "table",
+          "name": "table_ventes",
+          "text": "15/10 · CMD-1042 · 1 250 €\n14/10 · CMD-1041 · 890 €\n13/10 · CMD-1040 · 2 410 €\n12/10 · CMD-1039 · 430 €",
+          "x": 32,
+          "y": 340,
+          "width": 850,
+          "height": 260,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#ffffff",
+            "radius": 12,
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "refresh",
+          "type": "button",
+          "name": "charger_ventes",
+          "text": "Charger les ventes fictives",
+          "x": 930,
+          "y": 340,
+          "width": 260,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#175cd3",
+            "color": "#ffffff",
+            "radius": 10,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "buttonAction": {
+            "type": "message",
+            "message": "Les données affichées sont fictives. Connectez une source réelle pour actualiser les ventes."
+          }
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "createdAt": "2026-10-15T00:00:00.000Z",
+  "updatedAt": "2026-10-15T00:00:00.000Z",
+  "mode": "standalone"
+}

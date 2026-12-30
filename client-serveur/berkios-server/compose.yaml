@@ -1,0 +1,19 @@
+# Proxy HTTPS commun. Les applications, elles, sont créées par berkios_server (un conteneur + un réseau privé chacune).
+# Le proxy ne reçoit JAMAIS le socket Docker.
+services:
+  berkios-proxy:
+    image: caddy:2
+    container_name: berkios-proxy
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile.example:/etc/caddy/Caddyfile:ro
+      - /var/lib/berkios-server/caddy:/etc/caddy/apps:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  caddy_data:
+  caddy_config:

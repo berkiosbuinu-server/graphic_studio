@@ -1,0 +1,492 @@
+{
+  "format": "berkios-library/1",
+  "id": "randomy",
+  "version": "1.0.0",
+  "title": "Randomy",
+  "description": "Clone du module random de Python : seed, randint, randrange, choice, choices, sample, shuffle, lois de probabilité, getrandbits, getstate/setstate… Même graine, mêmes tirages qu'en CPython. 30 commandes en français, anglais, espagnol et swahili.",
+  "author": "BERKIOS",
+  "license": "MIT",
+  "permissions": [],
+  "commands": [
+    {
+      "id": "seed",
+      "names": [
+        "seed",
+        "graine",
+        "semilla",
+        "mbegu"
+      ],
+      "usage": "seed [\"valeur\"]",
+      "summary": "Fixe la graine : une même graine (entier ou texte) redonne la même suite de tirages, comme random.seed de Python. Sans valeur, graine du système.",
+      "minArgs": 0,
+      "maxArgs": 1,
+      "body": [
+        "graine-aleatoire %*"
+      ]
+    },
+    {
+      "id": "getstate",
+      "names": [
+        "getstate",
+        "lire-etat",
+        "obtener-estado",
+        "pata-hali"
+      ],
+      "usage": "getstate \"Résultat\"",
+      "summary": "Écrit l'état complet du générateur (random.getstate) pour le restaurer avec setstate.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "etat-aleatoire %*"
+      ]
+    },
+    {
+      "id": "setstate",
+      "names": [
+        "setstate",
+        "fixer-etat",
+        "fijar-estado",
+        "weka-hali"
+      ],
+      "usage": "setstate \"Etat\"",
+      "summary": "Restaure un état produit par getstate (random.setstate) : les tirages suivants sont rejoués à l'identique.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "restaurer-etat-aleatoire %*"
+      ]
+    },
+    {
+      "id": "random",
+      "names": [
+        "random",
+        "hasard",
+        "aleatorio",
+        "nasibu"
+      ],
+      "usage": "randomy.random \"Résultat\"",
+      "summary": "Nombre décimal dans [0, 1[ (random.random). « random » existe déjà dans BERKIOS CODE : écrivez randomy.random, ou utilisez hasard.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "flottant-aleatoire %*"
+      ]
+    },
+    {
+      "id": "getrandbits",
+      "names": [
+        "getrandbits",
+        "bits-hasard",
+        "bits-aleatorios",
+        "biti-nasibu"
+      ],
+      "usage": "getrandbits \"Résultat\" k",
+      "summary": "Entier de k bits aléatoires, 1 ≤ k ≤ 8192 (random.getrandbits).",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "bits-aleatoires %*"
+      ]
+    },
+    {
+      "id": "randbytes",
+      "names": [
+        "randbytes",
+        "octets-hasard",
+        "bytes-aleatorios",
+        "baiti-nasibu"
+      ],
+      "usage": "randbytes \"Résultat\" n",
+      "summary": "n octets aléatoires écrits en hexadécimal (random.randbytes).",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "octets-aleatoires %*"
+      ]
+    },
+    {
+      "id": "randint",
+      "names": [
+        "randint",
+        "entier-hasard",
+        "entero-aleatorio",
+        "kamili-nasibu"
+      ],
+      "usage": "randint \"Résultat\" a b",
+      "summary": "Entier de a à b, bornes incluses (random.randint).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "entier-aleatoire %*"
+      ]
+    },
+    {
+      "id": "randrange",
+      "names": [
+        "randrange",
+        "plage-hasard",
+        "rango-aleatorio",
+        "masafa-nasibu"
+      ],
+      "usage": "randrange \"Résultat\" fin  |  \"Résultat\" début fin [pas]",
+      "summary": "Entier pris dans range(début, fin, pas), fin exclue (random.randrange).",
+      "minArgs": 2,
+      "maxArgs": 4,
+      "body": [
+        "intervalle-aleatoire %*"
+      ]
+    },
+    {
+      "id": "randbelow",
+      "names": [
+        "randbelow",
+        "sous-hasard",
+        "menor-aleatorio",
+        "chini-nasibu"
+      ],
+      "usage": "randbelow \"Résultat\" n",
+      "summary": "Entier de 0 à n − 1 (comme secrets.randbelow, mais reproductible avec seed).",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "entier-sous %*"
+      ]
+    },
+    {
+      "id": "choice",
+      "names": [
+        "choice",
+        "choix",
+        "elegir",
+        "chagua"
+      ],
+      "usage": "choice \"Résultat\" \"a, b, c\"",
+      "summary": "Un élément de la liste, au hasard (random.choice).",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "choix-aleatoire %*"
+      ]
+    },
+    {
+      "id": "choices",
+      "names": [
+        "choices",
+        "choix-plusieurs",
+        "elegir-varios",
+        "chagua-nyingi"
+      ],
+      "usage": "choices \"Résultat\" \"a, b, c\" k [\"poids\"]",
+      "summary": "k éléments tirés avec remise, poids facultatifs (random.choices).",
+      "minArgs": 3,
+      "maxArgs": 4,
+      "body": [
+        "choix-multiples-aleatoires %*"
+      ]
+    },
+    {
+      "id": "sample",
+      "names": [
+        "sample",
+        "echantillon",
+        "muestra",
+        "sampuli"
+      ],
+      "usage": "sample \"Résultat\" \"a, b, c\" k",
+      "summary": "k éléments distincts de la liste (random.sample).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "echantillon-aleatoire %*"
+      ]
+    },
+    {
+      "id": "shuffle",
+      "names": [
+        "shuffle",
+        "melanger",
+        "barajar",
+        "changanya"
+      ],
+      "usage": "shuffle \"Liste\"",
+      "summary": "Mélange la liste en place (random.shuffle).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "melanger-aleatoire %*"
+      ]
+    },
+    {
+      "id": "uniform",
+      "names": [
+        "uniform",
+        "uniforme",
+        "uniforme-aleatorio",
+        "sawia"
+      ],
+      "usage": "uniform \"Résultat\" a b",
+      "summary": "Nombre décimal entre a et b (random.uniform).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "reel-aleatoire %*"
+      ]
+    },
+    {
+      "id": "triangular",
+      "names": [
+        "triangular",
+        "triangulaire",
+        "triangular-aleatorio",
+        "pembetatu"
+      ],
+      "usage": "triangular \"Résultat\" [bas] [haut] [mode]",
+      "summary": "Loi triangulaire (random.triangular).",
+      "minArgs": 1,
+      "maxArgs": 4,
+      "body": [
+        "triangulaire-aleatoire %*"
+      ]
+    },
+    {
+      "id": "gauss",
+      "names": [
+        "gauss",
+        "gaussienne",
+        "gaussiana",
+        "gauss-nasibu"
+      ],
+      "usage": "gauss \"Résultat\" [mu] [sigma]",
+      "summary": "Loi normale par Box-Muller (random.gauss).",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "gauss-aleatoire %*"
+      ]
+    },
+    {
+      "id": "normalvariate",
+      "names": [
+        "normalvariate",
+        "loi-normale",
+        "normal-aleatoria",
+        "kawaida-nasibu"
+      ],
+      "usage": "normalvariate \"Résultat\" [mu] [sigma]",
+      "summary": "Loi normale par Kinderman-Monahan (random.normalvariate).",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "normale-aleatoire %*"
+      ]
+    },
+    {
+      "id": "lognormvariate",
+      "names": [
+        "lognormvariate",
+        "loi-lognormale",
+        "lognormal-aleatoria",
+        "lognormal-nasibu"
+      ],
+      "usage": "lognormvariate \"Résultat\" mu sigma",
+      "summary": "Loi log-normale (random.lognormvariate).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "lognormale-aleatoire %*"
+      ]
+    },
+    {
+      "id": "expovariate",
+      "names": [
+        "expovariate",
+        "loi-exponentielle",
+        "exponencial-aleatoria",
+        "kielelezo-nasibu"
+      ],
+      "usage": "expovariate \"Résultat\" [lambda]",
+      "summary": "Loi exponentielle (random.expovariate).",
+      "minArgs": 1,
+      "maxArgs": 2,
+      "body": [
+        "exponentielle-aleatoire %*"
+      ]
+    },
+    {
+      "id": "gammavariate",
+      "names": [
+        "gammavariate",
+        "loi-gamma",
+        "gamma-aleatoria",
+        "gamma-nasibu"
+      ],
+      "usage": "gammavariate \"Résultat\" alpha beta",
+      "summary": "Loi gamma (random.gammavariate).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "gamma-aleatoire %*"
+      ]
+    },
+    {
+      "id": "betavariate",
+      "names": [
+        "betavariate",
+        "loi-beta",
+        "beta-aleatoria",
+        "beta-nasibu"
+      ],
+      "usage": "betavariate \"Résultat\" alpha beta",
+      "summary": "Loi bêta (random.betavariate).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "beta-aleatoire %*"
+      ]
+    },
+    {
+      "id": "paretovariate",
+      "names": [
+        "paretovariate",
+        "loi-pareto",
+        "pareto-aleatoria",
+        "pareto-nasibu"
+      ],
+      "usage": "paretovariate \"Résultat\" alpha",
+      "summary": "Loi de Pareto (random.paretovariate).",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "pareto-aleatoire %*"
+      ]
+    },
+    {
+      "id": "weibullvariate",
+      "names": [
+        "weibullvariate",
+        "loi-weibull",
+        "weibull-aleatoria",
+        "weibull-nasibu"
+      ],
+      "usage": "weibullvariate \"Résultat\" alpha beta",
+      "summary": "Loi de Weibull (random.weibullvariate).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "weibull-aleatoire %*"
+      ]
+    },
+    {
+      "id": "vonmisesvariate",
+      "names": [
+        "vonmisesvariate",
+        "loi-vonmises",
+        "vonmises-aleatoria",
+        "vonmises-nasibu"
+      ],
+      "usage": "vonmisesvariate \"Résultat\" mu kappa",
+      "summary": "Loi de von Mises (random.vonmisesvariate).",
+      "minArgs": 3,
+      "maxArgs": 3,
+      "body": [
+        "vonmises-aleatoire %*"
+      ]
+    },
+    {
+      "id": "binomialvariate",
+      "names": [
+        "binomialvariate",
+        "loi-binomiale",
+        "binomial-aleatoria",
+        "binomu-nasibu"
+      ],
+      "usage": "binomialvariate \"Résultat\" [n] [p]",
+      "summary": "Nombre de succès sur n essais (random.binomialvariate, Python 3.12).",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "binomiale-aleatoire %*"
+      ]
+    },
+    {
+      "id": "token-hex",
+      "names": [
+        "token_hex",
+        "jeton-hex",
+        "token-hexadecimal",
+        "tokeni-hex"
+      ],
+      "usage": "token_hex \"Résultat\" [octets]",
+      "summary": "Jeton hexadécimal cryptographique (secrets.token_hex), non reproductible.",
+      "minArgs": 1,
+      "maxArgs": 2,
+      "body": [
+        "jeton-aleatoire %*"
+      ]
+    },
+    {
+      "id": "randlist",
+      "names": [
+        "randlist",
+        "liste-hasard",
+        "lista-aleatoria",
+        "orodha-nasibu"
+      ],
+      "usage": "randlist \"Résultat\" n a b",
+      "summary": "Liste de n entiers entre a et b : [randint(a, b) for _ in range(n)].",
+      "minArgs": 4,
+      "maxArgs": 4,
+      "body": [
+        "liste-entiers-aleatoires %*"
+      ]
+    },
+    {
+      "id": "permutation",
+      "names": [
+        "permutation",
+        "permuter",
+        "permutar",
+        "badilisha-mpangilio"
+      ],
+      "usage": "permutation \"Résultat\" n",
+      "summary": "Les entiers de 1 à n dans un ordre aléatoire : sample(range(1, n + 1), n).",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "permutation-aleatoire %*"
+      ]
+    },
+    {
+      "id": "roll",
+      "names": [
+        "roll",
+        "lancer",
+        "lanzar",
+        "rusha"
+      ],
+      "usage": "roll \"Résultat\" \"2d6+3\"",
+      "summary": "Lance des dés en notation NdF±M et écrit le total.",
+      "minArgs": 2,
+      "maxArgs": 2,
+      "body": [
+        "lancer-des %*"
+      ]
+    },
+    {
+      "id": "coinflip",
+      "names": [
+        "coinflip",
+        "pile-face",
+        "cara-o-cruz",
+        "sarafu"
+      ],
+      "usage": "coinflip \"Résultat\"",
+      "summary": "« pile » ou « face » : choice([\"pile\", \"face\"]).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pile-ou-face %*"
+      ]
+    }
+  ]
+}

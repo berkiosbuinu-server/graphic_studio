@@ -1,0 +1,24 @@
+BERKIOS GRAPHIC v0.7.290 — Lecteur vidéo (patch sur la v0.7.289)
+================================================================
+
+Contenu : composant « Lecteur vidéo », commande BERKIOS CODE « video », bibliothèque « video »,
+exemple examples/application/media, et prise en charge dans les moteurs (Studio / Berkios Engine, Flutter,
+moteur de protocole BRP, site statique). Détail : RELEASE_NOTES_v0.7.290_lecteur_video.md.
+
+Application : décompresser l'archive à la racine du projet 0.7.289 en acceptant le remplacement des fichiers.
+Les fichiers existants modifiés sont listés dans FICHIERS_MODIFIES.txt ; tous les autres fichiers sont nouveaux.
+
+Vérifier :
+  cd studio   && node --experimental-strip-types --test tests/video.test.ts tests/example-lecteur-video.test.ts
+  cd protocol && node --experimental-strip-types --test tests/engine-video.test.mjs
+  cd bridge   && node --experimental-strip-types --test tests/video-flutter.test.mjs
+  node scripts/build-lecteur-video-example.mjs      # régénère l'exemple
+
+IMPORTANT — reconstruire le Studio : le dossier studio/dist (bundle compilé servi par le Studio et par
+Berkios Engine) n'a PAS été reconstruit (pas de Vite ni de réseau dans l'environnement de rédaction).
+Lancer `npm run build` dans studio/ pour que le lecteur vidéo apparaisse dans le Studio livré.
+
+À faire chez vous (non vérifiable dans l'environnement de rédaction) :
+  1. Générer une application Flutter depuis examples/application/media/lecteur-video.berkios.json,
+     puis `flutter pub get` et `flutter analyze` : le Dart (adapter.dart, berkios_script.dart) n'a jamais été compilé.
+  2. Ouvrir l'exemple dans le Studio (aperçu) : le rendu n'a pas été vu à l'écran.

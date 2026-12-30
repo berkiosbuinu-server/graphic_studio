@@ -1,0 +1,13 @@
+PATCH BERKIOS GRAPHIC — Bouton « Ouvrir dans le navigateur » apres un build web
+================================================================================
+Apres « Generer » avec la cible Web (moteur Flutter), la fenetre de resultat affiche « Ouvrir dans le navigateur » :
+le Bridge sert build/web sur http://127.0.0.1:<port libre>/ et l'ouvre (une app Flutter web ne marche pas en file://).
+
+1. Fermez Studio et Bridge. Decompressez a la racine du projet (remplacer). Contient aussi les fichiers des patchs
+   « mode application natif » et « mode web » (memes fichiers) : applicable seul sur la base v0.7.273.
+2. cd studio ; npm run build
+3. Relancez. Test : cd bridge ; node --experimental-strip-types --test tests/preview-launch.test.mjs -> 7 tests reussis.
+
+Securite : la route POST /api/serve-web n'accepte qu'un dossier produit ou choisi pendant la session du Bridge
+(comme « Ouvrir le dossier »), exige un index.html, ne sert que GET/HEAD et rien en dehors du dossier.
+Fichiers : studio/src/main.ts, bridge/server.mjs, bridge/engines/berkios/preview-launch.mjs, bridge/tests/preview-launch.test.mjs.

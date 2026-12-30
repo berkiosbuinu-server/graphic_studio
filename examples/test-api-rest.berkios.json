@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Test API REST",
+  "description": "Test API REST : formulaire de démonstration, envoi POST et affichage de la réponse JSON. JSONPlaceholder simule la création sans persister les données.",
+  "author": "BERKIOS GRAPHIC",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#f8fafc"
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Banc de test API REST",
+      "x": 30,
+      "y": 24,
+      "width": 600,
+      "height": 45,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "intro",
+      "type": "label",
+      "name": "intro",
+      "text": "Saisissez un titre et un contenu, puis envoyez-les à l’API de test (Internet requis).",
+      "x": 32,
+      "y": 78,
+      "width": 1050,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 14,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "response",
+      "type": "table",
+      "name": "reponse_api",
+      "text": "La réponse JSON du serveur s’affichera ici.",
+      "x": 32,
+      "y": 250,
+      "width": 800,
+      "height": 370,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#ffffff",
+        "radius": 10,
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "call",
+      "type": "button",
+      "name": "appeler_api",
+      "text": "Envoyer le formulaire",
+      "x": 32,
+      "y": 650,
+      "width": 230,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#175cd3",
+        "color": "#ffffff",
+        "radius": 9,
+        "fontWeight": "bold",
+        "align": "center"
+      },
+      "buttonAction": {
+        "type": "api-request",
+        "apiMethod": "POST",
+        "apiUrl": "https://jsonplaceholder.typicode.com/posts",
+        "apiBody": "{\"title\":\"{{titre_publication}}\",\"body\":\"{{contenu_publication}}\",\"userId\":\"1\"}",
+        "responseTargetWidgetId": "response"
+      }
+    },
+    {
+      "id": "note",
+      "type": "label",
+      "name": "note",
+      "text": "API de démonstration : la réponse est simulée et n’est pas enregistrée durablement. Le corps JSON utilise les noms internes des champs.",
+      "x": 300,
+      "y": 650,
+      "width": 780,
+      "height": 55,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 12,
+        "color": "#667085"
+      }
+    },
+    {
+      "id": "field-title",
+      "type": "input",
+      "name": "titre_publication",
+      "text": "Titre de la publication",
+      "x": 900,
+      "y": 150,
+      "width": 330,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "validation": {
+        "required": true,
+        "minLength": 1,
+        "maxLength": 300,
+        "message": "Ce champ est obligatoire."
+      },
+      "inputKind": "text"
+    },
+    {
+      "id": "field-body",
+      "type": "input",
+      "name": "contenu_publication",
+      "text": "Contenu de la publication",
+      "x": 900,
+      "y": 210,
+      "width": 330,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#182230",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1
+      },
+      "validation": {
+        "required": true,
+        "minLength": 1,
+        "maxLength": 300,
+        "message": "Ce champ est obligatoire."
+      },
+      "inputKind": "text"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Banc de test API REST",
+          "x": 30,
+          "y": 24,
+          "width": 600,
+          "height": 45,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "intro",
+          "type": "label",
+          "name": "intro",
+          "text": "Saisissez un titre et un contenu, puis envoyez-les à l’API de test (Internet requis).",
+          "x": 32,
+          "y": 78,
+          "width": 1050,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 14,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "response",
+          "type": "table",
+          "name": "reponse_api",
+          "text": "La réponse JSON du serveur s’affichera ici.",
+          "x": 32,
+          "y": 250,
+          "width": 800,
+          "height": 370,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#ffffff",
+            "radius": 10,
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "call",
+          "type": "button",
+          "name": "appeler_api",
+          "text": "Envoyer le formulaire",
+          "x": 32,
+          "y": 650,
+          "width": 230,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#175cd3",
+            "color": "#ffffff",
+            "radius": 9,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "buttonAction": {
+            "type": "api-request",
+            "apiMethod": "POST",
+            "apiUrl": "https://jsonplaceholder.typicode.com/posts",
+            "apiBody": "{\"title\":\"{{titre_publication}}\",\"body\":\"{{contenu_publication}}\",\"userId\":\"1\"}",
+            "responseTargetWidgetId": "response"
+          }
+        },
+        {
+          "id": "note",
+          "type": "label",
+          "name": "note",
+          "text": "API de démonstration : la réponse est simulée et n’est pas enregistrée durablement. Le corps JSON utilise les noms internes des champs.",
+          "x": 300,
+          "y": 650,
+          "width": 780,
+          "height": 55,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 12,
+            "color": "#667085"
+          }
+        },
+        {
+          "id": "field-title",
+          "type": "input",
+          "name": "titre_publication",
+          "text": "Titre de la publication",
+          "x": 900,
+          "y": 150,
+          "width": 330,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "validation": {
+            "required": true,
+            "minLength": 1,
+            "maxLength": 300,
+            "message": "Ce champ est obligatoire."
+          },
+          "inputKind": "text"
+        },
+        {
+          "id": "field-body",
+          "type": "input",
+          "name": "contenu_publication",
+          "text": "Contenu de la publication",
+          "x": 900,
+          "y": 210,
+          "width": 330,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#182230",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 1
+          },
+          "validation": {
+            "required": true,
+            "minLength": 1,
+            "maxLength": 300,
+            "message": "Ce champ est obligatoire."
+          },
+          "inputKind": "text"
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "createdAt": "2026-10-15T00:00:00.000Z",
+  "updatedAt": "2026-10-15T00:00:00.000Z",
+  "mode": "standalone"
+}

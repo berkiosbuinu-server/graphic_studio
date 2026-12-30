@@ -1,0 +1,19 @@
+PATCH BERKIOS GRAPHIC — Hote natif Rust prepare automatiquement
+================================================================
+Plus de message « lancez build-host.bat » : le Bridge compile l'hote en arriere-plan au premier build.
+
+1. Fermez le Studio et le Bridge. Decompressez ce ZIP a la racine du projet (remplacer les fichiers).
+2. cd studio ; npm run build      (message du Studio modifie)
+3. Relancez, choisissez Moteur : Hote natif (Rust), puis lancez le deploiement.
+   Premier build : cargo compile l'hote (quelques minutes, Rust requis sur ce poste), la fenetre reste en attente
+   de la reponse ; ensuite c'est immediat. Compilation faite hors du projet :
+   %LOCALAPPDATA%\BerkiosEngine\native-host\target
+
+PRODUCTION (poste sans dossier de projet ni Rust) : l'installation doit CONTENIR l'hote precompile.
+build-host.bat copie desormais berkios-host.exe dans bridge\engines\native\bin\ ; les packagers Electron
+(desktop) et Tauri copient deja bridge/ en entier : lancez build-host.bat UNE FOIS avant de produire
+l'installateur. Sans hote fourni ni sources, l'utilisateur recoit un message clair (sans mention de .bat).
+
+Fichiers : bridge/engines/native/index.mjs (ensureNativeHost), bridge/tests/engine-native.test.mjs,
+studio/src/main.ts, build-host.bat.
+Test : cd bridge ; node --experimental-strip-types --test tests/engine-native.test.mjs  -> 8 tests reussis.

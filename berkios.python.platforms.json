@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.4",
+  "engine": "BERKIOS_PYTHON",
+  "targets": {
+    "windows": {
+      "runtime": "PyInstaller",
+      "status": "supported-from-1.2"
+    },
+    "linux": {
+      "runtime": "PyInstaller",
+      "status": "supported-from-1.2"
+    },
+    "macos": {
+      "runtime": "PyInstaller",
+      "status": "supported-from-1.2"
+    },
+    "android": {
+      "runtime": "Chaquopy 17.2.0",
+      "python": "3.13",
+      "minimumAndroidApi": 24,
+      "status": "automatic-gradle-and-methodchannel-integration-build-validation-required"
+    },
+    "web": {
+      "runtime": "Pyodide 314.0.8",
+      "status": "automatic-pyodide-and-sqlite-web-integration-browser-filesystem-adapters-pending"
+    },
+    "ios": {
+      "runtime": null,
+      "status": "not-implemented"
+    }
+  },
+  "security": {
+    "trustedCodeOnly": true,
+    "pythonIsNotASandbox": true
+  }
+}

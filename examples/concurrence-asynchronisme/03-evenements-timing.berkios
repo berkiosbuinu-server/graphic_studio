@@ -1,0 +1,9 @@
+# Bus d’événements : l’événement peut être conservé jusqu’à l’écoute.
+evenement-emettre("commande-terminee", { id: 42, ok: true })
+evenement = evenement-ecouter("commande-terminee", 3000)
+
+# Debounce attend la fin de la fenêtre et renvoie la dernière valeur pour une clé.
+valeur = debounce("recherche", 300, "berkios")
+
+# Throttle : une exécution par intervalle pour la même clé.
+resultat = throttle("sauvegarde-auto", 1000, { document: "demo" })

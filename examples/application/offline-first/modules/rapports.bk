@@ -1,0 +1,24 @@
+module "Rapports"
+
+importer "./gestionnaire_chemins.bk" comme Chemins
+
+# Génération de rapports (PDF, Excel, CSV...).
+# Le module prépare les données et choisit l'emplacement (via GestionnaireChemins) ;
+# le rendu est confié au moteur de la plateforme par l'événement « rapport:demande »
+# (pdfLab pour le PDF, excel_engine pour Excel : voir demo.mjs).
+# Il publie ensuite « rapport:pret » ou « rapport:echec » (à écouter dans CetteApplication ou une interface).
+
+fonction initialiser() -> Vide
+  etat_notifier("rapports.dernier", "")
+
+# Rapport des ventes : lit la table « ventes » de la base locale.
+publique fonction rapportVentes(format: Texte) -> Texte
+  soit lus = sql_lire("ventes")
+  soit lignes = lus.rows
+  soit extension = format
+  si format == "excel"
+    extension = "xlsx"
+  soit chemin = Chemins.cheminExport("ventes." + extension)
+  evenement_emettre("rapport:demande", {"format": format, "titre": "Rapport des ventes", "chemin": chemin, "lignes": lignes})
+  etat_notifier("rapports.dernier", chemin)
+  retourner chemin

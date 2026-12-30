@@ -1,0 +1,42 @@
+{
+  "entry": "main.bk",
+  "initialScreen": "accueil",
+  "modules": [
+    {
+      "id": "navigation",
+      "entry": "src/screens/navigation.bk",
+      "screens": [
+        {
+          "name": "accueil",
+          "file": "src/screens/accueil-ui.bk",
+          "components": [
+            {
+              "component": "carte-info",
+              "id": "carte_accueil",
+              "props": {
+                "titre": "Bienvenue",
+                "message": "Ce bloc est instancié depuis le catalogue de composants."
+              },
+              "x": 30,
+              "y": 170
+            }
+          ]
+        },
+        {
+          "name": "parametres",
+          "file": "src/screens/parametres-ui.bk"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "carte-info",
+      "file": "src/components/carte-info.bk",
+      "props": {
+        "titre": "Information",
+        "message": "Texte du composant réutilisable."
+      }
+    }
+  ]
+}

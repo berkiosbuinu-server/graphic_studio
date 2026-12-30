@@ -1,0 +1,2074 @@
+{
+ "generator": "tool/gen-app-host-vectors.mjs",
+ "vectors": [
+  {
+   "name": "arithmétique, texte et comparaisons",
+   "bundle": {
+    "format": "berkios-app-bundle/1",
+    "hookNames": {
+     "configurerTheme": [
+      "configurerTheme",
+      "configureTheme"
+     ],
+     "auDemarrage": [
+      "auDemarrage",
+      "onStart"
+     ],
+     "quandPret": [
+      "quandPret",
+      "quandPrêt",
+      "onReady"
+     ],
+     "avantFermeture": [
+      "avantFermeture",
+      "onClose"
+     ],
+     "surErreur": [
+      "surErreur",
+      "onError"
+     ],
+     "surChangementReseau": [
+      "surChangementReseau",
+      "onNetworkChange"
+     ],
+     "apresConnexion": [
+      "apresConnexion",
+      "afterLogin",
+      "onLogin"
+     ]
+    },
+    "modules": [
+     {
+      "id": "calc",
+      "target": "les-deux",
+      "dependencies": [],
+      "events": {},
+      "tasks": [],
+      "exports": [
+       "divise",
+       "reste",
+       "texte",
+       "comparaisons",
+       "ou",
+       "utilitaires"
+      ],
+      "program": {
+       "functions": [
+        {
+         "name": "divise",
+         "params": [
+          "a",
+          "b"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "/",
+            "left": {
+             "k": "name",
+             "n": "a"
+            },
+            "right": {
+             "k": "name",
+             "n": "b"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "reste",
+         "params": [
+          "a",
+          "b"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "%",
+            "left": {
+             "k": "name",
+             "n": "a"
+            },
+            "right": {
+             "k": "name",
+             "n": "b"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "texte",
+         "params": [
+          "n"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "+",
+            "left": {
+             "k": "binary",
+             "op": "+",
+             "left": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "str",
+               "v": "n="
+              },
+              "right": {
+               "k": "name",
+               "n": "n"
+              }
+             },
+             "right": {
+              "k": "str",
+              "v": "/"
+             }
+            },
+            "right": {
+             "k": "binary",
+             "op": "*",
+             "left": {
+              "k": "name",
+              "n": "n"
+             },
+             "right": {
+              "k": "num",
+              "v": 2
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "comparaisons",
+         "params": [
+          "a",
+          "b"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "r",
+           "e": {
+            "k": "str",
+            "v": ""
+           }
+          },
+          {
+           "k": "if",
+           "cond": {
+            "k": "binary",
+            "op": "<",
+            "left": {
+             "k": "name",
+             "n": "a"
+            },
+            "right": {
+             "k": "name",
+             "n": "b"
+            }
+           },
+           "then": [
+            {
+             "k": "assign",
+             "name": "r",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "name",
+               "n": "r"
+              },
+              "right": {
+               "k": "str",
+               "v": "lt"
+              }
+             }
+            }
+           ],
+           "else": [
+            {
+             "k": "assign",
+             "name": "r",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "name",
+               "n": "r"
+              },
+              "right": {
+               "k": "str",
+               "v": "ge"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "k": "if",
+           "cond": {
+            "k": "binary",
+            "op": "==",
+            "left": {
+             "k": "name",
+             "n": "a"
+            },
+            "right": {
+             "k": "name",
+             "n": "b"
+            }
+           },
+           "then": [
+            {
+             "k": "assign",
+             "name": "r",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "name",
+               "n": "r"
+              },
+              "right": {
+               "k": "str",
+               "v": "eq"
+              }
+             }
+            }
+           ],
+           "else": null
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "name",
+            "n": "r"
+           }
+          }
+         ]
+        },
+        {
+         "name": "ou",
+         "params": [
+          "a",
+          "b"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "or",
+            "left": {
+             "k": "name",
+             "n": "a"
+            },
+            "right": {
+             "k": "name",
+             "n": "b"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "utilitaires",
+         "params": [
+          "x"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "+",
+            "left": {
+             "k": "binary",
+             "op": "+",
+             "left": {
+              "k": "call",
+              "callee": {
+               "k": "name",
+               "n": "max"
+              },
+              "args": [
+               {
+                "k": "call",
+                "callee": {
+                 "k": "name",
+                 "n": "abs"
+                },
+                "args": [
+                 {
+                  "k": "name",
+                  "n": "x"
+                 }
+                ]
+               },
+               {
+                "k": "num",
+                "v": 3
+               }
+              ]
+             },
+             "right": {
+              "k": "call",
+              "callee": {
+               "k": "name",
+               "n": "min"
+              },
+              "args": [
+               {
+                "k": "num",
+                "v": 4
+               },
+               {
+                "k": "num",
+                "v": 9
+               }
+              ]
+             }
+            },
+            "right": {
+             "k": "call",
+             "callee": {
+              "k": "name",
+              "n": "somme"
+             },
+             "args": [
+              {
+               "k": "list",
+               "items": [
+                {
+                 "k": "num",
+                 "v": 1
+                },
+                {
+                 "k": "num",
+                 "v": 2
+                },
+                {
+                 "k": "num",
+                 "v": 3
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "aliases": {}
+      }
+     }
+    ],
+    "application": null,
+    "commands": []
+   },
+   "commands": {},
+   "calls": [
+    [
+     "calc",
+     "divise",
+     [
+      6,
+      3
+     ]
+    ],
+    [
+     "calc",
+     "divise",
+     [
+      7,
+      2
+     ]
+    ],
+    [
+     "calc",
+     "reste",
+     [
+      7,
+      3
+     ]
+    ],
+    [
+     "calc",
+     "reste",
+     [
+      -7,
+      3
+     ]
+    ],
+    [
+     "calc",
+     "texte",
+     [
+      4
+     ]
+    ],
+    [
+     "calc",
+     "comparaisons",
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "calc",
+     "comparaisons",
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "calc",
+     "ou",
+     [
+      false,
+      true
+     ]
+    ],
+    [
+     "calc",
+     "utilitaires",
+     [
+      -10
+     ]
+    ],
+    [
+     "calc",
+     "divise",
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "results": [
+    {
+     "ok": 2
+    },
+    {
+     "ok": 3.5
+    },
+    {
+     "ok": 1
+    },
+    {
+     "ok": -1
+    },
+    {
+     "ok": "n=4/8"
+    },
+    {
+     "ok": "lt"
+    },
+    {
+     "ok": "geeq"
+    },
+    {
+     "ok": true
+    },
+    {
+     "ok": 20
+    },
+    {
+     "error": "Division by zero"
+    }
+   ],
+   "state": {},
+   "afterStop": null,
+   "order": [
+    "calc"
+   ]
+  },
+  {
+   "name": "contrôle de flux, portées et erreurs",
+   "bundle": {
+    "format": "berkios-app-bundle/1",
+    "hookNames": {
+     "configurerTheme": [
+      "configurerTheme",
+      "configureTheme"
+     ],
+     "auDemarrage": [
+      "auDemarrage",
+      "onStart"
+     ],
+     "quandPret": [
+      "quandPret",
+      "quandPrêt",
+      "onReady"
+     ],
+     "avantFermeture": [
+      "avantFermeture",
+      "onClose"
+     ],
+     "surErreur": [
+      "surErreur",
+      "onError"
+     ],
+     "surChangementReseau": [
+      "surChangementReseau",
+      "onNetworkChange"
+     ],
+     "apresConnexion": [
+      "apresConnexion",
+      "afterLogin",
+      "onLogin"
+     ]
+    },
+    "modules": [
+     {
+      "id": "flux",
+      "target": "les-deux",
+      "dependencies": [],
+      "events": {},
+      "tasks": [],
+      "exports": [
+       "somme_pour",
+       "compte",
+       "ombre",
+       "capture",
+       "retour_dans_essayer"
+      ],
+      "program": {
+       "functions": [
+        {
+         "name": "somme_pour",
+         "params": [
+          "n"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "total",
+           "e": {
+            "k": "num",
+            "v": 0
+           }
+          },
+          {
+           "k": "for",
+           "name": "i",
+           "iter": {
+            "k": "list",
+            "items": [
+             {
+              "k": "num",
+              "v": 1
+             },
+             {
+              "k": "num",
+              "v": 2
+             },
+             {
+              "k": "num",
+              "v": 3
+             },
+             {
+              "k": "num",
+              "v": 4
+             }
+            ]
+           },
+           "body": [
+            {
+             "k": "if",
+             "cond": {
+              "k": "binary",
+              "op": "<=",
+              "left": {
+               "k": "name",
+               "n": "i"
+              },
+              "right": {
+               "k": "name",
+               "n": "n"
+              }
+             },
+             "then": [
+              {
+               "k": "assign",
+               "name": "total",
+               "e": {
+                "k": "binary",
+                "op": "+",
+                "left": {
+                 "k": "name",
+                 "n": "total"
+                },
+                "right": {
+                 "k": "name",
+                 "n": "i"
+                }
+               }
+              }
+             ],
+             "else": null
+            }
+           ]
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "name",
+            "n": "total"
+           }
+          }
+         ]
+        },
+        {
+         "name": "compte",
+         "params": [
+          "n"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "i",
+           "e": {
+            "k": "num",
+            "v": 0
+           }
+          },
+          {
+           "k": "while",
+           "cond": {
+            "k": "binary",
+            "op": "<",
+            "left": {
+             "k": "name",
+             "n": "i"
+            },
+            "right": {
+             "k": "name",
+             "n": "n"
+            }
+           },
+           "body": [
+            {
+             "k": "assign",
+             "name": "i",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "name",
+               "n": "i"
+              },
+              "right": {
+               "k": "num",
+               "v": 1
+              }
+             }
+            }
+           ]
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "name",
+            "n": "i"
+           }
+          }
+         ]
+        },
+        {
+         "name": "ombre",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "x",
+           "e": {
+            "k": "num",
+            "v": 1
+           }
+          },
+          {
+           "k": "if",
+           "cond": {
+            "k": "binary",
+            "op": "==",
+            "left": {
+             "k": "bool",
+             "v": true
+            },
+            "right": {
+             "k": "bool",
+             "v": true
+            }
+           },
+           "then": [
+            {
+             "k": "let",
+             "name": "x",
+             "e": {
+              "k": "num",
+              "v": 99
+             }
+            },
+            {
+             "k": "assign",
+             "name": "x",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "name",
+               "n": "x"
+              },
+              "right": {
+               "k": "num",
+               "v": 1
+              }
+             }
+            }
+           ],
+           "else": null
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "name",
+            "n": "x"
+           }
+          }
+         ]
+        },
+        {
+         "name": "capture",
+         "params": [
+          "valeur"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "try",
+           "body": [
+            {
+             "k": "if",
+             "cond": {
+              "k": "binary",
+              "op": ">",
+              "left": {
+               "k": "name",
+               "n": "valeur"
+              },
+              "right": {
+               "k": "num",
+               "v": 2
+              }
+             },
+             "then": [
+              {
+               "k": "raise",
+               "e": {
+                "k": "binary",
+                "op": "+",
+                "left": {
+                 "k": "str",
+                 "v": "trop grand : "
+                },
+                "right": {
+                 "k": "name",
+                 "n": "valeur"
+                }
+               }
+              }
+             ],
+             "else": null
+            },
+            {
+             "k": "return",
+             "e": {
+              "k": "str",
+              "v": "ok"
+             }
+            }
+           ],
+           "errorName": "erreur",
+           "catch": [
+            {
+             "k": "return",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "str",
+               "v": "erreur="
+              },
+              "right": {
+               "k": "name",
+               "n": "erreur"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "str",
+            "v": "fin"
+           }
+          }
+         ]
+        },
+        {
+         "name": "retour_dans_essayer",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "try",
+           "body": [
+            {
+             "k": "return",
+             "e": {
+              "k": "num",
+              "v": 7
+             }
+            }
+           ],
+           "errorName": "e",
+           "catch": [
+            {
+             "k": "return",
+             "e": {
+              "k": "num",
+              "v": 0
+             }
+            }
+           ]
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "unary",
+            "op": "-",
+            "e": {
+             "k": "num",
+             "v": 1
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "aliases": {}
+      }
+     }
+    ],
+    "application": null,
+    "commands": []
+   },
+   "commands": {},
+   "calls": [
+    [
+     "flux",
+     "somme_pour",
+     [
+      3
+     ]
+    ],
+    [
+     "flux",
+     "compte",
+     [
+      5
+     ]
+    ],
+    [
+     "flux",
+     "ombre",
+     []
+    ],
+    [
+     "flux",
+     "capture",
+     [
+      1
+     ]
+    ],
+    [
+     "flux",
+     "capture",
+     [
+      5
+     ]
+    ],
+    [
+     "flux",
+     "retour_dans_essayer",
+     []
+    ]
+   ],
+   "results": [
+    {
+     "ok": 6
+    },
+    {
+     "ok": 5
+    },
+    {
+     "ok": 1
+    },
+    {
+     "ok": "ok"
+    },
+    {
+     "ok": "erreur=trop grand : 5"
+    },
+    {
+     "ok": 7
+    }
+   ],
+   "state": {},
+   "afterStop": null,
+   "order": [
+    "flux"
+   ]
+  },
+  {
+   "name": "listes, dictionnaires et index",
+   "bundle": {
+    "format": "berkios-app-bundle/1",
+    "hookNames": {
+     "configurerTheme": [
+      "configurerTheme",
+      "configureTheme"
+     ],
+     "auDemarrage": [
+      "auDemarrage",
+      "onStart"
+     ],
+     "quandPret": [
+      "quandPret",
+      "quandPrêt",
+      "onReady"
+     ],
+     "avantFermeture": [
+      "avantFermeture",
+      "onClose"
+     ],
+     "surErreur": [
+      "surErreur",
+      "onError"
+     ],
+     "surChangementReseau": [
+      "surChangementReseau",
+      "onNetworkChange"
+     ],
+     "apresConnexion": [
+      "apresConnexion",
+      "afterLogin",
+      "onLogin"
+     ]
+    },
+    "modules": [
+     {
+      "id": "coll",
+      "target": "les-deux",
+      "dependencies": [],
+      "events": {},
+      "tasks": [],
+      "exports": [
+       "taille",
+       "lire",
+       "dico"
+      ],
+      "program": {
+       "functions": [
+        {
+         "name": "taille",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "l",
+           "e": {
+            "k": "list",
+            "items": [
+             {
+              "k": "num",
+              "v": 10
+             },
+             {
+              "k": "num",
+              "v": 20
+             },
+             {
+              "k": "num",
+              "v": 30
+             }
+            ]
+           }
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "+",
+            "left": {
+             "k": "call",
+             "callee": {
+              "k": "name",
+              "n": "longueur"
+             },
+             "args": [
+              {
+               "k": "name",
+               "n": "l"
+              }
+             ]
+            },
+            "right": {
+             "k": "call",
+             "callee": {
+              "k": "name",
+              "n": "longueur"
+             },
+             "args": [
+              {
+               "k": "str",
+               "v": "abcd"
+              }
+             ]
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "lire",
+         "params": [
+          "i"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "l",
+           "e": {
+            "k": "list",
+            "items": [
+             {
+              "k": "num",
+              "v": 10
+             },
+             {
+              "k": "num",
+              "v": 20
+             },
+             {
+              "k": "num",
+              "v": 30
+             }
+            ]
+           }
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "index",
+            "object": {
+             "k": "name",
+             "n": "l"
+            },
+            "index": {
+             "k": "name",
+             "n": "i"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "dico",
+         "params": [
+          "cle"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "d",
+           "e": {
+            "k": "map",
+            "entries": [
+             {
+              "key": {
+               "k": "str",
+               "v": "a"
+              },
+              "value": {
+               "k": "num",
+               "v": 1
+              }
+             },
+             {
+              "key": {
+               "k": "str",
+               "v": "b"
+              },
+              "value": {
+               "k": "num",
+               "v": 2
+              }
+             }
+            ]
+           }
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "index",
+            "object": {
+             "k": "name",
+             "n": "d"
+            },
+            "index": {
+             "k": "name",
+             "n": "cle"
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "aliases": {}
+      }
+     }
+    ],
+    "application": null,
+    "commands": []
+   },
+   "commands": {},
+   "calls": [
+    [
+     "coll",
+     "taille",
+     []
+    ],
+    [
+     "coll",
+     "lire",
+     [
+      1
+     ]
+    ],
+    [
+     "coll",
+     "lire",
+     [
+      5
+     ]
+    ],
+    [
+     "coll",
+     "dico",
+     [
+      "b"
+     ]
+    ],
+    [
+     "coll",
+     "dico",
+     [
+      "z"
+     ]
+    ]
+   ],
+   "results": [
+    {
+     "ok": 7
+    },
+    {
+     "ok": 20
+    },
+    {
+     "error": "Index/key not found: 5"
+    },
+    {
+     "ok": 2
+    },
+    {
+     "error": "Index/key not found: z"
+    }
+   ],
+   "state": {},
+   "afterStop": null,
+   "order": [
+    "coll"
+   ]
+  },
+  {
+   "name": "commandes de plateforme, essayer sur erreur de commande, état partagé",
+   "bundle": {
+    "format": "berkios-app-bundle/1",
+    "hookNames": {
+     "configurerTheme": [
+      "configurerTheme",
+      "configureTheme"
+     ],
+     "auDemarrage": [
+      "auDemarrage",
+      "onStart"
+     ],
+     "quandPret": [
+      "quandPret",
+      "quandPrêt",
+      "onReady"
+     ],
+     "avantFermeture": [
+      "avantFermeture",
+      "onClose"
+     ],
+     "surErreur": [
+      "surErreur",
+      "onError"
+     ],
+     "surChangementReseau": [
+      "surChangementReseau",
+      "onNetworkChange"
+     ],
+     "apresConnexion": [
+      "apresConnexion",
+      "afterLogin",
+      "onLogin"
+     ]
+    },
+    "modules": [
+     {
+      "id": "reseau",
+      "target": "les-deux",
+      "dependencies": [],
+      "events": {},
+      "tasks": [],
+      "exports": [
+       "verifier",
+       "observer"
+      ],
+      "program": {
+       "functions": [
+        {
+         "name": "verifier",
+         "params": [
+          "url"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "avant"
+             },
+             {
+              "k": "bool",
+              "v": true
+             }
+            ]
+           }
+          },
+          {
+           "k": "let",
+           "name": "a",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "reseau_connecte"
+            },
+            "args": []
+           }
+          },
+          {
+           "k": "let",
+           "name": "etat",
+           "e": {
+            "k": "binary",
+            "op": "+",
+            "left": {
+             "k": "str",
+             "v": "connecte="
+            },
+            "right": {
+             "k": "member",
+             "object": {
+              "k": "name",
+              "n": "a"
+             },
+             "name": "value"
+            }
+           }
+          },
+          {
+           "k": "try",
+           "body": [
+            {
+             "k": "let",
+             "name": "b",
+             "e": {
+              "k": "call",
+              "callee": {
+               "k": "name",
+               "n": "reseau_url_accessible"
+              },
+              "args": [
+               {
+                "k": "name",
+                "n": "url"
+               }
+              ]
+             }
+            },
+            {
+             "k": "assign",
+             "name": "etat",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "binary",
+               "op": "+",
+               "left": {
+                "k": "name",
+                "n": "etat"
+               },
+               "right": {
+                "k": "str",
+                "v": ",joignable="
+               }
+              },
+              "right": {
+               "k": "member",
+               "object": {
+                "k": "name",
+                "n": "b"
+               },
+               "name": "value"
+              }
+             }
+            }
+           ],
+           "errorName": "erreur",
+           "catch": [
+            {
+             "k": "assign",
+             "name": "etat",
+             "e": {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "binary",
+               "op": "+",
+               "left": {
+                "k": "name",
+                "n": "etat"
+               },
+               "right": {
+                "k": "str",
+                "v": ",erreur="
+               }
+              },
+              "right": {
+               "k": "name",
+               "n": "erreur"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "etat"
+             },
+             {
+              "k": "name",
+              "n": "etat"
+             }
+            ]
+           }
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "name",
+            "n": "etat"
+           }
+          }
+         ]
+        },
+        {
+         "name": "observer",
+         "params": [
+          "cle"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "e",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_observer"
+            },
+            "args": [
+             {
+              "k": "name",
+              "n": "cle"
+             }
+            ]
+           }
+          },
+          {
+           "k": "return",
+           "e": {
+            "k": "binary",
+            "op": "==",
+            "left": {
+             "k": "member",
+             "object": {
+              "k": "name",
+              "n": "e"
+             },
+             "name": "exists"
+            },
+            "right": {
+             "k": "bool",
+             "v": true
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "aliases": {}
+      }
+     }
+    ],
+    "application": null,
+    "commands": [
+     "etat-notifier",
+     "etat-observer",
+     "reseau-connecte",
+     "reseau-url-accessible"
+    ]
+   },
+   "commands": {
+    "reseau-connecte": {
+     "value": true
+    },
+    "reseau-url-accessible": {
+     "error": "hors ligne"
+    }
+   },
+   "calls": [
+    [
+     "reseau",
+     "verifier",
+     [
+      "http://x"
+     ]
+    ],
+    [
+     "reseau",
+     "observer",
+     [
+      "etat"
+     ]
+    ],
+    [
+     "reseau",
+     "observer",
+     [
+      "jamais"
+     ]
+    ]
+   ],
+   "results": [
+    {
+     "ok": "connecte=true,erreur=hors ligne"
+    },
+    {
+     "ok": true
+    },
+    {
+     "ok": false
+    }
+   ],
+   "state": {
+    "avant": true,
+    "etat": "connecte=true,erreur=hors ligne"
+   },
+   "afterStop": null,
+   "order": [
+    "reseau"
+   ]
+  },
+  {
+   "name": "cycle de vie, dépendances, événements et CetteApplication",
+   "bundle": {
+    "format": "berkios-app-bundle/1",
+    "hookNames": {
+     "configurerTheme": [
+      "configurerTheme",
+      "configureTheme"
+     ],
+     "auDemarrage": [
+      "auDemarrage",
+      "onStart"
+     ],
+     "quandPret": [
+      "quandPret",
+      "quandPrêt",
+      "onReady"
+     ],
+     "avantFermeture": [
+      "avantFermeture",
+      "onClose"
+     ],
+     "surErreur": [
+      "surErreur",
+      "onError"
+     ],
+     "surChangementReseau": [
+      "surChangementReseau",
+      "onNetworkChange"
+     ],
+     "apresConnexion": [
+      "apresConnexion",
+      "afterLogin",
+      "onLogin"
+     ]
+    },
+    "modules": [
+     {
+      "id": "base",
+      "target": "les-deux",
+      "dependencies": [],
+      "events": {},
+      "tasks": [],
+      "exports": [],
+      "program": {
+       "functions": [
+        {
+         "name": "initialiser",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "ordre"
+             },
+             {
+              "k": "str",
+              "v": "init-base"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "name": "demarrer",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "e",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_observer"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "ordre"
+             }
+            ]
+           }
+          },
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "ordre"
+             },
+             {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "member",
+               "object": {
+                "k": "name",
+                "n": "e"
+               },
+               "name": "value"
+              },
+              "right": {
+               "k": "str",
+               "v": ">base"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "name": "arreter",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "arret"
+             },
+             {
+              "k": "str",
+              "v": "base"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "aliases": {}
+      }
+     },
+     {
+      "id": "reseau",
+      "target": "les-deux",
+      "dependencies": [
+       "base"
+      ],
+      "events": {
+       "reseau:change": "surChangement"
+      },
+      "tasks": [],
+      "exports": [
+       "signaler"
+      ],
+      "program": {
+       "functions": [
+        {
+         "name": "demarrer",
+         "params": [],
+         "imported": false,
+         "body": [
+          {
+           "k": "let",
+           "name": "e",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_observer"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "ordre"
+             }
+            ]
+           }
+          },
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "ordre"
+             },
+             {
+              "k": "binary",
+              "op": "+",
+              "left": {
+               "k": "member",
+               "object": {
+                "k": "name",
+                "n": "e"
+               },
+               "name": "value"
+              },
+              "right": {
+               "k": "str",
+               "v": ">reseau"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "name": "surChangement",
+         "params": [
+          "info"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "dernier"
+             },
+             {
+              "k": "index",
+              "object": {
+               "k": "name",
+               "n": "info"
+              },
+              "index": {
+               "k": "str",
+               "v": "etat"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "name": "signaler",
+         "params": [
+          "etat"
+         ],
+         "imported": false,
+         "body": [
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "evenement_emettre"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "reseau:change"
+             },
+             {
+              "k": "map",
+              "entries": [
+               {
+                "key": {
+                 "k": "str",
+                 "v": "etat"
+                },
+                "value": {
+                 "k": "name",
+                 "n": "etat"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "k": "expr",
+           "e": {
+            "k": "call",
+            "callee": {
+             "k": "name",
+             "n": "etat_notifier"
+            },
+            "args": [
+             {
+              "k": "str",
+              "v": "apres"
+             },
+             {
+              "k": "str",
+              "v": "emis"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "aliases": {}
+      }
+     }
+    ],
+    "application": {
+     "program": {
+      "functions": [
+       {
+        "name": "configurerTheme",
+        "params": [],
+        "imported": false,
+        "body": [
+         {
+          "k": "expr",
+          "e": {
+           "k": "call",
+           "callee": {
+            "k": "name",
+            "n": "etat_notifier"
+           },
+           "args": [
+            {
+             "k": "str",
+             "v": "theme"
+            },
+            {
+             "k": "str",
+             "v": "clair"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "name": "auDemarrage",
+        "params": [],
+        "imported": false,
+        "body": [
+         {
+          "k": "expr",
+          "e": {
+           "k": "call",
+           "callee": {
+            "k": "name",
+            "n": "etat_notifier"
+           },
+           "args": [
+            {
+             "k": "str",
+             "v": "ordre"
+            },
+            {
+             "k": "str",
+             "v": "app"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "name": "quandPret",
+        "params": [],
+        "imported": false,
+        "body": [
+         {
+          "k": "let",
+          "name": "e",
+          "e": {
+           "k": "call",
+           "callee": {
+            "k": "name",
+            "n": "etat_observer"
+           },
+           "args": [
+            {
+             "k": "str",
+             "v": "ordre"
+            }
+           ]
+          }
+         },
+         {
+          "k": "expr",
+          "e": {
+           "k": "call",
+           "callee": {
+            "k": "name",
+            "n": "etat_notifier"
+           },
+           "args": [
+            {
+             "k": "str",
+             "v": "ordre"
+            },
+            {
+             "k": "binary",
+             "op": "+",
+             "left": {
+              "k": "member",
+              "object": {
+               "k": "name",
+               "n": "e"
+              },
+              "name": "value"
+             },
+             "right": {
+              "k": "str",
+              "v": ">pret"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "name": "avantFermeture",
+        "params": [],
+        "imported": false,
+        "body": [
+         {
+          "k": "expr",
+          "e": {
+           "k": "call",
+           "callee": {
+            "k": "name",
+            "n": "etat_notifier"
+           },
+           "args": [
+            {
+             "k": "str",
+             "v": "fermeture"
+            },
+            {
+             "k": "str",
+             "v": "ok"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "aliases": {}
+     }
+    },
+    "commands": [
+     "etat-notifier",
+     "etat-observer",
+     "evenement-emettre"
+    ]
+   },
+   "commands": {},
+   "calls": [
+    [
+     "reseau",
+     "signaler",
+     [
+      "hors-ligne"
+     ]
+    ]
+   ],
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "state": {
+    "theme": "clair",
+    "ordre": "init-base>base>reseau>pret",
+    "dernier": "hors-ligne",
+    "apres": "emis",
+    "fermeture": null,
+    "arret": null
+   },
+   "afterStop": {
+    "theme": "clair",
+    "ordre": "init-base>base>reseau>pret",
+    "dernier": "hors-ligne",
+    "apres": "emis",
+    "fermeture": "ok",
+    "arret": "base"
+   },
+   "order": [
+    "base",
+    "reseau"
+   ]
+  }
+ ]
+}

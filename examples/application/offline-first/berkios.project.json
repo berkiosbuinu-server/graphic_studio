@@ -1,0 +1,40 @@
+{
+  "entry": "main.bk",
+  "application": { "entry": "CetteApplication.bk" },
+  "modules": [
+    {
+      "id": "gestionnaire_chemins",
+      "entry": "modules/gestionnaire_chemins.bk",
+      "target": "les-deux"
+    },
+    {
+      "id": "connection_manager",
+      "entry": "modules/connection_manager.bk",
+      "dependencies": ["gestionnaire_chemins"],
+      "target": "client",
+      "tasks": [{ "function": "verifierReseau", "everyMs": 5000 }]
+    },
+    {
+      "id": "abonnement_manager",
+      "entry": "modules/abonnement_manager.bk",
+      "dependencies": ["gestionnaire_chemins", "connection_manager"],
+      "target": "client",
+      "events": { "reseau:change": "surChangementReseau" },
+      "tasks": [{ "function": "verifierAbonnement", "everyMs": 60000 }]
+    },
+    {
+      "id": "sync_manager",
+      "entry": "modules/sync_manager.bk",
+      "dependencies": ["gestionnaire_chemins", "connection_manager", "abonnement_manager"],
+      "target": "client",
+      "events": { "reseau:change": "surChangementReseau", "abonnement:change": "surAbonnement" },
+      "tasks": [{ "function": "synchroniser", "everyMs": 15000 }]
+    },
+    {
+      "id": "rapports",
+      "entry": "modules/rapports.bk",
+      "dependencies": ["gestionnaire_chemins"],
+      "target": "client"
+    }
+  ]
+}

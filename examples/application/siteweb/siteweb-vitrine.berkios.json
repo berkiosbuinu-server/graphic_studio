@@ -1,0 +1,1430 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "architecture": "site-web",
+  "website": {
+    "siteUrl": "",
+    "pwa": {
+      "enabled": true,
+      "shortName": "BERKIOS",
+      "display": "standalone",
+      "orientation": "any",
+      "themeColor": "#1f6feb",
+      "backgroundColor": "#ffffff",
+      "offline": true
+    }
+  },
+  "name": "BERKIOS GRAPHIC Studio",
+  "description": "BERKIOS GRAPHIC Studio : concevez visuellement vos applications et vos sites web, sans écrire de code complexe. Site vitrine d'exemple.",
+  "author": "BERKIOS",
+  "appVersion": "1.0.0",
+  "designTheme": {
+    "name": "Océan",
+    "mode": "auto",
+    "color": {
+      "primary": "#2563eb",
+      "onPrimary": "#ffffff",
+      "surface": "#ffffff",
+      "surfaceAlt": "#f5f7fb",
+      "text": "#172033",
+      "textMuted": "#566074",
+      "border": "#e2e6f0",
+      "success": "#0f7a57",
+      "warning": "#a45f0a",
+      "danger": "#c8312f",
+      "focusRing": "#2563eb"
+    },
+    "colorDark": {
+      "primary": "#7aa2ff",
+      "onPrimary": "#101a33",
+      "surface": "#111827",
+      "surfaceAlt": "#1f2937",
+      "text": "#f3f4f6",
+      "textMuted": "#c0c8d5",
+      "border": "#374151",
+      "success": "#55d6a0",
+      "warning": "#f6c56b",
+      "danger": "#ff8585",
+      "focusRing": "#9bb8ff"
+    },
+    "typography": {
+      "fontFamily": "Roboto",
+      "baseSize": 14,
+      "headingScale": 1.25,
+      "lineHeight": 1.4
+    },
+    "spacing": {
+      "unit": 8,
+      "radius": 10,
+      "controlHeight": 44
+    },
+    "states": {
+      "hover": "#1d4ed8",
+      "disabledOpacity": 0.55,
+      "focusWidth": 2
+    }
+  },
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "mainInterfaceId": "i_mwsawlf7uwka3",
+  "targets": [
+    "web"
+  ],
+  "edition": "free",
+  "canvas": {
+    "width": 1280,
+    "height": 840,
+    "background": "#ffffff"
+  },
+  "widgets": [
+    {
+      "id": "w1",
+      "type": "label",
+      "name": "label1",
+      "text": "BERKIOS GRAPHIC Studio",
+      "x": 80,
+      "y": 50,
+      "width": 740,
+      "height": 60,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "transparent",
+        "fontSize": 38,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w2",
+      "type": "label",
+      "name": "label2",
+      "text": "Créez vos applications et vos sites web de façon visuelle.",
+      "x": 80,
+      "y": 120,
+      "width": 740,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1f6feb",
+        "background": "transparent",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w3",
+      "type": "label",
+      "name": "label3",
+      "text": "Un studio de conception tout-en-un : dessinez vos interfaces, reliez vos données, écrivez la logique en BERKIOS CODE, puis générez une application Windows, Android, Web ou un site web prêt à publier.",
+      "x": 80,
+      "y": 180,
+      "width": 740,
+      "height": 90,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#334155",
+        "background": "transparent",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w4",
+      "type": "button",
+      "name": "button4",
+      "text": "Discuter sur WhatsApp",
+      "x": 80,
+      "y": 290,
+      "width": 260,
+      "height": 50,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#25d366",
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 25,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "buttonAction": {
+        "type": "open-link",
+        "linkUrl": "https://wa.me/243820586551?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20BERKIOS%20GRAPHIC%20Studio%20et%20la%20cr%C3%A9ation%20de%20site%20web."
+      }
+    },
+    {
+      "id": "w5",
+      "type": "button",
+      "name": "button5",
+      "text": "Voir les fonctionnalités",
+      "x": 360,
+      "y": 292,
+      "width": 230,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1f6feb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "i_mwsawlf73xw4q"
+      }
+    },
+    {
+      "id": "w6",
+      "type": "button",
+      "name": "button6",
+      "text": "Créer un site web",
+      "x": 610,
+      "y": 292,
+      "width": 210,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1f6feb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 8,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "i_mwsawlf8qn1wk"
+      }
+    },
+    {
+      "id": "w7",
+      "type": "label",
+      "name": "label7",
+      "text": "Pourquoi BERKIOS GRAPHIC ?",
+      "x": 80,
+      "y": 380,
+      "width": 740,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1f6feb",
+        "background": "transparent",
+        "fontSize": 26,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w8",
+      "type": "panel",
+      "name": "panel8",
+      "text": "Conception visuelle",
+      "x": 80,
+      "y": 440,
+      "width": 740,
+      "height": 100,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "w9",
+      "type": "label",
+      "name": "label9",
+      "text": "Glissez-déposez boutons, textes, tableaux, graphiques et formulaires sur le canevas.",
+      "x": 100,
+      "y": 480,
+      "width": 700,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#334155",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w10",
+      "type": "panel",
+      "name": "panel10",
+      "text": "Multi-plateformes",
+      "x": 80,
+      "y": 560,
+      "width": 740,
+      "height": 100,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "w11",
+      "type": "label",
+      "name": "label11",
+      "text": "Un seul projet, plusieurs cibles : Windows, Android, Web et site web statique.",
+      "x": 100,
+      "y": 600,
+      "width": 700,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#334155",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "w12",
+      "type": "panel",
+      "name": "panel12",
+      "text": "Données et logique intégrées",
+      "x": 80,
+      "y": 680,
+      "width": 740,
+      "height": 100,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "w13",
+      "type": "label",
+      "name": "label13",
+      "text": "Modèles de données, API REST, liaison Excel et langage BERKIOS CODE en français.",
+      "x": 100,
+      "y": 720,
+      "width": 700,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#334155",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "i_mwsawlf7uwka3",
+      "name": "Accueil",
+      "seo": {
+        "title": "BERKIOS GRAPHIC Studio — créez applications et sites web",
+        "description": "BERKIOS GRAPHIC Studio : le studio visuel pour concevoir des applications Windows, Android, Web et des sites web sans code complexe."
+      },
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 840,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w1",
+          "type": "label",
+          "name": "label1",
+          "text": "BERKIOS GRAPHIC Studio",
+          "x": 80,
+          "y": 50,
+          "width": 740,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "transparent",
+            "fontSize": 38,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w2",
+          "type": "label",
+          "name": "label2",
+          "text": "Créez vos applications et vos sites web de façon visuelle.",
+          "x": 80,
+          "y": 120,
+          "width": 740,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1f6feb",
+            "background": "transparent",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w3",
+          "type": "label",
+          "name": "label3",
+          "text": "Un studio de conception tout-en-un : dessinez vos interfaces, reliez vos données, écrivez la logique en BERKIOS CODE, puis générez une application Windows, Android, Web ou un site web prêt à publier.",
+          "x": 80,
+          "y": 180,
+          "width": 740,
+          "height": 90,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w4",
+          "type": "button",
+          "name": "button4",
+          "text": "Discuter sur WhatsApp",
+          "x": 80,
+          "y": 290,
+          "width": 260,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#25d366",
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 25,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-link",
+            "linkUrl": "https://wa.me/243820586551?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20BERKIOS%20GRAPHIC%20Studio%20et%20la%20cr%C3%A9ation%20de%20site%20web."
+          }
+        },
+        {
+          "id": "w5",
+          "type": "button",
+          "name": "button5",
+          "text": "Voir les fonctionnalités",
+          "x": 360,
+          "y": 292,
+          "width": 230,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mwsawlf73xw4q"
+          }
+        },
+        {
+          "id": "w6",
+          "type": "button",
+          "name": "button6",
+          "text": "Créer un site web",
+          "x": 610,
+          "y": 292,
+          "width": 210,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mwsawlf8qn1wk"
+          }
+        },
+        {
+          "id": "w7",
+          "type": "label",
+          "name": "label7",
+          "text": "Pourquoi BERKIOS GRAPHIC ?",
+          "x": 80,
+          "y": 380,
+          "width": 740,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1f6feb",
+            "background": "transparent",
+            "fontSize": 26,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w8",
+          "type": "panel",
+          "name": "panel8",
+          "text": "Conception visuelle",
+          "x": 80,
+          "y": 440,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w9",
+          "type": "label",
+          "name": "label9",
+          "text": "Glissez-déposez boutons, textes, tableaux, graphiques et formulaires sur le canevas.",
+          "x": 100,
+          "y": 480,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w10",
+          "type": "panel",
+          "name": "panel10",
+          "text": "Multi-plateformes",
+          "x": 80,
+          "y": 560,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w11",
+          "type": "label",
+          "name": "label11",
+          "text": "Un seul projet, plusieurs cibles : Windows, Android, Web et site web statique.",
+          "x": 100,
+          "y": 600,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w12",
+          "type": "panel",
+          "name": "panel12",
+          "text": "Données et logique intégrées",
+          "x": 80,
+          "y": 680,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w13",
+          "type": "label",
+          "name": "label13",
+          "text": "Modèles de données, API REST, liaison Excel et langage BERKIOS CODE en français.",
+          "x": 100,
+          "y": 720,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "i_mwsawlf73xw4q",
+      "name": "Fonctionnalités",
+      "seo": {
+        "title": "Fonctionnalités — BERKIOS GRAPHIC Studio",
+        "description": "Éditeur visuel, langage BERKIOS CODE, données, API REST et génération Windows, Android, Web et site web.",
+        "slug": "fonctionnalites"
+      },
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 780,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w14",
+          "type": "label",
+          "name": "label14",
+          "text": "Fonctionnalités",
+          "x": 80,
+          "y": 50,
+          "width": 740,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "transparent",
+            "fontSize": 38,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w15",
+          "type": "label",
+          "name": "label15",
+          "text": "Tout ce qu'il faut pour passer de l'idée à une application ou un site publié.",
+          "x": 80,
+          "y": 120,
+          "width": 740,
+          "height": 56,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w16",
+          "type": "panel",
+          "name": "panel16",
+          "text": "Éditeur visuel",
+          "x": 80,
+          "y": 190,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w17",
+          "type": "label",
+          "name": "label17",
+          "text": "Canevas, calques, alignement, styles réutilisables et composants prêts à l'emploi.",
+          "x": 100,
+          "y": 230,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w18",
+          "type": "panel",
+          "name": "panel18",
+          "text": "BERKIOS CODE",
+          "x": 80,
+          "y": 310,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w19",
+          "type": "label",
+          "name": "label19",
+          "text": "Un langage lisible pour les événements, les calculs et les règles métier.",
+          "x": 100,
+          "y": 350,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w20",
+          "type": "panel",
+          "name": "panel20",
+          "text": "Données et API",
+          "x": 80,
+          "y": 430,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w21",
+          "type": "label",
+          "name": "label21",
+          "text": "Modèles de données, relations, API REST et liaison avec des classeurs Excel.",
+          "x": 100,
+          "y": 470,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w22",
+          "type": "panel",
+          "name": "panel22",
+          "text": "Génération multi-cibles",
+          "x": 80,
+          "y": 550,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w23",
+          "type": "label",
+          "name": "label23",
+          "text": "Windows, Android, Web, site web statique indexable et PWA installable.",
+          "x": 100,
+          "y": 590,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w24",
+          "type": "button",
+          "name": "button24",
+          "text": "Discuter sur WhatsApp",
+          "x": 80,
+          "y": 680,
+          "width": 260,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#25d366",
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 25,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-link",
+            "linkUrl": "https://wa.me/243820586551?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20BERKIOS%20GRAPHIC%20Studio%20et%20la%20cr%C3%A9ation%20de%20site%20web."
+          }
+        },
+        {
+          "id": "w25",
+          "type": "button",
+          "name": "button25",
+          "text": "Retour à l'accueil",
+          "x": 360,
+          "y": 682,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mwsawlf7uwka3"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "i_mwsawlf8qn1wk",
+      "name": "Création de site web",
+      "seo": {
+        "title": "Création de site web — BERKIOS GRAPHIC Studio",
+        "description": "Créez un site web statique, rapide, bien référencé et installable (PWA) avec BERKIOS GRAPHIC Studio.",
+        "slug": "creation-de-site-web"
+      },
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 840,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w26",
+          "type": "label",
+          "name": "label26",
+          "text": "Création de site web",
+          "x": 80,
+          "y": 50,
+          "width": 740,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "transparent",
+            "fontSize": 38,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w27",
+          "type": "label",
+          "name": "label27",
+          "text": "Avec BERKIOS GRAPHIC Studio, chaque interface de type « Page » devient une page HTML du site : titres, textes et liens lisibles par Google, navigation commune, sitemap, robots.txt et page 404.",
+          "x": 80,
+          "y": 120,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w28",
+          "type": "label",
+          "name": "label28",
+          "text": "Un site rapide, léger et installable",
+          "x": 80,
+          "y": 240,
+          "width": 740,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1f6feb",
+            "background": "transparent",
+            "fontSize": 26,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w29",
+          "type": "panel",
+          "name": "panel29",
+          "text": "Statique et indexable",
+          "x": 80,
+          "y": 300,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w30",
+          "type": "label",
+          "name": "label30",
+          "text": "Pas de serveur à gérer : déposez le dossier généré sur n'importe quel hébergement.",
+          "x": 100,
+          "y": 340,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w31",
+          "type": "panel",
+          "name": "panel31",
+          "text": "Référencement (SEO)",
+          "x": 80,
+          "y": 420,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w32",
+          "type": "label",
+          "name": "label32",
+          "text": "Titre, description, adresse de page, Open Graph et adresses canoniques par page.",
+          "x": 100,
+          "y": 460,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w33",
+          "type": "panel",
+          "name": "panel33",
+          "text": "PWA",
+          "x": 80,
+          "y": 540,
+          "width": 740,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "w34",
+          "type": "label",
+          "name": "label34",
+          "text": "Manifeste et service worker générés : votre site s'installe comme une application et fonctionne hors ligne.",
+          "x": 100,
+          "y": 580,
+          "width": 700,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w35",
+          "type": "label",
+          "name": "label35",
+          "text": "Vous voulez un site comme celui-ci ? Écrivez-nous sur WhatsApp, nous vous répondons rapidement.",
+          "x": 80,
+          "y": 670,
+          "width": 740,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w36",
+          "type": "button",
+          "name": "button36",
+          "text": "Discuter sur WhatsApp",
+          "x": 80,
+          "y": 740,
+          "width": 260,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#25d366",
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 25,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-link",
+            "linkUrl": "https://wa.me/243820586551?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20BERKIOS%20GRAPHIC%20Studio%20et%20la%20cr%C3%A9ation%20de%20site%20web."
+          }
+        },
+        {
+          "id": "w37",
+          "type": "button",
+          "name": "button37",
+          "text": "Nous contacter",
+          "x": 360,
+          "y": 742,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mwsawlf8mpelt"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "i_mwsawlf8mpelt",
+      "name": "Contact",
+      "seo": {
+        "title": "Contact — BERKIOS GRAPHIC Studio",
+        "description": "Contactez BERKIOS GRAPHIC Studio sur WhatsApp au +243 820 586 551 pour votre site web ou votre application.",
+        "slug": "contact"
+      },
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 480,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w38",
+          "type": "label",
+          "name": "label38",
+          "text": "Contact",
+          "x": 80,
+          "y": 50,
+          "width": 740,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "transparent",
+            "fontSize": 38,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w39",
+          "type": "label",
+          "name": "label39",
+          "text": "Une question, un projet de site web ou d'application ? Contactez-nous directement sur WhatsApp : le message est déjà prêt, il vous suffit de l'envoyer.",
+          "x": 80,
+          "y": 120,
+          "width": 740,
+          "height": 90,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w40",
+          "type": "button",
+          "name": "button40",
+          "text": "Discuter sur WhatsApp",
+          "x": 80,
+          "y": 240,
+          "width": 260,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#25d366",
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 25,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-link",
+            "linkUrl": "https://wa.me/243820586551?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20BERKIOS%20GRAPHIC%20Studio%20et%20la%20cr%C3%A9ation%20de%20site%20web."
+          }
+        },
+        {
+          "id": "w41",
+          "type": "label",
+          "name": "label41",
+          "text": "WhatsApp : +243 820 586 551",
+          "x": 80,
+          "y": 320,
+          "width": 740,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#334155",
+            "background": "transparent",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "w42",
+          "type": "button",
+          "name": "button42",
+          "text": "Retour à l'accueil",
+          "x": 80,
+          "y": 390,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "i_mwsawlf7uwka3"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    }
+  ],
+  "activeInterfaceId": "i_mwsawlf7uwka3",
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "createdAt": "2026-11-22T20:40:14.701Z",
+  "updatedAt": "2026-11-22T20:40:14.701Z"
+}

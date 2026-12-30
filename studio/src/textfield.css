@@ -1,0 +1,142 @@
+/* BERKIOS GRAPHIC — champ de texte simple moderne (TextField).
+   Partagé par le Studio et le site web (le générateur de site reprend ce fichier tel quel).
+   Variables : --tf-bg --tf-fg --tf-bd --tf-bw --tf-r --tf-fs --tf-fw --tf-accent --tf-align --tf-ls (posées par le HTML du champ). */
+.tf-root { --tf-muted: color-mix(in srgb, var(--tf-fg, #182230) 55%, transparent); --tf-error: #d92d20; --tf-pad: 12px; --tf-min: 40px;
+  display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; position: relative;
+  font-size: var(--tf-fs, 14px); font-weight: var(--tf-fw, 400); color: var(--tf-fg, #182230); container-type: inline-size; container-name: tf; }
+.tf-root.tf-sm { --tf-pad: 8px; --tf-min: 32px; }
+.tf-root.tf-lg { --tf-pad: 16px; --tf-min: 52px; font-size: calc(var(--tf-fs, 14px) * 1.1); }
+.tf-root.tf-label-floating { --tf-min: 46px; }
+.tf-root.tf-label-floating.tf-sm { --tf-min: 40px; }
+.tf-root.tf-label-floating.tf-lg { --tf-min: 58px; }
+
+.tf-label { flex: 0 0 auto; font-size: .86em; font-weight: 600; color: var(--tf-fg, #182230); line-height: 1.3; }
+.tf-req { color: var(--tf-error); }
+
+.tf-frame { position: relative; display: flex; align-items: stretch; flex: 1 1 auto; min-height: var(--tf-min); min-width: 0; box-sizing: border-box;
+  background: var(--tf-bg, #fff); border: var(--tf-bw, 1px) solid var(--tf-bd, #cbd5e1); border-radius: var(--tf-r, 8px);
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.tf-root:not(:has(.tf-label)) .tf-frame { flex: 1 1 auto; }
+.tf-frame:hover { border-color: color-mix(in srgb, var(--tf-bd, #cbd5e1) 60%, var(--tf-fg, #182230)); }
+.tf-frame:focus-within { border-color: var(--tf-accent, #2563eb); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tf-accent, #2563eb) 22%, transparent); }
+.tf-frame:has(.tf-input[aria-invalid="true"]) { border-color: var(--tf-error); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tf-error) 16%, transparent); }
+.tf-frame:has(.tf-input[aria-invalid="true"]:focus) { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tf-error) 28%, transparent); }
+
+/* Variantes */
+.tf-filled .tf-frame { background: color-mix(in srgb, var(--tf-fg, #182230) 6%, var(--tf-bg, #fff)); border-color: transparent; border-bottom: max(2px, var(--tf-bw, 1px)) solid var(--tf-bd, #cbd5e1); border-radius: var(--tf-r, 8px) var(--tf-r, 8px) 0 0; }
+.tf-filled .tf-frame:focus-within { box-shadow: none; border-bottom-color: var(--tf-accent, #2563eb); background: color-mix(in srgb, var(--tf-accent, #2563eb) 8%, var(--tf-bg, #fff)); }
+.tf-filled .tf-frame:has(.tf-input[aria-invalid="true"]) { box-shadow: none; border-bottom-color: var(--tf-error); }
+.tf-underline .tf-frame { background: transparent; border-color: transparent; border-bottom: max(1px, var(--tf-bw, 1px)) solid var(--tf-bd, #cbd5e1); border-radius: 0; }
+.tf-underline .tf-frame:focus-within { box-shadow: none; border-bottom: max(2px, var(--tf-bw, 1px)) solid var(--tf-accent, #2563eb); }
+.tf-underline .tf-frame:has(.tf-input[aria-invalid="true"]) { box-shadow: none; border-bottom-color: var(--tf-error); }
+.tf-pill .tf-frame { padding-inline: 4px; }
+
+/* Effets du cadre */
+.tf-fx-shadow .tf-frame { box-shadow: 0 4px 14px rgba(16, 24, 40, .16); }
+.tf-fx-shadow .tf-frame:focus-within { box-shadow: 0 6px 18px rgba(16, 24, 40, .22), 0 0 0 3px color-mix(in srgb, var(--tf-accent, #2563eb) 22%, transparent); }
+.tf-fx-glow .tf-frame { box-shadow: 0 0 12px color-mix(in srgb, var(--tf-accent, #2563eb) 45%, transparent); }
+.tf-fx-glow .tf-frame:focus-within { box-shadow: 0 0 18px color-mix(in srgb, var(--tf-accent, #2563eb) 70%, transparent), 0 0 0 3px color-mix(in srgb, var(--tf-accent, #2563eb) 25%, transparent); }
+
+/* Zone de saisie */
+.tf-field { position: relative; flex: 1 1 auto; display: flex; align-items: stretch; min-width: 0; }
+.tf-root .tf-input { flex: 1 1 auto; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; border: 0; border-radius: inherit; outline: 0; background: transparent; color: inherit;
+  font: inherit; text-align: var(--tf-align, left); letter-spacing: var(--tf-ls, 0); padding: 0 var(--tf-pad, 12px); text-overflow: ellipsis; appearance: none; -webkit-appearance: none; }
+.tf-input[type="search"]::-webkit-search-cancel-button { display: none; }
+.tf-input::placeholder { color: var(--tf-muted); opacity: 1; }
+.tf-input:disabled { cursor: not-allowed; }
+.tf-root.is-disabled { opacity: .55; }
+.tf-root.is-readonly .tf-frame { background: color-mix(in srgb, var(--tf-fg, #182230) 4%, var(--tf-bg, #fff)); }
+.tf-root.is-readonly .tf-input { cursor: default; }
+.tf-lead + .tf-field .tf-input, .tf-prefix + .tf-field .tf-input { padding-inline-start: 4px; }
+.tf-field:has(~ .tf-suffix) .tf-input, .tf-field:has(~ .tf-trail) .tf-input { padding-inline-end: 4px; }
+/* Le champ occupe toute la hauteur du cadre (texte centré verticalement). */
+.tf-root .tf-input { align-self: stretch; min-height: calc(var(--tf-min) - 2 * var(--tf-bw, 1px)); }
+
+.tf-icon, .tf-prefix, .tf-suffix { display: inline-flex; align-items: center; flex: 0 0 auto; color: var(--tf-muted); user-select: none; white-space: nowrap; }
+.tf-icon { padding-inline: var(--tf-pad, 12px) 0; font-size: 1.15em; line-height: 1; }
+.tf-trail { padding-inline: 0 var(--tf-pad, 12px); }
+.tf-lead .berkios-icon, .tf-lead .widget-content-icon { font-size: 1.1em; }
+.tf-prefix { padding-inline-start: var(--tf-pad, 12px); }
+.tf-lead ~ .tf-prefix { padding-inline-start: 6px; }
+.tf-suffix { padding-inline-end: var(--tf-pad, 12px); }
+.tf-field ~ .tf-suffix { padding-inline-start: 4px; }
+
+/* Libellé flottant : placé après le champ pour que les sélecteurs ~ suivent l'état du champ. */
+.tf-float { position: absolute; inset-inline: var(--tf-pad, 12px); top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--tf-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform-origin: left top; transition: top .14s ease, transform .14s ease, font-size .14s ease, color .14s ease; max-width: calc(100% - 2 * var(--tf-pad, 12px)); }
+.tf-lead ~ .tf-field .tf-float, .tf-prefix ~ .tf-field .tf-float { inset-inline-start: 4px; }
+.tf-root.tf-label-floating .tf-input { padding-top: 1.15em; }
+.tf-label-floating .tf-input::placeholder { color: transparent; }
+.tf-label-floating .tf-input:focus::placeholder { color: var(--tf-muted); }
+.tf-label-floating .tf-input:focus ~ .tf-float,
+.tf-label-floating .tf-input:not(:placeholder-shown) ~ .tf-float,
+.tf-label-floating .tf-input:-webkit-autofill ~ .tf-float { top: 5px; transform: none; font-size: .74em; line-height: 1.2; }
+.tf-label-floating .tf-input:focus ~ .tf-float { color: var(--tf-accent, #2563eb); }
+.tf-label-floating .tf-input[aria-invalid="true"] ~ .tf-float { color: var(--tf-error); }
+.tf-label-floating .tf-prefix, .tf-label-floating .tf-suffix { align-self: flex-end; padding-bottom: .3em; }
+.tf-label-floating:not(:has(.tf-input:focus)):has(.tf-input:placeholder-shown) .tf-prefix,
+.tf-label-floating:not(:has(.tf-input:focus)):has(.tf-input:placeholder-shown) .tf-suffix { opacity: 0; }
+.tf-label-floating .tf-prefix, .tf-label-floating .tf-suffix { transition: opacity .12s ease; }
+
+/* Bouton d'effacement : visible seulement quand le champ n'est pas vide (CSS pur, suit aussi les changements faits par le code). */
+.tf-clear { flex: 0 0 auto; align-self: center; width: 22px; height: 22px; margin-inline-end: 6px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--tf-fg, #182230) 10%, transparent); color: var(--tf-muted);
+  font: 700 15px/1 system-ui, sans-serif; cursor: pointer; display: none; align-items: center; justify-content: center; }
+.tf-input:not(:placeholder-shown) ~ .tf-clear { display: inline-flex; }
+.tf-clear:hover { background: color-mix(in srgb, var(--tf-fg, #182230) 20%, transparent); color: var(--tf-fg, #182230); }
+.tf-clear:focus-visible { outline: 2px solid var(--tf-accent, #2563eb); outline-offset: 1px; }
+.tf-field { order: 0; }
+.tf-clear { order: 2; }
+.tf-root .tf-input { order: 1; }
+.tf-root .tf-input[aria-invalid="true"] { outline: 0; }
+
+/* Pied : aide + compteur ; le message de validation prend la place de l'aide. */
+.tf-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 1.2em; font-size: .78em; color: var(--tf-muted); line-height: 1.3; padding-inline: 2px; }
+.tf-helper { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.tf-counter { flex: 0 0 auto; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.tf-root.is-near-limit .tf-counter { color: #b54708; font-weight: 600; }
+.tf-root .validation-message { position: absolute; inset-inline: 2px; top: calc(100% + 4px); margin: 0; color: var(--tf-error); font-size: .78em; line-height: 1.3; background: var(--tf-bg, #fff); z-index: 1; pointer-events: none; }
+.tf-root .validation-message:empty, .tf-root .validation-message[hidden] { display: none; }
+.tf-root:has(.validation-message:not(:empty):not([hidden])) .tf-helper { visibility: hidden; }
+/* Sans pied, le message de validation déborde sous le champ : on réserve sa place seulement quand il apparaît. */
+.tf-root:not(:has(.tf-foot)):has(.validation-message:not(:empty):not([hidden])) { padding-bottom: 1.4em; }
+.tf-root:not(:has(.tf-foot)) .validation-message { top: calc(100% - 1.2em); }
+
+/* Suggestions */
+.tf-list { position: absolute; z-index: 30; inset-inline: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 240px; overflow: auto;
+  background: var(--tf-bg, #fff); color: var(--tf-fg, #182230); border: 1px solid color-mix(in srgb, var(--tf-fg, #182230) 18%, transparent); border-radius: calc(min(var(--tf-r, 8px), 14px)); box-shadow: 0 12px 28px rgba(16, 24, 40, .22); }
+.tf-list[hidden] { display: none; }
+.tf-list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tf-list li mark { background: transparent; color: var(--tf-accent, #2563eb); font-weight: 700; padding: 0; }
+.tf-list li:hover, .tf-list li.is-active { background: color-mix(in srgb, var(--tf-accent, #2563eb) 14%, transparent); }
+
+/* Réactif : dans un champ étroit, on garde l'essentiel. */
+@container tf (max-width: 220px) {
+  .tf-root { --tf-pad: 8px; }
+  .tf-counter { display: none; }
+  .tf-trail { display: none; }
+  .tf-suffix { max-width: 4.5em; overflow: hidden; text-overflow: ellipsis; }
+}
+@container tf (max-width: 150px) {
+  .tf-icon, .tf-prefix { display: none; }
+  .tf-clear { width: 18px; height: 18px; margin-inline-end: 4px; }
+}
+@media (pointer: coarse) {
+  .tf-root { --tf-min: max(var(--tf-min), 44px); }
+  .tf-root .tf-input { font-size: max(16px, var(--tf-fs, 14px)); } /* évite le zoom automatique des navigateurs mobiles */
+  .tf-clear { width: 28px; height: 28px; }
+  .tf-list li { padding: 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .tf-frame, .tf-float, .tf-prefix, .tf-suffix { transition: none; } }
+@media (forced-colors: active) {
+  .tf-frame { border-color: CanvasText; }
+  .tf-frame:focus-within { outline: 2px solid Highlight; }
+}
+
+/* Le thème sombre d'exécution du Studio colore tous les <input> : celui-ci reste transparent dans son cadre. */
+#canvas .tf-root .tf-input, #canvas.runtime-theme-dark .tf-root .tf-input { background-color: transparent; border: 0; box-shadow: none; }
+
+/* v0.7.345 — en création, le champ se déplace à la souris : le composant entier (et non l'<input> interne, désactivé,
+   en lecture seule ou avec du texte sélectionné) reçoit l'appui. En aperçu, tout reste interactif. */
+.canvas:not(.preview) .tf-body,
+.canvas:not(.preview) .tf-body * { pointer-events: none; }
+.canvas:not(.preview) .widget:has(> .tf-body) { cursor: move; }

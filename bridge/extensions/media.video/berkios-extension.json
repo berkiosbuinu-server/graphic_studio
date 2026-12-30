@@ -1,0 +1,26 @@
+{
+  "format": "berkios-extension/1",
+  "id": "media.video",
+  "version": "1.0.0",
+  "type": "native-component",
+  "title": "Lecteur vidéo natif",
+  "targets": {
+    "flutter": {
+      "widgetTypes": ["video"],
+      "componentIds": ["media.video.player"],
+      "dependencies": {
+        "media_kit": "^1.1.11",
+        "media_kit_video": "^1.2.5",
+        "media_kit_libs_video": "^1.0.5"
+      },
+      "dartImports": [
+        "package:media_kit/media_kit.dart show MediaKit, Player, Media, PlaylistMode",
+        "package:media_kit_video/media_kit_video.dart show Video, VideoController, NoVideoControls, AdaptiveVideoControls, enterFullscreen, exitFullscreen, isFullscreen"
+      ],
+      "dartAdapterFile": "flutter/adapter.dart",
+      "renderers": [
+        { "widgetTypes": ["video"], "constructor": "BerkiosVideoPlayer", "host": true }
+      ]
+    }
+  }
+}

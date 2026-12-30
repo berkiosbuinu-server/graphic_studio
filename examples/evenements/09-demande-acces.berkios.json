@@ -1,0 +1,653 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Demande d’accès",
+  "description": "Formulaire de demande avec actions conditionnelles et affichage/masquage de l’aide.",
+  "author": "BERKIOS GRAPHIC",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 900,
+    "height": 620,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Demande d’accès",
+      "kind": "page",
+      "canvas": {
+        "width": 900,
+        "height": 620,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "name": "titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Demande d’accès",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 20,
+          "width": 500,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "email",
+          "name": "email",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Adresse e-mail",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "email",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "reason",
+          "name": "motif",
+          "type": "select",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Motif",
+          "options": [
+            "Compte bloqué",
+            "Nouveau compte",
+            "Autre"
+          ],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 320,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "help",
+          "name": "aide",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Saisissez votre e-mail puis envoyez la demande.",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 170,
+          "width": 600,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "send",
+          "name": "envoyer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Envoyer la demande",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 230,
+          "width": 220,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Vérifiez les valeurs saisies.",
+                    "en": "Check the entered values.",
+                    "es": "Compruebe los valores introducidos.",
+                    "sw": "Kagua thamani ulizoingiza.",
+                    "ar": "تحقق من القيم المدخلة."
+                  },
+                  "when": {
+                    "widgetId": "email",
+                    "operator": "empty",
+                    "value": ""
+                  }
+                },
+                {
+                  "type": "hide-widget",
+                  "targetWidgetId": "help"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Enregistrement réussi.",
+                    "en": "Saved successfully.",
+                    "es": "Guardado correctamente.",
+                    "sw": "Imehifadhiwa vizuri.",
+                    "ar": "تم الحفظ بنجاح."
+                  },
+                  "when": {
+                    "widgetId": "email",
+                    "operator": "truthy",
+                    "value": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "show",
+          "name": "afficher_aide",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Afficher l’aide",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 260,
+          "y": 230,
+          "width": 180,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "show-widget",
+                  "targetWidgetId": "help"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Aide affichée.",
+                    "en": "Help displayed.",
+                    "es": "Ayuda mostrada.",
+                    "sw": "Msaada umeonyeshwa.",
+                    "ar": "تم عرض المساعدة."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "name": "titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Demande d’accès",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 20,
+      "width": 500,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "email",
+      "name": "email",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Adresse e-mail",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "email",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "reason",
+      "name": "motif",
+      "type": "select",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Motif",
+      "options": [
+        "Compte bloqué",
+        "Nouveau compte",
+        "Autre"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 320,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "help",
+      "name": "aide",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Saisissez votre e-mail puis envoyez la demande.",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 170,
+      "width": 600,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "send",
+      "name": "envoyer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Envoyer la demande",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 230,
+      "width": 220,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Vérifiez les valeurs saisies.",
+                "en": "Check the entered values.",
+                "es": "Compruebe los valores introducidos.",
+                "sw": "Kagua thamani ulizoingiza.",
+                "ar": "تحقق من القيم المدخلة."
+              },
+              "when": {
+                "widgetId": "email",
+                "operator": "empty",
+                "value": ""
+              }
+            },
+            {
+              "type": "hide-widget",
+              "targetWidgetId": "help"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Enregistrement réussi.",
+                "en": "Saved successfully.",
+                "es": "Guardado correctamente.",
+                "sw": "Imehifadhiwa vizuri.",
+                "ar": "تم الحفظ بنجاح."
+              },
+              "when": {
+                "widgetId": "email",
+                "operator": "truthy",
+                "value": ""
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "show",
+      "name": "afficher_aide",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Afficher l’aide",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 260,
+      "y": 230,
+      "width": 180,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "show-widget",
+              "targetWidgetId": "help"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Aide affichée.",
+                "en": "Help displayed.",
+                "es": "Ayuda mostrada.",
+                "sw": "Msaada umeonyeshwa.",
+                "ar": "تم عرض المساعدة."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-20T00:00:00.000Z",
+  "updatedAt": "2026-10-20T00:00:00.000Z"
+}

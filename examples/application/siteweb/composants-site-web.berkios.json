@@ -1,0 +1,942 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "architecture": "site-web",
+  "website": {
+    "siteUrl": "",
+    "pwa": {
+      "enabled": true,
+      "shortName": "",
+      "display": "standalone",
+      "orientation": "any",
+      "themeColor": "#1f6feb",
+      "backgroundColor": "#ffffff",
+      "offline": true
+    }
+  },
+  "name": "Démo des composants Site web",
+  "description": "Catalogue visuel des composants « Site web » de BERKIOS GRAPHIC Studio.",
+  "author": "",
+  "appVersion": "1.0.0",
+  "designTheme": {
+    "name": "Océan",
+    "mode": "auto",
+    "color": {
+      "primary": "#2563eb",
+      "onPrimary": "#ffffff",
+      "surface": "#ffffff",
+      "surfaceAlt": "#f5f7fb",
+      "text": "#172033",
+      "textMuted": "#566074",
+      "border": "#e2e6f0",
+      "success": "#0f7a57",
+      "warning": "#a45f0a",
+      "danger": "#c8312f",
+      "focusRing": "#2563eb"
+    },
+    "colorDark": {
+      "primary": "#7aa2ff",
+      "onPrimary": "#101a33",
+      "surface": "#111827",
+      "surfaceAlt": "#1f2937",
+      "text": "#f3f4f6",
+      "textMuted": "#c0c8d5",
+      "border": "#374151",
+      "success": "#55d6a0",
+      "warning": "#f6c56b",
+      "danger": "#ff8585",
+      "focusRing": "#9bb8ff"
+    },
+    "typography": {
+      "fontFamily": "Roboto",
+      "baseSize": 14,
+      "headingScale": 1.25,
+      "lineHeight": 1.4
+    },
+    "spacing": {
+      "unit": 8,
+      "radius": 10,
+      "controlHeight": 44
+    },
+    "states": {
+      "hover": "#1d4ed8",
+      "disabledOpacity": 0.55,
+      "focusWidth": 2
+    }
+  },
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "mainInterfaceId": "i_mwscmmjyc9rxc",
+  "targets": [
+    "web"
+  ],
+  "edition": "free",
+  "canvas": {
+    "width": 860,
+    "height": 2694,
+    "background": "#ffffff"
+  },
+  "widgets": [
+    {
+      "id": "w1",
+      "type": "panel",
+      "name": "site_hero",
+      "text": "Bienvenue sur notre site",
+      "x": 40,
+      "y": 30,
+      "width": 760,
+      "height": 220,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 30,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Bannière d'accueil du site (Hero)",
+      "componentId": "site.hero",
+      "options": [
+        "Une phrase qui présente votre activité en quelques mots.",
+        "Nous contacter|@Contact"
+      ],
+      "icon": "🏁"
+    },
+    {
+      "id": "w2",
+      "type": "panel",
+      "name": "site_stats",
+      "text": "Nos chiffres clés",
+      "x": 40,
+      "y": 274,
+      "width": 760,
+      "height": 150,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Chiffres clés",
+      "componentId": "site.stats",
+      "options": [
+        "120+|Projets livrés",
+        "15|Pays",
+        "98 %|Clients satisfaits"
+      ],
+      "icon": "🏆"
+    },
+    {
+      "id": "w3",
+      "type": "panel",
+      "name": "site_features",
+      "text": "Nos services",
+      "x": 40,
+      "y": 448,
+      "width": 760,
+      "height": 240,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 22,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Grille de services ou d'avantages",
+      "componentId": "site.features",
+      "options": [
+        "Conception|Des interfaces claires et modernes.",
+        "Développement|Des solutions fiables et évolutives.",
+        "Accompagnement|Une équipe à votre écoute."
+      ],
+      "icon": "🎁"
+    },
+    {
+      "id": "w4",
+      "type": "panel",
+      "name": "site_testimonial",
+      "text": "« Un outil simple et puissant : notre site était en ligne en quelques heures. »",
+      "x": 40,
+      "y": 712,
+      "width": 600,
+      "height": 150,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 18,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Témoignage client",
+      "componentId": "site.testimonial",
+      "options": [
+        "Awa K.",
+        "Directrice, Boutique Wax"
+      ],
+      "icon": "🙋"
+    },
+    {
+      "id": "w5",
+      "type": "panel",
+      "name": "site_pricing",
+      "text": "Nos offres",
+      "x": 40,
+      "y": 886,
+      "width": 760,
+      "height": 300,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 22,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Tableau de tarifs",
+      "componentId": "site.pricing",
+      "options": [
+        "Découverte|Gratuit|1 projet; Export Web|Commencer|@Contact",
+        "Pro|15 $/mois|Projets illimités; PWA; Support prioritaire|Choisir Pro|@Contact"
+      ],
+      "icon": "🪙"
+    },
+    {
+      "id": "w6",
+      "type": "panel",
+      "name": "site_cta",
+      "text": "Prêt à démarrer votre projet ?",
+      "x": 40,
+      "y": 1210,
+      "width": 760,
+      "height": 170,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1f6feb",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Appel à l'action (CTA)",
+      "componentId": "site.cta",
+      "options": [
+        "Parlons-en dès aujourd'hui.",
+        "Écrire sur WhatsApp|https://wa.me/243820586551"
+      ],
+      "icon": "📢"
+    },
+    {
+      "id": "w7",
+      "type": "panel",
+      "name": "site_faq",
+      "text": "Questions fréquentes",
+      "x": 40,
+      "y": 1404,
+      "width": 760,
+      "height": 220,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 22,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Questions fréquentes (FAQ)",
+      "componentId": "site.faq",
+      "options": [
+        "Faut-il savoir programmer ?|Non, l'éditeur visuel suffit pour créer un site complet.",
+        "Puis-je publier sur mon hébergement ?|Oui, le site généré se dépose sur n'importe quel hébergement de fichiers."
+      ],
+      "icon": "❔"
+    },
+    {
+      "id": "w8",
+      "type": "panel",
+      "name": "site_contact_whatsapp",
+      "text": "Écrivez-nous",
+      "x": 40,
+      "y": 1648,
+      "width": 520,
+      "height": 280,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 22,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Formulaire de contact (envoi vers WhatsApp)",
+      "componentId": "site.contact.whatsapp",
+      "options": [
+        "243820586551",
+        "Envoyer sur WhatsApp"
+      ],
+      "icon": "📇"
+    },
+    {
+      "id": "w9",
+      "type": "panel",
+      "name": "site_map",
+      "text": "Notre adresse",
+      "x": 40,
+      "y": 1952,
+      "width": 760,
+      "height": 340,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 22,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Carte d'adresse (OpenStreetMap)",
+      "componentId": "site.map",
+      "options": [
+        "-4.3276,15.3136",
+        "Kinshasa, RDC"
+      ],
+      "icon": "🏠"
+    },
+    {
+      "id": "w10",
+      "type": "panel",
+      "name": "site_social",
+      "text": "Suivez-nous",
+      "x": 40,
+      "y": 2316,
+      "width": 520,
+      "height": 100,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0f172a",
+        "background": "#eef4ff",
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Liens de réseaux sociaux",
+      "componentId": "site.social",
+      "options": [
+        "Facebook|https://www.facebook.com/",
+        "LinkedIn|https://www.linkedin.com/",
+        "YouTube|https://www.youtube.com/"
+      ],
+      "icon": "🤝"
+    },
+    {
+      "id": "w11",
+      "type": "panel",
+      "name": "site_footer",
+      "text": "© 2026 Mon entreprise. Tous droits réservés.",
+      "x": 40,
+      "y": 2440,
+      "width": 760,
+      "height": 110,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#e2e8f0",
+        "background": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "align": "center",
+        "radius": 0,
+        "borderColor": "#e2e8f0",
+        "borderWidth": 0
+      },
+      "catalogType": "Pied de page du site",
+      "componentId": "site.footer",
+      "options": [
+        "Accueil|@Accueil",
+        "Contact|@Contact",
+        "Mentions légales|https://exemple.com/mentions"
+      ],
+      "icon": "⎯"
+    },
+    {
+      "id": "w12",
+      "type": "button",
+      "name": "site_whatsapp",
+      "text": "Discuter sur WhatsApp",
+      "x": 40,
+      "y": 2574,
+      "width": 260,
+      "height": 50,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#25d366",
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 25,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "catalogType": "Bouton WhatsApp (message prêt)",
+      "componentId": "site.whatsapp",
+      "options": [
+        "243820586551",
+        "Bonjour, je souhaite en savoir plus."
+      ],
+      "icon": "WA"
+    },
+    {
+      "id": "w13",
+      "type": "button",
+      "name": "site_call",
+      "text": "Appeler",
+      "x": 330,
+      "y": 2574,
+      "width": 180,
+      "height": 50,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1f6feb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 25,
+        "borderColor": "#cbd5e1",
+        "borderWidth": 0
+      },
+      "catalogType": "Bouton d'appel téléphonique",
+      "componentId": "site.call",
+      "options": [
+        "+243820586551"
+      ],
+      "icon": "☎️"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "i_mwscmmjyc9rxc",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 860,
+        "height": 2694,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w1",
+          "type": "panel",
+          "name": "site_hero",
+          "text": "Bienvenue sur notre site",
+          "x": 40,
+          "y": 30,
+          "width": 760,
+          "height": 220,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 30,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Bannière d'accueil du site (Hero)",
+          "componentId": "site.hero",
+          "options": [
+            "Une phrase qui présente votre activité en quelques mots.",
+            "Nous contacter|@Contact"
+          ],
+          "icon": "🏁"
+        },
+        {
+          "id": "w2",
+          "type": "panel",
+          "name": "site_stats",
+          "text": "Nos chiffres clés",
+          "x": 40,
+          "y": 274,
+          "width": 760,
+          "height": 150,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Chiffres clés",
+          "componentId": "site.stats",
+          "options": [
+            "120+|Projets livrés",
+            "15|Pays",
+            "98 %|Clients satisfaits"
+          ],
+          "icon": "🏆"
+        },
+        {
+          "id": "w3",
+          "type": "panel",
+          "name": "site_features",
+          "text": "Nos services",
+          "x": 40,
+          "y": 448,
+          "width": 760,
+          "height": 240,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 22,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Grille de services ou d'avantages",
+          "componentId": "site.features",
+          "options": [
+            "Conception|Des interfaces claires et modernes.",
+            "Développement|Des solutions fiables et évolutives.",
+            "Accompagnement|Une équipe à votre écoute."
+          ],
+          "icon": "🎁"
+        },
+        {
+          "id": "w4",
+          "type": "panel",
+          "name": "site_testimonial",
+          "text": "« Un outil simple et puissant : notre site était en ligne en quelques heures. »",
+          "x": 40,
+          "y": 712,
+          "width": 600,
+          "height": 150,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 18,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Témoignage client",
+          "componentId": "site.testimonial",
+          "options": [
+            "Awa K.",
+            "Directrice, Boutique Wax"
+          ],
+          "icon": "🙋"
+        },
+        {
+          "id": "w5",
+          "type": "panel",
+          "name": "site_pricing",
+          "text": "Nos offres",
+          "x": 40,
+          "y": 886,
+          "width": 760,
+          "height": 300,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 22,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Tableau de tarifs",
+          "componentId": "site.pricing",
+          "options": [
+            "Découverte|Gratuit|1 projet; Export Web|Commencer|@Contact",
+            "Pro|15 $/mois|Projets illimités; PWA; Support prioritaire|Choisir Pro|@Contact"
+          ],
+          "icon": "🪙"
+        },
+        {
+          "id": "w6",
+          "type": "panel",
+          "name": "site_cta",
+          "text": "Prêt à démarrer votre projet ?",
+          "x": 40,
+          "y": 1210,
+          "width": 760,
+          "height": 170,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Appel à l'action (CTA)",
+          "componentId": "site.cta",
+          "options": [
+            "Parlons-en dès aujourd'hui.",
+            "Écrire sur WhatsApp|https://wa.me/243820586551"
+          ],
+          "icon": "📢"
+        },
+        {
+          "id": "w7",
+          "type": "panel",
+          "name": "site_faq",
+          "text": "Questions fréquentes",
+          "x": 40,
+          "y": 1404,
+          "width": 760,
+          "height": 220,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 22,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Questions fréquentes (FAQ)",
+          "componentId": "site.faq",
+          "options": [
+            "Faut-il savoir programmer ?|Non, l'éditeur visuel suffit pour créer un site complet.",
+            "Puis-je publier sur mon hébergement ?|Oui, le site généré se dépose sur n'importe quel hébergement de fichiers."
+          ],
+          "icon": "❔"
+        },
+        {
+          "id": "w8",
+          "type": "panel",
+          "name": "site_contact_whatsapp",
+          "text": "Écrivez-nous",
+          "x": 40,
+          "y": 1648,
+          "width": 520,
+          "height": 280,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 22,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Formulaire de contact (envoi vers WhatsApp)",
+          "componentId": "site.contact.whatsapp",
+          "options": [
+            "243820586551",
+            "Envoyer sur WhatsApp"
+          ],
+          "icon": "📇"
+        },
+        {
+          "id": "w9",
+          "type": "panel",
+          "name": "site_map",
+          "text": "Notre adresse",
+          "x": 40,
+          "y": 1952,
+          "width": 760,
+          "height": 340,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 22,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Carte d'adresse (OpenStreetMap)",
+          "componentId": "site.map",
+          "options": [
+            "-4.3276,15.3136",
+            "Kinshasa, RDC"
+          ],
+          "icon": "🏠"
+        },
+        {
+          "id": "w10",
+          "type": "panel",
+          "name": "site_social",
+          "text": "Suivez-nous",
+          "x": 40,
+          "y": 2316,
+          "width": 520,
+          "height": 100,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Liens de réseaux sociaux",
+          "componentId": "site.social",
+          "options": [
+            "Facebook|https://www.facebook.com/",
+            "LinkedIn|https://www.linkedin.com/",
+            "YouTube|https://www.youtube.com/"
+          ],
+          "icon": "🤝"
+        },
+        {
+          "id": "w11",
+          "type": "panel",
+          "name": "site_footer",
+          "text": "© 2026 Mon entreprise. Tous droits réservés.",
+          "x": 40,
+          "y": 2440,
+          "width": 760,
+          "height": 110,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#e2e8f0",
+            "background": "#0f172a",
+            "fontSize": 15,
+            "fontWeight": "normal",
+            "align": "center",
+            "radius": 0,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Pied de page du site",
+          "componentId": "site.footer",
+          "options": [
+            "Accueil|@Accueil",
+            "Contact|@Contact",
+            "Mentions légales|https://exemple.com/mentions"
+          ],
+          "icon": "⎯"
+        },
+        {
+          "id": "w12",
+          "type": "button",
+          "name": "site_whatsapp",
+          "text": "Discuter sur WhatsApp",
+          "x": 40,
+          "y": 2574,
+          "width": 260,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#25d366",
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 25,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "catalogType": "Bouton WhatsApp (message prêt)",
+          "componentId": "site.whatsapp",
+          "options": [
+            "243820586551",
+            "Bonjour, je souhaite en savoir plus."
+          ],
+          "icon": "WA"
+        },
+        {
+          "id": "w13",
+          "type": "button",
+          "name": "site_call",
+          "text": "Appeler",
+          "x": 330,
+          "y": 2574,
+          "width": 180,
+          "height": 50,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1f6feb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 25,
+            "borderColor": "#cbd5e1",
+            "borderWidth": 0
+          },
+          "catalogType": "Bouton d'appel téléphonique",
+          "componentId": "site.call",
+          "options": [
+            "+243820586551"
+          ],
+          "icon": "☎️"
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "i_mwscmmjzcccy6",
+      "name": "Contact",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 520,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "w14",
+          "type": "panel",
+          "name": "site_contact_whatsapp",
+          "text": "Écrivez-nous",
+          "x": 40,
+          "y": 40,
+          "width": 520,
+          "height": 280,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0f172a",
+            "background": "#eef4ff",
+            "fontSize": 22,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Formulaire de contact (envoi vers WhatsApp)",
+          "componentId": "site.contact.whatsapp",
+          "options": [
+            "243820586551",
+            "Envoyer sur WhatsApp"
+          ],
+          "icon": "📇"
+        },
+        {
+          "id": "w15",
+          "type": "panel",
+          "name": "site_footer",
+          "text": "© 2026 Mon entreprise. Tous droits réservés.",
+          "x": 40,
+          "y": 360,
+          "width": 760,
+          "height": 110,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#e2e8f0",
+            "background": "#0f172a",
+            "fontSize": 15,
+            "fontWeight": "normal",
+            "align": "center",
+            "radius": 0,
+            "borderColor": "#e2e8f0",
+            "borderWidth": 0
+          },
+          "catalogType": "Pied de page du site",
+          "componentId": "site.footer",
+          "options": [
+            "Accueil|@Accueil",
+            "Contact|@Contact",
+            "Mentions légales|https://exemple.com/mentions"
+          ],
+          "icon": "⎯"
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    }
+  ],
+  "activeInterfaceId": "i_mwscmmjyc9rxc",
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "createdAt": "2026-11-22T21:28:28.846Z",
+  "updatedAt": "2026-11-22T21:28:28.846Z"
+}

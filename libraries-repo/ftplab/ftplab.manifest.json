@@ -1,0 +1,319 @@
+{
+  "format": "berkios-native-library/1",
+  "id": "ftplab",
+  "version": "1.0.0",
+  "title": "ftpLab — client FTP / FTPS",
+  "description": "Client FTP et FTPS (TLS explicite ou implicite) pour le Bridge : sessions, listing, téléchargement, envoi, dossiers, renommage et suppression. TLS explicite et certificat vérifié par défaut, fichiers locaux confinés au dossier de travail, réseau privé refusé par défaut. Mode passif uniquement.",
+  "license": "MIT",
+  "runtime": {
+    "node": ">=22"
+  },
+  "permissions": [
+    "ftp.connect",
+    "ftp.read",
+    "ftp.write"
+  ],
+  "commands": [
+    {
+      "id": "ftp-version",
+      "labels": {
+        "fr": "Retourne la version de ftpLab",
+        "en": "Return the ftpLab version",
+        "es": "Devuelve la versión de ftpLab",
+        "sw": "Rudisha toleo la ftpLab"
+      },
+      "parameters": [],
+      "returns": "string",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-connecter",
+      "labels": {
+        "fr": "Ouvre une session FTP/FTPS (TLS explicite par défaut) et retourne son identifiant",
+        "en": "Open an FTP/FTPS session (explicit TLS by default) and return its id",
+        "es": "Abre una sesión FTP/FTPS (TLS explícito por defecto) y devuelve su identificador",
+        "sw": "Fungua kipindi cha FTP/FTPS (TLS dhahiri kwa chaguo-msingi) na urudishe kitambulisho chake"
+      },
+      "parameters": [
+        "hote",
+        "utilisateur?",
+        "mot-de-passe?",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "ftp.connect",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-deconnecter",
+      "labels": {
+        "fr": "Ferme une session FTP",
+        "en": "Close an FTP session",
+        "es": "Cierra una sesión FTP",
+        "sw": "Funga kipindi cha FTP"
+      },
+      "parameters": [
+        "session"
+      ],
+      "returns": "object",
+      "permission": "ftp.connect",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-sessions",
+      "labels": {
+        "fr": "Liste les sessions FTP ouvertes",
+        "en": "List open FTP sessions",
+        "es": "Lista las sesiones FTP abiertas",
+        "sw": "Orodhesha vipindi vya FTP vilivyofunguliwa"
+      },
+      "parameters": [],
+      "returns": "object[]",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-etat",
+      "labels": {
+        "fr": "Décrit une session FTP (hôte, chiffrement, répertoire courant)",
+        "en": "Describe an FTP session (host, encryption, current directory)",
+        "es": "Describe una sesión FTP (host, cifrado, directorio actual)",
+        "sw": "Eleza kipindi cha FTP (mwenyeji, usimbaji, saraka ya sasa)"
+      },
+      "parameters": [
+        "session"
+      ],
+      "returns": "object",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-ping",
+      "labels": {
+        "fr": "Teste la session (NOOP) et mesure la latence en millisecondes",
+        "en": "Test the session (NOOP) and measure latency in milliseconds",
+        "es": "Prueba la sesión (NOOP) y mide la latencia en milisegundos",
+        "sw": "Jaribu kipindi (NOOP) na upime ucheleweshaji kwa milisekunde"
+      },
+      "parameters": [
+        "session"
+      ],
+      "returns": "object",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-repertoire",
+      "labels": {
+        "fr": "Retourne le répertoire distant courant",
+        "en": "Return the current remote directory",
+        "es": "Devuelve el directorio remoto actual",
+        "sw": "Rudisha saraka ya mbali ya sasa"
+      },
+      "parameters": [
+        "session"
+      ],
+      "returns": "string",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-aller-a",
+      "labels": {
+        "fr": "Change le répertoire distant courant et retourne le nouveau",
+        "en": "Change the current remote directory and return the new one",
+        "es": "Cambia el directorio remoto actual y devuelve el nuevo",
+        "sw": "Badilisha saraka ya mbali ya sasa na urudishe mpya"
+      },
+      "parameters": [
+        "session",
+        "chemin"
+      ],
+      "returns": "string",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-lister",
+      "labels": {
+        "fr": "Liste un répertoire distant (nom, type, taille, date)",
+        "en": "List a remote directory (name, type, size, date)",
+        "es": "Lista un directorio remoto (nombre, tipo, tamaño, fecha)",
+        "sw": "Orodhesha saraka ya mbali (jina, aina, ukubwa, tarehe)"
+      },
+      "parameters": [
+        "session",
+        "chemin?"
+      ],
+      "returns": "object[]",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-taille",
+      "labels": {
+        "fr": "Retourne la taille d’un fichier distant en octets",
+        "en": "Return the size of a remote file in bytes",
+        "es": "Devuelve el tamaño de un archivo remoto en bytes",
+        "sw": "Rudisha ukubwa wa faili la mbali kwa baiti"
+      },
+      "parameters": [
+        "session",
+        "chemin"
+      ],
+      "returns": "integer",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-modifie-le",
+      "labels": {
+        "fr": "Retourne la date de modification (ISO, UTC) d’un fichier distant",
+        "en": "Return the modification date (ISO, UTC) of a remote file",
+        "es": "Devuelve la fecha de modificación (ISO, UTC) de un archivo remoto",
+        "sw": "Rudisha tarehe ya kubadilishwa (ISO, UTC) ya faili la mbali"
+      },
+      "parameters": [
+        "session",
+        "chemin"
+      ],
+      "returns": "string",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-telecharger",
+      "labels": {
+        "fr": "Télécharge un fichier distant vers le dossier de travail (refuse d’écraser sauf option)",
+        "en": "Download a remote file into the workspace (refuses to overwrite unless asked)",
+        "es": "Descarga un archivo remoto en la carpeta de trabajo (no sobrescribe salvo opción)",
+        "sw": "Pakua faili la mbali kwenye eneo la kazi (haliandiki juu isipokuwa kwa chaguo)"
+      },
+      "parameters": [
+        "session",
+        "distant",
+        "local",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-lire-texte",
+      "labels": {
+        "fr": "Lit un fichier texte distant (1 Mio maximum)",
+        "en": "Read a remote text file (1 MiB max)",
+        "es": "Lee un archivo de texto remoto (1 MiB máximo)",
+        "sw": "Soma faili la maandishi la mbali (MiB 1 juu)"
+      },
+      "parameters": [
+        "session",
+        "distant"
+      ],
+      "returns": "string",
+      "permission": "ftp.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-televerser",
+      "labels": {
+        "fr": "Envoie un fichier du dossier de travail vers le serveur",
+        "en": "Upload a workspace file to the server",
+        "es": "Envía un archivo de la carpeta de trabajo al servidor",
+        "sw": "Tuma faili la eneo la kazi kwa seva"
+      },
+      "parameters": [
+        "session",
+        "local",
+        "distant"
+      ],
+      "returns": "object",
+      "permission": "ftp.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-ecrire-texte",
+      "labels": {
+        "fr": "Écrit un texte dans un fichier distant (1 Mio maximum)",
+        "en": "Write text to a remote file (1 MiB max)",
+        "es": "Escribe texto en un archivo remoto (1 MiB máximo)",
+        "sw": "Andika maandishi kwenye faili la mbali (MiB 1 juu)"
+      },
+      "parameters": [
+        "session",
+        "distant",
+        "texte"
+      ],
+      "returns": "object",
+      "permission": "ftp.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-creer-dossier",
+      "labels": {
+        "fr": "Crée un dossier distant",
+        "en": "Create a remote directory",
+        "es": "Crea un directorio remoto",
+        "sw": "Unda saraka ya mbali"
+      },
+      "parameters": [
+        "session",
+        "chemin"
+      ],
+      "returns": "string",
+      "permission": "ftp.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-supprimer",
+      "labels": {
+        "fr": "Supprime un fichier distant",
+        "en": "Delete a remote file",
+        "es": "Elimina un archivo remoto",
+        "sw": "Futa faili la mbali"
+      },
+      "parameters": [
+        "session",
+        "chemin"
+      ],
+      "returns": "object",
+      "permission": "ftp.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-supprimer-dossier",
+      "labels": {
+        "fr": "Supprime un dossier distant vide",
+        "en": "Delete an empty remote directory",
+        "es": "Elimina un directorio remoto vacío",
+        "sw": "Futa saraka tupu ya mbali"
+      },
+      "parameters": [
+        "session",
+        "chemin"
+      ],
+      "returns": "object",
+      "permission": "ftp.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "ftp-renommer",
+      "labels": {
+        "fr": "Renomme ou déplace un fichier ou dossier distant",
+        "en": "Rename or move a remote file or directory",
+        "es": "Renombra o mueve un archivo o directorio remoto",
+        "sw": "Badilisha jina au hamisha faili au saraka ya mbali"
+      },
+      "parameters": [
+        "session",
+        "ancien",
+        "nouveau"
+      ],
+      "returns": "object",
+      "permission": "ftp.write",
+      "execution": "bridge"
+    }
+  ]
+}

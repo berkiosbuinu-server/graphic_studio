@@ -1,0 +1,31 @@
+BERKIOS GRAPHIC v0.7.80 — résultats des tests de la distribution (2026-10-24)
+Node v22.22.2
+
+== scripts/check-consistency.mjs ==
+✓ Versions et documentation cohérentes (v0.7.80).
+
+== bridge ==
+# tests 84
+# pass 84
+# fail 0
+
+== compiler ==
+# tests 83
+# pass 83
+# fail 0
+
+== studio (sans vite/tsc : dépendances non installées ici) ==
+not ok 306 - FilePicker conserve les octets en data URL, limite la taille et restaure les téléchargements
+# tests 463
+# pass 462
+# fail 1
+
+== libraries-repo (catalogue datetime + systeme) ==
+✓ 2 bibliothèque(s) : datetime@1.0.0, systeme@1.0.0
+# tests 4
+# pass 4
+# fail 0
+
+== génération Flutter des exemples bibliotheques/01 et /02 : 0 avertissement, bibliothèques intégrées à lib/main.dart ==
+
+Non vérifié : compilation Dart/Flutter (flutter analyze / build), typecheck TypeScript, build Vite, builds Tauri/Electron/Rust.

@@ -1,0 +1,15 @@
+langue français
+
+application "Composant carte information"
+  type interface
+
+interface CarteInfo
+  titre "Carte information"
+  taille 360 sur 150
+  fond #eef2ff
+
+  étiquette titre_carte "{{titre}}"
+    taille du texte 20
+    gras
+
+  étiquette message_carte "{{message}}"

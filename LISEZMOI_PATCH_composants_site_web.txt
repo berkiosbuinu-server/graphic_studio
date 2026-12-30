@@ -1,0 +1,15 @@
+PATCH BERKIOS GRAPHIC v0.7.307 — Composants « Site web »
+=======================================================
+Nouvelle catégorie « Site web » dans la bibliothèque de composants (13 composants) :
+  Bannière d'accueil (Hero) · Appel à l'action · Services / avantages · Chiffres clés · Témoignage client ·
+  Tableau de tarifs · Questions fréquentes (FAQ) · Bouton WhatsApp · Bouton Appeler ·
+  Formulaire de contact WhatsApp · Réseaux sociaux · Carte (OpenStreetMap) · Pied de page.
+Contenu : texte du composant + une option par ligne (Propriétés › « Contenu du composant Site web », avec aide par composant).
+Moteur « Site web (HTML) » : HTML sémantique (h1/h2, listes, <details>, <footer>, <iframe> sandbox), liens sûrs uniquement
+(https, mailto, tel, @page, #ancre), numéros/coordonnées invalides signalés. Le formulaire WhatsApp utilise site.js (sans serveur).
+Exemple : examples/application/siteweb/composants-site-web.berkios.json (tous les composants sur une page).
+
+Installation : décompressez à la racine (remplacer), puis  cd studio ; npm run build
+Fichiers : studio/src/model/site-components.ts (nouveau), component-catalog.ts, studio/src/main.ts, studio/src/style.css,
+  bridge/engines/site/site-components.mjs (nouveau), bridge/engines/site/index.mjs,
+  tests : bridge/tests/engine-site.test.mjs, studio/tests/site-components.test.ts (nouveau), studio/tests/catalog.test.ts (321 → 334)

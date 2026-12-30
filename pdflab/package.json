@@ -1,0 +1,10 @@
+{
+  "name": "pdflab",
+  "version": "1.0.0",
+  "description": "pdfLab — génération de PDF en JavaScript, API calquée sur ReportLab (canvas, platypus, graphics), sans dépendance.",
+  "type": "module",
+  "main": "dist/pdflab.mjs",
+  "browser": "dist/pdflab.js",
+  "scripts": { "build": "node tools/build-bundle.mjs", "test": "node --test tests/" },
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "kpartage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KPartage — moteur de partage natif BERKIOS (appareils, offres, réception, historique)",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": {
+    "manifest": "node scripts/generate-manifest.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

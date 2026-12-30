@@ -1,0 +1,38 @@
+module "ConnectionManager"
+
+# Trois états : « en-ligne » (internet ET serveur joignable),
+# « serveur-injoignable » (internet seul), « hors-ligne ».
+# Publie l'événement « reseau:change » à chaque transition et tient l'état « reseau.* ».
+
+fonction urlServeur() -> Texte
+  soit c = etat_observer("config.urlServeur")
+  soit url = "https://api.exemple.test"
+  si c.exists == vrai
+    url = c.value
+  retourner url
+
+publique fonction verifierReseau() -> Texte
+  soit etat = "hors-ligne"
+  soit internet = reseau_connecte()
+  si internet.value == vrai
+    etat = "serveur-injoignable"
+    soit serveur = reseau_url_accessible(urlServeur() + "/health")
+    si serveur.value == vrai
+      etat = "en-ligne"
+  soit avant = etat_observer("reseau.etat")
+  si avant.value != etat
+    etat_notifier("reseau.etat", etat)
+    evenement_emettre("reseau:change", {"etat": etat, "avant": avant.value})
+  retourner etat
+
+publique fonction estEnLigne() -> Bool
+  soit e = etat_observer("reseau.etat")
+  retourner e.value == "en-ligne"
+
+publique fonction mesurerLatence() -> Entier
+  soit mesure = reseau_latence(urlServeur() + "/health")
+  etat_notifier("reseau.latenceMs", mesure.value)
+  retourner mesure.value
+
+fonction demarrer() -> Vide
+  verifierReseau()

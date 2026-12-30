@@ -1,0 +1,38 @@
+module "GestionnaireChemins"
+
+# Où vivent les fichiers de l'application, selon la plateforme.
+# Les autres modules ne codent jamais un chemin en dur : ils appellent ce module
+# ou lisent l'état « chemins.* ».
+
+fonction racineApplication() -> Texte
+  soit racine = "AppData/MonApplication"
+  soit plateforme = systeme_plateforme()
+  si plateforme.value == "android"
+    racine = "documents-application"
+  si plateforme.value == "ios"
+    racine = "documents-application"
+  retourner racine
+
+# Appelée par l'hôte avant tout autre module qui en dépend.
+fonction initialiser() -> Vide
+  soit racine = racineApplication()
+  disque_creer_dossier(racine)
+  disque_creer_dossier(racine + "/donnees")
+  disque_creer_dossier(racine + "/cache")
+  disque_creer_dossier(racine + "/exports")
+  etat_notifier("chemins.racine", racine)
+  etat_notifier("chemins.base", racine + "/donnees/application.sqlite")
+  etat_notifier("chemins.cache", racine + "/cache")
+  etat_notifier("chemins.exports", racine + "/exports")
+
+publique fonction cheminBase() -> Texte
+  soit e = etat_observer("chemins.base")
+  retourner e.value
+
+publique fonction cheminExport(nom: Texte) -> Texte
+  soit e = etat_observer("chemins.exports")
+  soit chemin = e.value + "/" + nom
+  soit sur = chemin_securise(chemin)
+  si sur.value == faux
+    lever "Chemin d'export refusé : " + nom
+  retourner chemin

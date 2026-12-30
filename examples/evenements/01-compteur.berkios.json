@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Compteur de clics",
+  "description": "Compteur interactif avec incrémentation, décrémentation et remise à zéro.",
+  "author": "BERKIOS GRAPHIC",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 900,
+    "height": 620,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Compteur de clics",
+      "kind": "page",
+      "canvas": {
+        "width": 900,
+        "height": 620,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "name": "titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Compteur de clics",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 20,
+          "width": 500,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "count",
+          "name": "compteur",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Compteur",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 90,
+          "width": 220,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {
+            "min": 0
+          },
+          "inputKind": "number",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "plus",
+          "name": "incrementer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "+1",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 155,
+          "width": 140,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "increment-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Compteur augmenté.",
+                    "en": "Counter increased.",
+                    "es": "Contador incrementado.",
+                    "sw": "Kaunta imeongezwa.",
+                    "ar": "تمت زيادة العداد."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "minus",
+          "name": "decrementer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "-1",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 180,
+          "y": 155,
+          "width": 140,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "decrement-value",
+                  "targetWidgetId": "count",
+                  "step": 1
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "reset",
+          "name": "reinitialiser",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Réinitialiser",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 336,
+          "y": 155,
+          "width": 160,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "set-value",
+                  "targetWidgetId": "count",
+                  "value": "0"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Action terminée.",
+                    "en": "Action completed.",
+                    "es": "Acción completada.",
+                    "sw": "Kitendo kimekamilika.",
+                    "ar": "اكتمل الإجراء."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "name": "titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Compteur de clics",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 20,
+      "width": 500,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "count",
+      "name": "compteur",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Compteur",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 90,
+      "width": 220,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {
+        "min": 0
+      },
+      "inputKind": "number",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "plus",
+      "name": "incrementer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "+1",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 155,
+      "width": 140,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "increment-value",
+              "targetWidgetId": "count",
+              "step": 1
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Compteur augmenté.",
+                "en": "Counter increased.",
+                "es": "Contador incrementado.",
+                "sw": "Kaunta imeongezwa.",
+                "ar": "تمت زيادة العداد."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "minus",
+      "name": "decrementer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "-1",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 180,
+      "y": 155,
+      "width": 140,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "decrement-value",
+              "targetWidgetId": "count",
+              "step": 1
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "reset",
+      "name": "reinitialiser",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Réinitialiser",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 336,
+      "y": 155,
+      "width": 160,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "set-value",
+              "targetWidgetId": "count",
+              "value": "0"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Action terminée.",
+                "en": "Action completed.",
+                "es": "Acción completada.",
+                "sw": "Kitendo kimekamilika.",
+                "ar": "اكتمل الإجراء."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-20T00:00:00.000Z",
+  "updatedAt": "2026-10-20T00:00:00.000Z"
+}

@@ -1,0 +1,25 @@
+{
+  "format": "berkios-extension/1",
+  "id": "capture.audio",
+  "version": "1.0.0",
+  "type": "native-component",
+  "title": "Enregistreur audio / notes vocales liées à une ligne",
+  "targets": {
+    "flutter": {
+      "widgetTypes": ["audiorecorder"],
+      "componentIds": ["data.enregistreur.audio.notes"],
+      "dependencies": {
+        "record": "^5.1.2",
+        "audioplayers": "^6.1.0"
+      },
+      "dartImports": [
+        "package:record/record.dart",
+        "package:audioplayers/audioplayers.dart"
+      ],
+      "dartAdapterFile": "flutter/adapter.dart",
+      "renderers": [
+        { "widgetTypes": ["audiorecorder"], "constructor": "BerkiosAudioRecorder", "host": true }
+      ]
+    }
+  }
+}

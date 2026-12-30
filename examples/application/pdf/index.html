@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier PDF — pdfLab</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-ink:#fff;--danger:#dc2626;--ok:#059669;--radius:12px;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#111a2e;--ink:#e5e9f2;--muted:#94a3b8;--line:#22304d;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top h1{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+header.top h1 small{font-weight:500;color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;transition:transform .05s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{display:grid;grid-template-columns:minmax(360px,520px) 1fr;gap:16px;padding:16px 20px;height:calc(100vh - 62px)}
+@media (max-width:900px){main{grid-template-columns:1fr;height:auto}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-height:0}
+.editor{display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;gap:4px;padding:8px 8px 0;border-bottom:1px solid var(--line)}
+.tab{padding:8px 14px;border:0;background:none;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-weight:600}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.pane{padding:14px;overflow:auto;flex:1;min-height:0}
+.pane[hidden]{display:none}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:10px 12px}
+legend{font-weight:700;padding:0 6px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+label.f input,label.f select,label.f textarea{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;font-size:14px;color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:70px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px}
+.block{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--bg)}
+.block>header{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:700;font-size:12px}
+.block>header .ttl{flex:1;display:flex;gap:6px;align-items:center}
+.block .body{padding:10px;display:grid;gap:8px}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px}
+.add{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.preview{display:flex;flex-direction:column;overflow:hidden}
+.pv-bar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pv-bar .info{color:var(--muted);font-size:12px;flex:1;min-width:140px}
+.pv-body{flex:1;min-height:420px;position:relative;background:#525659}
+.pv-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#525659}
+.pv-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#e5e7eb;padding:24px}
+.msg{padding:8px 12px;font-size:13px;border-radius:8px;margin-bottom:10px}
+.msg.err{background:#fee2e2;color:#991b1b}
+.msg.ok{background:#d1fae5;color:#065f46}
+@media (prefers-color-scheme:dark){.msg.err{background:#450a0a;color:#fecaca}.msg.ok{background:#022c22;color:#a7f3d0}}
+#code{width:100%;min-height:340px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2;white-space:pre}
+.hint{color:var(--muted);font-size:12px;margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>📄 Atelier PDF <small>propulsé par pdfLab</small></h1>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px">Modèle
+    <select id="tpl" aria-label="Charger un modèle"><option value="">— choisir —</option><option value="facture">Facture</option><option value="rapport">Rapport</option><option value="lettre">Lettre</option><option value="vide">Document vide</option></select>
+  </label>
+  <span class="spacer"></span>
+  <button class="btn" id="b-open" title="Ouvrir dans un nouvel onglet">↗ Ouvrir</button>
+  <button class="btn" id="b-print" title="Imprimer le PDF">🖨 Imprimer</button>
+  <button class="btn primary" id="b-save" title="Télécharger le PDF">⬇ Télécharger</button>
+</header>
+
+<main>
+  <section class="card editor" aria-label="Édition">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-doc" aria-selected="true" aria-controls="p-doc">Document</button>
+      <button class="tab" role="tab" id="t-set" aria-selected="false" aria-controls="p-set">Mise en page</button>
+      <button class="tab" role="tab" id="t-code" aria-selected="false" aria-controls="p-code">Code pdfLab</button>
+    </div>
+    <div class="pane" id="p-doc" role="tabpanel" aria-labelledby="t-doc">
+      <div id="blocks"></div>
+      <div class="add" role="group" aria-label="Ajouter un bloc">
+        <button class="btn sm" data-add="heading">+ Titre de section</button><button class="btn sm" data-add="paragraph">+ Texte</button>
+        <button class="btn sm" data-add="list">+ Liste</button><button class="btn sm" data-add="table">+ Tableau</button>
+        <button class="btn sm" data-add="chart">+ Graphique</button><button class="btn sm" data-add="image">+ Image</button>
+        <button class="btn sm" data-add="barcode">+ Code-barres</button><button class="btn sm" data-add="qr">+ QR code</button><button class="btn sm" data-add="spacer">+ Espace</button>
+        <button class="btn sm" data-add="hr">+ Filet</button><button class="btn sm" data-add="pagebreak">+ Saut de page</button>
+        <button class="btn sm" data-add="toc">+ Sommaire</button>
+      </div>
+    </div>
+    <div class="pane" id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
+      <fieldset><legend>Document</legend>
+        <div class="grid2">
+          <label class="f">Titre<input id="s-title"></label><label class="f">Auteur<input id="s-author"></label>
+          <label class="f">Nom du fichier<input id="s-filename" placeholder="document.pdf"></label><label class="f">Filigrane<input id="s-watermark" placeholder="BROUILLON"></label>
+          <label class="f">Mot de passe d'ouverture (chiffrement AES-128, non mémorisé)<input id="s-pwd" type="password" autocomplete="new-password" placeholder="aucun"></label><label class="f">Droits interdits<select id="s-deny"><option value="">Aucun</option><option value="copy">Copie</option><option value="modify">Modification</option><option value="print">Impression</option><option value="copy,modify">Copie + modification</option><option value="copy,modify,print">Tout interdire</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Page</legend>
+        <div class="grid2">
+          <label class="f">Format<select id="s-size"><option>A4</option><option>A5</option><option>A3</option><option>LETTER</option><option>LEGAL</option></select></label>
+          <label class="f">Orientation<select id="s-orient"><option value="portrait">Portrait</option><option value="paysage">Paysage</option></select></label>
+          <label class="f">Marges (mm)<input id="s-margins" type="number" min="5" max="60" step="1"></label>
+          <label class="f">Taille du texte (pt)<input id="s-fsize" type="number" min="7" max="16" step="0.5"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Style</legend>
+        <div class="grid2">
+          <label class="f">Couleur d'accent<input id="s-accent" type="color"></label>
+          <label class="f">Police<select id="s-font"><option value="helvetica">Helvetica (sans empattement)</option><option value="times">Times (avec empattement)</option><option value="courier">Courier (chasse fixe)</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>En-tête et pied de page</legend>
+        <p class="hint">Variables : {page} {pages} {titre} {date} {auteur}</p>
+        <div class="grid2">
+          <label class="f">En-tête (gauche)<input id="s-hl"></label><label class="f">En-tête (droite)<input id="s-hr"></label>
+          <label class="f">Pied (gauche)<input id="s-fl"></label><label class="f">Pied (centre)<input id="s-fc"></label>
+        </div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="s-pn"> Numéroter les pages (« Page x / y »)</label>
+        <label class="chk"><input type="checkbox" id="s-outline"> Plan (signets) à partir des titres de section</label>
+      </fieldset>
+    </div>
+    <div class="pane" id="p-code" role="tabpanel" aria-labelledby="t-code" hidden>
+      <p class="hint">Écrivez le document comme avec ReportLab. L'objet <code>pdfLab</code> expose <code>Canvas</code>, <code>SimpleDocTemplate</code>, <code>Paragraph</code>, <code>Table</code>, <code>Spacer</code>, <code>getSampleStyleSheet</code>, <code>colors</code>, <code>cm</code>… Le code doit <b>retourner les octets</b> du PDF.</p>
+      <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <button class="btn primary sm" id="c-run">▶ Exécuter</button>
+        <button class="btn sm" id="c-platypus">Exemple platypus</button><button class="btn sm" id="c-canvas">Exemple canvas</button><button class="btn sm" id="c-spec">Description JSON actuelle</button>
+      </div>
+      <div id="c-msg" aria-live="polite"></div>
+      <label class="sr" for="code">Code pdfLab</label>
+      <textarea id="code" spellcheck="false"></textarea>
+    </div>
+  </section>
+
+  <section class="card preview" aria-label="Aperçu">
+    <div class="pv-bar">
+      <strong>Aperçu</strong><span class="info" id="info" aria-live="polite">—</span>
+      <button class="btn sm" id="b-refresh">↻ Actualiser</button>
+    </div>
+    <div class="pv-body">
+      <iframe id="frame" title="Aperçu du PDF"></iframe>
+      <div class="pv-fallback" id="fallback"><div><p>Votre navigateur n'affiche pas les PDF dans la page.</p><p>Utilisez <b>Ouvrir</b>, <b>Imprimer</b> ou <b>Télécharger</b>.</p></div></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="pdflab.js"></script>
+<script>
+"use strict";
+const { buildDocument, downloadPdf, printPdf, openPdf, pdfToObjectUrl, PdfLabError } = pdfLab;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = () => new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+const KEY = "pdflab-atelier-v1";
+let uid = 1;
+const mk = (type, props = {}) => ({ id: uid++, type, ...props });
+
+const defaults = () => ({
+  s: { title: "", author: "", filename: "document.pdf", watermark: "", size: "A4", orient: "portrait", margins: 20, fsize: 10.5, accent: "#2563eb", font: "helvetica", hl: "", hr: "", fl: "", fc: "", pn: true, outline: true },
+  blocks: [],
+});
+let state = defaults();
+let mode = "editor"; // "editor" | "code"
+let codeBytes = null;
+
+const TEMPLATES = {
+  vide: () => ({ ...defaults() }),
+  facture: () => ({
+    s: { ...defaults().s, title: "Facture n° 2026-001", author: "Ma Société", filename: "facture-2026-001.pdf", hl: "Ma Société", hr: "{date}", fc: "Merci de votre confiance", accent: "#0f766e" },
+    blocks: [
+      mk("title", { text: "Facture n° 2026-001" }), mk("subtitle", { text: `Émise le ${today()} · Échéance à 30 jours` }),
+      mk("keyvalue", { text: "Client;Awa Diop\nAdresse;12 rue des Palmiers, Lagos\nMode de paiement;Virement" }),
+      mk("heading", { text: "Détail", level: 1 }),
+      mk("table", { text: "Désignation;Qté;Prix unitaire;Total\nClavier mécanique;2;45,00;90,00\nSouris sans fil;1;19,90;19,90\nÉcran 24 pouces;1;139,00;139,00\nGarantie 2 ans;1;29,00;29,00", totals: "Total TTC;;;277,90", header: true }),
+      mk("paragraph", { text: "Règlement par virement sous 30 jours. Pénalité de retard : 3 fois le taux d'intérêt légal.", align: "left" }),
+      mk("barcode", { text: "FAC-2026-001" }),
+    ],
+  }),
+  rapport: () => ({
+    s: { ...defaults().s, title: "Rapport d'activité 2026", author: "Direction commerciale", filename: "rapport-2026.pdf", hl: "Rapport d'activité", hr: "{date}", accent: "#7c3aed" },
+    blocks: [
+      mk("title", { text: "Rapport d'activité 2026" }), mk("subtitle", { text: "Synthèse du premier semestre" }),
+      mk("toc", { text: "Sommaire" }),
+      mk("heading", { text: "Introduction", level: 1 }),
+      mk("paragraph", { text: "Ce document présente les <b>résultats</b> du semestre : ventes, marge et perspectives. Les chiffres proviennent du <i>système de gestion</i> et sont arrondis à l'euro.", align: "justify" }),
+      mk("heading", { text: "Ventes mensuelles", level: 1 }),
+      mk("chart", { kind: "bar", title: "Ventes (k€)", labels: "Jan;Fév;Mar;Avr;Mai;Juin", values: "42;55;48;61;70;66" }),
+      mk("table", { text: "Mois;Ventes (k€);Marge (%)\nJanvier;42;31\nFévrier;55;33\nMars;48;30\nAvril;61;35\nMai;70;36\nJuin;66;34", header: true, totals: "Total;342;" }),
+      mk("heading", { text: "Répartition par canal", level: 1 }),
+      mk("chart", { kind: "pie", title: "", labels: "Boutique;Web;Revendeurs", values: "45;35;20" }),
+      mk("heading", { text: "Perspectives", level: 1 }),
+      mk("list", { text: "Ouvrir deux points de vente\nRefondre le site web\nRenégocier les contrats fournisseurs" }),
+    ],
+  }),
+  lettre: () => ({
+    s: { ...defaults().s, title: "Lettre", author: "", filename: "lettre.pdf", pn: false, margins: 25, font: "times", fsize: 11.5, accent: "#1f2937" },
+    blocks: [
+      mk("paragraph", { text: "Awa Diop<br/>12 rue des Palmiers<br/>Lagos", align: "left" }), mk("spacer", { height: 10 }),
+      mk("paragraph", { text: `Lagos, le ${today()}`, align: "right" }), mk("spacer", { height: 10 }),
+      mk("paragraph", { text: "<b>Objet : demande de renseignements</b>", align: "left" }),
+      mk("paragraph", { text: "Madame, Monsieur,", align: "left" }),
+      mk("paragraph", { text: "Je me permets de vous écrire afin d'obtenir des informations sur vos conditions de livraison. Pourriez-vous m'indiquer les délais et les tarifs applicables à une commande de vingt articles ?", align: "justify" }),
+      mk("paragraph", { text: "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.", align: "justify" }),
+      mk("spacer", { height: 12 }), mk("paragraph", { text: "Awa Diop", align: "right" }),
+    ],
+  }),
+};
+
+// ———— description JSON ————
+function toSpec() {
+  const s = state.s;
+  const spec = {
+    title: s.title, author: s.author, filename: s.filename || "document.pdf", pageSize: s.size, orientation: s.orient, margins: Number(s.margins) || 20,
+    theme: { accent: s.accent, font: s.font, fontSize: Number(s.fsize) || 10.5 }, pageNumbers: !!s.pn, outline: !!s.outline, watermark: s.watermark || undefined, encrypt: s.pwd || s.deny ? { userPassword: s.pwd || "", ownerPassword: s.pwd ? s.pwd + "-proprio" : undefined, permissions: Object.fromEntries((s.deny || "").split(",").filter(Boolean).map((k) => [k, false])) } : undefined,
+    header: s.hl || s.hr ? { left: s.hl, center: "", right: s.hr } : undefined,
+    footer: s.fl || s.fc ? { left: s.fl, center: s.fc, right: "" } : undefined, content: [],
+  };
+  const lines = (t) => String(t || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  for (const b of state.blocks) {
+    switch (b.type) {
+      case "title": case "subtitle": spec.content.push({ type: b.type, text: b.text, markup: true }); break;
+      case "heading": spec.content.push({ type: "heading", level: b.level || 1, text: b.text }); break;
+      case "paragraph": spec.content.push({ type: "paragraph", text: b.text, markup: true, align: b.align }); break;
+      case "list": spec.content.push({ type: b.ordered ? "numbered" : "list", items: lines(b.text) }); break;
+      case "keyvalue": spec.content.push({ type: "keyvalue", rows: lines(b.text).map((l) => l.split(";").map((c) => c.trim())) }); break;
+      case "table": { const rows = lines(b.text).map((l) => l.split(l.includes(";") ? ";" : "\t").map((c) => c.trim())); spec.content.push({ type: "table", header: b.header !== false ? rows[0] : null, rows: b.header !== false ? rows.slice(1) : rows, totals: b.totals ? String(b.totals).split(";") : undefined }); break; }
+      case "chart": spec.content.push({ type: "chart", kind: b.kind, title: b.title || undefined, labels: String(b.labels || "").split(";").map((x) => x.trim()), series: [{ name: b.title || "", values: String(b.values || "").split(";").map((x) => parseFloat(x.replace(",", ".")) || 0) }] }); break;
+      case "image": if (b.src) spec.content.push({ type: "image", src: b.src, width: b.width || undefined }); break;
+      case "qr": if (b.text) spec.content.push({ type: "qr", value: b.text, size: Number(b.size) || 30 }); break;
+      case "barcode": if (b.text) spec.content.push({ type: "barcode", value: b.text }); break;
+      case "spacer": spec.content.push({ type: "spacer", height: Number(b.height) || 6 }); break;
+      case "hr": spec.content.push({ type: "hr" }); break;
+      case "pagebreak": spec.content.push({ type: "pagebreak" }); break;
+      case "toc": spec.content.push({ type: "toc", title: b.text || "Sommaire" }); break;
+    }
+  }
+  return spec;
+}
+
+// ———— rendu de l'éditeur de blocs ————
+const LABELS = { title: "Titre", subtitle: "Sous-titre", heading: "Titre de section", paragraph: "Texte", list: "Liste", keyvalue: "Fiche clé/valeur", table: "Tableau", chart: "Graphique", image: "Image", qr: "QR code", barcode: "Code-barres", spacer: "Espace", hr: "Filet", pagebreak: "Saut de page", toc: "Sommaire" };
+const ICON = { title: "𝗧", subtitle: "𝘁", heading: "§", paragraph: "¶", list: "•", keyvalue: "⇄", table: "▦", chart: "▥", image: "🖼", qr: "▦", barcode: "║║", spacer: "↕", hr: "—", pagebreak: "⤓", toc: "☰" };
+function fields(b) {
+  const f = (name, label, v, extra = "") => `<label class="f">${label}<input data-f="${name}" value="${esc(v)}" ${extra}></label>`;
+  const ta = (name, label, v, rows = 4) => `<label class="f">${label}<textarea data-f="${name}" rows="${rows}">${esc(v)}</textarea></label>`;
+  const sel = (name, label, v, opts) => `<label class="f">${label}<select data-f="${name}">${opts.map(([val, t]) => `<option value="${val}" ${val === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+  switch (b.type) {
+    case "title": case "subtitle": return f("text", "Texte", b.text);
+    case "heading": return `<div class="grid2">${f("text", "Texte", b.text)}${sel("level", "Niveau", String(b.level || 1), [["1", "1 — principal"], ["2", "2"], ["3", "3"]])}</div>`;
+    case "paragraph": return `${ta("text", "Texte (balises <b> <i> <u> <br/> autorisées)", b.text, 4)}${sel("align", "Alignement", b.align || "left", [["left", "Gauche"], ["center", "Centré"], ["right", "Droite"], ["justify", "Justifié"]])}`;
+    case "list": return `${ta("text", "Un élément par ligne", b.text, 4)}<label class="chk"><input type="checkbox" data-f="ordered" ${b.ordered ? "checked" : ""}> Liste numérotée</label>`;
+    case "keyvalue": return ta("text", "Une ligne par couple : Clé;Valeur", b.text, 4);
+    case "table": return `${ta("text", "Une ligne par rangée, cellules séparées par ; (ou collées depuis Excel)", b.text, 6)}<div class="grid2">${f("totals", "Ligne de total (facultative)", b.totals || "", 'placeholder="Total;;;277,90"')}<label class="chk" style="align-self:end"><input type="checkbox" data-f="header" ${b.header !== false ? "checked" : ""}> 1re ligne = en-tête</label></div>`;
+    case "chart": return `<div class="grid2">${sel("kind", "Type", b.kind || "bar", [["bar", "Barres"], ["line", "Courbe"], ["pie", "Secteurs"]])}${f("title", "Titre", b.title || "")}</div>${f("labels", "Libellés (séparés par ;)", b.labels || "")}${f("values", "Valeurs (séparées par ;)", b.values || "")}`;
+    case "image": return `<label class="f">Image (PNG, JPEG, WebP, GIF, SVG)<input type="file" accept="image/*" data-file></label>${b.src ? `<small style="color:var(--ok)">✓ image chargée</small>` : ""}${f("width", "Largeur (mm, facultatif)", b.width || "", 'type="number" min="5" max="400"')}`;
+    case "qr": return f("text", "Contenu (texte, URL…)", b.text || "") + f("size", "Taille (mm)", b.size || 30);
+    case "barcode": return f("text", "Valeur (ASCII)", b.text || "");
+    case "spacer": return f("height", "Hauteur (mm)", b.height ?? 6, 'type="number" min="1" max="200"');
+    case "toc": return f("text", "Titre du sommaire", b.text || "Sommaire");
+    default: return `<small style="color:var(--muted)">Aucun réglage.</small>`;
+  }
+}
+function renderBlocks() {
+  const root = $("#blocks");
+  if (!state.blocks.length) { root.innerHTML = `<div class="msg ok">Document vide : choisissez un modèle en haut, ou ajoutez des blocs ci-dessous.</div>`; return; }
+  root.innerHTML = state.blocks.map((b, i) => `<div class="block" data-i="${i}"><header><span class="ttl"><span aria-hidden="true">${ICON[b.type] || "□"}</span>${LABELS[b.type] || b.type}</span>
+    <button class="btn sm ghost" data-act="up" aria-label="Monter" ${i === 0 ? "disabled" : ""}>↑</button><button class="btn sm ghost" data-act="down" aria-label="Descendre" ${i === state.blocks.length - 1 ? "disabled" : ""}>↓</button>
+    <button class="btn sm ghost" data-act="dup" aria-label="Dupliquer">⧉</button><button class="btn sm ghost danger" data-act="del" aria-label="Supprimer">✕</button></header>
+    <div class="body">${fields(b)}</div></div>`).join("");
+}
+function renderSettings() {
+  const s = state.s, set = (id, v) => { const el = $("#" + id); if (el.type === "checkbox") el.checked = !!v; else el.value = v ?? ""; };
+  set("s-title", s.title); set("s-author", s.author); set("s-filename", s.filename); set("s-watermark", s.watermark); set("s-pwd", s.pwd || ""); set("s-deny", s.deny || ""); set("s-size", s.size); set("s-orient", s.orient);
+  set("s-margins", s.margins); set("s-fsize", s.fsize); set("s-accent", s.accent); set("s-font", s.font); set("s-hl", s.hl); set("s-hr", s.hr); set("s-fl", s.fl); set("s-fc", s.fc); set("s-pn", s.pn); set("s-outline", s.outline);
+}
+const SMAP = { "s-title": "title", "s-author": "author", "s-filename": "filename", "s-watermark": "watermark", "s-size": "size", "s-orient": "orient", "s-margins": "margins", "s-fsize": "fsize", "s-accent": "accent", "s-font": "font", "s-hl": "hl", "s-hr": "hr", "s-fl": "fl", "s-fc": "fc", "s-pn": "pn", "s-outline": "outline", "s-pwd": "pwd", "s-deny": "deny" };
+
+// ———— génération et aperçu ————
+let timer = 0, curUrl = null, lastBytes = null;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ state: { ...state, s: { ...state.s, pwd: "" } }, uid, code: $("#code").value })); } catch { /* quota ou mode privé */ } }
+function pages(bytes) { const m = /\/Type \/Pages \/Count (\d+)/.exec(new TextDecoder("latin1").decode(bytes)); return m ? +m[1] : 0; }
+function show(bytes, label) {
+  lastBytes = bytes;
+  if (curUrl) URL.revokeObjectURL(curUrl);
+  curUrl = pdfToObjectUrl(bytes);
+  $("#frame").src = curUrl + "#toolbar=1&navpanes=0";
+  const n = pages(bytes);
+  $("#info").textContent = `${label} · ${n} page${n > 1 ? "s" : ""} · ${(bytes.length / 1024).toFixed(1)} Ko`;
+  const plug = navigator.pdfViewerEnabled !== false; $("#fallback").style.display = plug ? "none" : "flex";
+}
+function regenerate() {
+  clearTimeout(timer);
+  if (mode === "code") return runCode();
+  try { const bytes = buildDocument(toSpec()); show(bytes, state.s.filename || "document.pdf"); $("#c-msg").innerHTML = ""; }
+  catch (e) { $("#info").textContent = "Erreur : " + e.message; }
+  save();
+}
+const later = () => { clearTimeout(timer); timer = setTimeout(regenerate, 450); save(); };
+function currentBytes() { if (mode === "code" && !lastBytes) runCode(); return lastBytes || buildDocument(toSpec()); }
+function fileName() { return mode === "code" ? "document-code.pdf" : (state.s.filename || "document.pdf"); }
+
+// ———— code ————
+const SAMPLE_PLATYPUS = `// Style ReportLab : platypus (flux de contenu sur plusieurs pages)
+const { SimpleDocTemplate, Paragraph, Spacer, Table, ListFlowable, getSampleStyleSheet, ParagraphStyle, colors, cm, A4, TA_JUSTIFY } = pdfLab;
+
+const styles = getSampleStyleSheet();
+const justifie = new ParagraphStyle("Justifie", styles.BodyText, { alignment: TA_JUSTIFY, leading: 14 });
+
+const rows = [["Produit", "Qté", "Prix"]];
+for (let i = 1; i <= 40; i++) rows.push(["Article " + i, String(i), (i * 3.5).toFixed(2).replace(".", ",") + " €"]);
+
+const story = [
+  new Paragraph("Rapport généré par le code", styles.Title),
+  new Paragraph("Texte en <b>gras</b>, en <i>italique</i>, <u>souligné</u> et <font color='#dc2626'>coloré</font>. ".repeat(6), justifie),
+  new ListFlowable(["Premier point", "Deuxième point", "Troisième point"], { bulletType: "bullet" }),
+  new Spacer(1, 0.5 * cm),
+  new Table(rows, {
+    repeatRows: 1,
+    style: [
+      ["BACKGROUND", [0, 0], [-1, 0], colors.darkslateblue],
+      ["TEXTCOLOR", [0, 0], [-1, 0], colors.white],
+      ["ROWBACKGROUNDS", [0, 1], [-1, -1], [colors.white, colors.whitesmoke]],
+      ["GRID", [0, 0], [-1, -1], 0.4, colors.lightgrey],
+      ["ALIGN", [1, 1], [-1, -1], "RIGHT"],
+    ],
+  }),
+];
+
+const doc = new SimpleDocTemplate("rapport.pdf", { pagesize: A4, title: "Rapport", leftMargin: 2 * cm, rightMargin: 2 * cm, topMargin: 2 * cm, bottomMargin: 2 * cm });
+return doc.build(story,
+  (canvas, d) => { canvas.setFont("Helvetica", 8); canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, "Page " + d.page); },
+  (canvas, d) => { canvas.setFont("Helvetica", 8); canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, "Page " + d.page); });`;
+const SAMPLE_CANVAS = `// Style ReportLab : canvas (dessin à la position exacte, origine en bas à gauche)
+const { Canvas, colors, cm, A4 } = pdfLab;
+const c = new Canvas("dessin.pdf", { pagesize: A4 });
+c.setTitle("Dessin au canvas");
+
+c.setFillColor(colors.HexColor("#2563eb")); c.rect(2 * cm, 25 * cm, 17 * cm, 2.5 * cm, 0, 1);
+c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 26); c.drawString(2.6 * cm, 25.9 * cm, "pdfLab — canvas");
+
+c.setStrokeColor(colors.darkgreen); c.setLineWidth(2); c.setDash(6, 3); c.roundRect(2 * cm, 15 * cm, 8 * cm, 6 * cm, 14, 1, 0); c.setDash([]);
+c.setFillColor(colors.orange, 0.6); c.circle(14 * cm, 18 * cm, 2.5 * cm, 1, 1);
+c.setFillColor(colors.crimson); c.wedge(11 * cm, 9 * cm, 19 * cm, 15 * cm, 20, 140, 1, 1);
+
+c.saveState(); c.translate(5 * cm, 8 * cm); c.rotate(25); c.setFillColor(colors.black); c.setFont("Times-Italic", 20);
+c.drawCentredString(0, 0, "Texte tourné de 25°"); c.restoreState();
+
+const t = c.beginText(2 * cm, 6 * cm); t.setFont("Courier", 11, 15);
+t.textLines("Objet texte :\\n  ligne 2\\n  ligne 3 — accents éàçœ €"); c.drawText(t);
+c.linkURL("https://www.reportlab.com", [2 * cm, 3 * cm, 9 * cm, 3.8 * cm], false, 1, colors.blue);
+c.setFont("Helvetica", 11); c.setFillColor(colors.blue); c.drawString(2.1 * cm, 3.3 * cm, "Lien cliquable");
+return c.save();`;
+function runCode() {
+  const msg = $("#c-msg");
+  try {
+    const out = new Function("pdfLab", $("#code").value)(pdfLab);
+    if (!(out instanceof Uint8Array)) throw new Error("Le code doit retourner les octets du PDF (return doc.build(story) ou return canvas.save()).");
+    show(out, "code pdfLab"); msg.innerHTML = `<div class="msg ok">Exécuté sans erreur.</div>`;
+  } catch (e) { msg.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; $("#info").textContent = "Erreur dans le code"; }
+  save();
+}
+
+// ———— événements ————
+function setTab(id) {
+  for (const t of ["doc", "set", "code"]) { const on = t === id; $("#t-" + t).setAttribute("aria-selected", on); $("#p-" + t).hidden = !on; }
+  mode = id === "code" ? "code" : "editor"; lastBytes = null; regenerate();
+}
+for (const t of ["doc", "set", "code"]) $("#t-" + t).addEventListener("click", () => setTab(t));
+$("#blocks").addEventListener("input", (e) => {
+  const el = e.target.closest("[data-f]"); if (!el) return; const b = state.blocks[+el.closest(".block").dataset.i];
+  b[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value; if (el.dataset.f === "level") b.level = +el.value; later();
+});
+$("#blocks").addEventListener("change", async (e) => {
+  const el = e.target.closest("[data-file]"); if (!el || !el.files[0]) return; const b = state.blocks[+el.closest(".block").dataset.i];
+  try { b.src = await toImageData(el.files[0]); renderBlocks(); regenerate(); } catch (err) { toast("Image refusée : " + err.message); }
+});
+$("#blocks").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-act]"); if (!btn) return; const i = +btn.closest(".block").dataset.i, a = btn.dataset.act, L = state.blocks;
+  if (a === "del") L.splice(i, 1); else if (a === "dup") L.splice(i + 1, 0, { ...L[i], id: uid++ }); else if (a === "up" && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]]; else if (a === "down" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+  renderBlocks(); regenerate();
+});
+document.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+  const t = b.dataset.add, d = { qr: { text: "https://exemple.org", size: 30 }, heading: { text: "Nouvelle section", level: 1 }, paragraph: { text: "Votre texte ici.", align: "left" }, list: { text: "Premier\nDeuxième" }, table: { text: "Colonne A;Colonne B\n1;2\n3;4", header: true }, chart: { kind: "bar", title: "", labels: "A;B;C", values: "10;20;15" }, image: {}, barcode: { text: "ABC-123" }, spacer: { height: 8 }, toc: { text: "Sommaire" } }[t] || {};
+  state.blocks.push(mk(t, d)); renderBlocks(); regenerate(); $("#p-doc").scrollTop = 1e9;
+}));
+for (const [id, key] of Object.entries(SMAP)) $("#" + id).addEventListener("input", (e) => { state.s[key] = e.target.type === "checkbox" ? e.target.checked : e.target.value; later(); });
+$("#tpl").addEventListener("change", (e) => { const t = e.target.value; if (!t) return; state = TEMPLATES[t](); e.target.value = ""; renderSettings(); renderBlocks(); setTab("doc"); toast("Modèle chargé"); });
+$("#b-refresh").addEventListener("click", () => { lastBytes = null; regenerate(); });
+$("#b-save").addEventListener("click", () => { try { toast("Téléchargé : " + downloadPdf(currentBytes(), fileName())); } catch (e) { toast(e.message); } });
+$("#b-print").addEventListener("click", async () => { try { await printPdf(currentBytes()); } catch (e) { toast(e.message); } });
+$("#b-open").addEventListener("click", () => { try { openPdf(currentBytes()); } catch (e) { toast(e.message); } });
+$("#c-run").addEventListener("click", runCode);
+$("#c-platypus").addEventListener("click", () => { $("#code").value = SAMPLE_PLATYPUS; runCode(); });
+$("#c-canvas").addEventListener("click", () => { $("#code").value = SAMPLE_CANVAS; runCode(); });
+$("#c-spec").addEventListener("click", () => { const spec = toSpec(); $("#code").value = `// Description JSON du document courant, construite avec pdfLab.buildDocument()\nconst spec = ${JSON.stringify(spec, (k, v) => (k === "src" && typeof v === "string" && v.length > 60 ? v.slice(0, 40) + "…" : v), 2)};\nreturn pdfLab.buildDocument(spec);`; runCode(); });
+$("#code").addEventListener("keydown", (e) => {
+  if (e.key === "Tab") { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runCode(); }
+});
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") { e.preventDefault(); $("#b-print").click(); } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); $("#b-save").click(); } });
+
+// image → PNG/JPEG (WebP, GIF, SVG… sont convertis par un canvas)
+async function toImageData(file) {
+  if (file.size > 8e6) throw new Error("fichier trop volumineux (8 Mo maximum)");
+  const url = URL.createObjectURL(file);
+  try {
+    if (file.type === "image/png" || file.type === "image/jpeg") return await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ko(new Error("lecture impossible")); r.readAsDataURL(file); });
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("format non reconnu")); i.src = url; });
+    const c = document.createElement("canvas"); c.width = img.naturalWidth || 600; c.height = img.naturalHeight || 400; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/png");
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// démarrage
+(function init() {
+  $("#code").value = SAMPLE_PLATYPUS;
+  let restored = false;
+  try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (d.state && Array.isArray(d.state.blocks)) { state = { s: { ...defaults().s, ...d.state.s }, blocks: d.state.blocks }; uid = d.uid || 1000; if (d.code) $("#code").value = d.code; restored = state.blocks.length > 0; } } } catch { /* ignoré */ }
+  if (!restored) state = TEMPLATES.facture();
+  renderSettings(); renderBlocks(); regenerate();
+  window.pdfLabApp = { toSpec, get state() { return state; }, regenerate, currentBytes }; // utile pour les tests
+})();
+window.addEventListener("beforeunload", () => { if (curUrl) URL.revokeObjectURL(curUrl); });
+</script>
+</body>
+</html>

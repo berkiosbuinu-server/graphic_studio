@@ -1,0 +1,37 @@
+{
+  "format": "berkios-extension/1",
+  "id": "pdf.viewer",
+  "version": "1.0.0",
+  "type": "native-component",
+  "title": "Lecteur PDF natif",
+  "targets": {
+    "flutter": {
+      "widgetTypes": [
+        "pdfreader",
+        "pdf-reader"
+      ],
+      "componentIds": [
+        "pdfreader",
+        "filepdfreader"
+      ],
+      "dependencies": {
+        "file_picker": "^10.3.7",
+        "pdfrx": "^2.6.5"
+      },
+      "dartImports": [
+        "package:file_picker/file_picker.dart",
+        "package:pdfrx/pdfrx.dart"
+      ],
+      "dartAdapterFile": "flutter/adapter.dart",
+      "renderers": [
+        {
+          "widgetTypes": [
+            "pdfreader",
+            "pdf-reader"
+          ],
+          "constructor": "BerkiosPdfReader"
+        }
+      ]
+    }
+  }
+}

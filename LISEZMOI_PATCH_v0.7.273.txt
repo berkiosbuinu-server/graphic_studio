@@ -1,0 +1,5 @@
+PATCH BERKIOS GRAPHIC v0.7.273 (contient aussi le correctif v0.7.272 : images Excel dessinées)
+1. Décompressez à la racine du projet (dossier contenant bridge/, studio/, VERSION.txt), en remplaçant les fichiers.
+2. REGÉNÉREZ l'application Flutter depuis MA_BOUTIKA_FACTURE_corrige.berkios (le main.dart actuel contient encore l'erreur _num).
+3. flutter run -d windows  (ou flutter build windows)
+Test : cd bridge ; node --experimental-strip-types --test tests/generator.test.mjs  -> 46 tests réussis.

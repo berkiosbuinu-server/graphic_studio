@@ -1,0 +1,36 @@
+CHANGELOG.md
+EXTENSIONS_NATIVES.md
+bridge/engines/berkios/host/main.js
+bridge/engines/site/index.mjs
+bridge/extensions.mjs
+bridge/generator.mjs
+bridge/libraries.mjs
+bridge/runtime/berkios_script.dart
+docs/LIBRARIES.md
+docs/PROTOCOLE_RUNTIME_v1.md
+docs/berkios-project.schema.json
+examples/INDEX.md
+libraries-repo/README.md
+libraries-repo/scripts/build-release.mjs
+protocol/engine.mjs
+studio/src/main.ts
+studio/src/model/component-catalog.ts
+studio/src/model/component-script.ts
+studio/src/model/libraries.ts
+studio/src/model/library-registry.ts
+studio/src/model/project.ts
+
+- `berkios_sql/` : nouveau module DSL SQL multilingue PostgreSQL (parseur, compilateur, exécuteur, CLI et tests).
+
+PATCH BERKIOS PYTHON ENGINE (v0.7.330)
+- bridge/python-engine.mjs
+- bridge/server.mjs
+- bridge/tests/python-engine.test.mjs
+- studio/src/main.ts
+- studio/src/model/component-script.ts
+- studio/src/style.css
+- studio/tests/component-script-python.test.ts
+- berkios_python/README.md
+- PATCH_BERKIOS_PYTHON_ENGINE_v0.7.330.md
+
+v0.7.353 : studio/src/main.ts, studio/src/style.css, studio/src/model/project.ts, bridge/generator.mjs, studio/tests/interface-scroll*.test.ts, bridge/tests/interface-scroll-flutter.test.mjs, examples/application/defilement/*, examples/INDEX.md

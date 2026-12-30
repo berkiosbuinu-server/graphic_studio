@@ -1,0 +1,16 @@
+{
+  "name": "comptalib",
+  "version": "1.0.0",
+  "private": true,
+  "description": "comptaLib — comptabilité en partie double pour BERKIOS (plan comptable, écritures, grand livre, balance, résultat, bilan, clôture, TVA, amortissements, paie)",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": {
+    "manifest": "node scripts/generate-manifest.mjs",
+    "docs": "node scripts/generate-docs.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+module "DiagnosticSysteme"
+
+fn main() -> Int
+  soit nom = systeme.nom()
+  soit version = systeme.version()
+  soit architecture = systeme.architecture()
+  soit processeurs = systeme.processeurs()
+  soit memoire = systeme.memoire()
+
+  afficher "Nom du système : " + nom
+  afficher "Version : " + version
+  afficher "Architecture : " + architecture
+  afficher "Processeurs logiques : " + processeurs
+  afficher "Mémoire totale (octets) : " + memoire.total
+  afficher "Mémoire libre (octets) : " + memoire.libre
+  retourner 0

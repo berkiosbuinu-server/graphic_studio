@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Prise de rendez-vous",
+  "description": "Formulaire de rendez-vous avec contrôle du nom et confirmation localisée.",
+  "author": "BERKIOS GRAPHIC",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 900,
+    "height": 620,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Prise de rendez-vous",
+      "kind": "page",
+      "canvas": {
+        "width": 900,
+        "height": 620,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "name": "titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Prise de rendez-vous",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 20,
+          "width": 500,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "client",
+          "name": "client",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Nom du client",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "date",
+          "name": "date",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Date (AAAA-MM-JJ)",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 320,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "date",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "time",
+          "name": "heure",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Heure",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 150,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "time",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "confirm",
+          "name": "confirmer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Confirmer le rendez-vous",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 220,
+          "width": 250,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Vérifiez les valeurs saisies.",
+                    "en": "Check the entered values.",
+                    "es": "Compruebe los valores introducidos.",
+                    "sw": "Kagua thamani ulizoingiza.",
+                    "ar": "تحقق من القيم المدخلة."
+                  },
+                  "when": {
+                    "widgetId": "client",
+                    "operator": "empty",
+                    "value": ""
+                  }
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Confirmation enregistrée.",
+                    "en": "Confirmation saved.",
+                    "es": "Confirmación guardada.",
+                    "sw": "Uthibitisho umehifadhiwa.",
+                    "ar": "تم حفظ التأكيد."
+                  },
+                  "when": {
+                    "widgetId": "client",
+                    "operator": "truthy",
+                    "value": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "cancel",
+          "name": "annuler",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Annuler",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 290,
+          "y": 220,
+          "width": 150,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "reset-form"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Action terminée.",
+                    "en": "Action completed.",
+                    "es": "Acción completada.",
+                    "sw": "Kitendo kimekamilika.",
+                    "ar": "اكتمل الإجراء."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "name": "titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Prise de rendez-vous",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 20,
+      "width": 500,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "client",
+      "name": "client",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Nom du client",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "date",
+      "name": "date",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Date (AAAA-MM-JJ)",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 320,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "date",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "time",
+      "name": "heure",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Heure",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 150,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "time",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "confirm",
+      "name": "confirmer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Confirmer le rendez-vous",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 220,
+      "width": 250,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Vérifiez les valeurs saisies.",
+                "en": "Check the entered values.",
+                "es": "Compruebe los valores introducidos.",
+                "sw": "Kagua thamani ulizoingiza.",
+                "ar": "تحقق من القيم المدخلة."
+              },
+              "when": {
+                "widgetId": "client",
+                "operator": "empty",
+                "value": ""
+              }
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Confirmation enregistrée.",
+                "en": "Confirmation saved.",
+                "es": "Confirmación guardada.",
+                "sw": "Uthibitisho umehifadhiwa.",
+                "ar": "تم حفظ التأكيد."
+              },
+              "when": {
+                "widgetId": "client",
+                "operator": "truthy",
+                "value": ""
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "cancel",
+      "name": "annuler",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Annuler",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 290,
+      "y": 220,
+      "width": 150,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "reset-form"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Action terminée.",
+                "en": "Action completed.",
+                "es": "Acción completada.",
+                "sw": "Kitendo kimekamilika.",
+                "ar": "اكتمل الإجراء."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-20T00:00:00.000Z",
+  "updatedAt": "2026-10-20T00:00:00.000Z"
+}

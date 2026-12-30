@@ -1,0 +1,95 @@
+{
+  "format": "berkios-native-library/1",
+  "id": "berkrypt",
+  "version": "1.0.0",
+  "title": "Berkrypt — bcrypt compatible Python",
+  "description": "Bibliothèque native de hachage de mots de passe compatible avec l'API Python bcrypt : hashpw, checkpw et gensalt. Empreintes bcrypt standard $2a$/$2b$/$2y$.",
+  "license": "MIT",
+  "runtime": {
+    "node": ">=22"
+  },
+  "permission": "security.password",
+  "commands": [
+    {
+      "id": "berkrypt-hasher",
+      "labels": {
+        "fr": "Hache un mot de passe en bcrypt",
+        "en": "Hash a password with bcrypt"
+      },
+      "parameters": [
+        "mot-de-passe",
+        "cout?"
+      ],
+      "returns": "string",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "berkrypt-verifier",
+      "labels": {
+        "fr": "Vérifie un mot de passe contre une empreinte bcrypt",
+        "en": "Check a password against a bcrypt hash"
+      },
+      "parameters": [
+        "mot-de-passe",
+        "empreinte"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "berkrypt-sel-generer",
+      "labels": {
+        "fr": "Génère un sel bcrypt compatible Python bcrypt.gensalt",
+        "en": "Generate a bcrypt salt"
+      },
+      "parameters": [
+        "cout?"
+      ],
+      "returns": "string",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "berkrypt-empreinte-valider",
+      "labels": {
+        "fr": "Valide le format d'une empreinte bcrypt",
+        "en": "Validate a bcrypt hash"
+      },
+      "parameters": [
+        "empreinte"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "berkrypt-cout-lire",
+      "labels": {
+        "fr": "Lit le coût d'une empreinte bcrypt",
+        "en": "Read bcrypt cost"
+      },
+      "parameters": [
+        "empreinte"
+      ],
+      "returns": "integer",
+      "permission": "security.password",
+      "execution": "bridge"
+    },
+    {
+      "id": "berkrypt-mise-a-jour-requise",
+      "labels": {
+        "fr": "Indique si le coût bcrypt doit être augmenté",
+        "en": "Check whether bcrypt hash needs rehashing"
+      },
+      "parameters": [
+        "empreinte",
+        "cout-cible?"
+      ],
+      "returns": "boolean",
+      "permission": "security.password",
+      "execution": "bridge"
+    }
+  ]
+}

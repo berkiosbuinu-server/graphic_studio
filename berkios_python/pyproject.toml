@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "berkios-python"
+version = "0.1.0"
+description = "Pont d'importation Python vers BERKIOS Studio"
+requires-python = ">=3.10"
+[project.scripts]
+berkios-python = "berkios_python.cli:main"
+[tool.setuptools]
+packages = ["berkios_python"]

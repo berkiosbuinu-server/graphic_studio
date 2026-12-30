@@ -1,0 +1,37 @@
+# Exemple BERKIOS CODE (v0.7.304) : récursion, méthode par défaut d'interface, propriété statique.
+# Variables « local » : indispensables en récursion, sinon les appels imbriqués écrasent les valeurs de l'appelant.
+fonction fact n
+  si "$n" <= 1 alors renvoyer 1
+  local m
+  local sous
+  calculer "$m" "$n" - "$un"
+  $sous = fact $m
+  calculer "$p" "$n" * "$sous"
+  renvoyer "{$p}"
+
+interface Salueur
+  methode nom
+  methode saluer
+    $n = $self.nom
+    renvoyer "Bonjour {$n}"
+
+classe Awa implemente Salueur
+  methode nom
+    renvoyer "Awa"
+
+classe Registre
+  prive statique champ _n 0
+  statique propriete total
+    lire
+      renvoyer "{$Registre._n}"
+    ecrire v
+      si "$v" >= 0 alors set "$Registre._n" "{$v}"
+
+quand clic
+  $un = 1
+  $f = fact 6
+  nouveau Awa "$a"
+  $s = $a.saluer
+  $Registre.total = 3
+  $t = $Registre.total
+  message "6! = {$f} — {$s} — total {$t}"

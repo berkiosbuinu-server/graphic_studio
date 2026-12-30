@@ -1,0 +1,623 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://berkios.dev/schemas/project-1.3.schema.json",
+  "title": "BERKIOS GRAPHIC project schema 1.3",
+  "description": "Schéma officiel des projets BERKIOS GRAPHIC v1.3. Les versions historiques 1.0, 1.1 et 1.2 restent acceptées par migration.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "mode",
+    "targets",
+    "widgets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.3"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "appVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][A-Za-z0-9.-]+)?$"
+    },
+    "androidPackageId": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z][A-Za-z0-9_]*\\.)+[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "mode": {
+      "enum": [
+        "excel",
+        "standalone"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "excel",
+          "windows",
+          "macos",
+          "linux",
+          "android",
+          "ios"
+        ]
+      }
+    },
+    "edition": {
+      "enum": [
+        "free",
+        "pro",
+        "premium"
+      ]
+    },
+    "canvas": {
+      "$ref": "#/$defs/canvas"
+    },
+    "widgets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/widget"
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/interface"
+      }
+    },
+    "activeInterfaceId": {
+      "type": "string"
+    },
+    "mainInterfaceId": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "primaryLanguage": {
+      "type": "string"
+    },
+    "codeLanguage": {
+      "type": "string",
+      "enum": ["fr", "en", "es", "sw"],
+      "default": "fr",
+      "description": "Langue de syntaxe de BERKIOS Core, indépendante de la langue de l’interface utilisateur."
+    },
+    "availableLanguages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "dataModels": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/dataModel"
+      }
+    },
+    "layout": {
+      "$ref": "#/$defs/layout"
+    }
+  },
+  "$defs": {
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 4000
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 4000
+        },
+        "background": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "interface": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "widgets"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "page",
+            "modal",
+            "drawer"
+          ]
+        },
+        "theme": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "canvas": {
+          "$ref": "#/$defs/canvas"
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/widget"
+          }
+        },
+        "windowSettings": {
+          "type": "object",
+          "properties": {
+            "scrollable": { "type": "boolean", "description": "Défilement de l'interface : false/absent = interface ajustée à la fenêtre ; true = taille naturelle avec barres de défilement." },
+            "scrollDirection": { "enum": ["vertical", "horizontal", "both"], "description": "Sens du défilement quand scrollable est vrai (défaut : vertical)." },
+            "scrollContentWidth": { "type": "integer", "minimum": 0, "maximum": 50000, "description": "Largeur minimale de la zone de contenu défilante (0 ou absent = automatique)." },
+            "scrollContentHeight": { "type": "integer", "minimum": 0, "maximum": 50000, "description": "Hauteur minimale de la zone de contenu défilante (0 ou absent = automatique)." }
+          }
+        },
+        "script": {
+          "type": "object",
+          "description": "Code de l'interface : variables globales, fonctions partagées, « quand chargement ».",
+          "required": ["language", "source"],
+          "properties": {
+            "language": { "type": "string" },
+            "source": { "type": "string", "maxLength": 100000 }
+          }
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        }
+      },
+      "additionalProperties": true
+    },
+    "widget": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "label",
+            "button",
+            "input",
+            "checkbox",
+            "table",
+            "panel",
+            "switch",
+            "dropdown",
+            "select",
+            "slider",
+            "radio",
+            "chart",
+            "kpi",
+            "image",
+            "video",
+            "drawing"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "style": {
+          "type": "object"
+        },
+        "hoverStyle": {
+          "type": "object"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "action": {
+          "type": "object"
+        },
+        "validation": {
+          "type": "object"
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "modelId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "two-way",
+                "read",
+                "write"
+              ],
+              "default": "two-way"
+            }
+          },
+          "required": [
+            "modelId",
+            "field"
+          ],
+          "additionalProperties": false
+        },
+        "layout": {
+          "$ref": "#/$defs/widgetLayout"
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "chartKind": {
+          "enum": [
+            "bar",
+            "line",
+            "pie"
+          ]
+        },
+        "chartLabels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20
+        },
+        "chartValues": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 20
+        },
+        "kpiValue": {
+          "type": "number"
+        },
+        "kpiUnit": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "kpiTrend": {
+          "type": "number"
+        },
+        "imageSrc": {
+          "type": "string",
+          "description": "Composant image : image raster intégrée (data URI png, jpeg, gif, webp ou bmp ; 8 Mo de texte au plus). Le SVG est refusé.",
+          "pattern": "^data:image/(png|jpeg|gif|webp|bmp);base64,"
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Texte alternatif de l'image (accessibilité et référencement)."
+        },
+        "imageFit": {
+          "enum": ["contain", "cover", "fill"],
+          "description": "Ajustement de l'image dans son cadre."
+        },
+        "videoSrc": {
+          "type": "string",
+          "description": "Composant video : vidéo intégrée (data URI mp4, webm, ogg ou quicktime ; 12 Mo de texte au plus) ou URL http(s) sans identifiants.",
+          "pattern": "^(data:video/(mp4|webm|ogg|quicktime);base64,|https?://)"
+        },
+        "videoPoster": {
+          "type": "string",
+          "description": "Composant video : affiche affichée avant la lecture (data URI image png, jpeg, gif, webp ou bmp).",
+          "pattern": "^data:image/(png|jpeg|gif|webp|bmp);base64,"
+        },
+        "videoControls": { "type": "boolean", "description": "Affiche la barre de contrôle native (vrai par défaut)." },
+        "videoLoop": { "type": "boolean", "description": "Relance la vidéo à la fin." },
+        "videoMuted": { "type": "boolean", "description": "Démarre sans le son." },
+        "videoAutoplay": { "type": "boolean", "description": "Lecture automatique à l'affichage (toujours sans le son)." },
+        "videoFit": { "enum": ["contain", "cover", "fill"], "description": "Ajustement de l'image vidéo dans son cadre." },
+        "drawing": {
+          "type": "object",
+          "description": "Composant drawing (catégorie Dessin & cartographie) : scène vectorielle. Normalisée à l'ouverture (couleurs #rrggbb, nombres bornés, image de fond data URI raster seulement) : toute valeur invalide est ignorée. Voir docs/composants-dessin.md.",
+          "properties": {
+            "version": { "const": 1 },
+            "width": { "type": "integer", "minimum": 100, "maximum": 4000, "description": "Largeur de l'espace de dessin (unités)." },
+            "height": { "type": "integer", "minimum": 100, "maximum": 4000 },
+            "fit": { "enum": ["meet", "stretch"], "description": "meet : proportions conservées ; stretch : le dessin remplit le composant (formes simples)." },
+            "background": { "type": "string", "description": "#rrggbb ou transparent." },
+            "image": { "type": "string", "description": "Image de fond : data URI png, jpeg, gif, webp ou bmp (jamais svg, jamais d'adresse distante)." },
+            "grid": { "type": "object", "properties": { "kind": { "enum": ["none", "square", "dots", "seyes", "millimeter"] }, "size": { "type": "number", "minimum": 4, "maximum": 1000 }, "color": { "type": "string" }, "snap": { "type": "boolean" } } },
+            "plot": { "type": "object", "description": "Repère cartésien : fenêtre, graduations, courbes y = f(x) (au plus 8) et points (au plus 100)." },
+            "geo": { "type": "object", "description": "Calibrage géographique des bords du dessin : north, south, west, east (degrés).", "properties": { "north": { "type": "number" }, "south": { "type": "number" }, "west": { "type": "number" }, "east": { "type": "number" } } },
+            "interaction": { "type": "object", "description": "Aperçu : freehand (main levée), penColor, penWidth, palette, check (bouton Vérifier)." },
+            "alt": { "type": "string", "maxLength": 300 },
+            "shapes": { "type": "array", "maxItems": 500, "description": "Formes : rect, ellipse, line, arrow, polygon, polyline, path, text, pin." }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "absolute",
+            "flex",
+            "grid"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "row",
+            "column"
+          ]
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "align": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ]
+        },
+        "justify": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "between",
+            "around"
+          ]
+        },
+        "breakpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mobile": {
+              "type": "integer",
+              "minimum": 240,
+              "maximum": 900
+            },
+            "tablet": {
+              "type": "integer",
+              "minimum": 600,
+              "maximum": 1600
+            },
+            "desktop": {
+              "type": "integer",
+              "minimum": 900,
+              "maximum": 3000
+            }
+          }
+        }
+      }
+    },
+    "widgetLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "alignSelf": {
+          "enum": [
+            "auto",
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ]
+        },
+        "gridColumn": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "gridRow": {
+          "type": "string",
+          "maxLength": 32
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "event",
+        "actions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "enum": [
+            "click",
+            "change",
+            "submit",
+            "load",
+            "focus",
+            "blur"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "dataModel": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "persistence": {
+          "enum": [
+            "memory",
+            "sqlite"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "date"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "defaultValue": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "seed": {
+          "type": "array",
+          "maxItems": 1000,
+          "description": "Données initiales insérées une seule fois à la création de la base locale (modèles sqlite). Chaque enregistrement n'utilise que des champs déclarés.",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

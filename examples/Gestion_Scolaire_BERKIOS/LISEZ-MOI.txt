@@ -1,0 +1,36 @@
+# Installation des formulaires VBA — Gestion scolaire
+
+Le fichier `Gestion_Scolaire_Application.xlsx` contient les feuilles restructurées et mises en forme.
+Les sources VBA sont encodées en ANSI Windows-1252, sans BOM, pour Excel 2016.
+
+## Important
+Un fichier `.xlsx` ne peut pas contenir de macros VBA. Pour obtenir l'application exécutable,
+ouvrez le classeur dans **Excel de bureau (Windows)**, importez les sources ci-dessous, puis
+enregistrez-le au format **Classeur Excel prenant en charge les macros (*.xlsm)**.
+Les UserForms VBA ne sont pas exécutables dans Excel pour le Web ni dans LibreOffice.
+
+## Import dans Excel
+1. Ouvrez `Gestion_Scolaire_Application.xlsx`.
+2. Faites `Alt + F11` pour ouvrir l'éditeur VBA.
+3. Dans l'éditeur, utilisez `Fichier > Importer un fichier` pour les fichiers .bas et .frm. N'insérez pas `Attribute VB_Name` en le collant manuellement.
+   - `modApplication.bas`
+   - `frmMenu.frm`
+   - `frmEleve.frm`
+   - `frmPaiement.frm`
+4. Ouvrez `ThisWorkbook.cls` dans un éditeur texte, copiez son contenu dans l'objet `ThisWorkbook`
+   du projet VBA (double-cliquez `ThisWorkbook` dans l'explorateur de projet).
+5. Vérifiez que les noms des feuilles sont exactement `Accueil`, `Eleves`, `Paiements`, `Parametres`.
+6. Enregistrez sous `Gestion_Scolaire_Application.xlsm`.
+7. Fermez puis rouvrez le fichier et autorisez les macros.
+
+## Fonctionnement
+- `Workbook_Open` masque la fenêtre du classeur et lance `frmMenu`.
+- Le menu donne accès aux formulaires d'inscription et de paiement.
+- Le tableau de bord est recalculé depuis les feuilles de données.
+- `AfficherClasseur` restaure la fenêtre Excel en cas de maintenance.
+
+## Sécurité et compatibilité
+Activez les macros uniquement pour ce classeur de confiance. Faites une copie de sauvegarde avant
+l'import. Le code fourni est un socle fonctionnel : les reçus imprimables, la modification/suppression
+des élèves, la recherche avancée, les droits administrateur et la restauration automatique de l'interface
+Excel peuvent être ajoutés dans une prochaine version.

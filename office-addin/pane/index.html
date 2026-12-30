@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>BERKIOS GRAPHIC</title>
+<link rel="stylesheet" href="pane.css">
+<script>
+/* Chargement d'office.js (ES5, compatible Excel 2016 / IE11) :
+   1) copie locale  vendor/office/office.js  -> fonctionne SANS Internet (voir scripts/vendor-office-js.mjs) ;
+   2) sinon la version hébergée par Microsoft -> nécessite Internet ;
+   puis pane.js, quel que soit le résultat (il affiche alors un message explicite). */
+(function () {
+  window.BERKIOS_OFFICE_SOURCE = "none";
+  function add(src, ok, ko) {
+    var s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = ko;
+    document.getElementsByTagName("head")[0].appendChild(s);
+  }
+  function loadPane() { add("pane.js", function () {}, function () {}); }
+  add("vendor/office/office.js", function () { window.BERKIOS_OFFICE_SOURCE = "local"; loadPane(); }, function () {
+    add("https://appsforoffice.microsoft.com/lib/1/hosted/office.js", function () { window.BERKIOS_OFFICE_SOURCE = "internet"; loadPane(); }, loadPane);
+  });
+})();
+</script>
+</head>
+<body>
+<h1>BERKIOS GRAPHIC</h1>
+<p class="sub">Liaison Excel du Studio</p>
+<div id="status" class="status warn">Initialisation d'Office…</div>
+<div id="pair" style="display:none">
+  <p class="hint">Code d'appairage</p>
+  <div id="code" class="code"></div>
+  <p class="hint">Le Studio affiche une fenêtre avec ce même code : cliquez sur OK pour autoriser ce volet. Cette étape n'est nécessaire qu'une fois.</p>
+</div>
+<button id="retry" type="button" style="display:none">Réessayer</button>
+<p><a href="#" id="manual" class="hint">Saisir un jeton manuellement</a></p>
+<div id="login" style="display:none">
+  <label for="token">Jeton du Bridge</label>
+  <input id="token" type="password" autocomplete="off">
+  <button id="connect" type="button">Se connecter</button>
+</div>
+<div id="info" class="info"></div>
+<p class="hint">Gardez ce volet ouvert : il relaie les lectures et écritures de cellules demandées par le Studio vers le classeur actif.</p>
+</body>
+</html>

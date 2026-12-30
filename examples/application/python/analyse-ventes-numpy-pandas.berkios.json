@@ -1,0 +1,1995 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Analyse des ventes — Python + BERKIOS",
+  "description": "Application mixte : l'interface, la validation et les décisions sont écrites en BERKIOS CODE ; la génération de données (NumPy) et l'analyse (pandas) sont des blocs Python placés directement dans le code des composants.",
+  "author": "BERKIOS GRAPHIC — Exemples",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "mainInterfaceId": "main",
+  "targets": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1200,
+    "height": 800,
+    "background": "#f3f5f9"
+  },
+  "widgets": [
+    {
+      "id": "titre",
+      "type": "label",
+      "name": "titre",
+      "text": "📈 Analyse des ventes",
+      "x": 40,
+      "y": 18,
+      "width": 700,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 30,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "aide",
+      "type": "label",
+      "name": "aide",
+      "text": "Interface et logique en BERKIOS CODE · calculs en Python (NumPy génère les données, pandas les analyse).",
+      "x": 40,
+      "y": 58,
+      "width": 1000,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_total_fond",
+      "type": "panel",
+      "name": "k_total_fond",
+      "text": "",
+      "x": 40,
+      "y": 96,
+      "width": 250,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_total_titre",
+      "type": "label",
+      "name": "k_total_titre",
+      "text": "CHIFFRE D'AFFAIRES",
+      "x": 56,
+      "y": 106,
+      "width": 218,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_total",
+      "type": "label",
+      "name": "k_total",
+      "text": "—",
+      "x": 56,
+      "y": 128,
+      "width": 218,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_moyenne_fond",
+      "type": "panel",
+      "name": "k_moyenne_fond",
+      "text": "",
+      "x": 306,
+      "y": 96,
+      "width": 250,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_moyenne_titre",
+      "type": "label",
+      "name": "k_moyenne_titre",
+      "text": "PANIER MOYEN",
+      "x": 322,
+      "y": 106,
+      "width": 218,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_moyenne",
+      "type": "label",
+      "name": "k_moyenne",
+      "text": "—",
+      "x": 322,
+      "y": 128,
+      "width": 218,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#2563eb",
+        "background": "transparent",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_top_fond",
+      "type": "panel",
+      "name": "k_top_fond",
+      "text": "",
+      "x": 572,
+      "y": 96,
+      "width": 250,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_top_titre",
+      "type": "label",
+      "name": "k_top_titre",
+      "text": "MEILLEURE RÉGION",
+      "x": 588,
+      "y": 106,
+      "width": 218,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_top",
+      "type": "label",
+      "name": "k_top",
+      "text": "—",
+      "x": 588,
+      "y": 128,
+      "width": 218,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#7c3aed",
+        "background": "transparent",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_tendance_fond",
+      "type": "panel",
+      "name": "k_tendance_fond",
+      "text": "",
+      "x": 838,
+      "y": 96,
+      "width": 322,
+      "height": 76,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "k_tendance_titre",
+      "type": "label",
+      "name": "k_tendance_titre",
+      "text": "TENDANCE (NUMPY POLYFIT)",
+      "x": 854,
+      "y": 106,
+      "width": 290,
+      "height": 20,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "k_tendance",
+      "type": "label",
+      "name": "k_tendance",
+      "text": "—",
+      "x": 854,
+      "y": 128,
+      "width": 290,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#0b7a3e",
+        "background": "transparent",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "ventes",
+      "type": "datatable",
+      "name": "ventes",
+      "text": "Ventes",
+      "x": 40,
+      "y": 190,
+      "width": 782,
+      "height": 400,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      },
+      "dtSelection": "multiple",
+      "dtDensity": "normal",
+      "dtStriped": true,
+      "dtSearchable": true,
+      "dtPageSize": 8,
+      "dtStickyHeader": true,
+      "dtEditable": false,
+      "script": {
+        "language": "fr",
+        "source": "quand chargement\n  demarrer",
+        "target": "ventes"
+      }
+    },
+    {
+      "id": "compte",
+      "type": "label",
+      "name": "compte",
+      "text": "",
+      "x": 40,
+      "y": 598,
+      "width": 782,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "rap_fond",
+      "type": "panel",
+      "name": "rap_fond",
+      "text": "",
+      "x": 40,
+      "y": 626,
+      "width": 782,
+      "height": 150,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "rap_titre",
+      "type": "label",
+      "name": "rap_titre",
+      "text": "Chiffre d'affaires par région (pandas groupby)",
+      "x": 56,
+      "y": 634,
+      "width": 500,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "rapport",
+      "type": "label",
+      "name": "rapport",
+      "text": "",
+      "x": 56,
+      "y": 660,
+      "width": 750,
+      "height": 108,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "form_fond",
+      "type": "panel",
+      "name": "form_fond",
+      "text": "",
+      "x": 846,
+      "y": 190,
+      "width": 314,
+      "height": 232,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "form_titre",
+      "type": "label",
+      "name": "form_titre",
+      "text": "Nouvelle vente",
+      "x": 862,
+      "y": 198,
+      "width": 280,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "f_region",
+      "type": "dropdown",
+      "name": "f_region",
+      "text": "Région",
+      "x": 862,
+      "y": 228,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      },
+      "options": [
+        "Nord",
+        "Sud",
+        "Est",
+        "Ouest"
+      ]
+    },
+    {
+      "id": "f_produit",
+      "type": "input",
+      "name": "f_produit",
+      "text": "Produit",
+      "x": 862,
+      "y": 272,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "f_montant",
+      "type": "input",
+      "name": "f_montant",
+      "text": "Montant (€)",
+      "x": 862,
+      "y": 316,
+      "width": 136,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "f_qte",
+      "type": "input",
+      "name": "f_qte",
+      "text": "Quantité",
+      "x": 1008,
+      "y": 316,
+      "width": 136,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "b_ajouter",
+      "type": "button",
+      "name": "b_ajouter",
+      "text": "➕ Ajouter et recalculer",
+      "x": 862,
+      "y": 366,
+      "width": 282,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  ajouter_vente",
+        "target": "b_ajouter"
+      }
+    },
+    {
+      "id": "act_fond",
+      "type": "panel",
+      "name": "act_fond",
+      "text": "",
+      "x": 846,
+      "y": 436,
+      "width": 314,
+      "height": 340,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#e4e7ec",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "act_titre",
+      "type": "label",
+      "name": "act_titre",
+      "text": "Actions",
+      "x": 862,
+      "y": 444,
+      "width": 280,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "graine_label",
+      "type": "label",
+      "name": "graine_label",
+      "text": "Graine NumPy",
+      "x": 862,
+      "y": 474,
+      "width": 120,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "f_graine",
+      "type": "input",
+      "name": "f_graine",
+      "text": "42",
+      "x": 986,
+      "y": 468,
+      "width": 158,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "b_gen",
+      "type": "button",
+      "name": "b_gen",
+      "text": "🎲 Régénérer 300 ventes (NumPy)",
+      "x": 862,
+      "y": 510,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#7c3aed",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  generer",
+        "target": "b_gen"
+      }
+    },
+    {
+      "id": "b_analyse",
+      "type": "button",
+      "name": "b_analyse",
+      "text": "📊 Analyser (pandas)",
+      "x": 862,
+      "y": 554,
+      "width": 282,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#0b7a3e",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  analyser",
+        "target": "b_analyse"
+      }
+    },
+    {
+      "id": "b_suppr",
+      "type": "button",
+      "name": "b_suppr",
+      "text": "🗑 Supprimer la sélection",
+      "x": 862,
+      "y": 598,
+      "width": 282,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#b42318",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  supprimer_selection",
+        "target": "b_suppr"
+      }
+    },
+    {
+      "id": "b_nord",
+      "type": "button",
+      "name": "b_nord",
+      "text": "Nord",
+      "x": 862,
+      "y": 640,
+      "width": 66,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  filtrer_region \"Nord\"",
+        "target": "b_nord"
+      }
+    },
+    {
+      "id": "b_sud",
+      "type": "button",
+      "name": "b_sud",
+      "text": "Sud",
+      "x": 934,
+      "y": 640,
+      "width": 66,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  filtrer_region \"Sud\"",
+        "target": "b_sud"
+      }
+    },
+    {
+      "id": "b_est",
+      "type": "button",
+      "name": "b_est",
+      "text": "Est",
+      "x": 1006,
+      "y": 640,
+      "width": 66,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  filtrer_region \"Est\"",
+        "target": "b_est"
+      }
+    },
+    {
+      "id": "b_ouest",
+      "type": "button",
+      "name": "b_ouest",
+      "text": "Ouest",
+      "x": 1078,
+      "y": 640,
+      "width": 66,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#475467",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  filtrer_region \"Ouest\"",
+        "target": "b_ouest"
+      }
+    },
+    {
+      "id": "b_tous",
+      "type": "button",
+      "name": "b_tous",
+      "text": "Tout afficher",
+      "x": 862,
+      "y": 678,
+      "width": 282,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1d2433",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  dt-filtres-effacer \"ventes\"",
+        "target": "b_tous"
+      }
+    },
+    {
+      "id": "f_expr",
+      "type": "input",
+      "name": "f_expr",
+      "text": "df.montant.quantile(0.9)",
+      "x": 862,
+      "y": 716,
+      "width": 214,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1d2433",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "b_eval",
+      "type": "button",
+      "name": "b_eval",
+      "text": "▶ Python",
+      "x": 1082,
+      "y": 716,
+      "width": 62,
+      "height": 36,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#1d2433",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 10,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  calculer_expression",
+        "target": "b_eval"
+      }
+    },
+    {
+      "id": "resultat_expr",
+      "type": "label",
+      "name": "resultat_expr",
+      "text": "",
+      "x": 862,
+      "y": 756,
+      "width": 282,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#344054",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Analyse des ventes",
+      "kind": "page",
+      "canvas": {
+        "width": 1200,
+        "height": 800,
+        "background": "#f3f5f9"
+      },
+      "widgets": [
+        {
+          "id": "titre",
+          "type": "label",
+          "name": "titre",
+          "text": "📈 Analyse des ventes",
+          "x": 40,
+          "y": 18,
+          "width": 700,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 30,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "aide",
+          "type": "label",
+          "name": "aide",
+          "text": "Interface et logique en BERKIOS CODE · calculs en Python (NumPy génère les données, pandas les analyse).",
+          "x": 40,
+          "y": 58,
+          "width": 1000,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_total_fond",
+          "type": "panel",
+          "name": "k_total_fond",
+          "text": "",
+          "x": 40,
+          "y": 96,
+          "width": 250,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_total_titre",
+          "type": "label",
+          "name": "k_total_titre",
+          "text": "CHIFFRE D'AFFAIRES",
+          "x": 56,
+          "y": 106,
+          "width": 218,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_total",
+          "type": "label",
+          "name": "k_total",
+          "text": "—",
+          "x": 56,
+          "y": 128,
+          "width": 218,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_moyenne_fond",
+          "type": "panel",
+          "name": "k_moyenne_fond",
+          "text": "",
+          "x": 306,
+          "y": 96,
+          "width": 250,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_moyenne_titre",
+          "type": "label",
+          "name": "k_moyenne_titre",
+          "text": "PANIER MOYEN",
+          "x": 322,
+          "y": 106,
+          "width": 218,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_moyenne",
+          "type": "label",
+          "name": "k_moyenne",
+          "text": "—",
+          "x": 322,
+          "y": 128,
+          "width": 218,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#2563eb",
+            "background": "transparent",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_top_fond",
+          "type": "panel",
+          "name": "k_top_fond",
+          "text": "",
+          "x": 572,
+          "y": 96,
+          "width": 250,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_top_titre",
+          "type": "label",
+          "name": "k_top_titre",
+          "text": "MEILLEURE RÉGION",
+          "x": 588,
+          "y": 106,
+          "width": 218,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_top",
+          "type": "label",
+          "name": "k_top",
+          "text": "—",
+          "x": 588,
+          "y": 128,
+          "width": 218,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#7c3aed",
+            "background": "transparent",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_tendance_fond",
+          "type": "panel",
+          "name": "k_tendance_fond",
+          "text": "",
+          "x": 838,
+          "y": 96,
+          "width": 322,
+          "height": 76,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "k_tendance_titre",
+          "type": "label",
+          "name": "k_tendance_titre",
+          "text": "TENDANCE (NUMPY POLYFIT)",
+          "x": 854,
+          "y": 106,
+          "width": 290,
+          "height": 20,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "k_tendance",
+          "type": "label",
+          "name": "k_tendance",
+          "text": "—",
+          "x": 854,
+          "y": 128,
+          "width": 290,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#0b7a3e",
+            "background": "transparent",
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "ventes",
+          "type": "datatable",
+          "name": "ventes",
+          "text": "Ventes",
+          "x": 40,
+          "y": 190,
+          "width": 782,
+          "height": 400,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          },
+          "dtSelection": "multiple",
+          "dtDensity": "normal",
+          "dtStriped": true,
+          "dtSearchable": true,
+          "dtPageSize": 8,
+          "dtStickyHeader": true,
+          "dtEditable": false,
+          "script": {
+            "language": "fr",
+            "source": "quand chargement\n  demarrer",
+            "target": "ventes"
+          }
+        },
+        {
+          "id": "compte",
+          "type": "label",
+          "name": "compte",
+          "text": "",
+          "x": 40,
+          "y": 598,
+          "width": 782,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "rap_fond",
+          "type": "panel",
+          "name": "rap_fond",
+          "text": "",
+          "x": 40,
+          "y": 626,
+          "width": 782,
+          "height": 150,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "rap_titre",
+          "type": "label",
+          "name": "rap_titre",
+          "text": "Chiffre d'affaires par région (pandas groupby)",
+          "x": 56,
+          "y": 634,
+          "width": 500,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "rapport",
+          "type": "label",
+          "name": "rapport",
+          "text": "",
+          "x": 56,
+          "y": 660,
+          "width": 750,
+          "height": 108,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "form_fond",
+          "type": "panel",
+          "name": "form_fond",
+          "text": "",
+          "x": 846,
+          "y": 190,
+          "width": 314,
+          "height": 232,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "form_titre",
+          "type": "label",
+          "name": "form_titre",
+          "text": "Nouvelle vente",
+          "x": 862,
+          "y": 198,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "f_region",
+          "type": "dropdown",
+          "name": "f_region",
+          "text": "Région",
+          "x": 862,
+          "y": 228,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          },
+          "options": [
+            "Nord",
+            "Sud",
+            "Est",
+            "Ouest"
+          ]
+        },
+        {
+          "id": "f_produit",
+          "type": "input",
+          "name": "f_produit",
+          "text": "Produit",
+          "x": 862,
+          "y": 272,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "f_montant",
+          "type": "input",
+          "name": "f_montant",
+          "text": "Montant (€)",
+          "x": 862,
+          "y": 316,
+          "width": 136,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "f_qte",
+          "type": "input",
+          "name": "f_qte",
+          "text": "Quantité",
+          "x": 1008,
+          "y": 316,
+          "width": 136,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "b_ajouter",
+          "type": "button",
+          "name": "b_ajouter",
+          "text": "➕ Ajouter et recalculer",
+          "x": 862,
+          "y": 366,
+          "width": 282,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  ajouter_vente",
+            "target": "b_ajouter"
+          }
+        },
+        {
+          "id": "act_fond",
+          "type": "panel",
+          "name": "act_fond",
+          "text": "",
+          "x": 846,
+          "y": 436,
+          "width": 314,
+          "height": 340,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#e4e7ec",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "act_titre",
+          "type": "label",
+          "name": "act_titre",
+          "text": "Actions",
+          "x": 862,
+          "y": 444,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "graine_label",
+          "type": "label",
+          "name": "graine_label",
+          "text": "Graine NumPy",
+          "x": 862,
+          "y": 474,
+          "width": 120,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "f_graine",
+          "type": "input",
+          "name": "f_graine",
+          "text": "42",
+          "x": 986,
+          "y": 468,
+          "width": 158,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "b_gen",
+          "type": "button",
+          "name": "b_gen",
+          "text": "🎲 Régénérer 300 ventes (NumPy)",
+          "x": 862,
+          "y": 510,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#7c3aed",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  generer",
+            "target": "b_gen"
+          }
+        },
+        {
+          "id": "b_analyse",
+          "type": "button",
+          "name": "b_analyse",
+          "text": "📊 Analyser (pandas)",
+          "x": 862,
+          "y": 554,
+          "width": 282,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#0b7a3e",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  analyser",
+            "target": "b_analyse"
+          }
+        },
+        {
+          "id": "b_suppr",
+          "type": "button",
+          "name": "b_suppr",
+          "text": "🗑 Supprimer la sélection",
+          "x": 862,
+          "y": 598,
+          "width": 282,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#b42318",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  supprimer_selection",
+            "target": "b_suppr"
+          }
+        },
+        {
+          "id": "b_nord",
+          "type": "button",
+          "name": "b_nord",
+          "text": "Nord",
+          "x": 862,
+          "y": 640,
+          "width": 66,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  filtrer_region \"Nord\"",
+            "target": "b_nord"
+          }
+        },
+        {
+          "id": "b_sud",
+          "type": "button",
+          "name": "b_sud",
+          "text": "Sud",
+          "x": 934,
+          "y": 640,
+          "width": 66,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  filtrer_region \"Sud\"",
+            "target": "b_sud"
+          }
+        },
+        {
+          "id": "b_est",
+          "type": "button",
+          "name": "b_est",
+          "text": "Est",
+          "x": 1006,
+          "y": 640,
+          "width": 66,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  filtrer_region \"Est\"",
+            "target": "b_est"
+          }
+        },
+        {
+          "id": "b_ouest",
+          "type": "button",
+          "name": "b_ouest",
+          "text": "Ouest",
+          "x": 1078,
+          "y": 640,
+          "width": 66,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#475467",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  filtrer_region \"Ouest\"",
+            "target": "b_ouest"
+          }
+        },
+        {
+          "id": "b_tous",
+          "type": "button",
+          "name": "b_tous",
+          "text": "Tout afficher",
+          "x": 862,
+          "y": 678,
+          "width": 282,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1d2433",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  dt-filtres-effacer \"ventes\"",
+            "target": "b_tous"
+          }
+        },
+        {
+          "id": "f_expr",
+          "type": "input",
+          "name": "f_expr",
+          "text": "df.montant.quantile(0.9)",
+          "x": 862,
+          "y": 716,
+          "width": 214,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1d2433",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "b_eval",
+          "type": "button",
+          "name": "b_eval",
+          "text": "▶ Python",
+          "x": 1082,
+          "y": 716,
+          "width": 62,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#1d2433",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 10,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  calculer_expression",
+            "target": "b_eval"
+          }
+        },
+        {
+          "id": "resultat_expr",
+          "type": "label",
+          "name": "resultat_expr",
+          "text": "",
+          "x": 862,
+          "y": 756,
+          "width": 282,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#344054",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "script": {
+        "language": "fr",
+        "source": "# ───────── Analyse des ventes : BERKIOS pilote l'interface, Python (NumPy + pandas) calcule ─────────\n# Règle d'or de cet exemple : chaque bloc « python : » est une fonction pure.\n#   entrée  → {{berkios.nom}} (texte d'un composant) ou {{berkios.$variable}} (variable BERKIOS), toujours reçu comme TEXTE\n#   sortie  → print(valeur, target=\"$variable\", end=\"\") écrit dans une variable BERKIOS ; target=\"composant\" écrit dans un composant\n#   aucun état n'est gardé entre deux blocs : les données vivent dans le DataTable et les variables BERKIOS.\n$nb = 300\n$sel_region = \"\"\n\n# ── 1. Démarrage : colonnes typées (BERKIOS), puis 300 ventes tirées par NumPy ──\nfonction demarrer\n  dt-colonnes \"ventes\" \"date:Date:date, region:Région:badge, produit:Produit, montant:>Montant:monnaie:EUR, qte:>Qté:nombre:0\"\n  generer\n\nfonction generer\n  dt-chargement \"ventes\" vrai\n  python :\n    import json\n    from datetime import date, timedelta\n    import numpy as np\n\n    rng = np.random.default_rng(int(float({{berkios.f_graine}} or 42)))\n    n = int({{berkios.$nb}})\n    regions = np.array([\"Nord\", \"Sud\", \"Est\", \"Ouest\"])\n    catalogue = {\"Clavier\": 90, \"Écran\": 250, \"Souris\": 30, \"Casque\": 60, \"Webcam\": 45, \"Hub USB\": 25}\n    noms = list(catalogue)\n\n    jours = np.sort(rng.integers(0, 120, n))            # 120 jours d'activité\n    reg = rng.choice(regions, n, p=[0.35, 0.25, 0.2, 0.2])\n    prod = rng.choice(noms, n)\n    qte = rng.integers(1, 6, n)\n    prix = np.array([catalogue[p] for p in prod])\n    croissance = 1 + jours / 240                        # le chiffre d'affaires monte avec le temps\n    montant = np.round(prix * qte * croissance * rng.normal(1, 0.06, n), 2)\n\n    debut = date(2026, 7, 1)\n    lignes = [\n        {\"date\": (debut + timedelta(days=int(j))).isoformat(), \"region\": str(r), \"produit\": p, \"montant\": float(m), \"qte\": int(q)}\n        for j, r, p, m, q in zip(jours, reg, prod, montant, qte)\n    ]\n    print(json.dumps(lignes, ensure_ascii=False), target=\"$json\", end=\"\")\n  dt-remplir \"ventes\" \"$json\"\n  dt-chargement \"ventes\" faux\n  dt-trier \"ventes\" date decroissant\n  analyser\n\n# ── 2. Analyse : le DataTable est exporté en JSON, pandas calcule, BERKIOS affiche ──\nfonction analyser\n  dt-exporter \"ventes\" \"$donnees\" json total\n  python :\n    import json\n    import numpy as np\n    import pandas as pd\n\n    def eur(v):\n        return f\"{v:,.0f}\".replace(\",\", \" \") + \" €\"\n\n    df = pd.DataFrame(json.loads({{berkios.$donnees}}))\n    def sortie(nom, valeur):\n        print(valeur, target=\"$\" + nom, end=\"\")\n\n    if df.empty:\n        for nom, valeur in ((\"total\", \"—\"), (\"moyenne\", \"—\"), (\"mediane\", \"—\"), (\"top\", \"—\"), (\"pente\", 0), (\"nb\", 0), (\"rapport\", \"Aucune vente.\")):\n            sortie(nom, valeur)\n    else:\n        df[\"montant\"] = pd.to_numeric(df[\"montant\"])\n        df[\"date\"] = pd.to_datetime(df[\"date\"])\n        par_region = df.groupby(\"region\")[\"montant\"].agg([\"sum\", \"count\", \"mean\"]).sort_values(\"sum\", ascending=False)\n        total = float(df[\"montant\"].sum())\n        hebdo = df.set_index(\"date\")[\"montant\"].resample(\"W\").sum()\n        if len(hebdo) > 4:\n            hebdo = hebdo.iloc[1:-1]                      # semaines de bord incomplètes écartées\n        pente = float(np.polyfit(np.arange(len(hebdo)), hebdo.to_numpy(), 1)[0]) if len(hebdo) > 1 else 0.0\n        rapport = \"\\n\".join(\n            f\"{region:<7}{eur(row['sum']):>12}   {row['sum'] / total:>4.0%}   {int(row['count'])} ventes\"\n            for region, row in par_region.iterrows()\n        )\n        sortie(\"nb\", len(df))\n        sortie(\"total\", eur(total))\n        sortie(\"moyenne\", eur(df[\"montant\"].mean()))\n        sortie(\"mediane\", eur(df[\"montant\"].median()))\n        sortie(\"top\", par_region.index[0])\n        sortie(\"pente\", round(pente, 2))\n        sortie(\"rapport\", rapport)\n  afficher_resultats\n\n# ── 3. BERKIOS décide de l'affichage à partir des valeurs renvoyées par Python ──\nfonction afficher_resultats\n  set \"k_total\" \"{$total}\"\n  set \"k_moyenne\" \"{$moyenne}\"\n  set \"k_top\" \"{$top}\"\n  set \"rapport\" \"{$rapport}\"\n  set \"compte\" \"{$nb} ventes analysées par pandas\"\n  si \"$pente\" < 0 alors tendance_baisse\n  sauf-si \"$pente\" < 0 alors tendance_hausse\n\nfonction tendance_hausse\n  set \"k_tendance\" \"▲ +{$pente} €/sem.\"\n  couleur \"k_tendance\" \"#0b7a3e\"\n\nfonction tendance_baisse\n  set \"k_tendance\" \"▼ {$pente} €/sem.\"\n  couleur \"k_tendance\" \"#b42318\"\n\n# ── 4. Ajout d'une vente : validation 100 % BERKIOS, puis recalcul par pandas ──\nfonction ajouter_vente\n  obligatoire \"f_produit\" \"f_montant\" \"f_qte\"\n  est-nombre \"f_montant\" \"$okm\"\n  verifier \"$okm\" = \"true\" \"Le montant doit être un nombre.\"\n  est-nombre \"f_qte\" \"$okq\"\n  verifier \"$okq\" = \"true\" \"La quantité doit être un nombre.\"\n  verifier \"f_montant\" > 0 \"Le montant doit être positif.\"\n  verifier \"f_qte\" >= 1 \"La quantité doit être d'au moins 1.\"\n  aujourdhui \"$jour\"\n  dt-ajouter \"ventes\" \"{$jour}\" \"{f_region}\" \"{f_produit}\" \"{f_montant}\" \"{f_qte}\"\n  dt-derniere-ligne \"ventes\" \"$id\"\n  dt-selectionner \"ventes\" \"$id\"\n  set \"f_produit\" \"\"\n  set \"f_montant\" \"\"\n  set \"f_qte\" \"\"\n  analyser\n  message \"Vente ajoutée, statistiques recalculées.\"\n\nfonction supprimer_selection\n  dt-supprimer-selection \"ventes\" \"$n\"\n  verifier \"$n\" > 0 \"Aucune ligne sélectionnée.\"\n  analyser\n\nfonction filtrer_region r\n  dt-filtres-effacer \"ventes\"\n  dt-filtrer \"ventes\" region \"{$r}\"\n\n# ── 5. Console pandas : une expression Python évaluée sur le tableau (df = DataFrame, np, pd) ──\nfonction calculer_expression\n  obligatoire \"f_expr\"\n  dt-exporter \"ventes\" \"$donnees\" json total\n  python :\n    import json\n    import numpy as np\n    import pandas as pd\n\n    df = pd.DataFrame(json.loads({{berkios.$donnees}}))\n    try:\n        res = eval({{berkios.f_expr}}, {\"df\": df, \"np\": np, \"pd\": pd})\n        print(res, target=\"resultat_expr\", end=\"\")\n    except Exception as e:\n        print(\"Erreur Python : \" + str(e), target=\"resultat_expr\", end=\"\")"
+      }
+    }
+  ],
+  "activeInterfaceId": "main",
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "createdAt": "2026-11-26T05:34:41.656Z",
+  "updatedAt": "2026-11-26T05:34:41.656Z"
+}

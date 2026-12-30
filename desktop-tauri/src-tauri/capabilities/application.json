@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "application",
+  "description": "Fenêtre Application (lecteur servi sur 127.0.0.1) : données locales uniquement.",
+  "windows": [
+    "application"
+  ],
+  "remote": {
+    "urls": [
+      "http://127.0.0.1:*/*"
+    ]
+  },
+  "permissions": [
+    "allow-sqlite-save-form",
+    "allow-sqlite-load-form",
+    "allow-data-create",
+    "allow-data-list",
+    "allow-data-update",
+    "allow-data-delete",
+    "allow-read-data-file",
+    "allow-write-data-file",
+    "allow-set-title",
+    "allow-open-external"
+  ]
+}

@@ -1,0 +1,11 @@
+module "EcranAccueil"
+
+importer "../services/session.bk" comme Session
+
+fonction messageBienvenue() -> Texte
+  retourner "Bienvenue " + Session.utilisateurActuel() + " dans BERKIOS !"
+
+fonction resumeSession() -> Texte
+  si Session.estConnecte()
+    retourner "Session active"
+  retourner "Veuillez vous connecter"

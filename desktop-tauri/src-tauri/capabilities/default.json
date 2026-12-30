@@ -1,0 +1,38 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions du Studio et de BERKIOS Editor (pages locales).",
+  "windows": [
+    "main",
+    "editor"
+  ],
+  "permissions": [
+    "core:default",
+    "allow-save-project",
+    "allow-open-project",
+    "allow-take-launch-project",
+    "allow-read-image-file",
+    "allow-pick-assets-folder",
+    "allow-read-data-file",
+    "allow-write-data-file",
+    "allow-open-application-window",
+    "allow-sqlite-save-form",
+    "allow-sqlite-load-form",
+    "allow-data-create",
+    "allow-data-list",
+    "allow-data-update",
+    "allow-data-delete",
+    "allow-workspace-read-file",
+    "allow-workspace-write-file",
+    "allow-workspace-list-folder",
+    "allow-workspace-create-folder",
+    "allow-workspace-delete-folder",
+    "allow-authorize-external-folder",
+    "allow-revoke-external-folders",
+    "allow-set-title",
+    "allow-open-external",
+    "allow-dirty-reply",
+    "allow-open-editor",
+    "allow-editor-dirty-reply"
+  ]
+}

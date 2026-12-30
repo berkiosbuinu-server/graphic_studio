@@ -1,0 +1,3273 @@
+{
+  "schemaVersion": 1,
+  "name": "Gestion scolaire — BERKIOS",
+  "description": "Conversion du classeur Gestion_Scolaire_Application.xlsx et de ses UserForms VBA exportés. Les événements convertis utilisent les composants BERKIOS et les modèles de données.",
+  "author": "Berkios",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "targets": [
+    "web",
+    "windows"
+  ],
+  "mode": "standalone",
+  "mainInterfaceId": "if_accueil",
+  "activeInterfaceId": "if_accueil",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#f8fafc"
+  },
+  "widgets": [
+    {
+      "id": "if_accueil__menu_lateral",
+      "type": "panel",
+      "name": "menu_lateral",
+      "text": "Navigation",
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 800,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#17365d",
+        "color": "#ffffff",
+        "borderColor": "#17365d",
+        "radius": 0
+      }
+    },
+    {
+      "id": "if_accueil__menu_titre",
+      "type": "label",
+      "name": "menu_titre",
+      "text": "MENU",
+      "x": 18,
+      "y": 20,
+      "width": 188,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "if_accueil__nav_accueil",
+      "type": "button",
+      "name": "nav_accueil",
+      "text": "Accueil",
+      "x": 12,
+      "y": 68,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#1570ef",
+        "color": "#ffffff",
+        "radius": 7,
+        "fontWeight": "bold",
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_accueil"
+      }
+    },
+    {
+      "id": "if_accueil__nav_eleves",
+      "type": "button",
+      "name": "nav_eleves",
+      "text": "Eleves",
+      "x": 12,
+      "y": 116,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#24496f",
+        "color": "#ffffff",
+        "radius": 7,
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_eleves"
+      }
+    },
+    {
+      "id": "if_accueil__nav_paiements",
+      "type": "button",
+      "name": "nav_paiements",
+      "text": "Paiements",
+      "x": 12,
+      "y": 164,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#24496f",
+        "color": "#ffffff",
+        "radius": 7,
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_paiements"
+      }
+    },
+    {
+      "id": "if_accueil__nav_parametres",
+      "type": "button",
+      "name": "nav_parametres",
+      "text": "Parametres",
+      "x": 12,
+      "y": 212,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#24496f",
+        "color": "#ffffff",
+        "radius": 7,
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_parametres"
+      }
+    },
+    {
+      "id": "if_accueil__nav_frmmenu",
+      "type": "button",
+      "name": "nav_frmmenu",
+      "text": "GESTION SCOLAIRE",
+      "x": 12,
+      "y": 260,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#24496f",
+        "color": "#ffffff",
+        "radius": 7,
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_frmmenu"
+      }
+    },
+    {
+      "id": "if_accueil__nav_frmeleve",
+      "type": "button",
+      "name": "nav_frmeleve",
+      "text": "Fiche élève",
+      "x": 12,
+      "y": 308,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#24496f",
+        "color": "#ffffff",
+        "radius": 7,
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_frmeleve"
+      }
+    },
+    {
+      "id": "if_accueil__nav_frmpaiement",
+      "type": "button",
+      "name": "nav_frmpaiement",
+      "text": "Enregistrer un paiement",
+      "x": 12,
+      "y": 356,
+      "width": 200,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#24496f",
+        "color": "#ffffff",
+        "radius": 7,
+        "align": "left"
+      },
+      "buttonAction": {
+        "type": "open-interface",
+        "targetInterfaceId": "if_frmpaiement"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_1",
+      "type": "label",
+      "name": "ligne_1",
+      "text": "CLASSEUR DE GESTION SCOLAIRE",
+      "x": 273,
+      "y": 24,
+      "width": 858,
+      "height": 48,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "color": "#1f4e78"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_3",
+      "type": "label",
+      "name": "ligne_3",
+      "text": "Élèves inscrits",
+      "x": 273,
+      "y": 102,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_4",
+      "type": "label",
+      "name": "ligne_4",
+      "text": "Total encaissé",
+      "x": 273,
+      "y": 144,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_5",
+      "type": "label",
+      "name": "ligne_5",
+      "text": "Total frais annuels",
+      "x": 273,
+      "y": 186,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_6",
+      "type": "label",
+      "name": "ligne_6",
+      "text": "Solde à payer",
+      "x": 273,
+      "y": 228,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_7",
+      "type": "label",
+      "name": "ligne_7",
+      "text": "Élèves en ordre",
+      "x": 273,
+      "y": 270,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_8",
+      "type": "label",
+      "name": "ligne_8",
+      "text": "Élèves en ordre",
+      "x": 273,
+      "y": 312,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_11",
+      "type": "label",
+      "name": "ligne_11",
+      "text": "Utilisation",
+      "x": 273,
+      "y": 368,
+      "width": 858,
+      "height": 34,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "color": "#1e293b"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_12",
+      "type": "label",
+      "name": "ligne_12",
+      "text": "1. Inscrivez les élèves dans la feuille Eleves.",
+      "x": 273,
+      "y": 410,
+      "width": 858,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 15,
+        "color": "#334155"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_13",
+      "type": "label",
+      "name": "ligne_13",
+      "text": "2. Saisissez chaque versement dans la feuille Paiements.",
+      "x": 273,
+      "y": 450,
+      "width": 858,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 15,
+        "color": "#334155"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_14",
+      "type": "label",
+      "name": "ligne_14",
+      "text": "3. Le statut EN ORDRE est calculé lorsque les paiements cumulés couvrent les frais annuels.",
+      "x": 273,
+      "y": 490,
+      "width": 858,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 15,
+        "color": "#334155"
+      }
+    },
+    {
+      "id": "if_accueil__ligne_15",
+      "type": "label",
+      "name": "ligne_15",
+      "text": "4. L'application de bureau permet d'enregistrer les inscriptions et les paiements.",
+      "x": 273,
+      "y": 530,
+      "width": 858,
+      "height": 32,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 15,
+        "color": "#334155"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "if_accueil",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "if_accueil__menu_lateral",
+          "type": "panel",
+          "name": "menu_lateral",
+          "text": "Navigation",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 800,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#17365d",
+            "color": "#ffffff",
+            "borderColor": "#17365d",
+            "radius": 0
+          }
+        },
+        {
+          "id": "if_accueil__menu_titre",
+          "type": "label",
+          "name": "menu_titre",
+          "text": "MENU",
+          "x": 18,
+          "y": 20,
+          "width": 188,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "if_accueil__nav_accueil",
+          "type": "button",
+          "name": "nav_accueil",
+          "text": "Accueil",
+          "x": 12,
+          "y": 68,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 7,
+            "fontWeight": "bold",
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_accueil"
+          }
+        },
+        {
+          "id": "if_accueil__nav_eleves",
+          "type": "button",
+          "name": "nav_eleves",
+          "text": "Eleves",
+          "x": 12,
+          "y": 116,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_eleves"
+          }
+        },
+        {
+          "id": "if_accueil__nav_paiements",
+          "type": "button",
+          "name": "nav_paiements",
+          "text": "Paiements",
+          "x": 12,
+          "y": 164,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_paiements"
+          }
+        },
+        {
+          "id": "if_accueil__nav_parametres",
+          "type": "button",
+          "name": "nav_parametres",
+          "text": "Parametres",
+          "x": 12,
+          "y": 212,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_parametres"
+          }
+        },
+        {
+          "id": "if_accueil__nav_frmmenu",
+          "type": "button",
+          "name": "nav_frmmenu",
+          "text": "GESTION SCOLAIRE",
+          "x": 12,
+          "y": 260,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmmenu"
+          }
+        },
+        {
+          "id": "if_accueil__nav_frmeleve",
+          "type": "button",
+          "name": "nav_frmeleve",
+          "text": "Fiche élève",
+          "x": 12,
+          "y": 308,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmeleve"
+          }
+        },
+        {
+          "id": "if_accueil__nav_frmpaiement",
+          "type": "button",
+          "name": "nav_frmpaiement",
+          "text": "Enregistrer un paiement",
+          "x": 12,
+          "y": 356,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmpaiement"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_1",
+          "type": "label",
+          "name": "ligne_1",
+          "text": "CLASSEUR DE GESTION SCOLAIRE",
+          "x": 273,
+          "y": 24,
+          "width": 858,
+          "height": 48,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 28,
+            "fontWeight": "bold",
+            "color": "#1f4e78"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_3",
+          "type": "label",
+          "name": "ligne_3",
+          "text": "Élèves inscrits",
+          "x": 273,
+          "y": 102,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_4",
+          "type": "label",
+          "name": "ligne_4",
+          "text": "Total encaissé",
+          "x": 273,
+          "y": 144,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_5",
+          "type": "label",
+          "name": "ligne_5",
+          "text": "Total frais annuels",
+          "x": 273,
+          "y": 186,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_6",
+          "type": "label",
+          "name": "ligne_6",
+          "text": "Solde à payer",
+          "x": 273,
+          "y": 228,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_7",
+          "type": "label",
+          "name": "ligne_7",
+          "text": "Élèves en ordre",
+          "x": 273,
+          "y": 270,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_8",
+          "type": "label",
+          "name": "ligne_8",
+          "text": "Élèves en ordre",
+          "x": 273,
+          "y": 312,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_11",
+          "type": "label",
+          "name": "ligne_11",
+          "text": "Utilisation",
+          "x": 273,
+          "y": 368,
+          "width": 858,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_12",
+          "type": "label",
+          "name": "ligne_12",
+          "text": "1. Inscrivez les élèves dans la feuille Eleves.",
+          "x": 273,
+          "y": 410,
+          "width": 858,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 15,
+            "color": "#334155"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_13",
+          "type": "label",
+          "name": "ligne_13",
+          "text": "2. Saisissez chaque versement dans la feuille Paiements.",
+          "x": 273,
+          "y": 450,
+          "width": 858,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 15,
+            "color": "#334155"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_14",
+          "type": "label",
+          "name": "ligne_14",
+          "text": "3. Le statut EN ORDRE est calculé lorsque les paiements cumulés couvrent les frais annuels.",
+          "x": 273,
+          "y": 490,
+          "width": 858,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 15,
+            "color": "#334155"
+          }
+        },
+        {
+          "id": "if_accueil__ligne_15",
+          "type": "label",
+          "name": "ligne_15",
+          "text": "4. L'application de bureau permet d'enregistrer les inscriptions et les paiements.",
+          "x": 273,
+          "y": 530,
+          "width": 858,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 15,
+            "color": "#334155"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "if_eleves",
+      "name": "Eleves",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "if_eleves__menu_lateral",
+          "type": "panel",
+          "name": "menu_lateral",
+          "text": "Navigation",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 800,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#17365d",
+            "color": "#ffffff",
+            "borderColor": "#17365d",
+            "radius": 0
+          }
+        },
+        {
+          "id": "if_eleves__menu_titre",
+          "type": "label",
+          "name": "menu_titre",
+          "text": "MENU",
+          "x": 18,
+          "y": 20,
+          "width": 188,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "if_eleves__nav_accueil",
+          "type": "button",
+          "name": "nav_accueil",
+          "text": "Accueil",
+          "x": 12,
+          "y": 68,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_accueil"
+          }
+        },
+        {
+          "id": "if_eleves__nav_eleves",
+          "type": "button",
+          "name": "nav_eleves",
+          "text": "Eleves",
+          "x": 12,
+          "y": 116,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 7,
+            "fontWeight": "bold",
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_eleves"
+          }
+        },
+        {
+          "id": "if_eleves__nav_paiements",
+          "type": "button",
+          "name": "nav_paiements",
+          "text": "Paiements",
+          "x": 12,
+          "y": 164,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_paiements"
+          }
+        },
+        {
+          "id": "if_eleves__nav_parametres",
+          "type": "button",
+          "name": "nav_parametres",
+          "text": "Parametres",
+          "x": 12,
+          "y": 212,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_parametres"
+          }
+        },
+        {
+          "id": "if_eleves__nav_frmmenu",
+          "type": "button",
+          "name": "nav_frmmenu",
+          "text": "GESTION SCOLAIRE",
+          "x": 12,
+          "y": 260,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmmenu"
+          }
+        },
+        {
+          "id": "if_eleves__nav_frmeleve",
+          "type": "button",
+          "name": "nav_frmeleve",
+          "text": "Fiche élève",
+          "x": 12,
+          "y": 308,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmeleve"
+          }
+        },
+        {
+          "id": "if_eleves__nav_frmpaiement",
+          "type": "button",
+          "name": "nav_frmpaiement",
+          "text": "Enregistrer un paiement",
+          "x": 12,
+          "y": 356,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmpaiement"
+          }
+        },
+        {
+          "id": "if_eleves__titre",
+          "type": "label",
+          "name": "titre",
+          "text": "Eleves",
+          "x": 273,
+          "y": 24,
+          "width": 493,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": "bold",
+            "color": "#1f4e78"
+          }
+        },
+        {
+          "id": "if_eleves__tableau_eleves",
+          "type": "table",
+          "name": "tableau_eleves",
+          "text": "Eleves",
+          "x": 273,
+          "y": 80,
+          "width": 493,
+          "height": 420,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "tableColumns": [
+            "matricule",
+            "nom",
+            "postnom",
+            "prenom",
+            "sexe",
+            "date_naissance",
+            "classe",
+            "annee_scolaire",
+            "nom_parent",
+            "telephone_parent",
+            "frais_annuels",
+            "adresse"
+          ],
+          "tableSearchable": true,
+          "tableSortable": true,
+          "tableEditable": true,
+          "binding": {
+            "modelId": "eleves",
+            "field": "matricule",
+            "direction": "read"
+          }
+        },
+        {
+          "id": "if_eleves__titre_saisie",
+          "type": "label",
+          "name": "titre_saisie",
+          "text": "Ajouter : eleve",
+          "x": 785,
+          "y": 24,
+          "width": 437,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_eleves__saisie_matricule",
+          "type": "input",
+          "name": "saisie_matricule",
+          "text": "Matricule",
+          "x": 785,
+          "y": 72,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_nom",
+          "type": "input",
+          "name": "saisie_nom",
+          "text": "Nom",
+          "x": 785,
+          "y": 122,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_postnom",
+          "type": "input",
+          "name": "saisie_postnom",
+          "text": "Postnom",
+          "x": 785,
+          "y": 172,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_prenom",
+          "type": "input",
+          "name": "saisie_prenom",
+          "text": "Prénom",
+          "x": 785,
+          "y": 222,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_sexe",
+          "type": "dropdown",
+          "name": "saisie_sexe",
+          "text": "Sexe",
+          "x": 785,
+          "y": 272,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "options": [
+            "M",
+            "F"
+          ]
+        },
+        {
+          "id": "if_eleves__saisie_date_naissance",
+          "type": "input",
+          "name": "saisie_date_naissance",
+          "text": "Date naissance",
+          "x": 785,
+          "y": 322,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "date"
+        },
+        {
+          "id": "if_eleves__saisie_classe",
+          "type": "input",
+          "name": "saisie_classe",
+          "text": "Classe",
+          "x": 1008,
+          "y": 72,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_annee_scolaire",
+          "type": "input",
+          "name": "saisie_annee_scolaire",
+          "text": "Année scolaire",
+          "x": 1008,
+          "y": 122,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_nom_parent",
+          "type": "input",
+          "name": "saisie_nom_parent",
+          "text": "Nom parent",
+          "x": 1008,
+          "y": 172,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_telephone_parent",
+          "type": "input",
+          "name": "saisie_telephone_parent",
+          "text": "Téléphone parent",
+          "x": 1008,
+          "y": 222,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "tel"
+        },
+        {
+          "id": "if_eleves__saisie_frais_annuels",
+          "type": "input",
+          "name": "saisie_frais_annuels",
+          "text": "Frais annuels",
+          "x": 1008,
+          "y": 272,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__saisie_adresse",
+          "type": "input",
+          "name": "saisie_adresse",
+          "text": "Adresse",
+          "x": 1008,
+          "y": 322,
+          "width": 214,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_eleves__enregistrer",
+          "type": "button",
+          "name": "enregistrer",
+          "text": "Enregistrer",
+          "x": 785,
+          "y": 380,
+          "width": 257,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 8,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "data-create",
+                  "modelId": "eleves",
+                  "values": {
+                    "matricule": "{{saisie_matricule}}",
+                    "nom": "{{saisie_nom}}",
+                    "postnom": "{{saisie_postnom}}",
+                    "prenom": "{{saisie_prenom}}",
+                    "sexe": "{{saisie_sexe}}",
+                    "date_naissance": "{{saisie_date_naissance}}",
+                    "classe": "{{saisie_classe}}",
+                    "annee_scolaire": "{{saisie_annee_scolaire}}",
+                    "nom_parent": "{{saisie_nom_parent}}",
+                    "telephone_parent": "{{saisie_telephone_parent}}",
+                    "frais_annuels": "{{saisie_frais_annuels}}",
+                    "adresse": "{{saisie_adresse}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_eleves__effacer",
+          "type": "button",
+          "name": "effacer",
+          "text": "Effacer",
+          "x": 1051,
+          "y": 380,
+          "width": 171,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 8,
+            "align": "center"
+          },
+          "buttonAction": {
+            "type": "reset-form"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "if_paiements",
+      "name": "Paiements",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "if_paiements__menu_lateral",
+          "type": "panel",
+          "name": "menu_lateral",
+          "text": "Navigation",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 800,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#17365d",
+            "color": "#ffffff",
+            "borderColor": "#17365d",
+            "radius": 0
+          }
+        },
+        {
+          "id": "if_paiements__menu_titre",
+          "type": "label",
+          "name": "menu_titre",
+          "text": "MENU",
+          "x": 18,
+          "y": 20,
+          "width": 188,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "if_paiements__nav_accueil",
+          "type": "button",
+          "name": "nav_accueil",
+          "text": "Accueil",
+          "x": 12,
+          "y": 68,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_accueil"
+          }
+        },
+        {
+          "id": "if_paiements__nav_eleves",
+          "type": "button",
+          "name": "nav_eleves",
+          "text": "Eleves",
+          "x": 12,
+          "y": 116,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_eleves"
+          }
+        },
+        {
+          "id": "if_paiements__nav_paiements",
+          "type": "button",
+          "name": "nav_paiements",
+          "text": "Paiements",
+          "x": 12,
+          "y": 164,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 7,
+            "fontWeight": "bold",
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_paiements"
+          }
+        },
+        {
+          "id": "if_paiements__nav_parametres",
+          "type": "button",
+          "name": "nav_parametres",
+          "text": "Parametres",
+          "x": 12,
+          "y": 212,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_parametres"
+          }
+        },
+        {
+          "id": "if_paiements__nav_frmmenu",
+          "type": "button",
+          "name": "nav_frmmenu",
+          "text": "GESTION SCOLAIRE",
+          "x": 12,
+          "y": 260,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmmenu"
+          }
+        },
+        {
+          "id": "if_paiements__nav_frmeleve",
+          "type": "button",
+          "name": "nav_frmeleve",
+          "text": "Fiche élève",
+          "x": 12,
+          "y": 308,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmeleve"
+          }
+        },
+        {
+          "id": "if_paiements__nav_frmpaiement",
+          "type": "button",
+          "name": "nav_frmpaiement",
+          "text": "Enregistrer un paiement",
+          "x": 12,
+          "y": 356,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmpaiement"
+          }
+        },
+        {
+          "id": "if_paiements__titre",
+          "type": "label",
+          "name": "titre",
+          "text": "Paiements",
+          "x": 273,
+          "y": 24,
+          "width": 633,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": "bold",
+            "color": "#1f4e78"
+          }
+        },
+        {
+          "id": "if_paiements__tableau_paiements",
+          "type": "table",
+          "name": "tableau_paiements",
+          "text": "Paiements",
+          "x": 273,
+          "y": 80,
+          "width": 633,
+          "height": 566,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "tableColumns": [
+            "reference",
+            "date_paiement",
+            "matricule",
+            "eleve",
+            "classe",
+            "motif",
+            "montant",
+            "mode_paiement",
+            "recu_par",
+            "observation"
+          ],
+          "tableSearchable": true,
+          "tableSortable": true,
+          "tableEditable": true,
+          "binding": {
+            "modelId": "paiements",
+            "field": "reference",
+            "direction": "read"
+          }
+        },
+        {
+          "id": "if_paiements__titre_saisie",
+          "type": "label",
+          "name": "titre_saisie",
+          "text": "Ajouter : paiement",
+          "x": 925,
+          "y": 24,
+          "width": 296,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_paiements__saisie_reference",
+          "type": "input",
+          "name": "saisie_reference",
+          "text": "Référence",
+          "x": 925,
+          "y": 72,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_date_paiement",
+          "type": "input",
+          "name": "saisie_date_paiement",
+          "text": "Date paiement",
+          "x": 925,
+          "y": 122,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "date"
+        },
+        {
+          "id": "if_paiements__saisie_matricule",
+          "type": "input",
+          "name": "saisie_matricule",
+          "text": "Matricule",
+          "x": 925,
+          "y": 172,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_eleve",
+          "type": "input",
+          "name": "saisie_eleve",
+          "text": "Élève",
+          "x": 925,
+          "y": 222,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_classe",
+          "type": "input",
+          "name": "saisie_classe",
+          "text": "Classe",
+          "x": 925,
+          "y": 272,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_motif",
+          "type": "input",
+          "name": "saisie_motif",
+          "text": "Motif",
+          "x": 925,
+          "y": 322,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_montant",
+          "type": "input",
+          "name": "saisie_montant",
+          "text": "Montant",
+          "x": 925,
+          "y": 372,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number"
+        },
+        {
+          "id": "if_paiements__saisie_mode_paiement",
+          "type": "input",
+          "name": "saisie_mode_paiement",
+          "text": "Mode paiement",
+          "x": 925,
+          "y": 422,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_recu_par",
+          "type": "input",
+          "name": "saisie_recu_par",
+          "text": "Reçu par",
+          "x": 925,
+          "y": 472,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__saisie_observation",
+          "type": "input",
+          "name": "saisie_observation",
+          "text": "Observation",
+          "x": 925,
+          "y": 522,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_paiements__enregistrer",
+          "type": "button",
+          "name": "enregistrer",
+          "text": "Enregistrer",
+          "x": 925,
+          "y": 580,
+          "width": 172,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 8,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "data-create",
+                  "modelId": "paiements",
+                  "values": {
+                    "reference": "{{saisie_reference}}",
+                    "date_paiement": "{{saisie_date_paiement}}",
+                    "matricule": "{{saisie_matricule}}",
+                    "eleve": "{{saisie_eleve}}",
+                    "classe": "{{saisie_classe}}",
+                    "motif": "{{saisie_motif}}",
+                    "montant": "{{saisie_montant}}",
+                    "mode_paiement": "{{saisie_mode_paiement}}",
+                    "recu_par": "{{saisie_recu_par}}",
+                    "observation": "{{saisie_observation}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_paiements__effacer",
+          "type": "button",
+          "name": "effacer",
+          "text": "Effacer",
+          "x": 1107,
+          "y": 580,
+          "width": 115,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 8,
+            "align": "center"
+          },
+          "buttonAction": {
+            "type": "reset-form"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "if_parametres",
+      "name": "Parametres",
+      "kind": "page",
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "background": "#f8fafc"
+      },
+      "widgets": [
+        {
+          "id": "if_parametres__menu_lateral",
+          "type": "panel",
+          "name": "menu_lateral",
+          "text": "Navigation",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 800,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#17365d",
+            "color": "#ffffff",
+            "borderColor": "#17365d",
+            "radius": 0
+          }
+        },
+        {
+          "id": "if_parametres__menu_titre",
+          "type": "label",
+          "name": "menu_titre",
+          "text": "MENU",
+          "x": 18,
+          "y": 20,
+          "width": 188,
+          "height": 34,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "if_parametres__nav_accueil",
+          "type": "button",
+          "name": "nav_accueil",
+          "text": "Accueil",
+          "x": 12,
+          "y": 68,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_accueil"
+          }
+        },
+        {
+          "id": "if_parametres__nav_eleves",
+          "type": "button",
+          "name": "nav_eleves",
+          "text": "Eleves",
+          "x": 12,
+          "y": 116,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_eleves"
+          }
+        },
+        {
+          "id": "if_parametres__nav_paiements",
+          "type": "button",
+          "name": "nav_paiements",
+          "text": "Paiements",
+          "x": 12,
+          "y": 164,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_paiements"
+          }
+        },
+        {
+          "id": "if_parametres__nav_parametres",
+          "type": "button",
+          "name": "nav_parametres",
+          "text": "Parametres",
+          "x": 12,
+          "y": 212,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 7,
+            "fontWeight": "bold",
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_parametres"
+          }
+        },
+        {
+          "id": "if_parametres__nav_frmmenu",
+          "type": "button",
+          "name": "nav_frmmenu",
+          "text": "GESTION SCOLAIRE",
+          "x": 12,
+          "y": 260,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmmenu"
+          }
+        },
+        {
+          "id": "if_parametres__nav_frmeleve",
+          "type": "button",
+          "name": "nav_frmeleve",
+          "text": "Fiche élève",
+          "x": 12,
+          "y": 308,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmeleve"
+          }
+        },
+        {
+          "id": "if_parametres__nav_frmpaiement",
+          "type": "button",
+          "name": "nav_frmpaiement",
+          "text": "Enregistrer un paiement",
+          "x": 12,
+          "y": 356,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#24496f",
+            "color": "#ffffff",
+            "radius": 7,
+            "align": "left"
+          },
+          "buttonAction": {
+            "type": "open-interface",
+            "targetInterfaceId": "if_frmpaiement"
+          }
+        },
+        {
+          "id": "if_parametres__titre",
+          "type": "label",
+          "name": "titre",
+          "text": "Parametres",
+          "x": 273,
+          "y": 24,
+          "width": 633,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": "bold",
+            "color": "#1f4e78"
+          }
+        },
+        {
+          "id": "if_parametres__tableau_parametres",
+          "type": "table",
+          "name": "tableau_parametres",
+          "text": "Parametres",
+          "x": 273,
+          "y": 80,
+          "width": 633,
+          "height": 420,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "tableColumns": [
+            "parametre",
+            "valeur"
+          ],
+          "tableSearchable": true,
+          "tableSortable": true,
+          "tableEditable": true,
+          "binding": {
+            "modelId": "parametres",
+            "field": "parametre",
+            "direction": "read"
+          }
+        },
+        {
+          "id": "if_parametres__titre_saisie",
+          "type": "label",
+          "name": "titre_saisie",
+          "text": "Ajouter : parametre",
+          "x": 925,
+          "y": 24,
+          "width": 296,
+          "height": 36,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1e293b"
+          }
+        },
+        {
+          "id": "if_parametres__saisie_parametre",
+          "type": "input",
+          "name": "saisie_parametre",
+          "text": "Parametre",
+          "x": 925,
+          "y": 72,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_parametres__saisie_valeur",
+          "type": "input",
+          "name": "saisie_valeur",
+          "text": "Valeur",
+          "x": 925,
+          "y": 122,
+          "width": 296,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number"
+        },
+        {
+          "id": "if_parametres__enregistrer",
+          "type": "button",
+          "name": "enregistrer",
+          "text": "Enregistrer",
+          "x": 925,
+          "y": 180,
+          "width": 172,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#1570ef",
+            "color": "#ffffff",
+            "radius": 8,
+            "fontWeight": "bold",
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "data-create",
+                  "modelId": "parametres",
+                  "values": {
+                    "parametre": "{{saisie_parametre}}",
+                    "valeur": "{{saisie_valeur}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_parametres__effacer",
+          "type": "button",
+          "name": "effacer",
+          "text": "Effacer",
+          "x": 1107,
+          "y": 180,
+          "width": 115,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 8,
+            "align": "center"
+          },
+          "buttonAction": {
+            "type": "reset-form"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "id": "if_frmmenu",
+      "name": "GESTION SCOLAIRE",
+      "kind": "modal",
+      "canvas": {
+        "width": 600,
+        "height": 400,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "if_frmmenu__lbl_titre",
+          "type": "label",
+          "name": "lbl_titre",
+          "text": "GESTION SCOLAIRE",
+          "x": 40,
+          "y": 24,
+          "width": 520,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmmenu__lbl_sous_titre",
+          "type": "label",
+          "name": "lbl_sous_titre",
+          "text": "Bienvenue dans votre établissement",
+          "x": 40,
+          "y": 68,
+          "width": 520,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmmenu__cmd_eleves",
+          "type": "button",
+          "name": "cmd_eleves",
+          "text": "INSCRIPTIONS / ÉLÈVES",
+          "x": 40,
+          "y": 120,
+          "width": 240,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "open-interface",
+                  "targetInterfaceId": "if_frmeleve"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_frmmenu__cmd_paiements",
+          "type": "button",
+          "name": "cmd_paiements",
+          "text": "PAIEMENTS / REÇUS",
+          "x": 320,
+          "y": 120,
+          "width": 240,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "open-interface",
+                  "targetInterfaceId": "if_frmpaiement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_frmmenu__cmd_dashboard",
+          "type": "button",
+          "name": "cmd_dashboard",
+          "text": "TABLEAU DE BORD",
+          "x": 40,
+          "y": 200,
+          "width": 240,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "open-interface",
+                  "targetInterfaceId": "if_accueil"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_frmmenu__cmd_parametres",
+          "type": "button",
+          "name": "cmd_parametres",
+          "text": "PARAMÈTRES",
+          "x": 320,
+          "y": 200,
+          "width": 240,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "open-interface",
+                  "targetInterfaceId": "if_parametres"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_frmmenu__cmd_quitter",
+          "type": "button",
+          "name": "cmd_quitter",
+          "text": "QUITTER",
+          "x": 200,
+          "y": 304,
+          "width": 200,
+          "height": 48,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "close-interface"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "sourceForm": "frmMenu"
+    },
+    {
+      "id": "if_frmeleve",
+      "name": "Fiche élève",
+      "kind": "modal",
+      "canvas": {
+        "width": 520,
+        "height": 480,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "if_frmeleve__lbl_titre",
+          "type": "label",
+          "name": "lbl_titre",
+          "text": "INSCRIPTION D'UN ÉLÈVE",
+          "x": 24,
+          "y": 16,
+          "width": 467,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__l_mat",
+          "type": "label",
+          "name": "l_mat",
+          "text": "Matricule",
+          "x": 24,
+          "y": 60,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_matricule",
+          "type": "input",
+          "name": "txt_matricule",
+          "text": "",
+          "x": 140,
+          "y": 56,
+          "width": 320,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_nom",
+          "type": "label",
+          "name": "l_nom",
+          "text": "Nom",
+          "x": 24,
+          "y": 92,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_nom",
+          "type": "input",
+          "name": "txt_nom",
+          "text": "",
+          "x": 140,
+          "y": 88,
+          "width": 320,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_post",
+          "type": "label",
+          "name": "l_post",
+          "text": "Postnom",
+          "x": 24,
+          "y": 124,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_postnom",
+          "type": "input",
+          "name": "txt_postnom",
+          "text": "",
+          "x": 140,
+          "y": 120,
+          "width": 320,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_prenom",
+          "type": "label",
+          "name": "l_prenom",
+          "text": "Prénom",
+          "x": 24,
+          "y": 156,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_prenom",
+          "type": "input",
+          "name": "txt_prenom",
+          "text": "",
+          "x": 140,
+          "y": 152,
+          "width": 320,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_sexe",
+          "type": "label",
+          "name": "l_sexe",
+          "text": "Sexe (F/M)",
+          "x": 24,
+          "y": 188,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__cbo_sexe",
+          "type": "dropdown",
+          "name": "cbo_sexe",
+          "text": "",
+          "x": 140,
+          "y": 184,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__l_date",
+          "type": "label",
+          "name": "l_date",
+          "text": "Date naissance",
+          "x": 24,
+          "y": 220,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_date",
+          "type": "input",
+          "name": "txt_date",
+          "text": "",
+          "x": 140,
+          "y": 216,
+          "width": 160,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_classe",
+          "type": "label",
+          "name": "l_classe",
+          "text": "Classe",
+          "x": 24,
+          "y": 252,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_classe",
+          "type": "input",
+          "name": "txt_classe",
+          "text": "",
+          "x": 140,
+          "y": 248,
+          "width": 160,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_annee",
+          "type": "label",
+          "name": "l_annee",
+          "text": "Année scolaire",
+          "x": 24,
+          "y": 284,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_annee",
+          "type": "input",
+          "name": "txt_annee",
+          "text": "",
+          "x": 140,
+          "y": 280,
+          "width": 160,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_parent",
+          "type": "label",
+          "name": "l_parent",
+          "text": "Nom parent",
+          "x": 24,
+          "y": 316,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_parent",
+          "type": "input",
+          "name": "txt_parent",
+          "text": "",
+          "x": 140,
+          "y": 312,
+          "width": 320,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_tel",
+          "type": "label",
+          "name": "l_tel",
+          "text": "Téléphone",
+          "x": 24,
+          "y": 348,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_telephone",
+          "type": "input",
+          "name": "txt_telephone",
+          "text": "",
+          "x": 140,
+          "y": 344,
+          "width": 200,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__l_frais",
+          "type": "label",
+          "name": "l_frais",
+          "text": "Frais annuels",
+          "x": 24,
+          "y": 380,
+          "width": 100,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmeleve__txt_frais",
+          "type": "input",
+          "name": "txt_frais",
+          "text": "",
+          "x": 140,
+          "y": 376,
+          "width": 160,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmeleve__cmd_enregistrer",
+          "type": "button",
+          "name": "cmd_enregistrer",
+          "text": "ENREGISTRER",
+          "x": 140,
+          "y": 424,
+          "width": 147,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "data-create",
+                  "modelId": "eleves",
+                  "values": {
+                    "matricule": "{{txt_matricule}}",
+                    "nom": "{{txt_nom}}",
+                    "postnom": "{{txt_postnom}}",
+                    "prenom": "{{txt_prenom}}",
+                    "sexe": "{{cbo_sexe}}",
+                    "date_naissance": "{{txt_date}}",
+                    "classe": "{{txt_classe}}",
+                    "annee_scolaire": "{{txt_annee}}",
+                    "nom_parent": "{{txt_parent}}",
+                    "telephone_parent": "{{txt_telephone}}",
+                    "frais_annuels": "{{txt_frais}}"
+                  }
+                },
+                {
+                  "type": "close-interface"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_frmeleve__cmd_fermer",
+          "type": "button",
+          "name": "cmd_fermer",
+          "text": "FERMER",
+          "x": 304,
+          "y": 424,
+          "width": 120,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "close-interface"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "sourceForm": "frmEleve"
+    },
+    {
+      "id": "if_frmpaiement",
+      "name": "Enregistrer un paiement",
+      "kind": "modal",
+      "canvas": {
+        "width": 480,
+        "height": 360,
+        "background": "#ffffff"
+      },
+      "widgets": [
+        {
+          "id": "if_frmpaiement__lbl_titre",
+          "type": "label",
+          "name": "lbl_titre",
+          "text": "ENREGISTREMENT D'UN PAIEMENT",
+          "x": 24,
+          "y": 16,
+          "width": 433,
+          "height": 32,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__l_mat",
+          "type": "label",
+          "name": "l_mat",
+          "text": "Matricule élève",
+          "x": 24,
+          "y": 72,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__txt_matricule",
+          "type": "input",
+          "name": "txt_matricule",
+          "text": "",
+          "x": 160,
+          "y": 68,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmpaiement__l_nom",
+          "type": "label",
+          "name": "l_nom",
+          "text": "Élève",
+          "x": 24,
+          "y": 108,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__txt_eleve",
+          "type": "input",
+          "name": "txt_eleve",
+          "text": "",
+          "x": 160,
+          "y": 104,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmpaiement__l_motif",
+          "type": "label",
+          "name": "l_motif",
+          "text": "Motif",
+          "x": 24,
+          "y": 144,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__txt_motif",
+          "type": "input",
+          "name": "txt_motif",
+          "text": "",
+          "x": 160,
+          "y": 140,
+          "width": 280,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmpaiement__l_montant",
+          "type": "label",
+          "name": "l_montant",
+          "text": "Montant",
+          "x": 24,
+          "y": 180,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__txt_montant",
+          "type": "input",
+          "name": "txt_montant",
+          "text": "",
+          "x": 160,
+          "y": 176,
+          "width": 160,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmpaiement__l_mode",
+          "type": "label",
+          "name": "l_mode",
+          "text": "Mode paiement",
+          "x": 24,
+          "y": 216,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__cbo_mode",
+          "type": "dropdown",
+          "name": "cbo_mode",
+          "text": "",
+          "x": 160,
+          "y": 212,
+          "width": 200,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__l_recu",
+          "type": "label",
+          "name": "l_recu",
+          "text": "Reçu par",
+          "x": 24,
+          "y": 252,
+          "width": 120,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        },
+        {
+          "id": "if_frmpaiement__txt_recu",
+          "type": "input",
+          "name": "txt_recu",
+          "text": "",
+          "x": 160,
+          "y": 248,
+          "width": 200,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text"
+        },
+        {
+          "id": "if_frmpaiement__cmd_enregistrer",
+          "type": "button",
+          "name": "cmd_enregistrer",
+          "text": "ENREGISTRER ET IMPRIMER",
+          "x": 160,
+          "y": 296,
+          "width": 200,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "data-create",
+                  "modelId": "paiements",
+                  "values": {
+                    "reference": "{{__reference_recu}}",
+                    "date_paiement": "{{__date_aujourdhui}}",
+                    "matricule": "{{txt_matricule}}",
+                    "eleve": "{{__eleve_nom}}",
+                    "classe": "{{__eleve_classe}}",
+                    "motif": "{{txt_motif}}",
+                    "montant": "{{txt_montant}}",
+                    "mode_paiement": "{{cbo_mode}}",
+                    "recu_par": "{{txt_recu}}"
+                  }
+                },
+                {
+                  "type": "close-interface"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "if_frmpaiement__cmd_fermer",
+          "type": "button",
+          "name": "cmd_fermer",
+          "text": "FERMER",
+          "x": 368,
+          "y": 296,
+          "width": 80,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#e2e8f0",
+            "color": "#1e293b",
+            "radius": 6,
+            "align": "center"
+          },
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "close-interface"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "sourceForm": "frmPaiement"
+    }
+  ],
+  "dataModels": [
+    {
+      "id": "eleves",
+      "name": "Eleves",
+      "persistence": "sqlite",
+      "fields": [
+        {
+          "name": "matricule",
+          "type": "TEXT",
+          "description": "Colonne « Matricule » de la feuille Eleves"
+        },
+        {
+          "name": "nom",
+          "type": "TEXT",
+          "description": "Colonne « Nom » de la feuille Eleves"
+        },
+        {
+          "name": "postnom",
+          "type": "TEXT",
+          "description": "Colonne « Postnom » de la feuille Eleves"
+        },
+        {
+          "name": "prenom",
+          "type": "TEXT",
+          "description": "Colonne « Prénom » de la feuille Eleves"
+        },
+        {
+          "name": "sexe",
+          "type": "DROPDOWN",
+          "description": "Colonne « Sexe » de la feuille Eleves",
+          "options": [
+            "M",
+            "F"
+          ]
+        },
+        {
+          "name": "date_naissance",
+          "type": "DATE",
+          "description": "Colonne « Date naissance » de la feuille Eleves"
+        },
+        {
+          "name": "classe",
+          "type": "TEXT",
+          "description": "Colonne « Classe » de la feuille Eleves"
+        },
+        {
+          "name": "annee_scolaire",
+          "type": "TEXT",
+          "description": "Colonne « Année scolaire » de la feuille Eleves"
+        },
+        {
+          "name": "nom_parent",
+          "type": "TEXT",
+          "description": "Colonne « Nom parent » de la feuille Eleves"
+        },
+        {
+          "name": "telephone_parent",
+          "type": "PHONE",
+          "description": "Colonne « Téléphone parent » de la feuille Eleves"
+        },
+        {
+          "name": "frais_annuels",
+          "type": "TEXT",
+          "description": "Colonne « Frais annuels » de la feuille Eleves"
+        },
+        {
+          "name": "adresse",
+          "type": "TEXT",
+          "description": "Colonne « Adresse » de la feuille Eleves"
+        }
+      ]
+    },
+    {
+      "id": "paiements",
+      "name": "Paiements",
+      "persistence": "sqlite",
+      "fields": [
+        {
+          "name": "reference",
+          "type": "TEXT",
+          "description": "Colonne « Référence » de la feuille Paiements"
+        },
+        {
+          "name": "date_paiement",
+          "type": "DATE",
+          "description": "Colonne « Date paiement » de la feuille Paiements"
+        },
+        {
+          "name": "matricule",
+          "type": "TEXT",
+          "description": "Colonne « Matricule » de la feuille Paiements"
+        },
+        {
+          "name": "eleve",
+          "type": "TEXT",
+          "description": "Colonne « Élève » de la feuille Paiements"
+        },
+        {
+          "name": "classe",
+          "type": "TEXT",
+          "description": "Colonne « Classe » de la feuille Paiements"
+        },
+        {
+          "name": "motif",
+          "type": "TEXT",
+          "description": "Colonne « Motif » de la feuille Paiements"
+        },
+        {
+          "name": "montant",
+          "type": "number",
+          "description": "Colonne « Montant » de la feuille Paiements"
+        },
+        {
+          "name": "mode_paiement",
+          "type": "TEXT",
+          "description": "Colonne « Mode paiement » de la feuille Paiements"
+        },
+        {
+          "name": "recu_par",
+          "type": "TEXT",
+          "description": "Colonne « Reçu par » de la feuille Paiements"
+        },
+        {
+          "name": "observation",
+          "type": "TEXT",
+          "description": "Colonne « Observation » de la feuille Paiements"
+        }
+      ]
+    },
+    {
+      "id": "parametres",
+      "name": "Parametres",
+      "persistence": "sqlite",
+      "fields": [
+        {
+          "name": "parametre",
+          "type": "TEXT",
+          "description": "Colonne « Parametre » de la feuille Parametres"
+        },
+        {
+          "name": "valeur",
+          "type": "number",
+          "description": "Colonne « Valeur » de la feuille Parametres"
+        }
+      ],
+      "seed": [
+        {
+          "parametre": "Ecole"
+        },
+        {
+          "parametre": "Annee scolaire"
+        },
+        {
+          "parametre": "Devise"
+        }
+      ]
+    }
+  ],
+  "dataRelations": [],
+  "excelImport": {
+    "sourceFile": "Gestion_Scolaire_Application.xlsx",
+    "sourceFormat": "xlsx",
+    "sheetNames": [
+      "Accueil",
+      "Eleves",
+      "Paiements",
+      "Parametres"
+    ],
+    "userForms": [
+      "frmMenu",
+      "frmEleve",
+      "frmPaiement"
+    ],
+    "importedIn": "BERKIOS v0.7.201"
+  },
+  "excelTranslation": {
+    "sheetInterfaces": [
+      {
+        "source": "Feuille Accueil",
+        "kind": "text",
+        "interface": "if_accueil",
+        "name": "Accueil"
+      },
+      {
+        "source": "Feuille Eleves",
+        "kind": "table",
+        "interface": "if_eleves",
+        "name": "Eleves",
+        "model": "eleves"
+      },
+      {
+        "source": "Feuille Paiements",
+        "kind": "table",
+        "interface": "if_paiements",
+        "name": "Paiements",
+        "model": "paiements"
+      },
+      {
+        "source": "Feuille Parametres",
+        "kind": "table",
+        "interface": "if_parametres",
+        "name": "Parametres",
+        "model": "parametres"
+      },
+      {
+        "source": "UserForm frmMenu",
+        "kind": "userform",
+        "interface": "if_frmmenu",
+        "name": "GESTION SCOLAIRE"
+      },
+      {
+        "source": "UserForm frmEleve",
+        "kind": "userform",
+        "interface": "if_frmeleve",
+        "name": "Fiche élève"
+      },
+      {
+        "source": "UserForm frmPaiement",
+        "kind": "userform",
+        "interface": "if_frmpaiement",
+        "name": "Enregistrer un paiement"
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "USERFORM_HANDLER_REVIEW",
+        "form": "frmMenu",
+        "control": "cmdDashboard",
+        "message": "cmdDashboard_Click : 4 instruction(s) VBA non converties (à réécrire ou à valider)."
+      },
+      {
+        "code": "USERFORM_HANDLER_REVIEW",
+        "form": "frmMenu",
+        "control": "cmdParametres",
+        "message": "cmdParametres_Click : 1 instruction(s) VBA non converties (à réécrire ou à valider)."
+      },
+      {
+        "code": "USERFORM_HANDLER_REVIEW",
+        "form": "frmMenu",
+        "control": "cmdQuitter",
+        "message": "cmdQuitter_Click : 4 instruction(s) VBA non converties (à réécrire ou à valider)."
+      },
+      {
+        "code": "USERFORM_DATA_WRITE_INFERRED",
+        "form": "frmEleve",
+        "message": "frmEleve : écriture VBA traduite en création dans « eleves » (11 champ(s) déduits des colonnes). Vérifier les validations, calculs et références métier."
+      },
+      {
+        "code": "USERFORM_HANDLER_REVIEW",
+        "form": "frmEleve",
+        "control": "cmdEnregistrer",
+        "message": "cmdEnregistrer_Click : 10 instruction(s) VBA non converties (à réécrire ou à valider)."
+      },
+      {
+        "code": "USERFORM_DATA_WRITE_INFERRED",
+        "form": "frmPaiement",
+        "message": "frmPaiement : écriture VBA traduite en création dans « paiements » (9 champ(s) déduits des colonnes). Vérifier les validations, calculs et références métier."
+      },
+      {
+        "code": "USERFORM_HANDLER_REVIEW",
+        "form": "frmPaiement",
+        "control": "cmdEnregistrer",
+        "message": "cmdEnregistrer_Click : 13 instruction(s) VBA non converties (à réécrire ou à valider)."
+      }
+    ],
+    "assumptions": [
+      {
+        "sheet": "Eleves",
+        "field": "sexe",
+        "code": "DEFAULT_OPTIONS",
+        "message": "Liste de choix « M / F » proposée par défaut pour « Sexe » : le classeur ne la définit pas. À vérifier."
+      }
+    ],
+    "kpiMappings": [],
+    "requiresReview": true,
+    "vbaSourceAvailable": true
+  }
+}

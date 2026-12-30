@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Gestionnaire de tâches",
+  "description": "Saisie et changement d’état d’une tâche via les événements.",
+  "author": "BERKIOS GRAPHIC",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 900,
+    "height": 620,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Gestionnaire de tâches",
+      "kind": "page",
+      "canvas": {
+        "width": 900,
+        "height": 620,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "title",
+          "name": "titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Gestionnaire de tâches",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 20,
+          "width": 500,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "task",
+          "name": "tache",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Nouvelle tâche",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "taskState",
+          "name": "etat",
+          "type": "select",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "État",
+          "options": [
+            "À faire",
+            "En cours",
+            "Terminée"
+          ],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 320,
+          "y": 90,
+          "width": 260,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "add",
+          "name": "ajouter",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Ajouter la tâche",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 160,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Vérifiez les valeurs saisies.",
+                    "en": "Check the entered values.",
+                    "es": "Compruebe los valores introducidos.",
+                    "sw": "Kagua thamani ulizoingiza.",
+                    "ar": "تحقق من القيم المدخلة."
+                  },
+                  "when": {
+                    "widgetId": "task",
+                    "operator": "empty",
+                    "value": ""
+                  }
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Tâche mise à jour.",
+                    "en": "Task updated.",
+                    "es": "Tarea actualizada.",
+                    "sw": "Kazi imesasishwa.",
+                    "ar": "تم تحديث المهمة."
+                  },
+                  "when": {
+                    "widgetId": "task",
+                    "operator": "truthy",
+                    "value": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "finish",
+          "name": "terminer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Marquer terminée",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 240,
+          "y": 160,
+          "width": 220,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [
+            {
+              "event": "click",
+              "actions": [
+                {
+                  "type": "set-value",
+                  "targetWidgetId": "taskState",
+                  "value": "Terminée"
+                },
+                {
+                  "type": "message",
+                  "messages": {
+                    "fr": "Tâche mise à jour.",
+                    "en": "Task updated.",
+                    "es": "Tarea actualizada.",
+                    "sw": "Kazi imesasishwa.",
+                    "ar": "تم تحديث المهمة."
+                  }
+                }
+              ]
+            }
+          ],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "name": "titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Gestionnaire de tâches",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 20,
+      "width": 500,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "task",
+      "name": "tache",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Nouvelle tâche",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "taskState",
+      "name": "etat",
+      "type": "select",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "État",
+      "options": [
+        "À faire",
+        "En cours",
+        "Terminée"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 320,
+      "y": 90,
+      "width": 260,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "add",
+      "name": "ajouter",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Ajouter la tâche",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 160,
+      "width": 200,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Vérifiez les valeurs saisies.",
+                "en": "Check the entered values.",
+                "es": "Compruebe los valores introducidos.",
+                "sw": "Kagua thamani ulizoingiza.",
+                "ar": "تحقق من القيم المدخلة."
+              },
+              "when": {
+                "widgetId": "task",
+                "operator": "empty",
+                "value": ""
+              }
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Tâche mise à jour.",
+                "en": "Task updated.",
+                "es": "Tarea actualizada.",
+                "sw": "Kazi imesasishwa.",
+                "ar": "تم تحديث المهمة."
+              },
+              "when": {
+                "widgetId": "task",
+                "operator": "truthy",
+                "value": ""
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "finish",
+      "name": "terminer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Marquer terminée",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 240,
+      "y": 160,
+      "width": 220,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [
+        {
+          "event": "click",
+          "actions": [
+            {
+              "type": "set-value",
+              "targetWidgetId": "taskState",
+              "value": "Terminée"
+            },
+            {
+              "type": "message",
+              "messages": {
+                "fr": "Tâche mise à jour.",
+                "en": "Task updated.",
+                "es": "Tarea actualizada.",
+                "sw": "Kazi imesasishwa.",
+                "ar": "تم تحديث المهمة."
+              }
+            }
+          ]
+        }
+      ],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-20T00:00:00.000Z",
+  "updatedAt": "2026-10-20T00:00:00.000Z"
+}

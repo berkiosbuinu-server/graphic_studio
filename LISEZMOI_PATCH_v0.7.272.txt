@@ -1,0 +1,26 @@
+PATCH BERKIOS GRAPHIC v0.7.272 — Flutter dessine toutes les images Excel importées
+=====================================================================================
+
+Base : BERKIOS_GRAPHIC_v0_7_271 (TAB_FIX). Ce patch ne contient que les fichiers modifiés.
+
+1. Fermez le Studio / le Bridge s'ils tournent.
+2. Décompressez ce ZIP À LA RACINE du projet (le dossier qui contient bridge/, studio/, VERSION.txt)
+   et acceptez de remplacer les fichiers.
+   Windows PowerShell, depuis le dossier du patch :
+       Expand-Archive -Force .\BERKIOS_GRAPHIC_v0_7_272_PATCH_images_flutter.zip -DestinationPath D:\berkios_graphic\VERSION_STABLE\BERKIOS_GRAPHIC_v0_7_271
+   (adaptez le chemin de destination à votre projet)
+3. IMPORTANT : l'application Flutter déjà générée n'est pas corrigée. Il faut la REGÉNÉRER depuis
+   MA_BOUTIKA_FACTURE_corrige.berkios (même procédure de build que d'habitude), puis relancer :
+       flutter run -d windows
+4. Test rapide du patch (Node >= 22.18) :
+       cd bridge
+       node --experimental-strip-types --test tests/generator.test.mjs
+   Attendu : 45 tests réussis.
+
+Fichier fonctionnel modifié : bridge/generator.mjs (rendu du composant « button » : un dessin Excel
+est dessiné au lieu d'un bouton texte). Les autres fichiers sont la version, le CHANGELOG, les notes
+et le test de non-régression.
+
+Si vous avez modifié vous-même bridge/generator.mjs depuis la v0.7.271, ne remplacez pas le fichier :
+le seul changement est l'insertion, juste après la ligne « case 'button': », du bloc commenté
+« v0.7.272 » (voir RELEASE_NOTES_v0.7.272_images_excel_boutons_flutter.md).

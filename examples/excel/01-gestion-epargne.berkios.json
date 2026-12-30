@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "1.2",
+  "name": "Excel — Gestion d’épargne",
+  "description": "Exemple d’interface reliée aux feuilles Adherents et Operations. Les données ne sont persistées que si un connecteur Excel compatible est actif.",
+  "author": "BERKIOS GRAPHIC",
+  "targets": [
+    "excel"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1280,
+    "height": 800,
+    "background": "#ffffff"
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "type": "label",
+      "name": "titre",
+      "text": "Épargne — inscription, dépôt et retrait",
+      "x": 30,
+      "y": 24,
+      "width": 850,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fontSize": 26,
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": "member",
+      "type": "input",
+      "name": "nom_adherent",
+      "text": "Nom de l’adhérent",
+      "x": 32,
+      "y": 100,
+      "width": 280,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "excelBinding": {
+        "worksheet": "Adherents",
+        "address": "B2"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "id",
+      "type": "input",
+      "name": "numero_adherent",
+      "text": "Numéro adhérent",
+      "x": 330,
+      "y": 100,
+      "width": 200,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "text",
+      "excelBinding": {
+        "worksheet": "Adherents",
+        "address": "A2"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "operation",
+      "type": "select",
+      "name": "type_operation",
+      "text": "Type d’opération",
+      "x": 32,
+      "y": 160,
+      "width": 220,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "options": [
+        {
+          "label": "Dépôt",
+          "value": "Depot"
+        },
+        {
+          "label": "Retrait",
+          "value": "Retrait"
+        }
+      ],
+      "excelBinding": {
+        "worksheet": "Operations",
+        "address": "C2"
+      }
+    },
+    {
+      "id": "amount",
+      "type": "input",
+      "name": "montant",
+      "text": "Montant",
+      "x": 270,
+      "y": 160,
+      "width": 200,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "number",
+      "excelBinding": {
+        "worksheet": "Operations",
+        "address": "D2"
+      },
+      "validation": {
+        "required": true,
+        "min": 0.01
+      }
+    },
+    {
+      "id": "date",
+      "type": "input",
+      "name": "date_operation",
+      "text": "Date",
+      "x": 490,
+      "y": 160,
+      "width": 200,
+      "height": 42,
+      "visible": true,
+      "locked": false,
+      "style": {},
+      "inputKind": "date",
+      "excelBinding": {
+        "worksheet": "Operations",
+        "address": "B2"
+      },
+      "validation": {
+        "required": true
+      }
+    },
+    {
+      "id": "save",
+      "type": "button",
+      "name": "enregistrer",
+      "text": "Enregistrer l’opération",
+      "x": 32,
+      "y": 225,
+      "width": 240,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "background": "#175cd3",
+        "color": "#ffffff",
+        "radius": 8
+      },
+      "buttonAction": {
+        "type": "submit-form"
+      }
+    },
+    {
+      "id": "note",
+      "type": "label",
+      "name": "instructions",
+      "text": "Feuilles attendues : Adherents (A: numéro, B: nom) ; Operations (A: référence, B: date, C: type, D: montant). À tester sur une copie du classeur.",
+      "x": 32,
+      "y": 300,
+      "width": 1100,
+      "height": 60,
+      "visible": true,
+      "locked": false,
+      "style": {}
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Principal",
+      "widgets": [
+        {
+          "id": "title",
+          "type": "label",
+          "name": "titre",
+          "text": "Épargne — inscription, dépôt et retrait",
+          "x": 30,
+          "y": 24,
+          "width": 850,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "member",
+          "type": "input",
+          "name": "nom_adherent",
+          "text": "Nom de l’adhérent",
+          "x": 32,
+          "y": 100,
+          "width": 280,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "excelBinding": {
+            "worksheet": "Adherents",
+            "address": "B2"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "id",
+          "type": "input",
+          "name": "numero_adherent",
+          "text": "Numéro adhérent",
+          "x": 330,
+          "y": 100,
+          "width": 200,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "text",
+          "excelBinding": {
+            "worksheet": "Adherents",
+            "address": "A2"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "operation",
+          "type": "select",
+          "name": "type_operation",
+          "text": "Type d’opération",
+          "x": 32,
+          "y": 160,
+          "width": 220,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "options": [
+            {
+              "label": "Dépôt",
+              "value": "Depot"
+            },
+            {
+              "label": "Retrait",
+              "value": "Retrait"
+            }
+          ],
+          "excelBinding": {
+            "worksheet": "Operations",
+            "address": "C2"
+          }
+        },
+        {
+          "id": "amount",
+          "type": "input",
+          "name": "montant",
+          "text": "Montant",
+          "x": 270,
+          "y": 160,
+          "width": 200,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "number",
+          "excelBinding": {
+            "worksheet": "Operations",
+            "address": "D2"
+          },
+          "validation": {
+            "required": true,
+            "min": 0.01
+          }
+        },
+        {
+          "id": "date",
+          "type": "input",
+          "name": "date_operation",
+          "text": "Date",
+          "x": 490,
+          "y": 160,
+          "width": 200,
+          "height": 42,
+          "visible": true,
+          "locked": false,
+          "style": {},
+          "inputKind": "date",
+          "excelBinding": {
+            "worksheet": "Operations",
+            "address": "B2"
+          },
+          "validation": {
+            "required": true
+          }
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "name": "enregistrer",
+          "text": "Enregistrer l’opération",
+          "x": 32,
+          "y": 225,
+          "width": 240,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "background": "#175cd3",
+            "color": "#ffffff",
+            "radius": 8
+          },
+          "buttonAction": {
+            "type": "submit-form"
+          }
+        },
+        {
+          "id": "note",
+          "type": "label",
+          "name": "instructions",
+          "text": "Feuilles attendues : Adherents (A: numéro, B: nom) ; Operations (A: référence, B: date, C: type, D: montant). À tester sur une copie du classeur.",
+          "x": 32,
+          "y": 300,
+          "width": 1100,
+          "height": 60,
+          "visible": true,
+          "locked": false,
+          "style": {}
+        }
+      ]
+    }
+  ],
+  "activeInterfaceId": "main",
+  "createdAt": "2026-10-27T00:00:00.000Z",
+  "updatedAt": "2026-10-27T00:00:00.000Z",
+  "mode": "excel"
+}

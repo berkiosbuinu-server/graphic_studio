@@ -1,0 +1,628 @@
+{
+  "format": "berkios-library/1",
+  "id": "pdflab",
+  "version": "1.0.0",
+  "title": "pdfLab (génération de PDF par le code)",
+  "description": "Génère des PDF depuis le code des composants (inspiré de ReportLab) : titres, textes, listes, tableaux, graphiques, code-barres, en-têtes, pieds, sommaire, aperçu, impression et téléchargement.",
+  "author": "BERKIOS",
+  "license": "MIT",
+  "permissions": [
+    "impression",
+    "fichiers"
+  ],
+  "commands": [
+    {
+      "id": "nouveau",
+      "names": [
+        "pdf-nouveau",
+        "pdf-new"
+      ],
+      "usage": "pdf-nouveau \"Titre\"",
+      "summary": "Démarre un nouveau document (efface le précédent) ; le titre sert aussi aux métadonnées.",
+      "minArgs": 0,
+      "maxArgs": 1,
+      "body": [
+        "pdf nouveau %1"
+      ]
+    },
+    {
+      "id": "titre",
+      "names": [
+        "pdf-titre",
+        "pdf-title"
+      ],
+      "usage": "pdf-titre \"Facture n° 12\"",
+      "summary": "Grand titre du document.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf titre %1"
+      ]
+    },
+    {
+      "id": "sous-titre",
+      "names": [
+        "pdf-sous-titre",
+        "pdf-subtitle"
+      ],
+      "usage": "pdf-sous-titre \"Client : Awa\"",
+      "summary": "Sous-titre gris sous le titre.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf sous-titre %1"
+      ]
+    },
+    {
+      "id": "section",
+      "names": [
+        "pdf-section",
+        "pdf-heading"
+      ],
+      "usage": "pdf-section \"Détail\"",
+      "summary": "Titre de section (apparaît dans le plan et le sommaire).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf section %1"
+      ]
+    },
+    {
+      "id": "sous-section",
+      "names": [
+        "pdf-sous-section",
+        "pdf-subheading"
+      ],
+      "usage": "pdf-sous-section \"Lignes\"",
+      "summary": "Titre de sous-section.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf sous-section %1"
+      ]
+    },
+    {
+      "id": "texte",
+      "names": [
+        "pdf-texte",
+        "pdf-text"
+      ],
+      "usage": "pdf-texte \"Bonjour <b>Awa</b>\" \"justifie\"",
+      "summary": "Paragraphe (balises <b> <i> <u> <font color=…> <a href=…> <br/> acceptées) ; 2e argument facultatif : gauche, centre, droite, justifie.",
+      "minArgs": 1,
+      "maxArgs": 2,
+      "body": [
+        "pdf texte %1 %2"
+      ]
+    },
+    {
+      "id": "note",
+      "names": [
+        "pdf-note"
+      ],
+      "usage": "pdf-note \"Paiement sous 30 jours\"",
+      "summary": "Petite note grise.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf note %1"
+      ]
+    },
+    {
+      "id": "bloc-citation",
+      "names": [
+        "pdf-bloc-citation",
+        "pdf-blockquote"
+      ],
+      "usage": "pdf-bloc-citation \"Texte cité\"",
+      "summary": "Paragraphe de citation encadré.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf citation %1"
+      ]
+    },
+    {
+      "id": "puces",
+      "names": [
+        "pdf-puces",
+        "pdf-bullets"
+      ],
+      "usage": "pdf-puces \"un;deux;trois\"",
+      "summary": "Liste à puces (éléments séparés par des points-virgules).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf puces %1"
+      ]
+    },
+    {
+      "id": "numerotee",
+      "names": [
+        "pdf-numerotee",
+        "pdf-numbered"
+      ],
+      "usage": "pdf-numerotee \"un;deux;trois\"",
+      "summary": "Liste numérotée.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf numerotee %1"
+      ]
+    },
+    {
+      "id": "tableau",
+      "names": [
+        "pdf-tableau",
+        "pdf-table"
+      ],
+      "usage": "pdf-tableau \"Désignation;Qté;Prix|Clavier;2;45,00\"",
+      "summary": "Tableau : lignes séparées par | ou retour à la ligne, cellules par ; (la 1re ligne est l'en-tête). Accepte aussi du CSV ou du JSON. 2e argument « sans-entete » facultatif.",
+      "minArgs": 1,
+      "maxArgs": 2,
+      "body": [
+        "pdf tableau %1 %2"
+      ]
+    },
+    {
+      "id": "total",
+      "names": [
+        "pdf-total",
+        "pdf-totals"
+      ],
+      "usage": "pdf-total \"Total;;109,90\"",
+      "summary": "Ajoute une ligne de total au dernier tableau.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf total %1"
+      ]
+    },
+    {
+      "id": "fiche",
+      "names": [
+        "pdf-fiche",
+        "pdf-keyvalue"
+      ],
+      "usage": "pdf-fiche \"Client;Awa|Date;12/11\"",
+      "summary": "Tableau clé / valeur sur deux colonnes.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf fiche %1"
+      ]
+    },
+    {
+      "id": "image",
+      "names": [
+        "pdf-image"
+      ],
+      "usage": "pdf-image \"$logo\" 40",
+      "summary": "Insère une image PNG/JPEG (adresse data: ou variable) ; largeur en mm facultative.",
+      "minArgs": 1,
+      "maxArgs": 2,
+      "body": [
+        "pdf image %1 %2"
+      ]
+    },
+    {
+      "id": "graphique",
+      "names": [
+        "pdf-graphique",
+        "pdf-chart"
+      ],
+      "usage": "pdf-graphique \"barres\" \"Jan;Fév;Mar\" \"10;25;15\" \"Ventes\"",
+      "summary": "Graphique : barres, courbe ou secteurs ; libellés et valeurs séparés par ;.",
+      "minArgs": 3,
+      "maxArgs": 4,
+      "body": [
+        "pdf graphique %1 %2 %3 %4"
+      ]
+    },
+    {
+      "id": "code-barres",
+      "names": [
+        "pdf-code-barres",
+        "pdf-barcode"
+      ],
+      "usage": "pdf-code-barres \"F-2026-001\"",
+      "summary": "Code-barres Code 128.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf code-barres %1"
+      ]
+    },
+    {
+      "id": "qr",
+      "names": [
+        "pdf-qr",
+        "pdf-qrcode"
+      ],
+      "usage": "pdf-qr \"https://exemple.org\" 30 M",
+      "summary": "QR code (taille en mm, niveau de correction L/M/Q/H).",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "pdf qr %1 %2 %3"
+      ]
+    },
+    {
+      "id": "champ",
+      "names": [
+        "pdf-champ",
+        "pdf-field"
+      ],
+      "usage": "pdf-champ \"nom\" \"Votre nom\" \"\" 80 8",
+      "summary": "Champ texte de formulaire PDF (nom, libellé, valeur, largeur et hauteur en mm, multiligne).",
+      "minArgs": 1,
+      "maxArgs": 6,
+      "body": [
+        "pdf champ %1 %2 %3 %4 %5 %6"
+      ]
+    },
+    {
+      "id": "case-a-cocher",
+      "names": [
+        "pdf-case",
+        "pdf-checkbox"
+      ],
+      "usage": "pdf-case \"accepte\" \"J'accepte\" oui",
+      "summary": "Case à cocher de formulaire PDF.",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "pdf case-a-cocher %1 %2 %3"
+      ]
+    },
+    {
+      "id": "liste-deroulante",
+      "names": [
+        "pdf-liste",
+        "pdf-select"
+      ],
+      "usage": "pdf-liste \"pays\" \"France;Bénin;Togo\" \"Pays\" \"Bénin\"",
+      "summary": "Liste déroulante de formulaire PDF (choix séparés par ;).",
+      "minArgs": 2,
+      "maxArgs": 4,
+      "body": [
+        "pdf liste-deroulante %1 %2 %3 %4"
+      ]
+    },
+    {
+      "id": "code",
+      "names": [
+        "pdf-code",
+        "pdf-pre"
+      ],
+      "usage": "pdf-code \"ligne 1\\nligne 2\"",
+      "summary": "Bloc de code (police à chasse fixe).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf code %1"
+      ]
+    },
+    {
+      "id": "espace",
+      "names": [
+        "pdf-espace",
+        "pdf-space"
+      ],
+      "usage": "pdf-espace 10",
+      "summary": "Espace vertical en mm.",
+      "minArgs": 0,
+      "maxArgs": 1,
+      "body": [
+        "pdf espace %1"
+      ]
+    },
+    {
+      "id": "ligne",
+      "names": [
+        "pdf-ligne",
+        "pdf-rule"
+      ],
+      "usage": "pdf-ligne",
+      "summary": "Filet horizontal.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "pdf ligne"
+      ]
+    },
+    {
+      "id": "saut-page",
+      "names": [
+        "pdf-saut-page",
+        "pdf-page-break"
+      ],
+      "usage": "pdf-saut-page",
+      "summary": "Force une nouvelle page.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "pdf saut-page"
+      ]
+    },
+    {
+      "id": "sommaire",
+      "names": [
+        "pdf-sommaire",
+        "pdf-toc"
+      ],
+      "usage": "pdf-sommaire \"Sommaire\"",
+      "summary": "Sommaire automatique des sections, avec numéros de page cliquables.",
+      "minArgs": 0,
+      "maxArgs": 1,
+      "body": [
+        "pdf sommaire %1"
+      ]
+    },
+    {
+      "id": "format",
+      "names": [
+        "pdf-format",
+        "pdf-pagesize"
+      ],
+      "usage": "pdf-format \"A4\"",
+      "summary": "Format de page : A3, A4, A5, Letter, Legal.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf format %1"
+      ]
+    },
+    {
+      "id": "orientation",
+      "names": [
+        "pdf-orientation"
+      ],
+      "usage": "pdf-orientation \"paysage\"",
+      "summary": "portrait ou paysage.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf orientation %1"
+      ]
+    },
+    {
+      "id": "marges",
+      "names": [
+        "pdf-marges",
+        "pdf-margins"
+      ],
+      "usage": "pdf-marges 20",
+      "summary": "Marges en mm (une valeur, ou gauche droite haut bas).",
+      "minArgs": 1,
+      "maxArgs": 4,
+      "body": [
+        "pdf marges %1 %2 %3 %4"
+      ]
+    },
+    {
+      "id": "auteur",
+      "names": [
+        "pdf-auteur",
+        "pdf-author"
+      ],
+      "usage": "pdf-auteur \"Awa Diop\"",
+      "summary": "Auteur (métadonnées du PDF).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf auteur %1"
+      ]
+    },
+    {
+      "id": "sujet",
+      "names": [
+        "pdf-sujet",
+        "pdf-subject"
+      ],
+      "usage": "pdf-sujet \"Facturation\"",
+      "summary": "Sujet (métadonnées du PDF).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf sujet %1"
+      ]
+    },
+    {
+      "id": "couleur",
+      "names": [
+        "pdf-couleur",
+        "pdf-accent"
+      ],
+      "usage": "pdf-couleur \"#0f766e\"",
+      "summary": "Couleur d'accentuation (titres, en-têtes de tableau).",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf couleur %1"
+      ]
+    },
+    {
+      "id": "police",
+      "names": [
+        "pdf-police",
+        "pdf-font"
+      ],
+      "usage": "pdf-police \"times\"",
+      "summary": "Famille : helvetica, times ou courier.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf police %1"
+      ]
+    },
+    {
+      "id": "entete",
+      "names": [
+        "pdf-entete",
+        "pdf-header"
+      ],
+      "usage": "pdf-entete \"Ma société\" \"\" \"{date}\"",
+      "summary": "En-tête de page (1 texte centré, ou gauche centre droite). Variables : {page} {pages} {titre} {date} {auteur}.",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "pdf entete %1 %2 %3"
+      ]
+    },
+    {
+      "id": "pied",
+      "names": [
+        "pdf-pied",
+        "pdf-footer"
+      ],
+      "usage": "pdf-pied \"Merci de votre confiance\"",
+      "summary": "Pied de page (même syntaxe que l'en-tête).",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "pdf pied %1 %2 %3"
+      ]
+    },
+    {
+      "id": "numerotation",
+      "names": [
+        "pdf-numerotation",
+        "pdf-page-numbers"
+      ],
+      "usage": "pdf-numerotation \"oui\"",
+      "summary": "Active ou coupe « Page x / y ».",
+      "minArgs": 0,
+      "maxArgs": 1,
+      "body": [
+        "pdf numerotation %1"
+      ]
+    },
+    {
+      "id": "filigrane",
+      "names": [
+        "pdf-filigrane",
+        "pdf-watermark"
+      ],
+      "usage": "pdf-filigrane \"BROUILLON\"",
+      "summary": "Texte en filigrane en travers de chaque page.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf filigrane %1"
+      ]
+    },
+    {
+      "id": "proteger",
+      "names": [
+        "pdf-proteger",
+        "pdf-protect"
+      ],
+      "usage": "pdf-proteger \"ouvrir123\" \"admin456\" \"copie,modification\"",
+      "summary": "Chiffre le PDF (AES-128) : mot de passe d'ouverture, mot de passe propriétaire, droits interdits (copie, modification, impression, annotation).",
+      "minArgs": 1,
+      "maxArgs": 3,
+      "body": [
+        "pdf proteger %1 %2 %3"
+      ]
+    },
+    {
+      "id": "nom",
+      "names": [
+        "pdf-nom",
+        "pdf-filename"
+      ],
+      "usage": "pdf-nom \"facture-12.pdf\"",
+      "summary": "Nom du fichier proposé au téléchargement.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf nom %1"
+      ]
+    },
+    {
+      "id": "generer",
+      "names": [
+        "pdf-generer",
+        "pdf-build"
+      ],
+      "usage": "pdf-generer \"$pages\"",
+      "summary": "Construit le PDF ; écrit le nombre de pages dans la cible.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf generer %1"
+      ]
+    },
+    {
+      "id": "pages",
+      "names": [
+        "pdf-pages",
+        "pdf-page-count"
+      ],
+      "usage": "pdf-pages \"$n\"",
+      "summary": "Écrit le nombre de pages du PDF dans la cible.",
+      "minArgs": 1,
+      "maxArgs": 1,
+      "body": [
+        "pdf pages %1"
+      ]
+    },
+    {
+      "id": "apercu",
+      "names": [
+        "pdf-apercu",
+        "pdf-preview"
+      ],
+      "usage": "pdf-apercu",
+      "summary": "Ouvre la fenêtre d'aperçu (avec boutons Imprimer et Télécharger).",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "pdf apercu"
+      ]
+    },
+    {
+      "id": "imprimer",
+      "names": [
+        "pdf-imprimer",
+        "pdf-print"
+      ],
+      "usage": "pdf-imprimer",
+      "summary": "Ouvre la boîte d'impression du système avec le PDF.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "pdf imprimer"
+      ]
+    },
+    {
+      "id": "telecharger",
+      "names": [
+        "pdf-telecharger",
+        "pdf-download"
+      ],
+      "usage": "pdf-telecharger \"facture.pdf\"",
+      "summary": "Télécharge / enregistre le PDF sur l'appareil.",
+      "minArgs": 0,
+      "maxArgs": 1,
+      "body": [
+        "pdf telecharger %1"
+      ]
+    },
+    {
+      "id": "ouvrir",
+      "names": [
+        "pdf-ouvrir",
+        "pdf-open"
+      ],
+      "usage": "pdf-ouvrir",
+      "summary": "Ouvre le PDF dans un nouvel onglet.",
+      "minArgs": 0,
+      "maxArgs": 0,
+      "body": [
+        "pdf ouvrir"
+      ]
+    }
+  ]
+}

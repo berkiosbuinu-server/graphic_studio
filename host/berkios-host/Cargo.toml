@@ -1,0 +1,18 @@
+[package]
+name = "berkios-host"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+description = "Hôte natif BERKIOS : fenêtre + WebView système (WebView2 sous Windows) qui affiche le lecteur embarqué dans l'exécutable."
+
+[[bin]]
+name = "berkios-host"
+path = "src/main.rs"
+
+[dependencies]
+berkios-pack = { path = "../berkios-pack" }
+# Versions épinglées avec « = » : l'API de wry/tao change d'une version mineure à l'autre.
+# Non compilé dans l'environnement de préparation (pas d'accès à crates.io) : voir docs/NATIVE_HOST.md.
+wry = "=0.50.5"
+tao = "=0.32.8"
+http = "1"

@@ -1,0 +1,13 @@
+{
+  "name": "berkios-editor",
+  "version": "0.7.308",
+  "private": true,
+  "type": "module",
+  "description": "BERKIOS Editor — éditeur des applications en ligne de commande (BERKIOS CODE .bk et BERKIOS Core .bks) : exécuter, émuler, déboguer, bibliothèques.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "vendor": "node scripts/build.mjs --vendor-only",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --vendor-only && node --test \"tests/*.test.mjs\""
+  }
+}

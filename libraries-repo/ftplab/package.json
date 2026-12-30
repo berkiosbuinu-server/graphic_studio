@@ -1,0 +1,12 @@
+{
+  "name": "ftplab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ftpLab — client FTP / FTPS pour BERKIOS (module natif du Bridge, sans dépendance)",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": { "manifest": "node scripts/generate-manifest.mjs", "docs": "node scripts/generate-docs.mjs", "test": "node --test \"test/*.test.mjs\"" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

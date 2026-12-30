@@ -1,0 +1,20 @@
+PATCH BERKIOS GRAPHIC — Protocole runtime BRP v1 (prototype, étape 1)
+Ajoute uniquement des fichiers NOUVEAUX : aucun fichier existant n'est modifié ni remplacé
+(VERSION.txt et CHANGELOG.md ne sont volontairement pas touchés).
+
+1. Décompressez à la racine du projet (dossier contenant bridge/, studio/, VERSION.txt).
+2. Tests du moteur de référence (Node.js, sans dépendance) :
+     node --test protocol/tests/protocol.test.mjs        -> 5 tests réussis
+3. Essai manuel du moteur (JSON Lines sur stdin/stdout) :
+     node protocol/static-backend.mjs examples/multi-interface.berkios.json
+   puis tapez : {"t":"hello","v":1,"client":"manuel","platform":"windows"}
+4. Client Flutter (NON compilé ni testé dans l'environnement de préparation, SDK absent) :
+     cd runtime_flutter/berkios_client
+     flutter pub get
+     flutter analyze
+     flutter test            (exécute les mêmes vecteurs que le moteur JS)
+     cd example
+     flutter create . --platforms=windows
+     flutter run -d windows --dart-define=BRP_ARGS="C:/chemin/protocol/static-backend.mjs;C:/chemin/examples/multi-interface.berkios.json"
+
+Spécification : docs/PROTOCOLE_RUNTIME_v1.md

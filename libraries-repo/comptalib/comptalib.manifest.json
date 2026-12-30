@@ -1,0 +1,501 @@
+{
+  "format": "berkios-native-library/1",
+  "id": "comptalib",
+  "version": "1.0.0",
+  "title": "comptaLib — comptabilité en partie double",
+  "description": "Bibliothèque de comptabilité : plan comptable (extrait SYSCOHADA), journaux, écritures validées et extournables, grand livre, balance, compte de résultat, bilan simplifié, clôture d’exercice, lettrage, TVA, amortissements, écritures de facture, de règlement et de paie. Montants en entiers (aucun flottant), sans dépendance, sans accès disque ni réseau.",
+  "license": "MIT",
+  "runtime": {
+    "node": ">=22"
+  },
+  "permissions": [
+    "compta.read",
+    "compta.write",
+    "compta.manage"
+  ],
+  "commands": [
+    {
+      "id": "compta-version",
+      "labels": {
+        "fr": "Retourne la version de comptaLib",
+        "en": "Return the comptaLib version"
+      },
+      "parameters": [],
+      "returns": "string",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-etat",
+      "labels": {
+        "fr": "Résume le livre : devise, nombre de comptes, exercices, écritures, brouillons",
+        "en": "Summarize the book: currency, accounts, fiscal years, entries, drafts"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-initialiser",
+      "labels": {
+        "fr": "Remet le livre à zéro (options : devise, plan « syscohada » ou « vide », exercice)",
+        "en": "Reset the book (options: currency, plan \"syscohada\" or \"vide\", fiscal year)"
+      },
+      "parameters": [
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-compte-ajouter",
+      "labels": {
+        "fr": "Ajoute un compte au plan comptable",
+        "en": "Add an account to the chart of accounts"
+      },
+      "parameters": [
+        "numero",
+        "libelle"
+      ],
+      "returns": "object",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-compte-lire",
+      "labels": {
+        "fr": "Lit un compte (libellé, classe, nature)",
+        "en": "Read an account (label, class, nature)"
+      },
+      "parameters": [
+        "numero"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-comptes-lister",
+      "labels": {
+        "fr": "Liste les comptes, éventuellement par préfixe (ex. « 4 », « 40 »)",
+        "en": "List accounts, optionally by prefix (e.g. \"4\", \"40\")"
+      },
+      "parameters": [
+        "prefixe?"
+      ],
+      "returns": "object[]",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-compte-supprimer",
+      "labels": {
+        "fr": "Supprime un compte jamais utilisé",
+        "en": "Delete an account that has never been used"
+      },
+      "parameters": [
+        "numero"
+      ],
+      "returns": "boolean",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-journal-ajouter",
+      "labels": {
+        "fr": "Ajoute un journal (type : achats, ventes, banque, caisse, paie, od, an)",
+        "en": "Add a journal (type: achats, ventes, banque, caisse, paie, od, an)"
+      },
+      "parameters": [
+        "code",
+        "libelle",
+        "type?"
+      ],
+      "returns": "object",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-journaux-lister",
+      "labels": {
+        "fr": "Liste les journaux",
+        "en": "List the journals"
+      },
+      "parameters": [],
+      "returns": "object[]",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-exercice-ouvrir",
+      "labels": {
+        "fr": "Ouvre un exercice comptable (début, fin, identifiant facultatif)",
+        "en": "Open a fiscal year (start, end, optional id)"
+      },
+      "parameters": [
+        "debut",
+        "fin",
+        "id?"
+      ],
+      "returns": "object",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-exercices-lister",
+      "labels": {
+        "fr": "Liste les exercices et leur état (clos ou non)",
+        "en": "List fiscal years and whether they are closed"
+      },
+      "parameters": [],
+      "returns": "object[]",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-periode-verrouiller",
+      "labels": {
+        "fr": "Interdit toute saisie jusqu’à une date (incluse) ; ne recule jamais",
+        "en": "Forbid any entry up to a date (inclusive); can never move backwards"
+      },
+      "parameters": [
+        "date"
+      ],
+      "returns": "string",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-exercice-cloturer",
+      "labels": {
+        "fr": "Clôture un exercice : solde 6/7/8 vers 131/139, ouvre le suivant, reporte les soldes (à-nouveaux)",
+        "en": "Close a fiscal year: clear 6/7/8 into 131/139, open the next, carry balances forward"
+      },
+      "parameters": [
+        "exercice",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-ecriture-saisir",
+      "labels": {
+        "fr": "Saisit une écriture en partie double (validée, ou brouillon avec brouillon:true)",
+        "en": "Enter a double-entry journal entry (validated, or draft with brouillon:true)"
+      },
+      "parameters": [
+        "ecriture"
+      ],
+      "returns": "object",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-ecriture-valider",
+      "labels": {
+        "fr": "Valide un brouillon : contrôle l’équilibre et attribue le numéro",
+        "en": "Validate a draft: check balance and assign the number"
+      },
+      "parameters": [
+        "id"
+      ],
+      "returns": "object",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-ecriture-supprimer",
+      "labels": {
+        "fr": "Supprime un brouillon (une écriture validée s’extourne)",
+        "en": "Delete a draft (a validated entry is reversed instead)"
+      },
+      "parameters": [
+        "id"
+      ],
+      "returns": "boolean",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-ecriture-lire",
+      "labels": {
+        "fr": "Lit une écriture par son identifiant",
+        "en": "Read an entry by its id"
+      },
+      "parameters": [
+        "id"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-ecritures-lister",
+      "labels": {
+        "fr": "Liste les écritures (filtre : journal, du, au, statut, compte, exercice, limite)",
+        "en": "List entries (filter: journal, du, au, statut, compte, exercice, limite)"
+      },
+      "parameters": [
+        "filtre?"
+      ],
+      "returns": "object[]",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-ecriture-extourner",
+      "labels": {
+        "fr": "Annule une écriture validée par l’écriture inverse (options : date, libelle)",
+        "en": "Cancel a validated entry with its mirror entry (options: date, libelle)"
+      },
+      "parameters": [
+        "id",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-lettrer",
+      "labels": {
+        "fr": "Lettre des lignes d’un compte (références E000001:1) dont le débit égale le crédit",
+        "en": "Match lines of an account (refs E000001:1) whose debit equals credit"
+      },
+      "parameters": [
+        "compte",
+        "lignes"
+      ],
+      "returns": "object",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-delettrer",
+      "labels": {
+        "fr": "Annule un lettrage (compte, code)",
+        "en": "Undo a matching (account, code)"
+      },
+      "parameters": [
+        "compte",
+        "code"
+      ],
+      "returns": "integer",
+      "permission": "compta.write",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-grand-livre",
+      "labels": {
+        "fr": "Grand livre (options : compte, prefixe, du, au, exercice)",
+        "en": "General ledger (options: compte, prefixe, du, au, exercice)"
+      },
+      "parameters": [
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-balance",
+      "labels": {
+        "fr": "Balance générale à 8 colonnes (options : prefixe, du, au, exercice, sansMouvement)",
+        "en": "Trial balance (options: prefixe, du, au, exercice, sansMouvement)"
+      },
+      "parameters": [
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-journal-lire",
+      "labels": {
+        "fr": "Journal d’une période avec totaux (options : du, au, exercice)",
+        "en": "Journal for a period with totals (options: du, au, exercice)"
+      },
+      "parameters": [
+        "journal",
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-solde",
+      "labels": {
+        "fr": "Solde d’un compte à une date (sens et montant)",
+        "en": "Balance of an account at a date (side and amount)"
+      },
+      "parameters": [
+        "compte",
+        "date?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-resultat",
+      "labels": {
+        "fr": "Compte de résultat simplifié : charges, produits, HAO, impôt, résultat net",
+        "en": "Simplified income statement: expenses, income, extraordinary items, tax, net result"
+      },
+      "parameters": [
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-bilan",
+      "labels": {
+        "fr": "Bilan simplifié par signe de solde (options : au, exercice)",
+        "en": "Simplified balance sheet by balance sign (options: au, exercice)"
+      },
+      "parameters": [
+        "options?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-verifier",
+      "labels": {
+        "fr": "Contrôle d’intégrité : équilibre, numérotation continue, comptes et exercices valides",
+        "en": "Integrity check: balance, gapless numbering, valid accounts and fiscal years"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-tva-calculer",
+      "labels": {
+        "fr": "Calcule HT, TVA et TTC depuis un montant HT (base « ht ») ou TTC (base « ttc »)",
+        "en": "Compute net, VAT and gross from a net (\"ht\") or gross (\"ttc\") amount"
+      },
+      "parameters": [
+        "montant",
+        "taux",
+        "base?"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-amortissement-plan",
+      "labels": {
+        "fr": "Plan d’amortissement linéaire ou dégressif (30/360, prorata la 1re année)",
+        "en": "Straight-line or declining-balance depreciation schedule (30/360, pro rata in year 1)"
+      },
+      "parameters": [
+        "options"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-facture-generer",
+      "labels": {
+        "fr": "Prépare l’écriture d’une facture ou d’un avoir (vente/achat) ; à passer avec compta-ecriture-saisir",
+        "en": "Prepare the entry for a sales/purchase invoice or credit note; post with compta-ecriture-saisir"
+      },
+      "parameters": [
+        "options"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-reglement-generer",
+      "labels": {
+        "fr": "Prépare l’écriture d’un encaissement client ou d’un paiement fournisseur",
+        "en": "Prepare the entry for a customer receipt or a supplier payment"
+      },
+      "parameters": [
+        "options"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-paie-generer",
+      "labels": {
+        "fr": "Prépare l’écriture de paie depuis un ou plusieurs bulletins (brut, cotisations, impôt, retenues, net)",
+        "en": "Prepare the payroll entry from one or more payslips (gross, contributions, tax, deductions, net)"
+      },
+      "parameters": [
+        "options"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-dotation-generer",
+      "labels": {
+        "fr": "Prépare l’écriture d’une dotation aux amortissements",
+        "en": "Prepare the entry for a depreciation charge"
+      },
+      "parameters": [
+        "options"
+      ],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-exporter",
+      "labels": {
+        "fr": "Exporte tout le livre en JSON (sauvegarde)",
+        "en": "Export the whole book as JSON (backup)"
+      },
+      "parameters": [],
+      "returns": "object",
+      "permission": "compta.read",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-importer",
+      "labels": {
+        "fr": "Remplace le livre par un export ; refusé si l’intégrité n’est pas parfaite",
+        "en": "Replace the book with an export; rejected unless integrity is perfect"
+      },
+      "parameters": [
+        "donnees"
+      ],
+      "returns": "object",
+      "permission": "compta.manage",
+      "execution": "bridge"
+    },
+    {
+      "id": "compta-export-csv",
+      "labels": {
+        "fr": "Exporte en CSV « ; » : journal, balance ou grand-livre",
+        "en": "Export as \";\" CSV: journal, balance or grand-livre"
+      },
+      "parameters": [
+        "type",
+        "options?"
+      ],
+      "returns": "string",
+      "permission": "compta.read",
+      "execution": "bridge"
+    }
+  ]
+}

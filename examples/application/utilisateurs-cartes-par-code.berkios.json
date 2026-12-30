@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Gestion des utilisateurs",
+  "description": "Ajouter un utilisateur crée une carte dans la liste : les cartes sont construites par code avec la boucle « cartes » (panneau, label, bouton…), sans widget dessiné à la main. Chaque carte porte les boutons Modifier, Statut (Actif/Inactif) et Supprimer. Données mémorisées entre les sessions.",
+  "author": "BERKIOS GRAPHIC — Exemples",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "codeLanguage": "fr",
+  "availableLanguages": [
+    "fr"
+  ],
+  "mainInterfaceId": "main",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 1200,
+    "height": 1540,
+    "background": "#f4f6fb"
+  },
+  "widgets": [
+    {
+      "id": "titre",
+      "type": "label",
+      "name": "titre",
+      "text": "👥 Gestion des utilisateurs",
+      "x": 40,
+      "y": 18,
+      "width": 700,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "transparent",
+        "fontSize": 30,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand chargement\n  demarrer",
+        "target": "titre"
+      }
+    },
+    {
+      "id": "aide",
+      "type": "label",
+      "name": "aide",
+      "text": "Ajoutez un utilisateur : une carte apparaît dans la liste, avec les boutons Modifier, Statut et Supprimer.",
+      "x": 40,
+      "y": 58,
+      "width": 1100,
+      "height": 22,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "form_fond",
+      "type": "panel",
+      "name": "form_fond",
+      "text": "",
+      "x": 40,
+      "y": 96,
+      "width": 1120,
+      "height": 118,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 12,
+        "borderColor": "#cfd6e6",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "form_titre",
+      "type": "label",
+      "name": "form_titre",
+      "text": "Nouvel utilisateur",
+      "x": 60,
+      "y": 106,
+      "width": 500,
+      "height": 24,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "transparent",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "f_nom",
+      "type": "input",
+      "name": "f_nom",
+      "text": "Nom complet",
+      "x": 60,
+      "y": 142,
+      "width": 290,
+      "height": 38,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "f_email",
+      "type": "input",
+      "name": "f_email",
+      "text": "Adresse e-mail",
+      "x": 366,
+      "y": 142,
+      "width": 290,
+      "height": 38,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "f_role",
+      "type": "dropdown",
+      "name": "f_role",
+      "text": "Rôle",
+      "x": 672,
+      "y": 142,
+      "width": 200,
+      "height": 38,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "#ffffff",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 8,
+        "borderColor": "#d0d5dd",
+        "borderWidth": 1
+      },
+      "options": [
+        "Utilisateur",
+        "Éditeur",
+        "Administrateur"
+      ]
+    },
+    {
+      "id": "b_valider",
+      "type": "button",
+      "name": "b_valider",
+      "text": "➕ Ajouter",
+      "x": 888,
+      "y": 142,
+      "width": 130,
+      "height": 38,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#3b5bdb",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 8,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  u_valider",
+        "target": "b_valider"
+      }
+    },
+    {
+      "id": "b_annuler",
+      "type": "button",
+      "name": "b_annuler",
+      "text": "Annuler",
+      "x": 1030,
+      "y": 142,
+      "width": 110,
+      "height": 38,
+      "visible": false,
+      "locked": false,
+      "style": {
+        "color": "#ffffff",
+        "background": "#667085",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 8,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "script": {
+        "language": "fr",
+        "source": "quand clic\n  vider_formulaire",
+        "target": "b_annuler"
+      }
+    },
+    {
+      "id": "compteur",
+      "type": "label",
+      "name": "compteur",
+      "text": "Utilisateurs (0)",
+      "x": 40,
+      "y": 228,
+      "width": 400,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#1c2333",
+        "background": "transparent",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    },
+    {
+      "id": "vide",
+      "type": "label",
+      "name": "vide",
+      "text": "Aucun utilisateur. Ajoutez-en un avec le formulaire ci-dessus.",
+      "x": 40,
+      "y": 300,
+      "width": 1120,
+      "height": 30,
+      "visible": true,
+      "locked": false,
+      "style": {
+        "color": "#667085",
+        "background": "transparent",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "align": "center",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Utilisateurs",
+      "kind": "page",
+      "canvas": {
+        "width": 1200,
+        "height": 1540,
+        "background": "#f4f6fb"
+      },
+      "widgets": [
+        {
+          "id": "titre",
+          "type": "label",
+          "name": "titre",
+          "text": "👥 Gestion des utilisateurs",
+          "x": 40,
+          "y": 18,
+          "width": 700,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "transparent",
+            "fontSize": 30,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand chargement\n  demarrer",
+            "target": "titre"
+          }
+        },
+        {
+          "id": "aide",
+          "type": "label",
+          "name": "aide",
+          "text": "Ajoutez un utilisateur : une carte apparaît dans la liste, avec les boutons Modifier, Statut et Supprimer.",
+          "x": 40,
+          "y": 58,
+          "width": 1100,
+          "height": 22,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "form_fond",
+          "type": "panel",
+          "name": "form_fond",
+          "text": "",
+          "x": 40,
+          "y": 96,
+          "width": 1120,
+          "height": 118,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 12,
+            "borderColor": "#cfd6e6",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "form_titre",
+          "type": "label",
+          "name": "form_titre",
+          "text": "Nouvel utilisateur",
+          "x": 60,
+          "y": 106,
+          "width": 500,
+          "height": 24,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "transparent",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "f_nom",
+          "type": "input",
+          "name": "f_nom",
+          "text": "Nom complet",
+          "x": 60,
+          "y": 142,
+          "width": 290,
+          "height": 38,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "f_email",
+          "type": "input",
+          "name": "f_email",
+          "text": "Adresse e-mail",
+          "x": 366,
+          "y": 142,
+          "width": 290,
+          "height": 38,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "f_role",
+          "type": "dropdown",
+          "name": "f_role",
+          "text": "Rôle",
+          "x": 672,
+          "y": 142,
+          "width": 200,
+          "height": 38,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 8,
+            "borderColor": "#d0d5dd",
+            "borderWidth": 1
+          },
+          "options": [
+            "Utilisateur",
+            "Éditeur",
+            "Administrateur"
+          ]
+        },
+        {
+          "id": "b_valider",
+          "type": "button",
+          "name": "b_valider",
+          "text": "➕ Ajouter",
+          "x": 888,
+          "y": 142,
+          "width": 130,
+          "height": 38,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#3b5bdb",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  u_valider",
+            "target": "b_valider"
+          }
+        },
+        {
+          "id": "b_annuler",
+          "type": "button",
+          "name": "b_annuler",
+          "text": "Annuler",
+          "x": 1030,
+          "y": 142,
+          "width": 110,
+          "height": 38,
+          "visible": false,
+          "locked": false,
+          "style": {
+            "color": "#ffffff",
+            "background": "#667085",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 8,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "script": {
+            "language": "fr",
+            "source": "quand clic\n  vider_formulaire",
+            "target": "b_annuler"
+          }
+        },
+        {
+          "id": "compteur",
+          "type": "label",
+          "name": "compteur",
+          "text": "Utilisateurs (0)",
+          "x": 40,
+          "y": 228,
+          "width": 400,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#1c2333",
+            "background": "transparent",
+            "fontSize": 18,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        },
+        {
+          "id": "vide",
+          "type": "label",
+          "name": "vide",
+          "text": "Aucun utilisateur. Ajoutez-en un avec le formulaire ci-dessus.",
+          "x": 40,
+          "y": 300,
+          "width": 1120,
+          "height": 30,
+          "visible": true,
+          "locked": false,
+          "style": {
+            "color": "#667085",
+            "background": "transparent",
+            "fontSize": 15,
+            "fontWeight": "normal",
+            "align": "center",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          }
+        }
+      ],
+      "layout": {
+        "mode": "absolute"
+      },
+      "script": {
+        "language": "fr",
+        "source": "# ───────── Gestion des utilisateurs : une carte par utilisateur (Modifier · Statut · Supprimer) ─────────\n# Les données sont 4 listes parallèles (nom, e-mail, rôle, statut) mémorisées entre deux sessions.\n# Les cartes ne sont plus dessinées une à une : la boucle « cartes » les crée par code (panneau, label, bouton)\n# et se redessine entièrement à chaque appel de actualiser_liste.\n$noms = \"\"\n$emails = \"\"\n$roles = \"\"\n$statuts = \"\"\n$edit = 0\n$cible = 0\n\nfonction demarrer\n  lire \"usr_noms\" \"$noms\" \"\"\n  lire \"usr_emails\" \"$emails\" \"\"\n  lire \"usr_roles\" \"$roles\" \"\"\n  lire \"usr_statuts\" \"$statuts\" \"\"\n  actualiser_liste\n\nfonction u_sauver\n  stocker \"usr_noms\" \"$noms\"\n  stocker \"usr_emails\" \"$emails\"\n  stocker \"usr_roles\" \"$roles\"\n  stocker \"usr_statuts\" \"$statuts\"\n\n# Redessine toute la liste : la boucle « cartes » crée une carte par utilisateur (4 colonnes, retour à la ligne automatique).\nfonction actualiser_liste\n  liste-taille \"$noms\" \"$total\"\n  set \"compteur\" \"Utilisateurs ({$total})\"\n  si \"$total\" = 0 alors afficher \"vide\"\n  si \"$total\" > 0 alors masquer \"vide\"\n  cartes \"usr\" pour \"$i\" de 1 a \"$total\" colonnes 4 largeur 265 hauteur 190 espace 20 x 40 y 262 max 24\n    liste-element \"$noms\" \"$i\" \"$nom\"\n    liste-element \"$emails\" \"$i\" \"$mail\"\n    liste-element \"$roles\" \"$i\" \"$role\"\n    liste-element \"$statuts\" \"$i\" \"$s\"\n    # Pastille de statut : vert si Actif, orangé sinon.\n    $fg = \"#8a5a00\"\n    $bg = \"#fff1d6\"\n    si \"$s\" = \"Actif\" alors copier \"#12805c\" \"$fg\"\n    si \"$s\" = \"Actif\" alors copier \"#e3f6ee\" \"$bg\"\n    panneau \"fond\" 0 0 265 190 fond \"#ffffff\" bord \"#e3e7ef\" rayon 12\n    label \"nom\" 16 14 233 26 \"{$nom}\" couleur \"#1c2333\" taille 17 gras\n    label \"email\" 16 44 233 22 \"{$mail}\" couleur \"#667085\" taille 13\n    label \"role\" 16 70 233 22 \"{$role}\" couleur \"#344054\" taille 13\n    label \"statut\" 16 100 84 26 \"{$s}\" couleur \"{$fg}\" fond \"{$bg}\" rayon 13 taille 12 gras alignement centre\n    bouton \"mod\" 16 142 72 34 \"✏️ Modifier\" fond \"#3b5bdb\" taille 12 gras rayon 8 clic u_editer \"{$i}\"\n    bouton \"stat\" 96 142 72 34 \"Statut\" fond \"#a65f00\" taille 12 gras rayon 8 clic u_statut \"{$i}\"\n    bouton \"sup\" 176 142 72 34 \"🗑 Supprimer\" fond \"#d92d20\" taille 12 gras rayon 8 clic u_supprimer \"{$i}\"\n\n# Ajout ou enregistrement selon le mode (édition = $edit > 0).\nfonction u_valider\n  obligatoire \"f_nom\" \"f_email\"\n  est-email \"f_email\" \"$ok\"\n  verifier \"$ok\" = \"true\" \"L'adresse e-mail est invalide.\"\n  si \"$edit\" = 0 alors ajouter_user\n  sauf-si \"$edit\" = 0 alors modifier_user\n\nfonction verif_doublon\n  liste-contient \"$emails\" \"{f_email}\" \"$dup\"\n  verifier \"$dup\" = \"false\" \"Cet e-mail existe déjà.\"\n\nfonction ajouter_user\n  liste-taille \"$noms\" \"$total\"\n  verifier \"$total\" < 24 \"La liste est pleine (24 utilisateurs maximum).\"\n  verif_doublon\n  liste-ajouter \"$noms\" \"{f_nom}\"\n  liste-ajouter \"$emails\" \"{f_email}\"\n  liste-ajouter \"$roles\" \"{f_role}\"\n  liste-ajouter \"$statuts\" \"Actif\"\n  u_sauver\n  vider_formulaire\n  actualiser_liste\n  message \"Utilisateur ajouté : une carte a été créée.\"\n\nfonction modifier_user\n  liste-element \"$emails\" \"$edit\" \"$actuel\"\n  si \"$actuel\" != \"{f_email}\" alors verif_doublon\n  liste-modifier \"$noms\" \"$edit\" \"{f_nom}\"\n  liste-modifier \"$emails\" \"$edit\" \"{f_email}\"\n  liste-modifier \"$roles\" \"$edit\" \"{f_role}\"\n  u_sauver\n  vider_formulaire\n  actualiser_liste\n  message \"Utilisateur modifié.\"\n\nfonction vider_formulaire\n  $edit = 0\n  set \"f_nom\" \"\"\n  set \"f_email\" \"\"\n  set \"f_role\" \"Utilisateur\"\n  set \"b_valider\" \"➕ Ajouter\"\n  set \"form_titre\" \"Nouvel utilisateur\"\n  masquer \"b_annuler\"\n\n# Bouton « Modifier » d'une carte : recharge l'utilisateur dans le formulaire.\nfonction u_editer idx\n  $edit = \"{$idx}\"\n  liste-element \"$noms\" \"$idx\" \"$v\"\n  set \"f_nom\" \"{$v}\"\n  liste-element \"$emails\" \"$idx\" \"$v\"\n  set \"f_email\" \"{$v}\"\n  liste-element \"$roles\" \"$idx\" \"$v\"\n  set \"f_role\" \"{$v}\"\n  set \"b_valider\" \"💾 Enregistrer\"\n  set \"form_titre\" \"Modifier l'utilisateur\"\n  afficher \"b_annuler\"\n  focaliser \"f_nom\"\n\n# Bouton « Statut » d'une carte : bascule Actif ⇄ Inactif.\nfonction u_statut idx\n  liste-element \"$statuts\" \"$idx\" \"$s\"\n  si \"$s\" = \"Actif\" alors liste-modifier \"$statuts\" \"$idx\" \"Inactif\"\n  si \"$s\" != \"Actif\" alors liste-modifier \"$statuts\" \"$idx\" \"Actif\"\n  u_sauver\n  actualiser_liste\n\n# Bouton « Supprimer » d'une carte : confirmation, puis retrait des 4 listes.\nfonction u_supprimer idx\n  $cible = \"{$idx}\"\n  liste-element \"$noms\" \"$idx\" \"$nom\"\n  confirmer \"Supprimer {$nom} ?\" \"$oui\"\n  si \"$oui\" = \"true\" alors retirer_user\n\nfonction retirer_user\n  liste-retirer-position \"$noms\" \"$cible\"\n  liste-retirer-position \"$emails\" \"$cible\"\n  liste-retirer-position \"$roles\" \"$cible\"\n  liste-retirer-position \"$statuts\" \"$cible\"\n  vider_formulaire\n  u_sauver\n  actualiser_liste"
+      }
+    }
+  ],
+  "activeInterfaceId": "main",
+  "dataModels": [],
+  "layout": {
+    "mode": "absolute"
+  },
+  "createdAt": "2026-11-21T20:14:05.978Z",
+  "updatedAt": "2026-11-21T20:14:05.978Z"
+}

@@ -1,0 +1,2 @@
+export interface ParsedUserForm { ok: boolean; name: string; caption?: string; width?: number; height?: number; controls: Array<{ type: string; name: string; caption: string; x: number; y: number; width: number; height: number; tabIndex: number }>; handlers: Record<string, string>; code?: string; diagnostics: Array<Record<string, unknown>>; }
+export function parseUserForm(source: string, fileName?: string): ParsedUserForm;

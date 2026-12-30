@@ -1,0 +1,50 @@
+{
+  "description": "Contrat des échappements dans les textes entre guillemets d'un script (v0.7.100) : \\n, \\r et \\t deviennent des caractères de contrôle, \\x donne x pour tout autre caractère. Mêmes résultats attendus du Studio (studio/src/model/component-script.ts, tokenizeLine) et du runtime Dart (bridge/runtime/berkios_script.dart, _tokenizeLine).",
+  "cases": [
+    {
+      "script": "set \"$r\" \"a\\nb\"",
+      "expect": "a\nb",
+      "note": "\\n devient un retour à la ligne"
+    },
+    {
+      "script": "set \"$r\" \"a\\tb\"",
+      "expect": "a\tb",
+      "note": "\\t devient une tabulation"
+    },
+    {
+      "script": "set \"$r\" \"a\\rb\"",
+      "expect": "a\rb",
+      "note": "\\r devient un retour chariot"
+    },
+    {
+      "script": "set \"$r\" \"a\\\\nb\"",
+      "expect": "a\\nb",
+      "note": "deux antislash puis n : un antislash et n, pas de retour à la ligne"
+    },
+    {
+      "script": "set \"$r\" \"dit \\\"oui\\\"\"",
+      "expect": "dit \"oui\"",
+      "note": "\\\" donne un guillemet"
+    },
+    {
+      "script": "set \"$r\" \"a\\qb\"",
+      "expect": "aqb",
+      "note": "échappement inconnu : le caractère seul"
+    },
+    {
+      "script": "set \"$r\" 'a\\nb'",
+      "expect": "a\nb",
+      "note": "mêmes règles entre apostrophes"
+    },
+    {
+      "script": "set \"$r\" \"a\\n\\nb\"",
+      "expect": "a\n\nb",
+      "note": "plusieurs échappements de suite"
+    },
+    {
+      "script": "set \"$r\" \"a\\\\\"",
+      "expect": "a\\",
+      "note": "deux antislash en fin de texte : un seul antislash"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+name: berkios_client
+description: Client Flutter générique de BERKIOS. Affiche les interfaces décrites par un moteur BERKIOS via le protocole BRP v1 (docs/PROTOCOLE_RUNTIME_v1.md).
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  archive: ^4.0.7
+  ffi: ^2.1.4
+  path: ^1.9.1
+  flutter:
+    sdk: flutter
+  printing: ^5.13.0 # aperçu / impression / partage des PDF (commande « pdf »)
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

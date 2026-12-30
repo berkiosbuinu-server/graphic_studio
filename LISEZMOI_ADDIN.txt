@@ -1,0 +1,8 @@
+BERKIOS GRAPHIC - patch complément Excel (v0.7.194)
+Copier le contenu de ce dossier PAR-DESSUS le projet (racine = dossier contenant start.bat).
+
+1. install-addin-certs.bat   (une seule fois)
+2. start-addin.bat           (laisser les 2 fenêtres ouvertes)
+3. Verifier dans Edge : https://localhost:5173/  -> pas d'avertissement
+4. Recopier office-addin\manifest.xml dans \\DESKTOP-Q66CCHG\berkios_addin
+5. Excel : Insertion > Mes compléments > DOSSIER PARTAGE

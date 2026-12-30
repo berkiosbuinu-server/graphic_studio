@@ -1,0 +1,17 @@
+{
+  "name": "@berkios/sql",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "BERKIOS SQL 0.5 — concepteur graphique francophone de bases de données, modèles, relations et génération CRUD",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "cli": "node src/cli.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

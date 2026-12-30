@@ -1,0 +1,33 @@
+{
+  "name": "patch-basics",
+  "description": "Vecteur de conformité partagé JS/Dart : init puis patchs, puis assertions sur l'arbre.",
+  "init": {
+    "t": "init", "v": 1,
+    "app": { "name": "Test", "mainInterfaceId": "main" },
+    "interfaces": [
+      { "id": "main", "name": "Accueil", "kind": "page", "canvas": { "width": 400, "height": 300 },
+        "widgets": [
+          { "id": "a", "type": "label", "text": "Bonjour", "x": 10, "y": 10, "width": 100, "height": 30, "visible": true, "style": { "color": "#111111", "fontSize": 14 } },
+          { "id": "b", "type": "button", "text": "OK", "x": 10, "y": 50, "width": 100, "height": 40 }
+        ] }
+    ]
+  },
+  "steps": [
+    { "patch": { "t": "patch", "seq": 1, "ops": [ { "op": "set", "iface": "main", "id": "a", "path": "text", "value": "Salut" } ] }, "applied": 1 },
+    { "patch": { "t": "patch", "seq": 2, "ops": [ { "op": "set", "iface": "main", "id": "a", "path": "style.color", "value": "#ff0000" }, { "op": "set", "iface": "main", "id": "b", "path": "style.background", "value": "#2563eb" } ] }, "applied": 2 },
+    { "patch": { "t": "patch", "seq": 3, "ops": [ { "op": "add", "iface": "main", "node": { "id": "c", "type": "label", "text": "Nouveau", "x": 0, "y": 0, "width": 50, "height": 20 }, "index": 0 }, { "op": "add", "iface": "main", "node": { "id": "a", "type": "label" } } ] }, "applied": 1 },
+    { "patch": { "t": "patch", "seq": 4, "ops": [ { "op": "remove", "iface": "main", "id": "b" }, { "op": "set", "iface": "main", "id": "zzz", "path": "text", "value": "x" }, { "op": "set", "iface": "inconnue", "id": "a", "path": "text", "value": "x" } ] }, "applied": 1 }
+  ],
+  "expect": [
+    { "iface": "main", "id": "a", "path": "text", "equals": "Salut" },
+    { "iface": "main", "id": "a", "path": "style.color", "equals": "#ff0000" },
+    { "iface": "main", "id": "a", "path": "style.fontSize", "equals": 14 },
+    { "iface": "main", "id": "c", "path": "text", "equals": "Nouveau" },
+    { "iface": "main", "id": "b", "absent": true }
+  ],
+  "order": ["main:c", "main:a"],
+  "rejects": [
+    { "name": "seq non croissant", "patch": { "t": "patch", "seq": 4, "ops": [] } },
+    { "name": "chemin dangereux", "patch": { "t": "patch", "seq": 5, "ops": [ { "op": "set", "iface": "main", "id": "a", "path": "__proto__.x", "value": 1 } ] } }
+  ]
+}

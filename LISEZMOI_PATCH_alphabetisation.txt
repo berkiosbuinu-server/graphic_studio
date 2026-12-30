@@ -1,0 +1,19 @@
+BERKIOS GRAPHIC — patch « Alphabétisation syllabique » (cumulatif, base : BERKIOS_GRAPHIC_v0_7_295 / v0_7_296)
+
+Contient : patch matrices & vecteurs (v0.7.297) + patch audio (v0.7.298) + application d'alphabétisation.
+Installation : extraire ce zip PAR-DESSUS le dossier du projet en acceptant le remplacement des fichiers.
+(Ne pas appliquer en plus les deux patchs précédents : celui-ci les contient.)
+
+Nouveau :
+  examples/application/education/alphabetisation-syllabique.berkios.json  (importer dans le Studio, puis Aperçu)
+  examples/application/education/README.md
+  scripts/build-alphabetisation-example.mjs   (régénération : node scripts/build-alphabetisation-example.mjs)
+  studio/tests/example-alphabetisation.test.ts
+  RELEASE_NOTES_alphabetisation.md
+
+Vérification :
+  cd studio && node --experimental-strip-types --test tests/example-alphabetisation.test.ts tests/audio-commands.test.ts tests/matrix-commands.test.ts
+  (37 tests ; ~10 s car les jeux attendent réellement 1 à 2 s)
+
+Limites : voix non portée en Dart (application Flutter muette) ; tracé libre (SignaturePad) seulement dans le Studio ;
+rendu sonore non écouté ici. Détails : examples/application/education/README.md

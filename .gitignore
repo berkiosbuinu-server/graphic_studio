@@ -1,0 +1,34 @@
+# Dépendances et builds
+node_modules/
+dist/
+build/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Projets Flutter générés par le Bridge (on conserve le dossier)
+bridge/output/*
+!bridge/output/.gitkeep
+
+bridge/berkios-data/
+
+# Données locales : bases SQLite du backend de développement
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Secrets et configuration locale : ne jamais versionner
+.env
+.env.*
+
+# Journaux et fichiers système
+*.log
+.DS_Store
+Thumbs.db
+
+# Desktop
+desktop/dist/
+host/target/

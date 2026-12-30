@@ -1,0 +1,21 @@
+PATCH BERKIOS GRAPHIC — Referencement par page (SEO) pour le moteur « Site web (HTML) »
+(base : v0.7.278)
+=====================================================================================
+Nouveau bloc « REFERENCEMENT (SITE WEB) » dans Proprietes > Interface :
+  - Titre de la page (balise <title>, 70 caracteres)
+  - Description (resultats Google, 300 caracteres)
+  - Adresse de la page (fin de l'URL ; l'accueil garde la racine)
+  - Case « Ne pas faire apparaitre cette page dans Google » (meta noindex + retiree du sitemap)
+Champs vides : deduits du nom de l'interface et de son premier paragraphe, comme avant.
+
+CORRECTION : jusqu'ici, ouvrir un fichier projet supprimait silencieusement tout champ « seo » d'une interface
+(parseProject ne le gardait pas). C'est corrige : le referencement est valide, nettoye, enregistre et relu.
+
+1. Fermez Studio et Bridge. Decompressez a la racine du projet (remplacer).
+2. cd studio ; npm run build
+3. Relancez. Tests : cd studio ; node --experimental-strip-types --test tests/interface-seo.test.ts  (3 tests)
+                      cd bridge ; node --experimental-strip-types --test tests/engine-site.test.mjs  (11 tests)
+
+Fichiers : studio/src/model/project.ts (InterfaceSeo, sanitizeSeo, lecture du projet), studio/src/main.ts (inspecteur),
+studio/tests/interface-seo.test.ts (nouveau), bridge/tests/engine-site.test.mjs (2 tests ajoutes).
+Le moteur lui-meme (bridge/engines/site/index.mjs) n'a pas change : il lisait deja interface.seo.

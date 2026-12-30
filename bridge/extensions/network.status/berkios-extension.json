@@ -1,0 +1,35 @@
+{
+  "format": "berkios-extension/1",
+  "id": "network.status",
+  "version": "1.0.0",
+  "type": "native-component",
+  "title": "Indicateur natif de connexion réseau",
+  "targets": {
+    "flutter": {
+      "widgetTypes": [
+        "networkstatus",
+        "network-status"
+      ],
+      "componentIds": [
+        "system.network.status",
+        "networkstatus"
+      ],
+      "dependencies": {
+        "connectivity_plus": "^6.1.4"
+      },
+      "dartImports": [
+        "package:connectivity_plus/connectivity_plus.dart"
+      ],
+      "dartAdapterFile": "flutter/adapter.dart",
+      "renderers": [
+        {
+          "widgetTypes": [
+            "networkstatus",
+            "network-status"
+          ],
+          "constructor": "BerkiosNetworkStatus"
+        }
+      ]
+    }
+  }
+}

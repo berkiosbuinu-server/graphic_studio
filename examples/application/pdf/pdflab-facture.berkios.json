@@ -1,0 +1,2254 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Facture PDF (pdfLab)",
+  "description": "Générateur de facture PDF construit avec la bibliothèque « pdflab » : saisie, aperçu, impression, téléchargement et version protégée par mot de passe.",
+  "author": "BERKIOS GRAPHIC — Exemples",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 960,
+    "height": 700,
+    "background": "#0f172a"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Facture",
+      "kind": "page",
+      "canvas": {
+        "width": 960,
+        "height": 700,
+        "background": "#0f172a"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "titre",
+          "name": "titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "📄 Facture PDF avec pdfLab",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 14,
+          "width": 880,
+          "height": 52,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "transparent",
+            "fontSize": 34,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "sous_titre",
+          "name": "sous_titre",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "pdf nouveau · titre · fiche · tableau · qr · numerotation · apercu · imprimer · telecharger · proteger",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 66,
+          "width": 880,
+          "height": 28,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#94a3b8",
+            "background": "transparent",
+            "fontSize": 15,
+            "fontWeight": "normal",
+            "align": "center",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "client",
+          "name": "client",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Client",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 108,
+          "width": 430,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "objet",
+          "name": "objet",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Objet de la facture",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 490,
+          "y": 108,
+          "width": 430,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "d1",
+          "name": "d1",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Désignation 1",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 170,
+          "width": 430,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "q1",
+          "name": "q1",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Qté",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 490,
+          "y": 170,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p1",
+          "name": "p1",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Prix",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 710,
+          "y": 170,
+          "width": 210,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "d2",
+          "name": "d2",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Désignation 2",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 226,
+          "width": 430,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "q2",
+          "name": "q2",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Qté",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 490,
+          "y": 226,
+          "width": 200,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "p2",
+          "name": "p2",
+          "type": "input",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Prix",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 710,
+          "y": 226,
+          "width": 210,
+          "height": 46,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#f8fafc",
+            "background": "#1e293b",
+            "fontSize": 17,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 10,
+            "borderColor": "#334155",
+            "borderWidth": 1
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "b_apercu",
+          "name": "b_apercu",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "b_apercu",
+            "source": "# BERKIOS CODE — aperçu de la facture (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf apercu\n  set \"etat\" \"👁 Aperçu ouvert (Imprimer / Télécharger depuis la fenêtre)\""
+          },
+          "text": "👁 Aperçu",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 300,
+          "width": 210,
+          "height": 54,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#2563eb",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "b_imprimer",
+          "name": "b_imprimer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "b_imprimer",
+            "source": "# BERKIOS CODE — impression directe (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf imprimer\n  set \"etat\" \"🖨 Impression lancée\""
+          },
+          "text": "🖨 Imprimer",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 262,
+          "y": 300,
+          "width": 210,
+          "height": 54,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#16a34a",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "b_telecharger",
+          "name": "b_telecharger",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "b_telecharger",
+            "source": "# BERKIOS CODE — téléchargement (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf telecharger \"facture.pdf\"\n  set \"etat\" \"💾 facture.pdf enregistré\""
+          },
+          "text": "💾 Télécharger",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 484,
+          "y": 300,
+          "width": 210,
+          "height": 54,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#475569",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "b_protege",
+          "name": "b_protege",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "b_protege",
+            "source": "# BERKIOS CODE — téléchargement protégé (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf proteger \"ouvrir123\" \"admin456\" \"copie,modification\"\n  pdf telecharger \"facture-protegee.pdf\"\n  set \"etat\" \"🔒 facture-protegee.pdf enregistré (mot de passe : ouvrir123)\""
+          },
+          "text": "🔒 Protégé",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 706,
+          "y": 300,
+          "width": 214,
+          "height": 54,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#ffffff",
+            "background": "#b45309",
+            "fontSize": 16,
+            "fontWeight": "bold",
+            "align": "center",
+            "radius": 12,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "etat",
+          "name": "etat",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Remplissez la facture puis choisissez une action.",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 380,
+          "width": 880,
+          "height": 40,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#fbbf24",
+            "background": "transparent",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "aide",
+          "name": "aide",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Studio : fenêtre d'aperçu avec Imprimer / Télécharger. Application exportée : moteur du protocole + client (services pdf.*).",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 40,
+          "y": 640,
+          "width": 880,
+          "height": 26,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {
+            "color": "#64748b",
+            "background": "transparent",
+            "fontSize": 13,
+            "fontWeight": "normal",
+            "align": "left",
+            "radius": 0,
+            "borderColor": "transparent",
+            "borderWidth": 0
+          },
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "titre",
+      "name": "titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "📄 Facture PDF avec pdfLab",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 14,
+      "width": 880,
+      "height": 52,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "transparent",
+        "fontSize": 34,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "sous_titre",
+      "name": "sous_titre",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "pdf nouveau · titre · fiche · tableau · qr · numerotation · apercu · imprimer · telecharger · proteger",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 66,
+      "width": 880,
+      "height": 28,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#94a3b8",
+        "background": "transparent",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "align": "center",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "client",
+      "name": "client",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Client",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 108,
+      "width": 430,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "objet",
+      "name": "objet",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Objet de la facture",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 490,
+      "y": 108,
+      "width": 430,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "d1",
+      "name": "d1",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Désignation 1",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 170,
+      "width": 430,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "q1",
+      "name": "q1",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Qté",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 490,
+      "y": 170,
+      "width": 200,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p1",
+      "name": "p1",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Prix",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 710,
+      "y": 170,
+      "width": 210,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "d2",
+      "name": "d2",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Désignation 2",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 226,
+      "width": 430,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "q2",
+      "name": "q2",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Qté",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 490,
+      "y": 226,
+      "width": 200,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "p2",
+      "name": "p2",
+      "type": "input",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Prix",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 710,
+      "y": 226,
+      "width": 210,
+      "height": 46,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#f8fafc",
+        "background": "#1e293b",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 10,
+        "borderColor": "#334155",
+        "borderWidth": 1
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "b_apercu",
+      "name": "b_apercu",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "b_apercu",
+        "source": "# BERKIOS CODE — aperçu de la facture (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf apercu\n  set \"etat\" \"👁 Aperçu ouvert (Imprimer / Télécharger depuis la fenêtre)\""
+      },
+      "text": "👁 Aperçu",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 300,
+      "width": 210,
+      "height": 54,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#2563eb",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "b_imprimer",
+      "name": "b_imprimer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "b_imprimer",
+        "source": "# BERKIOS CODE — impression directe (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf imprimer\n  set \"etat\" \"🖨 Impression lancée\""
+      },
+      "text": "🖨 Imprimer",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 262,
+      "y": 300,
+      "width": 210,
+      "height": 54,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#16a34a",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "b_telecharger",
+      "name": "b_telecharger",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "b_telecharger",
+        "source": "# BERKIOS CODE — téléchargement (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf telecharger \"facture.pdf\"\n  set \"etat\" \"💾 facture.pdf enregistré\""
+      },
+      "text": "💾 Télécharger",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 484,
+      "y": 300,
+      "width": 210,
+      "height": 54,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#475569",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "b_protege",
+      "name": "b_protege",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "b_protege",
+        "source": "# BERKIOS CODE — téléchargement protégé (bibliothèque pdfLab)\nquand clic\n  copier \"client\" \"$c\"\n  copier \"objet\" \"$o\"\n  si \"$c\" = \"\" alors set \"$c\" \"Client\"\n  copier \"d1\" \"$d1\"\n  copier \"q1\" \"$q1\"\n  copier \"p1\" \"$p1\"\n  copier \"d2\" \"$d2\"\n  copier \"q2\" \"$q2\"\n  copier \"p2\" \"$p2\"\n  pdf nouveau \"Facture\"\n  pdf titre \"Facture\"\n  pdf fiche \"Client;{$c}|Objet;{$o}\"\n  pdf espace 8\n  pdf tableau \"Désignation;Qté;Prix|{$d1};{$q1};{$p1}|{$d2};{$q2};{$p2}\"\n  pdf qr \"https://berkios.example/facture\" 25 M\n  pdf numerotation \"Page {page} / {pages}\"\n  pdf proteger \"ouvrir123\" \"admin456\" \"copie,modification\"\n  pdf telecharger \"facture-protegee.pdf\"\n  set \"etat\" \"🔒 facture-protegee.pdf enregistré (mot de passe : ouvrir123)\""
+      },
+      "text": "🔒 Protégé",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 706,
+      "y": 300,
+      "width": 214,
+      "height": 54,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#ffffff",
+        "background": "#b45309",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "center",
+        "radius": 12,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "etat",
+      "name": "etat",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Remplissez la facture puis choisissez une action.",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 380,
+      "width": 880,
+      "height": 40,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#fbbf24",
+        "background": "transparent",
+        "fontSize": 20,
+        "fontWeight": "bold",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "aide",
+      "name": "aide",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Studio : fenêtre d'aperçu avec Imprimer / Télécharger. Application exportée : moteur du protocole + client (services pdf.*).",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 40,
+      "y": 640,
+      "width": 880,
+      "height": 26,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {
+        "color": "#64748b",
+        "background": "transparent",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "align": "left",
+        "radius": 0,
+        "borderColor": "transparent",
+        "borderWidth": 0
+      },
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "libraries": [
+    {
+      "format": "berkios-library/1",
+      "id": "pdflab",
+      "version": "1.0.0",
+      "title": "pdfLab (génération de PDF par le code)",
+      "description": "Génère des PDF depuis le code des composants (inspiré de ReportLab) : titres, textes, listes, tableaux, graphiques, code-barres, en-têtes, pieds, sommaire, aperçu, impression et téléchargement.",
+      "author": "BERKIOS",
+      "license": "MIT",
+      "permissions": [
+        "impression",
+        "fichiers"
+      ],
+      "commands": [
+        {
+          "id": "nouveau",
+          "names": [
+            "pdf-nouveau",
+            "pdf-new"
+          ],
+          "usage": "pdf-nouveau \"Titre\"",
+          "summary": "Démarre un nouveau document (efface le précédent) ; le titre sert aussi aux métadonnées.",
+          "minArgs": 0,
+          "maxArgs": 1,
+          "body": [
+            "pdf nouveau %1"
+          ]
+        },
+        {
+          "id": "titre",
+          "names": [
+            "pdf-titre",
+            "pdf-title"
+          ],
+          "usage": "pdf-titre \"Facture n° 12\"",
+          "summary": "Grand titre du document.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf titre %1"
+          ]
+        },
+        {
+          "id": "sous-titre",
+          "names": [
+            "pdf-sous-titre",
+            "pdf-subtitle"
+          ],
+          "usage": "pdf-sous-titre \"Client : Awa\"",
+          "summary": "Sous-titre gris sous le titre.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf sous-titre %1"
+          ]
+        },
+        {
+          "id": "section",
+          "names": [
+            "pdf-section",
+            "pdf-heading"
+          ],
+          "usage": "pdf-section \"Détail\"",
+          "summary": "Titre de section (apparaît dans le plan et le sommaire).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf section %1"
+          ]
+        },
+        {
+          "id": "sous-section",
+          "names": [
+            "pdf-sous-section",
+            "pdf-subheading"
+          ],
+          "usage": "pdf-sous-section \"Lignes\"",
+          "summary": "Titre de sous-section.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf sous-section %1"
+          ]
+        },
+        {
+          "id": "texte",
+          "names": [
+            "pdf-texte",
+            "pdf-text"
+          ],
+          "usage": "pdf-texte \"Bonjour <b>Awa</b>\" \"justifie\"",
+          "summary": "Paragraphe (balises <b> <i> <u> <font color=…> <a href=…> <br/> acceptées) ; 2e argument facultatif : gauche, centre, droite, justifie.",
+          "minArgs": 1,
+          "maxArgs": 2,
+          "body": [
+            "pdf texte %1 %2"
+          ]
+        },
+        {
+          "id": "note",
+          "names": [
+            "pdf-note"
+          ],
+          "usage": "pdf-note \"Paiement sous 30 jours\"",
+          "summary": "Petite note grise.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf note %1"
+          ]
+        },
+        {
+          "id": "bloc-citation",
+          "names": [
+            "pdf-bloc-citation",
+            "pdf-blockquote"
+          ],
+          "usage": "pdf-bloc-citation \"Texte cité\"",
+          "summary": "Paragraphe de citation encadré.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf citation %1"
+          ]
+        },
+        {
+          "id": "puces",
+          "names": [
+            "pdf-puces",
+            "pdf-bullets"
+          ],
+          "usage": "pdf-puces \"un;deux;trois\"",
+          "summary": "Liste à puces (éléments séparés par des points-virgules).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf puces %1"
+          ]
+        },
+        {
+          "id": "numerotee",
+          "names": [
+            "pdf-numerotee",
+            "pdf-numbered"
+          ],
+          "usage": "pdf-numerotee \"un;deux;trois\"",
+          "summary": "Liste numérotée.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf numerotee %1"
+          ]
+        },
+        {
+          "id": "tableau",
+          "names": [
+            "pdf-tableau",
+            "pdf-table"
+          ],
+          "usage": "pdf-tableau \"Désignation;Qté;Prix|Clavier;2;45,00\"",
+          "summary": "Tableau : lignes séparées par | ou retour à la ligne, cellules par ; (la 1re ligne est l'en-tête). Accepte aussi du CSV ou du JSON. 2e argument « sans-entete » facultatif.",
+          "minArgs": 1,
+          "maxArgs": 2,
+          "body": [
+            "pdf tableau %1 %2"
+          ]
+        },
+        {
+          "id": "total",
+          "names": [
+            "pdf-total",
+            "pdf-totals"
+          ],
+          "usage": "pdf-total \"Total;;109,90\"",
+          "summary": "Ajoute une ligne de total au dernier tableau.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf total %1"
+          ]
+        },
+        {
+          "id": "fiche",
+          "names": [
+            "pdf-fiche",
+            "pdf-keyvalue"
+          ],
+          "usage": "pdf-fiche \"Client;Awa|Date;12/11\"",
+          "summary": "Tableau clé / valeur sur deux colonnes.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf fiche %1"
+          ]
+        },
+        {
+          "id": "image",
+          "names": [
+            "pdf-image"
+          ],
+          "usage": "pdf-image \"$logo\" 40",
+          "summary": "Insère une image PNG/JPEG (adresse data: ou variable) ; largeur en mm facultative.",
+          "minArgs": 1,
+          "maxArgs": 2,
+          "body": [
+            "pdf image %1 %2"
+          ]
+        },
+        {
+          "id": "graphique",
+          "names": [
+            "pdf-graphique",
+            "pdf-chart"
+          ],
+          "usage": "pdf-graphique \"barres\" \"Jan;Fév;Mar\" \"10;25;15\" \"Ventes\"",
+          "summary": "Graphique : barres, courbe ou secteurs ; libellés et valeurs séparés par ;.",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "pdf graphique %1 %2 %3 %4"
+          ]
+        },
+        {
+          "id": "code-barres",
+          "names": [
+            "pdf-code-barres",
+            "pdf-barcode"
+          ],
+          "usage": "pdf-code-barres \"F-2026-001\"",
+          "summary": "Code-barres Code 128.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf code-barres %1"
+          ]
+        },
+        {
+          "id": "qr",
+          "names": [
+            "pdf-qr",
+            "pdf-qrcode"
+          ],
+          "usage": "pdf-qr \"https://exemple.org\" 30 M",
+          "summary": "QR code (taille en mm, niveau de correction L/M/Q/H).",
+          "minArgs": 1,
+          "maxArgs": 3,
+          "body": [
+            "pdf qr %1 %2 %3"
+          ]
+        },
+        {
+          "id": "champ",
+          "names": [
+            "pdf-champ",
+            "pdf-field"
+          ],
+          "usage": "pdf-champ \"nom\" \"Votre nom\" \"\" 80 8",
+          "summary": "Champ texte de formulaire PDF (nom, libellé, valeur, largeur et hauteur en mm, multiligne).",
+          "minArgs": 1,
+          "maxArgs": 6,
+          "body": [
+            "pdf champ %1 %2 %3 %4 %5 %6"
+          ]
+        },
+        {
+          "id": "case-a-cocher",
+          "names": [
+            "pdf-case",
+            "pdf-checkbox"
+          ],
+          "usage": "pdf-case \"accepte\" \"J'accepte\" oui",
+          "summary": "Case à cocher de formulaire PDF.",
+          "minArgs": 1,
+          "maxArgs": 3,
+          "body": [
+            "pdf case-a-cocher %1 %2 %3"
+          ]
+        },
+        {
+          "id": "liste-deroulante",
+          "names": [
+            "pdf-liste",
+            "pdf-select"
+          ],
+          "usage": "pdf-liste \"pays\" \"France;Bénin;Togo\" \"Pays\" \"Bénin\"",
+          "summary": "Liste déroulante de formulaire PDF (choix séparés par ;).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "pdf liste-deroulante %1 %2 %3 %4"
+          ]
+        },
+        {
+          "id": "code",
+          "names": [
+            "pdf-code",
+            "pdf-pre"
+          ],
+          "usage": "pdf-code \"ligne 1\\nligne 2\"",
+          "summary": "Bloc de code (police à chasse fixe).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf code %1"
+          ]
+        },
+        {
+          "id": "espace",
+          "names": [
+            "pdf-espace",
+            "pdf-space"
+          ],
+          "usage": "pdf-espace 10",
+          "summary": "Espace vertical en mm.",
+          "minArgs": 0,
+          "maxArgs": 1,
+          "body": [
+            "pdf espace %1"
+          ]
+        },
+        {
+          "id": "ligne",
+          "names": [
+            "pdf-ligne",
+            "pdf-rule"
+          ],
+          "usage": "pdf-ligne",
+          "summary": "Filet horizontal.",
+          "minArgs": 0,
+          "maxArgs": 0,
+          "body": [
+            "pdf ligne"
+          ]
+        },
+        {
+          "id": "saut-page",
+          "names": [
+            "pdf-saut-page",
+            "pdf-page-break"
+          ],
+          "usage": "pdf-saut-page",
+          "summary": "Force une nouvelle page.",
+          "minArgs": 0,
+          "maxArgs": 0,
+          "body": [
+            "pdf saut-page"
+          ]
+        },
+        {
+          "id": "sommaire",
+          "names": [
+            "pdf-sommaire",
+            "pdf-toc"
+          ],
+          "usage": "pdf-sommaire \"Sommaire\"",
+          "summary": "Sommaire automatique des sections, avec numéros de page cliquables.",
+          "minArgs": 0,
+          "maxArgs": 1,
+          "body": [
+            "pdf sommaire %1"
+          ]
+        },
+        {
+          "id": "format",
+          "names": [
+            "pdf-format",
+            "pdf-pagesize"
+          ],
+          "usage": "pdf-format \"A4\"",
+          "summary": "Format de page : A3, A4, A5, Letter, Legal.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf format %1"
+          ]
+        },
+        {
+          "id": "orientation",
+          "names": [
+            "pdf-orientation"
+          ],
+          "usage": "pdf-orientation \"paysage\"",
+          "summary": "portrait ou paysage.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf orientation %1"
+          ]
+        },
+        {
+          "id": "marges",
+          "names": [
+            "pdf-marges",
+            "pdf-margins"
+          ],
+          "usage": "pdf-marges 20",
+          "summary": "Marges en mm (une valeur, ou gauche droite haut bas).",
+          "minArgs": 1,
+          "maxArgs": 4,
+          "body": [
+            "pdf marges %1 %2 %3 %4"
+          ]
+        },
+        {
+          "id": "auteur",
+          "names": [
+            "pdf-auteur",
+            "pdf-author"
+          ],
+          "usage": "pdf-auteur \"Awa Diop\"",
+          "summary": "Auteur (métadonnées du PDF).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf auteur %1"
+          ]
+        },
+        {
+          "id": "sujet",
+          "names": [
+            "pdf-sujet",
+            "pdf-subject"
+          ],
+          "usage": "pdf-sujet \"Facturation\"",
+          "summary": "Sujet (métadonnées du PDF).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf sujet %1"
+          ]
+        },
+        {
+          "id": "couleur",
+          "names": [
+            "pdf-couleur",
+            "pdf-accent"
+          ],
+          "usage": "pdf-couleur \"#0f766e\"",
+          "summary": "Couleur d'accentuation (titres, en-têtes de tableau).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf couleur %1"
+          ]
+        },
+        {
+          "id": "police",
+          "names": [
+            "pdf-police",
+            "pdf-font"
+          ],
+          "usage": "pdf-police \"times\"",
+          "summary": "Famille : helvetica, times ou courier.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf police %1"
+          ]
+        },
+        {
+          "id": "entete",
+          "names": [
+            "pdf-entete",
+            "pdf-header"
+          ],
+          "usage": "pdf-entete \"Ma société\" \"\" \"{date}\"",
+          "summary": "En-tête de page (1 texte centré, ou gauche centre droite). Variables : {page} {pages} {titre} {date} {auteur}.",
+          "minArgs": 1,
+          "maxArgs": 3,
+          "body": [
+            "pdf entete %1 %2 %3"
+          ]
+        },
+        {
+          "id": "pied",
+          "names": [
+            "pdf-pied",
+            "pdf-footer"
+          ],
+          "usage": "pdf-pied \"Merci de votre confiance\"",
+          "summary": "Pied de page (même syntaxe que l'en-tête).",
+          "minArgs": 1,
+          "maxArgs": 3,
+          "body": [
+            "pdf pied %1 %2 %3"
+          ]
+        },
+        {
+          "id": "numerotation",
+          "names": [
+            "pdf-numerotation",
+            "pdf-page-numbers"
+          ],
+          "usage": "pdf-numerotation \"oui\"",
+          "summary": "Active ou coupe « Page x / y ».",
+          "minArgs": 0,
+          "maxArgs": 1,
+          "body": [
+            "pdf numerotation %1"
+          ]
+        },
+        {
+          "id": "filigrane",
+          "names": [
+            "pdf-filigrane",
+            "pdf-watermark"
+          ],
+          "usage": "pdf-filigrane \"BROUILLON\"",
+          "summary": "Texte en filigrane en travers de chaque page.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf filigrane %1"
+          ]
+        },
+        {
+          "id": "proteger",
+          "names": [
+            "pdf-proteger",
+            "pdf-protect"
+          ],
+          "usage": "pdf-proteger \"ouvrir123\" \"admin456\" \"copie,modification\"",
+          "summary": "Chiffre le PDF (AES-128) : mot de passe d'ouverture, mot de passe propriétaire, droits interdits (copie, modification, impression, annotation).",
+          "minArgs": 1,
+          "maxArgs": 3,
+          "body": [
+            "pdf proteger %1 %2 %3"
+          ]
+        },
+        {
+          "id": "nom",
+          "names": [
+            "pdf-nom",
+            "pdf-filename"
+          ],
+          "usage": "pdf-nom \"facture-12.pdf\"",
+          "summary": "Nom du fichier proposé au téléchargement.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf nom %1"
+          ]
+        },
+        {
+          "id": "generer",
+          "names": [
+            "pdf-generer",
+            "pdf-build"
+          ],
+          "usage": "pdf-generer \"$pages\"",
+          "summary": "Construit le PDF ; écrit le nombre de pages dans la cible.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf generer %1"
+          ]
+        },
+        {
+          "id": "pages",
+          "names": [
+            "pdf-pages",
+            "pdf-page-count"
+          ],
+          "usage": "pdf-pages \"$n\"",
+          "summary": "Écrit le nombre de pages du PDF dans la cible.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "pdf pages %1"
+          ]
+        },
+        {
+          "id": "apercu",
+          "names": [
+            "pdf-apercu",
+            "pdf-preview"
+          ],
+          "usage": "pdf-apercu",
+          "summary": "Ouvre la fenêtre d'aperçu (avec boutons Imprimer et Télécharger).",
+          "minArgs": 0,
+          "maxArgs": 0,
+          "body": [
+            "pdf apercu"
+          ]
+        },
+        {
+          "id": "imprimer",
+          "names": [
+            "pdf-imprimer",
+            "pdf-print"
+          ],
+          "usage": "pdf-imprimer",
+          "summary": "Ouvre la boîte d'impression du système avec le PDF.",
+          "minArgs": 0,
+          "maxArgs": 0,
+          "body": [
+            "pdf imprimer"
+          ]
+        },
+        {
+          "id": "telecharger",
+          "names": [
+            "pdf-telecharger",
+            "pdf-download"
+          ],
+          "usage": "pdf-telecharger \"facture.pdf\"",
+          "summary": "Télécharge / enregistre le PDF sur l'appareil.",
+          "minArgs": 0,
+          "maxArgs": 1,
+          "body": [
+            "pdf telecharger %1"
+          ]
+        },
+        {
+          "id": "ouvrir",
+          "names": [
+            "pdf-ouvrir",
+            "pdf-open"
+          ],
+          "usage": "pdf-ouvrir",
+          "summary": "Ouvre le PDF dans un nouvel onglet.",
+          "minArgs": 0,
+          "maxArgs": 0,
+          "body": [
+            "pdf ouvrir"
+          ]
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-11-09T00:00:00.000Z",
+  "updatedAt": "2026-11-09T00:00:00.000Z"
+}

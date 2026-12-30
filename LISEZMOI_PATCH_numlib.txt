@@ -1,0 +1,6 @@
+PATCH BERKIOS GRAPHIC — numLib (équivalent de NumPy), à appliquer sur BERKIOS_GRAPHIC_v0_7_306_mdlab_datatable.zip
+1. Décompressez à la racine du projet (dossier contenant studio/, bridge/, libraries-repo/, VERSION.txt), en remplaçant les fichiers.
+2. Test : cd studio ; node --experimental-strip-types --test tests/numlib.test.ts tests/library-numlib.test.ts   (16 tests, dont 371 comparaisons avec NumPy)
+3. Dans le Studio : Code → Bibliothèques → ajouter « numlib » (libraries-repo/libraries/numlib.bkl), ou utiliser tout de suite les commandes intégrées np-* (ex. np-sum "$r" "1,2;3,4" axis=0).
+4. Reconstruisez le Studio (build-desktop-tauri.bat) pour prendre en compte les nouvelles commandes et la limite de 200 commandes par bibliothèque.
+Référence : libraries-repo/docs/numlib.md — Notes : RELEASE_NOTES_numlib.md

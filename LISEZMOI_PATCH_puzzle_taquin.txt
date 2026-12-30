@@ -1,0 +1,5 @@
+BERKIOS GRAPHIC — patch « Jeu puzzle (taquin) »
+À extraire PAR-DESSUS le projet, après le patch BERKIOS_patch_alphabetisation (il en dépend pour CHANGELOG / INDEX).
+Nouveau : examples/application/jeux/puzzle-taquin.berkios.json, README.md, scripts/build-puzzle-taquin-example.mjs, studio/tests/example-puzzle-taquin.test.ts
+Modifié : CHANGELOG.md, examples/INDEX.md, examples/README.md
+Test : cd studio && node --experimental-strip-types --test tests/example-puzzle-taquin.test.ts

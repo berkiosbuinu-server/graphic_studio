@@ -1,0 +1,13 @@
+PATCH BERKIOS GRAPHIC — Mode « Web » (Affichage > Mode)
+========================================================
+Nouveau bouton « Web » a cote de Editeur / Apercu / Application : l'application s'ouvre dans le navigateur par defaut.
+Le Bridge sert le lecteur BERKIOS + le projet sur http://127.0.0.1:<port libre>/ (local uniquement) ; le mode du Studio ne change pas.
+
+1. Fermez Studio et Bridge. Decompressez a la racine du projet (remplacer). Ce patch contient aussi les fichiers du patch
+   « mode application natif » (preview-launch.mjs, server.mjs, tests) : il les remplace.
+2. cd studio ; npm run build     (le lecteur servi dans le navigateur est le Studio compile)
+3. Relancez, cliquez sur « Web ».
+4. Test : cd bridge ; node --experimental-strip-types --test tests/preview-launch.test.mjs   -> 5 tests reussis.
+
+Fichiers : studio/src/main.ts, bridge/server.mjs (route POST /api/launch-web), bridge/engines/berkios/preview-launch.mjs
+(launchWebPreview), bridge/tests/preview-launch.test.mjs.

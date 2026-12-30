@@ -1,0 +1,8 @@
+module "NavigationModule"
+importer "../services/session.bk" comme Session
+
+fonction messageAccueil() -> Texte
+  retourner "Bienvenue " + Session.utilisateurActuel()
+
+fonction sessionActive() -> Bool
+  retourner Session.estConnecte()

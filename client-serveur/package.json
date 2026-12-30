@@ -1,0 +1,17 @@
+{
+  "name": "berkios-client-serveur",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BERKIOS client/serveur : ApiBerkios (génération de backend), ORM (fournisseurs local/distant), berkios_server (hébergement par conteneurs isolés).",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test \"*/tests/*.test.mjs\"",
+    "test:all": "npm --prefix ../data-core test && npm test"
+  },
+  "optionalDependencies": {
+    "pg": "^8.11.0"
+  }
+}
