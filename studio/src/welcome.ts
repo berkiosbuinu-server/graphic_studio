@@ -5,7 +5,7 @@
 import { PLAN_CATALOG, initials, planOf, type AccountUser } from "./account.ts";
 import { esc, icon, relativeTime } from "./ui-kit.ts";
 
-export type StartMode = "excel" | "standalone" | "client-server" | "website";
+export type StartMode = "excel" | "standalone" | "client-server" | "website" | "mobile";
 export type WelcomeAction = "new" | "recent" | "open-folder" | "import" | "import-excel" | "code" | "account" | "continue";
 
 export interface RecentProject { id: string; name: string; updatedAt: string; widgets: number; interfaces: number }
@@ -36,6 +36,7 @@ export function initWelcome(h: WelcomeHooks) {
       <nav class="hm-modes" aria-label="Type d’application">
         <button type="button" class="hm-mode" data-start="excel" title="Liez des cellules, lisez et écrivez dans le classeur, et appelez aussi des API REST."><span class="hm-mode-icon excel">${icon("grid", 22)}</span><span class="hm-mode-text"><small>Mode Excel</small><strong>Application avec Excel</strong></span>${icon("arrow", 15)}</button>
         <button type="button" class="hm-mode" data-start="standalone" title="Une application indépendante, connectée aux API, pour Windows, macOS, Linux, Android et iOS."><span class="hm-mode-icon standalone">${icon("layers", 22)}</span><span class="hm-mode-text"><small>Mode autonome</small><strong>Application multiplateformes</strong></span>${icon("arrow", 15)}</button>
+        <button type="button" class="hm-mode" data-start="mobile" title="Téléphone et tablette, Wear OS, télévision, Car et XR uniquement."><span class="hm-mode-icon mobile">${icon("layers", 22)}</span><span class="hm-mode-text"><b>Application mobile</b></span></button>
         <button type="button" class="hm-mode" data-start="client-server" title="Un client multiplateforme relié à un serveur qui héberge vos données et vos API REST."><span class="hm-mode-icon server">${icon("server", 22)}</span><span class="hm-mode-text"><small>Mode client-serveur</small><strong>Application client-serveur</strong></span>${icon("arrow", 15)}</button>
         <button type="button" class="hm-mode" data-start="website" title="Un site web statique (HTML) : une page par interface, indexable, à déposer sur n’importe quel hébergement."><span class="hm-mode-icon website">${icon("cloud", 22)}</span><span class="hm-mode-text"><small>Mode site web</small><strong>Créer un site web</strong></span>${icon("arrow", 15)}</button>
         <button type="button" class="hm-mode" data-hm="code" title="Créez des outils CLI avec BERKIOS CODE ou Core et prévisualisez vos interfaces dans un navigateur."><span class="hm-mode-icon code">${icon("terminal", 22)}</span><span class="hm-mode-text"><small>BERKIOS Core / Code</small><strong>Ligne de commande</strong></span>${icon("external", 15)}</button>
@@ -91,7 +92,7 @@ export function initWelcome(h: WelcomeHooks) {
   root.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
     const start = target.closest<HTMLElement>("[data-start]")?.dataset.start;
-    if (start === "excel" || start === "standalone" || start === "client-server" || start === "website") { hooks.start(start); return; }
+    if (start === "excel" || start === "standalone" || start === "client-server" || start === "website" || start === "mobile") { hooks.start(start); return; }
     const open = target.closest<HTMLElement>("[data-open-recent]")?.dataset.openRecent;
     if (open) { hooks.openRecent(open); return; }
     const action = target.closest<HTMLElement>("[data-hm]")?.dataset.hm as WelcomeAction | undefined;

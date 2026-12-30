@@ -1,3 +1,4 @@
+import { openStorePublishDialog } from "./store-publish";
 import { initRibbonDropdown } from "./ribbon-dropdown.ts";
 import { printSheetJob } from "./print-sheet";
 import { PdfSession } from "./pdflab-engine.mjs";
@@ -88,7 +89,7 @@ import {
 } from "./model/layout.ts";
 import {
   CANVAS_MAX, CANVAS_MIN, EDITIONS, PLATFORMS, TYPE_LABELS, WIDGET_TYPES,
-  cloneProject, createEmptyProject, createStarterProject, createWebsiteProject, createWidget, newId, normalizeColor,
+  cloneProject, createEmptyProject, createStarterProject, createWebsiteProject, createMobileProject, allowedPlatforms, MOBILE_FORM_FACTORS, type MobileFormFactor, createWidget, newId, normalizeColor,
   isWebsiteProject, normalizeWebsiteSettings,
   parseProject, serializeProject, uniqueName,
   type BerkiosProject, type BerkiosWidget, type ComponentStyleLibraryEntry, type ReusableComponentEntry, type Edition, type Platform, type ProjectMode, type WidgetType,
@@ -747,7 +748,7 @@ app.innerHTML = `
         <div class="deploy-combo" data-combo="targets">
           <button type="button" class="deploy-combo-btn" aria-haspopup="true" aria-expanded="false" title="Plateformes cibles du projet"><span class="deploy-combo-label">Plateformes</span><span class="deploy-combo-value" id="deploy-targets-summary">${escapeHtml(deployTargetsSummary())}</span><span class="deploy-combo-caret" aria-hidden="true">▾</span></button>
           <div class="deploy-combo-pop" role="group" aria-label="Plateformes cibles" hidden>
-            ${PLATFORMS.filter((p) => project.mode === "excel" || p !== "excel").map((p) => `<label class="deploy-target"><input type="checkbox" data-deploy-target="${p}" ${project.targets.includes(p) ? "checked" : ""}> <span>${PLATFORM_LABELS[p]}</span></label>`).join("")}
+            ${allowedPlatforms(project).filter((p) => project.mode === "excel" || p !== "excel").map((p) => `<label class="deploy-target"><input type="checkbox" data-deploy-target="${p}" ${project.targets.includes(p) ? "checked" : ""}> <span>${PLATFORM_LABELS[p]}</span></label>`).join("")}
           </div>
         </div>
         <div class="deploy-combo" data-combo="settings">
@@ -771,6 +772,7 @@ app.innerHTML = `
         <button type="button" class="rb-btn" data-build-target="android-apk"><span class="rb-ico rb-ico-svg">${rbIcon("android")}</span>Android · APK</button>
         <button type="button" class="rb-btn" data-build-target="android-aab"><span class="rb-ico rb-ico-svg">${rbIcon("box")}</span>Android · AAB</button>
         <button type="button" class="rb-btn" data-build-target="web"><span class="rb-ico rb-ico-svg">${rbIcon("globe")}</span>Web · navigateur</button>
+        <button id="rb-deploy-store" type="button" class="rb-btn" title="Publier une application Windows générée sur BERKIOS Store"><span class="rb-ico rb-ico-svg">${rbIcon("upload")}</span>Publier sur le Store</button>
       </div><div class="rb-title">Génération et paquets</div></div>
       <div class="rb-group deploy-hosting-group"><div class="rb-items">
         <button id="rb-hosting-apps" class="rb-btn" type="button" title="Voir, démarrer et arrêter vos applications hébergées"><span class="rb-ico rb-ico-svg">${rbIcon("cloud")}</span>Applications hébergées</button>
@@ -1332,7 +1334,7 @@ function createProjectFromStart(mode: StartMode, settings?: NewProjectSettings) 
   const projectMode: ProjectMode = mode === "excel" ? "excel" : "standalone"; // « client-serveur » est un projet autonome relié à un serveur
   localStorage.setItem("berkios.graphic.appMode.v1", projectMode);
   currentProjectId = ""; localStorage.removeItem(CURRENT_KEY);
-  const fresh = mode === "website" ? createWebsiteProject() : createEmptyProject(projectMode);
+  const fresh = mode === "mobile" ? createMobileProject(settings?.formFactor ?? "phone") : mode === "website" ? createWebsiteProject() : createEmptyProject(projectMode);
   if (mode === "client-server") fresh.architecture = "client-serveur";
   if (settings) {
     fresh.name = settings.name;
@@ -1359,19 +1361,19 @@ function createProjectFromStart(mode: StartMode, settings?: NewProjectSettings) 
 }
 interface NewProjectSettings {
   name: string; description: string; author: string; appVersion: string; primaryLanguage: string;
-  targets: Platform[]; androidPackageId: string; icon: string; location: string;
+  formFactor: MobileFormFactor; targets: Platform[]; androidPackageId: string; icon: string; location: string;
 }
 const PROJECT_DIR_KEY = "berkios.graphic.project.location.v1";
 /** Fenêtre « Paramètres du projet » : logo, nom, description, plateformes, emplacement (desktop)… */
 function openProjectSettings(mode: StartMode = "standalone") {
   document.querySelector("#project-settings-dialog")?.remove();
-  const platforms = PLATFORMS.filter((p) => p !== "excel");
+  const isMobile = mode === "mobile";
   const isExcel = mode === "excel";
   const isClientServer = mode === "client-server";
   const isWebsite = mode === "website";
   const draft: NewProjectSettings = {
-    name: isExcel ? "Mon application Excel" : isWebsite ? "Mon site web" : isClientServer ? "Mon application client-serveur" : "Mon application BERKIOS", description: "", author: "", appVersion: "1.0.0", primaryLanguage: "fr",
-    targets: isWebsite ? ["web"] : ["windows", "linux", "macos", "android", "web"], androidPackageId: "", icon: "", location: lsGet(PROJECT_DIR_KEY) || lsGet(OUTDIR_KEY),
+    name: isMobile ? "Mon application mobile" : isExcel ? "Mon application Excel" : isWebsite ? "Mon site web" : isClientServer ? "Mon application client-serveur" : "Mon application BERKIOS", description: "", author: "", appVersion: "1.0.0", primaryLanguage: "fr",
+    formFactor: "phone", targets: isMobile ? ["android", "ios"] : isWebsite ? ["web"] : ["windows", "linux", "macos", "android", "web"], androidPackageId: "", icon: "", location: lsGet(PROJECT_DIR_KEY) || lsGet(OUTDIR_KEY),
   };
   const modal = document.createElement("section");
   modal.id = "project-settings-dialog"; modal.className = "bg-modal ps-modal";
@@ -1379,8 +1381,9 @@ function openProjectSettings(mode: StartMode = "standalone") {
   const desktopSelected = () => draft.targets.some((t) => t === "windows" || t === "macos" || t === "linux");
   const androidSelected = () => draft.targets.includes("android");
   const render = () => {
+    const platforms = isMobile ? allowedPlatforms({ mobileFormFactor: draft.formFactor }) : PLATFORMS.filter((p) => p !== "excel");
     modal.innerHTML = `<div class="bg-modal-card ps-card" role="dialog" aria-modal="true" aria-labelledby="ps-title">
-      <header><div><small>${isExcel ? "NOUVEAU PROJET · MODE EXCEL" : isWebsite ? "NOUVEAU PROJET · SITE WEB" : isClientServer ? "NOUVEAU PROJET · CLIENT-SERVEUR" : "NOUVEAU PROJET"}</small><h2 id="ps-title">Paramètres du projet</h2><p>Définissez l’identité de votre application.${isExcel ? " La connexion au classeur Excel se fait à l’étape suivante." : isClientServer ? " Les plateformes ci-dessous sont celles du client ; le serveur (données et API REST) se publie ensuite depuis Déploiements → Hébergement." : ""} Tout reste modifiable plus tard.</p></div><button type="button" data-ps-close aria-label="Fermer">✕</button></header>
+      <header><div><small>${isExcel ? "NOUVEAU PROJET · MODE EXCEL" : isMobile ? "NOUVEAU PROJET · APPLICATION MOBILE" : isWebsite ? "NOUVEAU PROJET · SITE WEB" : isClientServer ? "NOUVEAU PROJET · CLIENT-SERVEUR" : "NOUVEAU PROJET"}</small><h2 id="ps-title">Paramètres du projet</h2><p>Définissez l’identité de votre application.${isExcel ? " La connexion au classeur Excel se fait à l’étape suivante." : isClientServer ? " Les plateformes ci-dessous sont celles du client ; le serveur (données et API REST) se publie ensuite depuis Déploiements → Hébergement." : ""} Tout reste modifiable plus tard.</p></div><button type="button" data-ps-close aria-label="Fermer">✕</button></header>
       <div class="ps-body">
         <div class="ps-identity">
           <div class="ps-logo"><div class="ps-logo-preview">${draft.icon ? `<img src="${esc(draft.icon)}" alt="Logo de l’application">` : '<span aria-hidden="true">B</span>'}</div>
@@ -1396,7 +1399,7 @@ function openProjectSettings(mode: StartMode = "standalone") {
           <label>Auteur / société<input id="ps-author" value="${esc(draft.author)}" maxlength="80"></label>
           <label>Langue principale<select id="ps-lang">${[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["ar","العربية"],["sw","Kiswahili"]].map(([v,l]) => `<option value="${v}" ${draft.primaryLanguage===v?"selected":""}>${l}</option>`).join("")}</select></label>
         </div>
-        ${isWebsite ? `<p class="muted ps-web-note">Cible : <b>Web</b>. Le site est généré en HTML statique (une page par interface de type « Page », sans serveur) depuis Déploiements → Web → « Site web (HTML) ».</p>` : isExcel ? "" : `<fieldset class="ps-targets"><legend>Plateformes cibles</legend>
+        ${isWebsite ? `<p class="muted ps-web-note">Cible : <b>Web</b>. Le site est généré en HTML statique (une page par interface de type « Page », sans serveur) depuis Déploiements → Web → « Site web (HTML) ».</p>` : isExcel ? "" : `${isMobile ? `<fieldset class="ps-targets"><legend>Applications</legend><div class="ps-target-grid">${Object.entries(MOBILE_FORM_FACTORS).map(([id, f]) => `<label class="ps-target"><input type="radio" name="ps-factor" data-ps-factor="${id}" ${draft.formFactor === id ? "checked" : ""}> <span>${f.label}</span></label>`).join("")}</div></fieldset>` : ""}<fieldset class="ps-targets"><legend>Plateformes cibles</legend>
           <div class="ps-target-grid">${platforms.map((p) => `<label class="ps-target"><input type="checkbox" data-ps-target="${p}" ${draft.targets.includes(p)?"checked":""}> <span>${esc(PLATFORM_LABELS[p])}</span></label>`).join("")}</div></fieldset>
         ${androidSelected() ? `<label>Identifiant Android (facultatif)<input id="ps-pkg" value="${esc(draft.androidPackageId)}" placeholder="com.berkios.monapplication" spellcheck="false"><small class="muted">Format domaine inversé, par exemple com.societe.application.</small></label>` : ""}
         ${desktopSelected() ? `<div class="ps-location"><label for="ps-loc">Emplacement du projet (desktop)</label>
@@ -1462,6 +1465,8 @@ function openProjectSettings(mode: StartMode = "standalone") {
       } catch { showError("Impossible de lire cette image : le fichier est peut-être corrompu."); }
       return;
     }
+    const factor = t.dataset?.psFactor as MobileFormFactor | undefined;
+    if (factor) { read(); draft.formFactor = factor; draft.targets = allowedPlatforms({ mobileFormFactor: factor }); render(); return; }
     const target = t.dataset?.psTarget as Platform | undefined;
     if (target) {
       read();
@@ -2314,7 +2319,7 @@ function renderAll() {
 
 function renderHeader() {
   $("#proj-title").textContent = project.name;
-  $("#proj-sub").textContent = `${project.mode === "excel" ? "MODE EXCEL" : "MODE AUTONOME"} · ${activeInterface(project).name} (${INTERFACE_KIND_LABELS[activeInterface(project).kind].toLowerCase()}) · ${project.canvas.width} × ${project.canvas.height} px · ${project.targets.map((t) => PLATFORM_LABELS[t]).join(", ")}`;
+  $("#proj-sub").textContent = `${project.mobileFormFactor ? "APPLICATION MOBILE" : project.mode === "excel" ? "MODE EXCEL" : "MODE AUTONOME"} · ${activeInterface(project).name} (${INTERFACE_KIND_LABELS[activeInterface(project).kind].toLowerCase()}) · ${project.canvas.width} × ${project.canvas.height} px · ${project.targets.map((t) => PLATFORM_LABELS[t]).join(", ")}`;
   { const fm = document.getElementById("footer-mode"); if (fm) fm.textContent = project.architecture === "client-serveur" ? "MODE CLIENT-SERVEUR" : project.architecture === "site-web" ? "MODE SITE WEB" : project.mode === "excel" ? "MODE EXCEL" : "MODE AUTONOME"; }
   renderAppTitle();
 }
@@ -5250,7 +5255,7 @@ function applyProjectField(key: string, t: FieldEl, final: boolean) {
     const next = new Set(project.targets);
     if (t instanceof HTMLInputElement && t.checked) next.add(p); else next.delete(p);
     if (next.size === 0) { if (t instanceof HTMLInputElement) t.checked = true; toast("Au moins une plateforme cible est requise.", "error"); return; }
-    project.targets = PLATFORMS.filter((x) => next.has(x));
+    project.targets = allowedPlatforms(project).filter((x) => next.has(x));
   } else if (key === "edition") {
     if (!EDITIONS.includes(t.value as Edition)) return;
     project.edition = t.value as Edition;
@@ -9477,7 +9482,7 @@ function handleField(e: Event, final: boolean) {
 // ───────────────────────── Génération d'applications : moteur + dossier de sortie ─────────────────────────
 type BuildTarget = "windows" | "linux" | "macos" | "android-apk" | "android-aab" | "web";
 type EngineId = "native" | "flutter" | "site";
-interface BuildOutcome { ok: boolean; title: string; lines: string[]; folder?: string; /** Dossier d'une application web compilée (bouton « Ouvrir dans le navigateur »). */ webDir?: string; log?: string }
+interface BuildOutcome { ok: boolean; title: string; lines: string[]; folder?: string; /** Dossier d'une application web compilée (bouton « Ouvrir dans le navigateur »). */ webDir?: string; /** Dossier contenant le .bksp et le Setup.exe (bouton « Publier sur BERKIOS Store »). */ storeFolder?: string; log?: string }
 const BRIDGE_URL = window.berkiosDesktop?.bridgeUrl || "http://127.0.0.1:3000";
 const ENGINE_KEY = "berkios.graphic.deploy.engine.v1";
 const SITEURL_KEY = "berkios.graphic.deploy.siteurl.v1";
@@ -9717,7 +9722,7 @@ async function performBuild(target: BuildTarget, engine: EngineId, outputDir: st
     if (result.installer?.status === "succeeded") lines.push(`Installateur : ${result.installer.installerPath}`);
     else if (result.installer?.message) lines.push(result.installer.message);
     for (const w of result.warnings || []) lines.push(`⚠ ${w}`);
-    return { ok: true, title: result.installer?.status === "succeeded" ? "Application et installateur créés" : "Application créée", lines, folder: result.outputDirectory, log: result.installer?.logTail };
+    return { ok: true, title: result.installer?.status === "succeeded" ? "Application et installateur créés" : "Application créée", lines, folder: result.outputDirectory, storeFolder: result.installer?.status === "succeeded" ? result.outputDirectory : undefined, log: result.installer?.logTail };
   }
   const build = result.build || {};
   const installer = build.installer;
@@ -9727,7 +9732,7 @@ async function performBuild(target: BuildTarget, engine: EngineId, outputDir: st
     lines.push(...artifacts.map((a) => `Fichier : ${a}`));
     return { ok: true, title: target === "web" ? "Application Web créée" : target === "android-apk" ? "APK Android créé" : "Bundle AAB créé", lines, folder: build.artifactDirectory || result.projectDirectory, webDir: target === "web" ? build.artifactDirectory : undefined, log: build.logTail };
   }
-  if (installer?.status === "succeeded") { lines.push(`Installateur : ${installer.installerPath}`); return { ok: true, title: "Application et installateur créés", lines, folder: String(installer.installerPath).replace(/[\\/][^\\/]+$/, ""), log: build.logTail }; }
+  if (installer?.status === "succeeded") { lines.push(`Installateur : ${installer.installerPath}`); return { ok: true, title: "Application et installateur créés", lines, folder: String(installer.installerPath).replace(/[\\/][^\\/]+$/, ""), storeFolder: result.projectDirectory, log: build.logTail }; }
   if (installer?.status === "failed") return { ok: false, title: "Application compilée, installateur en échec", lines: [installer.message || "BERKIOS SETUP a échoué."], folder: result.projectDirectory, log: installer.logTail };
   lines.push(installer?.message || `Compilation terminée : ${build.status || result.status}.`);
   if (build.artifactDirectory) lines.push(`Dossier de l'application : ${build.artifactDirectory}`);
@@ -9784,7 +9789,7 @@ function openBuildDialog(target: BuildTarget) {
         <small id="bd-dir-msg">Un nouveau sous-dossier est créé à chaque génération : aucun fichier existant n’est écrasé.</small></div>
       ${running ? `<div class="bd-run"><span class="bd-spin"></span> Génération en cours… ${engine === "site" ? "Génération des pages du site…" : engine === "native" ? "Assemblage de l’exécutable natif…" : "La compilation Flutter peut durer plusieurs minutes."} Ne fermez pas cette fenêtre.</div>` : ""}
       ${outcome ? `<div class="bd-result ${outcome.ok ? "ok" : "ko"}"><b>${outcome.ok ? "✓" : "✕"} ${escapeHtml(outcome.title)}</b>${outcome.lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}${outcome.log ? `<details><summary>Journal</summary><pre>${escapeHtml(outcome.log)}</pre></details>` : ""}</div>` : ""}
-      <footer>${outcome?.webDir ? `<button type="button" class="primary" data-bd-web>Ouvrir dans le navigateur</button>` : ""}${outcome?.ok && engine === "site" ? `<button type="button" data-bd-publish>Publier en ligne</button>` : ""}${outcome?.folder ? `<button type="button" data-bd-open>Ouvrir le dossier</button>` : ""}<button type="button" data-bd-close ${running ? "disabled" : ""}>${outcome ? "Fermer" : "Annuler"}</button><button type="button" class="primary" data-bd-go ${running ? "disabled" : ""}>${outcome ? "Régénérer" : "Générer"}</button></footer>
+      <footer>${outcome?.webDir ? `<button type="button" class="primary" data-bd-web>Ouvrir dans le navigateur</button>` : ""}${outcome?.ok && engine === "site" ? `<button type="button" data-bd-publish>Publier en ligne</button>` : ""}${outcome?.storeFolder ? `<button type="button" class="primary" data-bd-store>Publier sur BERKIOS Store</button>` : ""}${outcome?.folder ? `<button type="button" data-bd-open>Ouvrir le dossier</button>` : ""}<button type="button" data-bd-close ${running ? "disabled" : ""}>${outcome ? "Fermer" : "Annuler"}</button><button type="button" class="primary" data-bd-go ${running ? "disabled" : ""}>${outcome ? "Régénérer" : "Générer"}</button></footer>
     </div>`;
     modal.querySelector<HTMLInputElement>("#bd-siteurl")?.addEventListener("input", (e) => { siteUrl = (e.target as HTMLInputElement).value; lsSet(SITEURL_KEY, siteUrl); });
     modal.querySelector<HTMLInputElement>("#bd-dir")?.addEventListener("input", (e) => { outputDir = (e.target as HTMLInputElement).value; });
@@ -9799,6 +9804,7 @@ function openBuildDialog(target: BuildTarget) {
       } catch { toast("Ouverture impossible : Bridge injoignable.", "error"); }
     });
     modal.querySelector("[data-bd-publish]")?.addEventListener("click", () => { modal.remove(); showHostingPage({ tab: "sites" }); });
+    modal.querySelector("[data-bd-store]")?.addEventListener("click", () => { const folder = outcome?.storeFolder || ""; modal.remove(); publishOnStore(folder); });
     modal.querySelector("[data-bd-open]")?.addEventListener("click", () => { if (outcome?.folder) void bridgePost("/api/open-folder", { path: outcome.folder }); });
   };
   const setMsg = (text: string, bad = false) => { const el = modal.querySelector<HTMLElement>("#bd-dir-msg"); if (el) { el.textContent = text; el.classList.toggle("bad", bad); } };
@@ -9837,6 +9843,11 @@ function openBuildDialog(target: BuildTarget) {
   modal.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } });
   render();
   void bridgeHealth().then((h) => { health = h; if (document.body.contains(modal) && !running) render(); });
+}
+
+/** Publication sur BERKIOS Store : depuis le résultat d'un build, ou depuis le ruban pour un build précédent. */
+function publishOnStore(folder = "") {
+  openStorePublishDialog({ folder, projectName: project.name, bridgePost, ensureBridgeToken, toast });
 }
 
 const deployPanel = document.querySelector<HTMLElement>('[data-panel="deploy"]')!;
@@ -9903,7 +9914,7 @@ deployPanel.addEventListener("change", (e) => {
       toast("Sélectionnez au moins une plateforme cible.", "error");
       return;
     }
-    project.targets = PLATFORMS.filter((p) => next.has(p));
+    project.targets = allowedPlatforms(project).filter((p) => next.has(p));
     commit();
     renderHeader();
     refreshDeploySummaries();
@@ -10722,7 +10733,7 @@ $("#btn-export").addEventListener("click", exportProject);
 // Le projet en cours, s'il a changé, est enregistré dans la bibliothèque à la création (voir createProjectFromStart) : rien n'est perdu.
 $("#btn-new").addEventListener("click", () => {
   if (!requireAccount()) return;
-  const startMode: StartMode = project.architecture === "client-serveur" ? "client-server" : project.architecture === "site-web" ? "website" : savedProjectMode() === "excel" ? "excel" : "standalone";
+  const startMode: StartMode = project.architecture === "client-serveur" ? "client-server" : project.architecture === "site-web" ? "website" : project.mobileFormFactor ? "mobile" : savedProjectMode() === "excel" ? "excel" : "standalone";
   if (!canUseStudioMode(planOf(cachedAccount()), startMode)) { toast("Votre offre ne permet pas de créer ce type de projet. Un projet autonome est créé à la place.", "warning"); openProjectSettings("standalone"); return; }
   openProjectSettings(startMode);
 });
@@ -11517,6 +11528,7 @@ function initRibbon() {
   on("rb-save-folder", () => void saveProjectToFolder(!folderLink));
   on("rb-excel", () => $("#btn-excel").click());
   on("rb-deploy-export", () => $("#btn-export").click());
+  on("rb-deploy-store", () => publishOnStore());
   on("rb-hosting-apps", () => showHostingPage({ tab: "apps" }));
   on("rb-hosting-deploy", () => showHostingPage({ tab: "deploy" }));
   on("rb-hosting-site", () => showHostingPage({ tab: "sites" }));

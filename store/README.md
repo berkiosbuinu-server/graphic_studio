@@ -18,6 +18,12 @@ Sauvegarder régulièrement le dossier `repository-data/` (base et fichiers).
 
 ## Publier une application
 
+**Depuis le Studio** : après un build Windows, bouton « Publier sur BERKIOS Store » (ou ruban Déploiement,
+« Publier sur le Store »). Saisir l'adresse du Store, la clé éditeur et la fiche. Le Bridge peut aussi lire
+`BERKIOS_STORE_URL` et `BERKIOS_STORE_API_KEY`. L'approbation reste faite par le modérateur.
+
+**En ligne de commande** :
+
 Le Studio produit le `.bksp` et le `Setup.exe` dans le dossier `installer` de l'application. Sur le poste
 de l'éditeur (PowerShell) :
 
@@ -40,7 +46,7 @@ python client\store_admin.py approve com.berkios.monapp
 ## Règles d'accès
 
 - Sans clé : seules les applications **approuvées** sont listées et téléchargeables.
-- Renvoyer une fiche la remet en attente : l'application n'est plus publique jusqu'à approbation.
+- Renvoyer une fiche **modifiée** la remet en attente : l'application n'est plus publique jusqu'à approbation.
 - Une nouvelle version d'une application déjà approuvée est publique dès son envoi.
 
 ## Limites actuelles

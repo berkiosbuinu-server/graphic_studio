@@ -719,7 +719,28 @@ export function normalizeProjectBackend(value: unknown): ProjectBackend | undefi
 }
 export function isWebsiteProject(p: Pick<BerkiosProject, "architecture">): boolean { return p.architecture === "site-web"; }
 
+/** Catégories « Application mobile » : appareil visé, écran de conception et plateformes autorisées. */
+export const MOBILE_FORM_FACTORS = {
+  phone: { label: "Téléphone et tablette", width: 390, height: 844, platforms: ["android", "ios"] },
+  wear: { label: "Wear OS", width: 227, height: 227, platforms: ["android"] },
+  tv: { label: "Télévision", width: 960, height: 540, platforms: ["android"] },
+  car: { label: "Car", width: 800, height: 480, platforms: ["android"] },
+  xr: { label: "XR", width: 1280, height: 800, platforms: ["android"] },
+} as const;
+export type MobileFormFactor = keyof typeof MOBILE_FORM_FACTORS;
+export const isMobileFormFactor = (v: unknown): v is MobileFormFactor => typeof v === "string" && Object.prototype.hasOwnProperty.call(MOBILE_FORM_FACTORS, v);
+/** Plateformes permises : limitées à l'appareil pour un projet mobile, toutes sinon. */
+export function allowedPlatforms(p: { mobileFormFactor?: MobileFormFactor }): Platform[] {
+  return p.mobileFormFactor ? [...MOBILE_FORM_FACTORS[p.mobileFormFactor].platforms] : [...PLATFORMS];
+}
+export function createMobileProject(factor: MobileFormFactor): BerkiosProject {
+  const { width, height, platforms } = MOBILE_FORM_FACTORS[factor];
+  const base = baseProject("standalone");
+  return assembleProject({ ...base, mobileFormFactor: factor, targets: [...platforms], canvas: { ...base.canvas, width, height } }, []);
+}
+
 export interface BerkiosProject {
+  mobileFormFactor?: MobileFormFactor;
   /** Dossier des images « assets/… » choisi dans le Studio. */
   assetsDir?: string;
   /** Registre central des médias importés depuis Excel, dédupliqués par SHA-256. */
@@ -1499,6 +1520,12 @@ export function parseProject(value: unknown): ParseResult {
   } else if (value.target === "excel") targets = ["excel"];
   else if (value.target === "standalone") targets = ["windows", "macos", "linux", "android"];
   if (targets.length === 0) targets = ["excel"];
+  const mobileFormFactor = isMobileFormFactor(value.mobileFormFactor) ? value.mobileFormFactor : undefined;
+  if (mobileFormFactor) {
+    const allowed = allowedPlatforms({ mobileFormFactor });
+    targets = targets.filter((p) => allowed.includes(p));
+    if (!targets.length) targets = allowed;
+  }
 
   const now = new Date().toISOString();
   const str = (v: unknown, fb = "") => (typeof v === "string" ? v : fb);
@@ -1586,6 +1613,7 @@ export function parseProject(value: unknown): ParseResult {
   const project: BerkiosProject = {
     schemaVersion: SCHEMA_VERSION,
     mode: inferredMode,
+    ...(mobileFormFactor ? { mobileFormFactor } : {}),
     ...((value.architecture === "client-serveur" || value.architecture === "site-web") && inferredMode === "standalone" ? { architecture: value.architecture as "client-serveur" | "site-web" } : {}),
     ...(typeof value.assetsDir === "string" && value.assetsDir.trim() ? { assetsDir: value.assetsDir.trim().slice(0, 500) } : {}),
     ...(value.architecture === "client-serveur" && inferredMode === "standalone" && normalizeProjectBackend(value.backend) ? { backend: normalizeProjectBackend(value.backend) } : {}),

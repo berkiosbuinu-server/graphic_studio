@@ -262,6 +262,11 @@ def submit_store_listing(payload: dict, authorization: Optional[str]=Header(defa
             valid_public_url(payload.get("privacy_url",""),"privacy_url"),
             valid_public_url(payload.get("icon_url",""),"icon_url"),
             json.dumps(tags,ensure_ascii=False))
+    # Une fiche approuvée renvoyée à l'identique reste en ligne (publication d'une nouvelle version).
+    current=conn.execute("SELECT title,description,category,website,support_url,privacy_url,icon_url,tags_json FROM store_listings WHERE app_id=? AND status='approved'",(app_id,)).fetchone()
+    if current and tuple(current)==values:
+        conn.close()
+        return {"submitted":True,"app_id":app_id,"status":"approved"}
     conn.execute("""INSERT INTO store_listings(app_id,title,description,category,website,support_url,privacy_url,icon_url,tags_json,status,reviewed_at,review_note)
         VALUES(?,?,?,?,?,?,?,?,?,'pending',NULL,'')
         ON CONFLICT(app_id) DO UPDATE SET title=excluded.title,description=excluded.description,category=excluded.category,

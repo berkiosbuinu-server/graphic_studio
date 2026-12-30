@@ -1,4 +1,5 @@
 import http from "node:http";
+import { adaptManifest, adaptGradle, TV_BANNER } from "./android-form-factor.mjs";
 import { createExcelRelay } from "./excel-relay.mjs"; // BERKIOS-EXCEL-RELAY
 import { createEditorService, EDITOR_ROUTES } from "./editor-routes.mjs"; // BERKIOS-EDITOR
 import { createWorkbookLink } from "./excel-workbook.mjs";
@@ -11,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { analyzeProject, generateFlutterProject } from "./generator.mjs";
 import { buildWindowsInstaller } from "./installer.mjs";
+import { findRelease, publishToStore } from "./store-publish.mjs";
 import { pickFolder, validateOutputDir, openFolder } from "./folder-picker.mjs";
 import { fetchCatalog, installFromCatalog, listInstalled, removeInstalled, librariesHome } from "./libraries.mjs";
 import { pythonStatus, pythonCatalog, pythonInstalled, installPythonLibrary, removePythonLibrary, executePython, analyzePythonImports } from "./python-engine.mjs";
@@ -289,6 +291,7 @@ async function configureAndroidProject(project, projectDir) {
     } else {
       gradle = gradle.replace(/applicationId\s+["'][^"']+["']/, `applicationId "${packageId}"`);
     }
+    gradle = adaptGradle(gradle, project.mobileFormFactor);
     await writeFile(gradlePath, gradle, "utf8");
   }
   const manifestPath = path.join(androidDir, "src", "main", "AndroidManifest.xml");
@@ -304,6 +307,12 @@ async function configureAndroidProject(project, projectDir) {
     }
     if (!manifest.includes('android:name="android.hardware.camera"')) {
       manifest = manifest.replace(/<application\b/, '<uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <application');
+    }
+    manifest = adaptManifest(manifest, project.mobileFormFactor);
+    if (project.mobileFormFactor === "tv") {
+      const drawableDir = path.join(androidDir, "src", "main", "res", "drawable");
+      await mkdir(drawableDir, { recursive: true });
+      await writeFile(path.join(drawableDir, "tv_banner.xml"), TV_BANNER, "utf8");
     }
     await writeFile(manifestPath, manifest, "utf8");
   }
@@ -690,7 +699,7 @@ const server = http.createServer(async (req, res) => {
     }
     return excelRelay.handleStudioRequest(req, res, url, cors);
   } // BERKIOS-EXCEL-RELAY
-  const postRoutes = ["/api/runapp/start", "/api/runapp/stop", "/api/runapp/compat", "/api/libraries/catalog", "/api/libraries/installed", "/api/libraries/install", "/api/libraries/remove", "/api/python/status", "/api/python/catalog", "/api/python/installed", "/api/python/install", "/api/python/remove", "/api/python/execute", "/api/python/analyze", "/api/python/build-plan", "/api/python/platform-plan", "/api/python/build", "/api/packages/registry", "/api/packages/resolve", "/api/packages/publish", "/api/packages/download", "/api/packages/install", "/api/extensions/catalog", "/api/extensions/installed", "/api/extensions/install", "/api/extensions/remove", "/api/analyze", "/api/site/archive", "/api/generate", "/api/compile", "/api/pick-folder", "/api/validate-output", "/api/open-folder", "/api/launch-app", "/api/launch-web", "/api/serve-web", "/api/system/execute", "/api/system/sql-session", "/api/system/commands", "/api/system/resolve", "/api/donnees/schema", "/api/donnees/lire", "/api/donnees/creer", "/api/donnees/modifier", "/api/donnees/supprimer", ...EDITOR_ROUTES];
+  const postRoutes = ["/api/runapp/start", "/api/runapp/stop", "/api/runapp/compat", "/api/libraries/catalog", "/api/libraries/installed", "/api/libraries/install", "/api/libraries/remove", "/api/python/status", "/api/python/catalog", "/api/python/installed", "/api/python/install", "/api/python/remove", "/api/python/execute", "/api/python/analyze", "/api/python/build-plan", "/api/python/platform-plan", "/api/python/build", "/api/packages/registry", "/api/packages/resolve", "/api/packages/publish", "/api/packages/download", "/api/packages/install", "/api/extensions/catalog", "/api/extensions/installed", "/api/extensions/install", "/api/extensions/remove", "/api/analyze", "/api/site/archive", "/api/generate", "/api/compile", "/api/pick-folder", "/api/validate-output", "/api/store/inspect", "/api/store/publish", "/api/open-folder", "/api/launch-app", "/api/launch-web", "/api/serve-web", "/api/system/execute", "/api/system/sql-session", "/api/system/commands", "/api/system/resolve", "/api/donnees/schema", "/api/donnees/lire", "/api/donnees/creer", "/api/donnees/modifier", "/api/donnees/supprimer", ...EDITOR_ROUTES];
   if (!postRoutes.includes(url.pathname) || req.method !== "POST") return send(res, 404, { error: "not_found" }, cors);
   if (!token) return send(res, 503, { error: "bridge_token_not_configured", message: "Définissez BERKIOS_BRIDGE_TOKEN avant de démarrer le Bridge." }, cors);
   const auth = req.headers.authorization || "";
@@ -1090,6 +1099,21 @@ const server = http.createServer(async (req, res) => {
     const allowed = target && [...knownDirs].some((d) => target === d || target.startsWith(d + path.sep));
     if (!allowed) return send(res, 403, { error: "folder_not_known", message: "Ce dossier n’a pas été produit ou choisi pendant cette session du Bridge." }, cors);
     return send(res, openFolder(target) ? 200 : 500, { opened: true, path: target }, cors);
+  }
+  // ── BERKIOS Store : uniquement depuis un dossier produit ou choisi pendant cette session ──
+  if (url.pathname === "/api/store/inspect" || url.pathname === "/api/store/publish") {
+    const folder = typeof body?.folder === "string" && body.folder ? path.resolve(body.folder) : "";
+    const allowed = folder && [...knownDirs].some((d) => folder === d || folder.startsWith(d + path.sep));
+    if (!allowed) return send(res, 403, { error: "folder_not_known", message: "Choisissez ce dossier avec « Parcourir… » avant de publier." }, cors);
+    try {
+      if (url.pathname === "/api/store/inspect") {
+        const { appId, name, version, publisher, size } = await findRelease(folder);
+        return send(res, 200, { appId, name, version, publisher, size }, cors);
+      }
+      return send(res, 200, await publishToStore({ folder, url: body.url, apiKey: body.apiKey, listing: body.listing }), cors);
+    } catch (error) {
+      return send(res, error.status || 500, { error: error.code || "store_publish_failed", message: error.message }, cors);
+    }
   }
   // ── Mode Application du Studio : ouvre l'interface dans une vraie fenêtre native (hôte + lecteur des applications compilées) ──
   if (url.pathname === "/api/launch-app") {

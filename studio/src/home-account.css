@@ -49,6 +49,7 @@
 #welcome-screen .hm-mode-icon.standalone { background: var(--p-accent-soft); color: var(--p-accent); }
 #welcome-screen .hm-mode-icon.code { background: #e0f2fd; color: #0a73a8; }
 #welcome-screen .hm-mode-icon.server { background: #fdf0dc; color: #a8590a; }
+#welcome-screen .hm-mode-icon.mobile { background: #e3f6e8; color: #1d7a3d; }
 #welcome-screen .hm-mode-icon.website { background: #efe8fd; color: #6d3fc9; }
 :root[data-studio-theme="dark"] #welcome-screen .hm-mode-icon.excel { background: #4fd1a11f; color: #4fd1a1; }
 :root[data-studio-theme="dark"] #welcome-screen .hm-mode-icon.code { background: #5ac8fa1f; color: #6cd0ff; }

@@ -45,3 +45,6 @@ def test_publication_moderation_telechargement(tmp_path, monkeypatch):
     assert client.get(url).status_code == 200
     assert client.get("/v1/store/apps").json()["apps"][0]["latest_version"] == "1.10.0"
     assert client.get("/store").status_code == 200
+    # Même fiche renvoyée : reste approuvée. Fiche modifiée : retour en attente.
+    assert client.post("/v1/store/submissions", headers=PUB, json=listing).json()["status"] == "approved"
+    assert client.post("/v1/store/submissions", headers=PUB, json={**listing, "title": "Autre"}).json()["status"] == "pending_review"

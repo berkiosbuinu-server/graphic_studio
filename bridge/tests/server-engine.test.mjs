@@ -145,3 +145,12 @@ test("publication de paquet : authentification, manifeste validé, téléchargem
   const latestRegistry = await post("/api/packages/registry", {});
   assert.equal(latestRegistry.body.packages.find(x => x.id === "demo.extension").version, "1.1.0");
 });
+
+test("publication Store : routes ouvertes, limitées aux dossiers choisis pendant la session", async () => {
+  const headers = { "content-type": "application/json", authorization: "Bearer " + TOKEN };
+  for (const route of ["/api/store/inspect", "/api/store/publish"]) {
+    const response = await fetch(`http://127.0.0.1:${PORT}${route}`, { method: "POST", headers, body: JSON.stringify({ folder: path.join(tmpdir(), "inconnu") }) });
+    assert.equal(response.status, 403);
+    assert.equal((await response.json()).error, "folder_not_known");
+  }
+});

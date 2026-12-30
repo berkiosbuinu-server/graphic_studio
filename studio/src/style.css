@@ -2877,3 +2877,7 @@ body:has(.bg-modal:not([hidden])) .toast{z-index:10200}
 .scroll-guides .sg-page > span { left: calc(6px * var(--z, 1)); top: calc(4px * var(--z, 1)); background: rgba(81, 72, 215, .75); }
 .scroll-guides .sg-page-v > span { left: calc(6px * var(--z, 1)); top: calc(4px * var(--z, 1)); }
 .scroll-guides .sg-end > span { background: #0e9f6e; left: calc(6px * var(--z, 1)); top: calc(4px * var(--z, 1)); }
+#store-dialog .build-card { max-height: 90vh; overflow-y: auto; }
+#store-dialog textarea, #store-dialog select, #store-dialog input { box-sizing: border-box; width: 100%; font: inherit; }
+#store-dialog textarea { padding: 8px 10px; border: 1px solid #d0d5dd; border-radius: 8px; resize: vertical; }
+#store-dialog details .bd-folder-row { margin-top: 8px; }

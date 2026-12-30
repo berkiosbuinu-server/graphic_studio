@@ -1,5 +1,5 @@
 export type StudioPlan = "free" | "starter" | "pro" | "premium";
-export type StudioMode = "excel" | "standalone" | "client-server" | "website" | "cli";
+export type StudioMode = "excel" | "standalone" | "client-server" | "website" | "mobile" | "cli";
 
 export function canUseStudioMode(plan: StudioPlan, mode: StudioMode): boolean {
   // Excel, sites Web et développement client-serveur : réservés à Pro et Premium.

@@ -1,0 +1,5 @@
+PATCH : mode « Application mobile »
+1. Fermez le Studio et le Bridge.
+2. Decompressez a la racine du projet (dossier contenant bridge/ et studio/), en remplacant.
+3. cd studio && npm run build
+4. Relancez le Studio.
