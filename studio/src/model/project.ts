@@ -787,6 +787,10 @@ export interface BerkiosProject {
   /** Identifiant Android au format domaine inversé, par exemple com.berkios.monapp. */
   androidPackageId?: string;
   primaryLanguage?: string;
+  /** Langage de programmation autorisé (absent = BERKIOS et Python). */
+  programming?: "both" | "berkios" | "python";
+  /** Contenu de pyCode/main.py. */
+  pyCode?: string;
   /** Langue de syntaxe du code BERKIOS Core, distincte de la langue de l’interface utilisateur. */
   codeLanguage?: CodeLanguage;
   availableLanguages?: string[];
@@ -1626,6 +1630,8 @@ export function parseProject(value: unknown): ParseResult {
     ...(styleLibrary.length ? { styleLibrary } : {}),
     ...(reusableComponents.length ? { reusableComponents } : {}),
     ...(typeof value.androidPackageId === "string" && /^(?:[a-zA-Z][a-zA-Z0-9_]*\.)+[a-zA-Z][a-zA-Z0-9_]*$/.test(value.androidPackageId.trim()) ? { androidPackageId: value.androidPackageId.trim().toLowerCase() } : {}),
+    ...(value.programming === "berkios" || value.programming === "python" || value.programming === "both" ? { programming: value.programming } : {}),
+    ...(typeof value.pyCode === "string" && value.pyCode.trim() ? { pyCode: value.pyCode.slice(0, 100000) } : {}),
     primaryLanguage: typeof value.primaryLanguage === "string" ? value.primaryLanguage.slice(0, 16) : "fr",
     codeLanguage: typeof value.codeLanguage === "string" && CODE_LANGUAGES.includes(value.codeLanguage as CodeLanguage) ? value.codeLanguage as CodeLanguage : "fr",
     availableLanguages: Array.isArray(value.availableLanguages) ? [...new Set(value.availableLanguages.filter((x): x is string => typeof x === "string" && x.length <= 16))] : ["fr"],

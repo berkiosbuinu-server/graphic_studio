@@ -2,6 +2,7 @@
 // Module pur (sans DOM) : le Studio fournit un « hôte » qui lit/écrit les composants.
 // Aucun eval() / Function() : le code est analysé ligne par ligne puis exécuté commande par commande.
 
+import { programming, pythonToScript } from "./programming-language.ts";
 import { findLibraryCommand, type RegisteredCommand } from "./library-registry.ts";
 import { EXTRA_COMMAND_BY_ID, EXTRA_COMMAND_INDEX, type CommandContext } from "./component-script-commands.ts";
 import { collectInlinePython, substituteBerkiosVariables } from "./python-inline.ts";
@@ -451,6 +452,21 @@ function assignmentStatements(tokens: ReturnType<typeof tokenizeLine>, line: num
 }
 
 export function parseComponentScript(source: string, options: ParseOptions = {}): ParsedScript {
+  if (programming() === "python") {
+    const py = pythonToScript(source);
+    const parsed = parseBerkiosScript(py.source, { ...options, interfaceSource: undefined });
+    return py.errors.length ? { ...parsed, diagnostics: py.errors } : parsed;
+  }
+  const parsed = parseBerkiosScript(source, options);
+  if (programming() === "berkios") {
+    const line = source.split("\n").findIndex((l) => /^\s*(python\s*:?\s*$|import\s|from\s+\S+\s+import\s|def\s)/.test(l));
+    const used = [...Object.values(parsed.handlers), ...Object.values(parsed.keys)].flat().find((s) => s?.command === "python");
+    if (line >= 0 || used) return { ...parsed, diagnostics: [{ line: line >= 0 ? line + 1 : used!.line, message: "Projet BERKIOS uniquement : le code Python n'est pas autorisé (Projet → Langage de programmation)." }, ...parsed.diagnostics] };
+  }
+  return parsed;
+}
+
+function parseBerkiosScript(source: string, options: ParseOptions = {}): ParsedScript {
   const interfaceScope = options.scope === "interface";
   const handlers: ParsedScript["handlers"] = {};
   const keys: ParsedScript["keys"] = {};

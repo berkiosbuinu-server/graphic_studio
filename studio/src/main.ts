@@ -16,6 +16,7 @@ import { coerceCellValue, gridRecords, type GridRecord } from "./model/data-grid
 import { PROGRESS_STYLES, defaultProgressStyleFor, formatPercent, isRoundProgressStyle, normalizeProgressStyle, progressCount, progressStyleInfo, renderProgress, type ProgressStyle } from "./model/progress-styles.ts";
 import { DataTable, DataTableError, renderDataTable, runDataTableOp } from "./model/datatable.ts";
 import { DatePicker, DatePickerError, DP_DEFAULT_SIZE, DP_DEFAULT_TEXT, DP_STYLES, DP_STYLE_LABELS, datePickerFromProps, dpCloseOpen, dpDispatch, dpPlacePopover, renderDatePicker, runDatePickerOp, type DpDispatchResult, type DpStyle } from "./model/datepicker.ts";
+import { PROGRAMMING_CHOICES, hasPyHandler, isProgramming, programming, pyCodeScript, setProgramming } from "./model/programming-language.ts";
 import { cloneItems, installBrowserGuard, toggleShortcutHelp } from "./shortcuts";
 import { CONFIRM_DIALOG_ID, VERTICAL_TABS_ID, clampTab, currentTab, dialogTexts, hostedHidden, isContainerComponent, isDialogComponent, isDialogOpen, isTabsComponent, orderByLayer, parseTabs, type ContainerState } from "./model/containers.ts";
 import { footerMembers, mountFooter } from "./model/footer";
@@ -745,6 +746,7 @@ app.innerHTML = `
     </div>
     <div class="ribbon-panel deploy-ribbon-panel" data-panel="deploy" role="tabpanel" hidden>
       <div class="rb-group deploy-actions-group"><div class="rb-items deploy-build-actions">
+        <button type="button" id="rb-python-app" title="Projet « Python uniquement » : application de bureau avec berkios-installer">Application Python</button>
         <div class="deploy-combos">
         <div class="deploy-combo" data-combo="targets">
           <button type="button" class="deploy-combo-btn" aria-haspopup="true" aria-expanded="false" title="Plateformes cibles du projet"><span class="deploy-combo-label">Plateformes</span><span class="deploy-combo-value" id="deploy-targets-summary">${escapeHtml(deployTargetsSummary())}</span><span class="deploy-combo-caret" aria-hidden="true">▾</span></button>
@@ -1343,6 +1345,7 @@ function createProjectFromStart(mode: StartMode, settings?: NewProjectSettings) 
     fresh.author = settings.author;
     fresh.appVersion = settings.appVersion;
     fresh.primaryLanguage = settings.primaryLanguage;
+    fresh.programming = isProgramming(settings.programming) ? settings.programming : "both";
     if (mode !== "excel") fresh.targets = settings.targets; // en mode Excel, les cibles restent celles du modèle de projet
     if (settings.androidPackageId) fresh.androidPackageId = settings.androidPackageId;
     if (settings.icon) fresh.icon = settings.icon;
@@ -1361,7 +1364,7 @@ function createProjectFromStart(mode: StartMode, settings?: NewProjectSettings) 
   if (mode === "client-server") setTimeout(() => openBackendWizard(), 80); // l'application client-serveur est hébergée par AutoBackend : on crée son serveur tout de suite
 }
 interface NewProjectSettings {
-  name: string; description: string; author: string; appVersion: string; primaryLanguage: string;
+  name: string; description: string; author: string; appVersion: string; primaryLanguage: string; programming: string;
   formFactor: MobileFormFactor; targets: Platform[]; androidPackageId: string; icon: string; location: string;
 }
 const PROJECT_DIR_KEY = "berkios.graphic.project.location.v1";
@@ -1373,7 +1376,7 @@ function openProjectSettings(mode: StartMode = "standalone") {
   const isClientServer = mode === "client-server";
   const isWebsite = mode === "website";
   const draft: NewProjectSettings = {
-    name: isMobile ? "Mon application mobile" : isExcel ? "Mon application Excel" : isWebsite ? "Mon site web" : isClientServer ? "Mon application client-serveur" : "Mon application BERKIOS", description: "", author: "", appVersion: "1.0.0", primaryLanguage: "fr",
+    name: isMobile ? "Mon application mobile" : isExcel ? "Mon application Excel" : isWebsite ? "Mon site web" : isClientServer ? "Mon application client-serveur" : "Mon application BERKIOS", description: "", author: "", appVersion: "1.0.0", programming: "both", primaryLanguage: "fr",
     formFactor: "phone", targets: isMobile ? ["android", "ios"] : isWebsite ? ["web"] : ["windows", "linux", "macos", "android", "web"], androidPackageId: "", icon: "", location: lsGet(PROJECT_DIR_KEY) || lsGet(OUTDIR_KEY),
   };
   const modal = document.createElement("section");
@@ -1398,6 +1401,7 @@ function openProjectSettings(mode: StartMode = "standalone") {
         <label>Description<textarea id="ps-desc" rows="3" maxlength="500" placeholder="À quoi sert cette application ?">${esc(draft.description)}</textarea></label>
         <div class="ps-grid">
           <label>Auteur / société<input id="ps-author" value="${esc(draft.author)}" maxlength="80"></label>
+          <label>Langage de programmation<select id="ps-prog">${PROGRAMMING_CHOICES.map(([v, l]) => `<option value="${v}" ${draft.programming === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
           <label>Langue principale<select id="ps-lang">${[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["ar","العربية"],["sw","Kiswahili"]].map(([v,l]) => `<option value="${v}" ${draft.primaryLanguage===v?"selected":""}>${l}</option>`).join("")}</select></label>
         </div>
         ${isWebsite ? `<p class="muted ps-web-note">Cible : <b>Web</b>. Le site est généré en HTML statique (une page par interface de type « Page », sans serveur) depuis Déploiements → Web → « Site web (HTML) ».</p>` : isExcel ? "" : `${isMobile ? `<fieldset class="ps-targets"><legend>Applications</legend><div class="ps-target-grid">${Object.entries(MOBILE_FORM_FACTORS).map(([id, f]) => `<label class="ps-target"><input type="radio" name="ps-factor" data-ps-factor="${id}" ${draft.formFactor === id ? "checked" : ""}> <span>${f.label}</span></label>`).join("")}</div></fieldset>` : ""}<fieldset class="ps-targets"><legend>Plateformes cibles</legend>
@@ -1416,6 +1420,7 @@ function openProjectSettings(mode: StartMode = "standalone") {
     draft.name = v("#ps-name") ?? draft.name; draft.appVersion = v("#ps-version") ?? draft.appVersion;
     draft.description = v("#ps-desc") ?? draft.description; draft.author = v("#ps-author") ?? draft.author;
     draft.primaryLanguage = v("#ps-lang") ?? draft.primaryLanguage;
+    draft.programming = v("#ps-prog") ?? draft.programming;
     draft.androidPackageId = v("#ps-pkg") ?? draft.androidPackageId; draft.location = v("#ps-loc") ?? draft.location;
   };
   const showError = (message: string) => { const el = modal.querySelector<HTMLElement>("#ps-error"); if (el) { el.textContent = message; el.hidden = false; } };
@@ -3489,6 +3494,7 @@ function renderFloatingComponentTools() {
 }
 
 function renderCanvas() {
+  setProgramming(project.programming);
   if (mode !== lastDrawingMode) { if (mode === "preview") resetDrawingRuntimes(); lastDrawingMode = mode; }
   renderOverlayLayers();
   if (appVisible()) layoutApp(); else layoutCanvas(); // la fenêtre Application suit la taille de la page affichée
@@ -3542,7 +3548,7 @@ function renderCanvas() {
       lastRuntimeInterface = shownInterface;
       interfaceInitReady = runInterfaceInit(); // variables globales de l'interface, avant les « quand chargement » des composants
     }
-    for (const widget of runtimeWidgets().filter((item) => item.visible && (item.events?.some((event) => event.event === "load") || (item.script?.source && parseComponentScript(item.script.source, { interfaceSource: interfaceCode() }).handlers.load?.length)))) {
+    for (const widget of runtimeWidgets().filter((item) => item.visible && (item.events?.some((event) => event.event === "load") || (hasPyHandler(project.pyCode, "load", item.name)) || (item.script?.source && parseComponentScript(item.script.source, { interfaceSource: interfaceCode() }).handlers.load?.length)))) {
       const eventKey = `${project.activeInterfaceId || "main"}:${widget.id}`;
       if (!runtimeLoadedEvents.has(eventKey)) {
         runtimeLoadedEvents.add(eventKey);
@@ -4181,6 +4187,8 @@ function websiteProjectPanel(): string {
     <label>Description (balise meta)<textarea data-p="description" rows="3">${esc(project.description)}</textarea></label>
     <label>Auteur / société<input data-p="author" value="${esc(project.author)}"></label>
     <label>Adresse publique du site<input data-p="web:siteUrl" type="url" spellcheck="false" value="${esc(web.siteUrl)}" placeholder="https://www.mon-site.com"><small class="muted">Utilisée pour sitemap.xml, les adresses canoniques et le manifeste PWA.</small></label>
+    <label>Langage de programmation<select data-p="programming">${PROGRAMMING_CHOICES.map(([v, l]) => `<option value="${v}" ${(project.programming || "both") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    ${project.programming === "berkios" ? "" : `<label>pyCode/main.py<textarea data-p="pyCode" rows="10" spellcheck="false" style="font-family:monospace" placeholder='@app.on("click", "bouton")&#10;def clic(bouton):&#10;    bouton.text = "Cliqué"'>${esc(project.pyCode || "")}</textarea></label>`}
     <label>Langue principale<select data-p="primaryLanguage">${[["fr","Français"],["en","English"],["es","Español"],["sw","Kiswahili"],["ar","العربية"]].map(([v,l])=>`<option value="${v}" ${(project.primaryLanguage || "fr")===v?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Langues disponibles (codes séparés par des virgules)<input data-p="availableLanguages" value="${esc((project.availableLanguages || ["fr"]).join(", "))}" placeholder="fr, en, es"></label>
     <label>Page d’accueil<select data-p="mainInterfaceId">${project.interfaces.filter((i)=>i.kind==="page").map((i)=>`<option value="${esc(i.id)}" ${(project.mainInterfaceId || project.interfaces[0]?.id)===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select></label>
@@ -4230,6 +4238,8 @@ function projectPanel(): string {
     <label>Identifiant Android (facultatif)<input data-p="androidPackageId" value="${esc(project.androidPackageId || "")}" placeholder="com.berkios.monapplication"><small class="muted">Format domaine inversé ; vide = identifiant généré automatiquement.</small></label>
     <label>Image de démarrage (chemin du fichier)<input data-p="splashScreen" value="${esc(project.splashScreen || "")}" placeholder="assets/splash.png"></label>
     <label>Langue du code BERKIOS<select data-p="codeLanguage">${[["fr","Français"],["en","English"],["es","Español"],["sw","Kiswahili"]].map(([v,l])=>`<option value="${v}" ${(project.codeLanguage || "fr")===v?"selected":""}>${l}</option>`).join("")}</select><small class="muted">Détermine les mots-clés autorisés par le compilateur. Indépendante de la langue de l’interface.</small></label>
+    <label>Langage de programmation<select data-p="programming">${PROGRAMMING_CHOICES.map(([v, l]) => `<option value="${v}" ${(project.programming || "both") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    ${project.programming === "berkios" ? "" : `<label>pyCode/main.py<textarea data-p="pyCode" rows="10" spellcheck="false" style="font-family:monospace" placeholder='@app.on("click", "bouton")&#10;def clic(bouton):&#10;    bouton.text = "Cliqué"'>${esc(project.pyCode || "")}</textarea></label>`}
     <label>Langue principale<select data-p="primaryLanguage">${[["fr","Français"],["en","English"],["es","Español"],["sw","Kiswahili"],["ar","العربية"]].map(([v,l])=>`<option value="${v}" ${(project.primaryLanguage || "fr")===v?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Langues disponibles (codes séparés par des virgules)<input data-p="availableLanguages" value="${esc((project.availableLanguages || ["fr"]).join(", "))}" placeholder="fr, en, es"></label>
     <label>Interface principale au démarrage<select data-p="mainInterfaceId">${project.interfaces.map((i)=>`<option value="${esc(i.id)}" ${(project.mainInterfaceId || project.interfaces[0]?.id)===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select></label>
@@ -5135,6 +5145,8 @@ function applyProjectField(key: string, t: FieldEl, final: boolean) {
     project.appVersion = t.value.trim();
   } else if (key === "splashScreen") { if (t.value.trim()) project.splashScreen = t.value.trim(); else delete project.splashScreen; }
   else if (key === "codeLanguage") { if (["fr", "en", "es", "sw"].includes(t.value)) project.codeLanguage = t.value as BerkiosProject["codeLanguage"]; else return; }
+  else if (key === "pyCode") { if (t.value.trim()) project.pyCode = t.value; else delete project.pyCode; }
+  else if (key === "programming") { if (isProgramming(t.value)) { project.programming = t.value; setProgramming(t.value); rerender = true; } }
   else if (key === "primaryLanguage") { project.primaryLanguage = t.value; project.availableLanguages ||= ["fr"]; if (!project.availableLanguages.includes(t.value)) project.availableLanguages.push(t.value); rerender = true; }
   else if (key === "availableLanguages") {
     const langs = [...new Set(t.value.split(",").map(x => x.trim()).filter(Boolean))];
@@ -8178,10 +8190,19 @@ function runInterfaceInit(): Promise<void> {
 }
 function runComponentScript(widget: BerkiosWidget | undefined, eventName: WidgetEvent["event"]): void {
   const source = widget?.script?.source;
-  if (!widget || !source?.trim() || mode !== "preview") return;
+  if (!widget || mode !== "preview") return;
+  const py = project.programming !== "berkios" && hasPyHandler(project.pyCode, eventName, widget.name);
+  if (!source?.trim() && !py) return;
   if (scriptDepth >= 6) return; // protège contre les scripts qui se déclenchent mutuellement
   scriptDepth++;
-  try { runComponentScriptSource(source, eventName, createScriptHost(), interfaceCode()); }
+  try {
+    if (source?.trim()) runComponentScriptSource(source, eventName, createScriptHost(), interfaceCode());
+    if (py) {
+      const host = createScriptHost(); // valeurs affichées, saisies comprises
+      const values = Object.fromEntries(project.widgets.map((w) => [w.name, String(host.get(w.name) ?? "")]));
+      runComponentScriptSource(pyCodeScript(project.pyCode!, eventName, widget.name, values, programming()), eventName, createScriptHost());
+    }
+  }
   finally { scriptDepth--; }
 }
 
@@ -9521,6 +9542,33 @@ async function bridgePost(route: string, body: unknown): Promise<{ ok: boolean; 
   if (response.status === 401 && (data.error === "account_session_invalid" || data.error === "account_login_required")) showAccountPanel();
   return { ok: response.ok, status: response.status, data };
 }
+async function deployPythonApp() {
+  if (project.programming !== "python") { toast("Ce bouton compile les projets « Python uniquement » (Projet → Langage de programmation).", "error"); return; }
+  try {
+    const started = await bridgePost("/api/python/app-build", { project: JSON.parse(serializeProject(project)) });
+    if (!started.ok) { toast(started.data.message || "Compilation refusée par le Bridge.", "error"); return; }
+    toast("Compilation Python lancée : plusieurs minutes sont possibles.", "info");
+    for (;;) {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      const status = await bridgePost("/api/python/app-status", { jobId: started.data.jobId });
+      if (!status.ok) { toast(status.data.message || "Suivi de la compilation impossible.", "error"); return; }
+      if (status.data.state === "done") { toast(`Application créée : ${status.data.output}`, "success"); return; }
+      if (status.data.state === "failed") { showPythonBuildLog(String(status.data.log || "Aucun détail.")); return; }
+    }
+  } catch {
+    toast("Bridge injoignable : lancez-le puis réessayez.", "error");
+  }
+}
+
+/** Sortie complète d'une compilation en échec, à copier pour le diagnostic. */
+function showPythonBuildLog(log: string) {
+  const box = document.createElement("dialog");
+  box.innerHTML = `<h3>Échec de la compilation Python</h3><textarea readonly rows="20" cols="90" style="font-family:monospace">${esc(log)}</textarea><form method="dialog"><button>Fermer</button></form>`;
+  box.addEventListener("close", () => box.remove());
+  document.body.append(box);
+  box.showModal();
+}
+
 async function bridgeHealth(): Promise<Record<string, any> | null> {
   try { const r = await fetch(`${BRIDGE_URL}/health`, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; }
 }
@@ -11628,6 +11676,7 @@ function initRibbon() {
   on("rb-deploy-export", () => $("#btn-export").click());
   on("rb-deploy-store", () => publishOnStore());
   on("rb-hosting-apps", () => showHostingPage({ tab: "apps" }));
+  on("rb-python-app", () => void deployPythonApp());
   on("rb-hosting-deploy", () => showHostingPage({ tab: "deploy" }));
   on("rb-hosting-site", () => showHostingPage({ tab: "sites" }));
   on("rb-hosting-excel", () => showHostingPage({ tab: "cloud" }));

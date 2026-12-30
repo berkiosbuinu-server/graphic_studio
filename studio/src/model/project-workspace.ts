@@ -10,7 +10,7 @@ const NOISE = /(^|\/)(\.git|\.svn|node_modules|__MACOSX|\.idea|\.vscode)(\/|$)|(
 /** Plafond par fichier lu depuis un dossier (un fichier d'interface ou de code de plus de 32 Mo n'est pas un fichier source). */
 export const WORKSPACE_MAX_FILE_BYTES = 32 * 1024 * 1024;
 
-export function isReadablePath(path: string): boolean { return READABLE.test(path) && !NOISE.test(path); }
+export function isReadablePath(path: string): boolean { return (READABLE.test(path) || path === "pyCode/main.py") && !NOISE.test(path); }
 
 /**
  * Chemins que le Studio possède : lui seul peut les écraser ou les supprimer.

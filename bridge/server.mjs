@@ -17,6 +17,7 @@ import { pickFolder, validateOutputDir, openFolder } from "./folder-picker.mjs";
 import { fetchCatalog, installFromCatalog, listInstalled, removeInstalled, librariesHome } from "./libraries.mjs";
 import { pythonStatus, pythonCatalog, pythonInstalled, installPythonLibrary, removePythonLibrary, executePython, analyzePythonImports } from "./python-engine.mjs";
 import { createPythonBuildPlan, buildPythonRuntime } from "./python-build.mjs";
+import { startAppBuild, appBuildStatus } from "./python-app.mjs";
 import { createPythonPlatformPlan } from "./python-platforms.mjs";
 import { fetchNativeExtensionCatalog, installNativeExtension, listInstalledNativeExtensions, removeNativeExtension, nativeExtensionsHome } from "./extensions.mjs";
 import { resolvePlayer } from "./engines/common/runtime.mjs";
@@ -1037,6 +1038,8 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === "/api/python/install") return send(res, 200, await installPythonLibrary(String(body?.id ?? "")), cors);
       if (url.pathname === "/api/python/remove") return send(res, 200, await removePythonLibrary(String(body?.id ?? "")), cors);
       if (url.pathname === "/api/python/execute") return send(res, 200, await executePython({ code:body?.code, timeoutMs:body?.timeoutMs, workingDirectory:body?.workingDirectory, sessionId:body?.sessionId }), cors);
+      if (url.pathname === "/api/python/app-build") return send(res, 200, await startAppBuild({ project: body?.project, outputRoot: outputDir }), cors);
+      if (url.pathname === "/api/python/app-status") return send(res, 200, appBuildStatus(String(body?.jobId ?? "")), cors);
       if (url.pathname === "/api/python/analyze") return send(res, 200, await analyzePythonImports(String(body?.source ?? "")), cors);
       if (url.pathname === "/api/python/build-plan") {
         const plan = await createPythonBuildPlan({ sources:body?.sources, target:body?.target || process.platform, projectId:body?.projectId || "berkios-project" });

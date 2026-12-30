@@ -1,0 +1,250 @@
+// Client générique BERKIOS : affiche l'état envoyé par Python et lui renvoie les événements.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: Client()));
+
+class Client extends StatefulWidget {
+  const Client({super.key});
+  @override
+  State<Client> createState() => _ClientState();
+}
+
+class _ClientState extends State<Client> {
+  final http = HttpClient();
+  final values = <String, String>{};
+  final inputs = <String, TextEditingController>{};
+  Map<String, dynamic>? ui;
+  Process? backend;
+  int port = 0;
+  String token = '';
+  String failure = '';
+  Future<void> queue = Future.value();
+
+  @override
+  void initState() {
+    super.initState();
+    start();
+  }
+
+  @override
+  void dispose() {
+    backend?.kill();
+    super.dispose();
+  }
+
+  Future<void> start() async {
+    try {
+      final folder = File(Platform.resolvedExecutable).parent.path;
+      final name = Platform.isWindows ? 'berkios_backend.exe' : 'berkios_backend';
+      backend = await Process.start(folder + '/backend/' + name, const []);
+      backend!.stderr.drain<void>();
+      final ready = Completer<String>();
+      backend!.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen((line) {
+        if (!ready.isCompleted && line.startsWith('BERKIOS_READY ')) ready.complete(line);
+      }, onDone: () {
+        if (!ready.isCompleted) ready.completeError('Le moteur Python s’est arrêté.');
+      });
+      final parts = (await ready.future).split(' ');
+      port = int.parse(parts[1]);
+      token = parts[2];
+      send(null);
+    } catch (error) {
+      setState(() => failure = error.toString());
+    }
+  }
+
+  void send(Map<String, dynamic>? event) {
+    queue = queue.then((_) async {
+      try {
+        final uri = Uri.parse('http://127.0.0.1:' + port.toString() + '/');
+        final request = event == null ? await http.getUrl(uri) : await http.postUrl(uri);
+        request.headers.set('X-Berkios-Token', token);
+        if (event != null) request.add(utf8.encode(jsonEncode(event)));
+        final response = await request.close();
+        final state = jsonDecode(await utf8.decodeStream(response)) as Map<String, dynamic>;
+        values.clear();
+        for (final w in state['widgets'] as List) {
+          final id = w['id'] as String;
+          const valued = ['checkbox', 'switch', 'radio', 'slider', 'dropdown', 'select', 'datepicker'];
+          values[id] = ((valued.contains(w['type']) ? w['value'] : w['text']) ?? '').toString();
+          final input = inputs[id];
+          if (input != null && input.text != values[id]) input.text = values[id]!;
+        }
+        if (mounted) setState(() { ui = state; failure = (state['error'] ?? '').toString(); });
+      } catch (error) {
+        if (mounted) setState(() => failure = error.toString());
+      }
+    });
+  }
+
+  void emit(String id, String name) => send({'id': id, 'event': name, 'values': Map<String, String>.from(values)});
+
+  double number(dynamic value, [double fallback = 0]) => value is num ? value.toDouble() : fallback;
+
+  Color color(dynamic value, Color fallback) {
+    final text = (value ?? '').toString().replaceFirst('#', '');
+    final parsed = text.length == 6 ? int.tryParse(text, radix: 16) : null;
+    return parsed == null ? fallback : Color(0xFF000000 | parsed);
+  }
+
+  Widget component(Map<String, dynamic> w, List<dynamic> all) {
+    final id = w['id'] as String;
+    final style = (w['style'] as Map?) ?? const {};
+    final text = values[id] ?? '';
+    final textStyle = TextStyle(color: color(style['color'], Colors.black87), fontSize: number(style['fontSize'], 14));
+    final decoration = BoxDecoration(color: color(style['background'], Colors.transparent), borderRadius: BorderRadius.circular(number(style['radius'])));
+    switch (w['type']) {
+      case 'button':
+        return FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: color(style['background'], Colors.blue), foregroundColor: color(style['color'], Colors.white)),
+          onPressed: () => emit(id, 'click'),
+          child: Text(text, overflow: TextOverflow.ellipsis),
+        );
+      case 'input':
+        final controller = inputs.putIfAbsent(id, () => TextEditingController(text: text));
+        return TextField(controller: controller, style: textStyle, decoration: const InputDecoration(border: OutlineInputBorder(), isDense: true),
+          onChanged: (v) => values[id] = v, onSubmitted: (_) => emit(id, 'change'));
+      case 'checkbox':
+      case 'switch':
+        final on = values[id] == 'true';
+        void change(bool? v) { setState(() => values[id] = (v ?? false).toString()); emit(id, 'change'); }
+        return Row(children: [
+          w['type'] == 'switch' ? Switch(value: on, onChanged: change) : Checkbox(value: on, onChanged: change),
+          Expanded(child: Text((w['text'] ?? '').toString(), style: textStyle)),
+        ]);
+      case 'radio':
+        return ListView(children: [
+          Text((w['text'] ?? '').toString(), style: textStyle),
+          for (final o in (w['options'] as List? ?? const []))
+            ListTile(dense: true, title: Text(o.toString()),
+              leading: Icon(text == o.toString() ? Icons.radio_button_checked : Icons.radio_button_off),
+              onTap: () { setState(() => values[id] = o.toString()); emit(id, 'change'); }),
+        ]);
+      case 'datepicker':
+        return OutlinedButton.icon(
+          icon: const Icon(Icons.calendar_today),
+          label: Text(text.isEmpty ? (w['text'] ?? 'Date').toString() : text),
+          onPressed: () async {
+            final picked = await showDatePicker(context: context, initialDate: DateTime.tryParse(text) ?? DateTime.now(), firstDate: DateTime(1900), lastDate: DateTime(2200));
+            if (picked == null || !mounted) return;
+            setState(() => values[id] = picked.toIso8601String().substring(0, 10));
+            emit(id, 'change');
+          });
+      case 'kpi':
+        return Container(decoration: decoration, padding: const EdgeInsets.all(10), child: FittedBox(alignment: Alignment.centerLeft, fit: BoxFit.scaleDown,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text((w['text'] ?? '').toString(), style: textStyle),
+            Text((w['kpiValue'] ?? 0).toString() + ' ' + (w['kpiUnit'] ?? '').toString(), style: textStyle.copyWith(fontSize: 28, fontWeight: FontWeight.bold)),
+          ])));
+      case 'table':
+      case 'datatable':
+        final header = w['header'] as List? ?? const [];
+        if (header.isEmpty) return Container(decoration: decoration, alignment: Alignment.center, child: Text(text, style: textStyle));
+        return Container(decoration: decoration, child: SingleChildScrollView(child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: DataTable(
+          columns: [for (final h in header) DataColumn(label: Text(h.toString()))],
+          rows: [for (final r in (w['cells'] as List? ?? const [])) DataRow(cells: [for (final c in r as List) DataCell(Text(c.toString()))])]))));
+      case 'chart':
+        final data = [for (final v in (w['chartValues'] as List? ?? const [])) number(v)];
+        final labels = [for (final l in (w['chartLabels'] as List? ?? const [])) l.toString()];
+        return Container(decoration: decoration, padding: const EdgeInsets.all(10), child: Column(children: [
+          Text((w['text'] ?? '').toString(), style: textStyle),
+          Expanded(child: CustomPaint(size: Size.infinite, painter: ChartPainter((w['chartKind'] ?? 'bar').toString(), data))),
+          Text(labels.join('  ·  '), maxLines: 1, overflow: TextOverflow.ellipsis),
+        ]));
+      case 'slider':
+        final current = (double.tryParse(text) ?? 0).clamp(0, 100).toDouble();
+        return Slider(value: current, max: 100, onChanged: (v) => setState(() => values[id] = v.round().toString()), onChangeEnd: (_) => emit(id, 'change'));
+      case 'dropdown':
+      case 'select':
+        final options = <String>{for (final o in (w['options'] as List? ?? const [])) o.toString()}.toList();
+        return DropdownButton<String>(isExpanded: true, value: options.contains(text) ? text : null,
+          items: [for (final o in options) DropdownMenuItem(value: o, child: Text(o))],
+          onChanged: (v) { setState(() => values[id] = v ?? ''); emit(id, 'change'); });
+      case 'image':
+        final source = (w['src'] ?? w['imageSource'] ?? text).toString();
+        final comma = source.indexOf(',');
+        return source.startsWith('data:image/') ? Image.memory(base64Decode(source.substring(comma + 1)), fit: BoxFit.contain) : const Icon(Icons.image);
+      case 'panel':
+        final direction = w['panelScroll'];
+        if (direction == null) return DecoratedBox(decoration: decoration, child: Center(child: Text(text, style: textStyle)));
+        final children = [for (final c in all) if (c['parent'] == id) c as Map<String, dynamic>];
+        var width = number(w['width']);
+        var height = number(w['height']);
+        for (final c in children) {
+          final right = number(c['x']) - number(w['x']) + number(c['width']);
+          final bottom = number(c['y']) - number(w['y']) + number(c['height']);
+          if (direction != 'vertical' && right > width) width = right;
+          if (direction != 'horizontal' && bottom > height) height = bottom;
+        }
+        Widget content = SizedBox(width: width, height: height, child: Stack(children: [for (final c in children) place(c, all, number(w['x']), number(w['y']))]));
+        if (direction != 'vertical') content = SingleChildScrollView(scrollDirection: Axis.horizontal, child: content);
+        if (direction != 'horizontal') content = SingleChildScrollView(child: content);
+        return DecoratedBox(decoration: decoration, child: content);
+      default:
+        return Container(decoration: decoration, alignment: Alignment.centerLeft, child: Text(text, style: textStyle));
+    }
+  }
+
+  Widget place(Map<String, dynamic> w, List<dynamic> all, double left, double top) => Positioned(
+    key: ValueKey(w['id']), left: number(w['x']) - left, top: number(w['y']) - top,
+    width: number(w['width']), height: number(w['height']), child: component(w, all));
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ui;
+    if (state == null) return Scaffold(body: Center(child: failure.isEmpty ? const CircularProgressIndicator() : Text(failure)));
+    final canvas = state['canvas'] as Map;
+    final all = state['widgets'] as List;
+    return Scaffold(
+      backgroundColor: color(canvas['background'], Colors.white),
+      body: Column(children: [
+        Expanded(child: Center(child: FittedBox(child: SizedBox(width: number(canvas['width'], 800), height: number(canvas['height'], 600),
+          child: Stack(children: [for (final w in all) if (w['parent'] == null) place(w as Map<String, dynamic>, all, 0, 0)]))))),
+        if (failure.isNotEmpty) Container(width: double.infinity, color: Colors.red.shade100, padding: const EdgeInsets.all(8), child: Text(failure)),
+      ]),
+    );
+  }
+}
+
+class ChartPainter extends CustomPainter {
+  ChartPainter(this.kind, this.data);
+  final String kind;
+  final List<double> data;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (data.isEmpty) return;
+    var top = 0.0;
+    var total = 0.0;
+    for (final v in data) {
+      if (v > top) top = v;
+      if (v > 0) total += v;
+    }
+    if (top <= 0) return;
+    final paint = Paint()..color = Colors.blue..strokeWidth = 3;
+    final step = size.width / data.length;
+    double y(int i) => size.height * (1 - (data[i] < 0 ? 0 : data[i]) / top);
+    var start = -1.5708;
+    for (var i = 0; i < data.length; i++) {
+      if (kind == 'pie') {
+        final sweep = (data[i] < 0 ? 0 : data[i]) / total * 6.28319;
+        final side = size.shortestSide;
+        paint.color = Colors.primaries[i % Colors.primaries.length];
+        canvas.drawArc(Rect.fromCenter(center: size.center(Offset.zero), width: side, height: side), start, sweep, true, paint);
+        start += sweep;
+      } else if (kind == 'line') {
+        final point = Offset(step * (i + 0.5), y(i));
+        canvas.drawCircle(point, 4, paint);
+        if (i > 0) canvas.drawLine(Offset(step * (i - 0.5), y(i - 1)), point, paint);
+      } else {
+        canvas.drawRect(Rect.fromLTRB(step * i + 4, y(i), step * (i + 1) - 4, size.height), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(ChartPainter old) => true;
+}

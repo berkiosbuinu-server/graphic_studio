@@ -129,6 +129,8 @@ export function splitProject(input: BerkiosProject): ProjectFiles {
 
   const { interfaces: _i, canvas: _c, widgets: _w, layout: _l, dataModels: _dm, dataRelations: _dr, relationLayout: _rl, libraries: _lb, appModules: _am, application: _ap, ...settings } = project as unknown as Record<string, unknown>;
   for (const key of EXTRA_KEYS) delete settings[key];
+  delete settings.pyCode;
+  if (project.pyCode) files["pyCode/main.py"] = project.pyCode;
   files["project.json"] = json(settings);
 
   // Modules de code et CetteApplication : un fichier .bk chacun, déclarés comme le compilateur les attend.
@@ -141,6 +143,11 @@ export function splitProject(input: BerkiosProject): ProjectFiles {
     schemaVersion: project.schemaVersion, ...(project.mainInterfaceId ? { mainInterfaceId: project.mainInterfaceId } : {}), activeInterfaceId: project.activeInterfaceId,
     settings: "project.json", interfaces, modules: moduleEntries, ...(code.application ? { application: code.application } : {}), data: { models: modelFiles, ...(relations ? { relations } : {}) }, libraries: libFiles, extras,
   };
+  // Dossier Python du projet : noms des composants, régénérés à chaque enregistrement.
+  if (project.programming === "python" || project.programming === "both") {
+    const names = project.interfaces.flatMap((i) => i.widgets.map((w) => w.name)).filter((n, i, a) => a.indexOf(n) === i);
+    files["pyCode/composants.py"] = `"""Généré par BERKIOS Studio : ne pas modifier."""\nCOMPOSANTS = ${JSON.stringify(names, null, 2)}\n`;
+  }
   return { "manifest.json": json(manifest), ...files };
 }
 
@@ -172,7 +179,7 @@ export function assembleProject(files: ProjectFiles): ParseResult {
     });
     const active = (interfaces.find((i) => i.id === manifest.activeInterfaceId) || interfaces[0]) as Record<string, unknown>;
     const full: Record<string, unknown> = {
-      ...settings, interfaces, activeInterfaceId: active.id, canvas: active.canvas, widgets: active.widgets,
+      ...settings, ...(files["pyCode/main.py"] ? { pyCode: files["pyCode/main.py"] } : {}), interfaces, activeInterfaceId: active.id, canvas: active.canvas, widgets: active.widgets,
       layout: active.layout ?? settings.layout ?? { mode: "absolute" },
       dataModels: (manifest.data?.models || []).map((p) => readJson(files, p)),
       libraries: (manifest.libraries || []).map((p) => readJson(files, p)),
