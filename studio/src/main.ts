@@ -16,6 +16,7 @@ import { coerceCellValue, gridRecords, type GridRecord } from "./model/data-grid
 import { PROGRESS_STYLES, defaultProgressStyleFor, formatPercent, isRoundProgressStyle, normalizeProgressStyle, progressCount, progressStyleInfo, renderProgress, type ProgressStyle } from "./model/progress-styles.ts";
 import { DataTable, DataTableError, renderDataTable, runDataTableOp } from "./model/datatable.ts";
 import { DatePicker, DatePickerError, DP_DEFAULT_SIZE, DP_DEFAULT_TEXT, DP_STYLES, DP_STYLE_LABELS, datePickerFromProps, dpCloseOpen, dpDispatch, dpPlacePopover, renderDatePicker, runDatePickerOp, type DpDispatchResult, type DpStyle } from "./model/datepicker.ts";
+import { cloneItems, installBrowserGuard, toggleShortcutHelp } from "./shortcuts";
 import { CONFIRM_DIALOG_ID, VERTICAL_TABS_ID, clampTab, currentTab, dialogTexts, hostedHidden, isContainerComponent, isDialogComponent, isDialogOpen, isTabsComponent, orderByLayer, parseTabs, type ContainerState } from "./model/containers.ts";
 import { footerMembers, mountFooter } from "./model/footer";
 import { adoptChildren, isPanelScroll, mountPanelScroll, overflowCss } from "./model/panel-scroll";
@@ -10827,23 +10828,120 @@ window.addEventListener("keydown", (e) => {
   if (mod && key === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
   if (mod && key === "y") { e.preventDefault(); redo(); return; }
   if (mode !== "edit") return;
-  if (mod && key === "d") { e.preventDefault(); duplicateSelected(); return; }
-  const w = selected();
-  if (!w) return;
-  if (key === "delete" || key === "backspace") { e.preventDefault(); deleteSelected(); return; }
-  if (key === "escape") { select_(null); return; }
+  handleSelectionKeys(e, mod, key, t);
+});
+
+let componentClipboard: BerkiosWidget[] = [];
+
+function selectionItems(): BerkiosWidget[] {
+  const ids = new Set(multiSelectedIds);
+  if (selectedId) ids.add(selectedId);
+  return project.widgets.filter((w) => ids.has(w.id));
+}
+
+function selectMany(ids: string[]) {
+  multiSelectedIds.clear();
+  if (ids.length > 1) for (const id of ids) multiSelectedIds.add(id);
+  selectedId = ids.at(-1) ?? null;
+  renderCanvas(); renderLayers(); renderInspector(); renderToolbar();
+}
+
+function removeItems(items: BerkiosWidget[]) {
+  const doomed = new Set(items.filter((w) => items.length === 1 || !w.locked).map((w) => w.id));
+  if (!doomed.size) return;
+  for (let i = project.widgets.length - 1; i >= 0; i--) if (doomed.has(project.widgets[i].id)) project.widgets.splice(i, 1);
+  commit(); renderComponents(); selectMany([]);
+}
+
+function addCopies(source: BerkiosWidget[]) {
+  if (!source.length) return;
+  const check = canAddWidgets(project, source.length);
+  if (!check.ok) { toast(check.reason, "error"); return; }
+  const copies = cloneItems(source, project.widgets, 16, editBounds(), newId, uniqueName);
+  project.widgets.push(...copies);
+  commit(); renderComponents(); selectMany(copies.map((w) => w.id));
+}
+
+/** Raccourcis de l'éditeur (mode Création, hors saisie de texte). */
+function handleSelectionKeys(e: KeyboardEvent, mod: boolean, key: string, target: HTMLElement) {
+  if (e.defaultPrevented && !mod) return;
+  const items = selectionItems();
+  const done = () => { e.preventDefault(); };
+  if (mod && key === "a") { done(); selectMany(project.widgets.filter((w) => w.visible !== false).map((w) => w.id)); return; }
+  if (mod && key === "v") { if (componentClipboard.length) { done(); addCopies(componentClipboard); componentClipboard = componentClipboard.map((w) => ({ ...w, x: w.x + 16, y: w.y + 16 })); } return; }
+  if (key === "tab" && (target === document.body || target.closest("#canvas-wrap")) && project.widgets.length) {
+    done();
+    const at = project.widgets.findIndex((w) => w.id === selectedId);
+    const next = at < 0 ? 0 : (at + (e.shiftKey ? -1 : 1) + project.widgets.length) % project.widgets.length;
+    selectMany([project.widgets[next].id]); return;
+  }
+  if (!items.length) return;
+  if (mod && (key === "c" || key === "x")) { done(); componentClipboard = structuredClone(items); if (key === "x") removeItems(items); return; }
+  if (mod && key === "d") { done(); addCopies(items); return; }
+  if (mod && key === "l") { done(); const lock = items.some((w) => !w.locked); for (const w of items) w.locked = lock; commit(); renderAll(); return; }
+  if (mod && (e.code === "BracketRight" || e.code === "BracketLeft")) {
+    done();
+    const front = e.code === "BracketRight";
+    const chosen = new Set(items);
+    const list = project.widgets;
+    if (e.shiftKey) {
+      const rest = list.filter((w) => !chosen.has(w));
+      list.splice(0, list.length, ...(front ? [...rest, ...items] : [...items, ...rest]));
+    } else {
+      for (const w of front ? [...items].reverse() : items) {
+        const i = list.indexOf(w), j = i + (front ? 1 : -1);
+        if (list[j] && !chosen.has(list[j])) [list[i], list[j]] = [list[j], list[i]];
+      }
+    }
+    commit(); renderAll(); return;
+  }
+  if (key === "delete" || key === "backspace") { done(); removeItems(items); return; }
+  if (key === "escape") { selectMany([]); return; }
   const dir: Record<string, [number, number]> = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] };
   const d = dir[key];
-  if (d && !w.locked) {
-    e.preventDefault();
+  const movable = items.filter((w) => !w.locked);
+  if (d && !mod && !e.altKey && movable.length) {
+    done();
     const step = e.shiftKey ? 10 : 1;
-    Object.assign(w, moveRect(w, d[0] * step, d[1] * step, editBounds(), 1));
+    for (const w of movable) Object.assign(w, moveRect(w, d[0] * step, d[1] * step, editBounds(), 1));
     const merge = Date.now() - lastNudge < 800;
     commit(merge);
     lastNudge = Date.now();
     renderCanvas();
-    syncGeometryInputs(w);
+    const active = selected();
+    if (active) syncGeometryInputs(active);
   }
+}
+
+function zoomCanvas(factor: number, x?: number, y?: number) {
+  const wrap = $("#canvas-wrap"), canvas = $("#canvas");
+  const before = canvas.getBoundingClientRect();
+  const px = x ?? before.left + before.width / 2, py = y ?? before.top + before.height / 2;
+  const fx = (px - before.left) / (before.width || 1), fy = (py - before.top) / (before.height || 1);
+  fitMode = false;
+  zoom = clamp(zoom * factor, 0.1, 3);
+  renderCanvas();
+  // Le point sous le pointeur reste sous le pointeur.
+  const after = canvas.getBoundingClientRect();
+  wrap.scrollLeft += after.left + fx * after.width - px;
+  wrap.scrollTop += after.top + fy * after.height - py;
+}
+
+installBrowserGuard(zoomCanvas);
+window.addEventListener("keydown", (e) => {
+  if (dialogOpen() || !$("#backstage").hidden || appVisible()) return;
+  const t = e.target as HTMLElement;
+  if (t.closest("input, textarea, select, [contenteditable='true']")) return;
+  const mod = e.ctrlKey || e.metaKey;
+  const click = (selector: string) => document.querySelector<HTMLElement>(selector)?.click();
+  if (e.key === "F1" || (mod && e.key === "/")) toggleShortcutHelp();
+  else if (mod && (e.key === "+" || e.key === "=")) zoomCanvas(1.25);
+  else if (mod && e.key === "-") zoomCanvas(0.8);
+  else if (mod && (e.code === "Digit0" || e.code === "Numpad0")) { fitMode = true; renderCanvas(); }
+  else if (mod && (e.code === "Digit1" || e.code === "Numpad1")) zoomCanvas(1 / zoom);
+  else if (mod && e.key.toLowerCase() === "o") click("#file-import");
+  else if (e.key === "F5" || (mod && e.key === "Enter")) click('[data-mode="preview"]');
+  else if (e.key === "Escape" && mode === "preview") click('[data-mode="edit"]');
 });
 
 new ResizeObserver(() => { readWrapMetrics($("#canvas-wrap")); if (fitMode && !drag) renderCanvas(); }).observe($("#canvas-wrap")); // met à jour les dimensions mises en cache AVANT de redessiner
