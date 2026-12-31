@@ -89,7 +89,7 @@ class Runtime:
     def _safe(self, action):
         try:
             action()
-        except Exception as error:  # l'erreur du code utilisateur est affichée dans la fenêtre
+        except BaseException as error:  # même exit() : la fenêtre doit recevoir une réponse ; l'erreur du code utilisateur est affichée dans la fenêtre
             traceback.print_exc()
             self.error = f"{type(error).__name__}: {error}"
 
@@ -269,7 +269,7 @@ def make_server(runtime: Runtime, token: str) -> ThreadingHTTPServer:
                 if event is not None:
                     runtime.event(json.loads(event))
                 status, body = 200, json.dumps(runtime.state()).encode()
-            except Exception as error:
+            except BaseException as error:
                 with open(runtime.folder / "erreurs.log", "a", encoding="utf-8") as log:
                     traceback.print_exc(file=log)
                 status, body = 500, json.dumps({"fatal": f"{type(error).__name__}: {error} (détails : {runtime.folder / 'erreurs.log'})"}).encode()

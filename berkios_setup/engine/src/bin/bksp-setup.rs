@@ -497,7 +497,7 @@ impl eframe::App for SetupApp {
                 1 => {
                     ui.add_space(14.0); ui.heading("Choisir le dossier d'installation");
                     ui.label("Dossier de destination :");
-                    ui.text_edit_singleline(&mut self.destination);
+                    ui.add(egui::TextEdit::singleline(&mut self.destination).desired_width(f32::INFINITY));
                     ui.add_space(8.0);
                     let marker = PathBuf::from(self.destination.clone()).join(".berkios-install.json");
                     if marker.is_file() {

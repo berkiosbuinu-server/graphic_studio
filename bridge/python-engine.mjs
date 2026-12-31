@@ -26,14 +26,19 @@ const envDir = () => path.join(home(), "env");
 const envPython = () => path.join(envDir(), process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const PROBE = `import sys,json,importlib.util,platform\nmods=json.loads(sys.argv[1]); installed={}\nfor key,mod in mods.items():\n try: installed[key]=importlib.util.find_spec(mod) is not None\n except (ImportError,ValueError): installed[key]=False\nprint(json.dumps({"executable":sys.executable,"version":platform.python_version(),"implementation":platform.python_implementation(),"platform":sys.platform,"architecture":platform.machine(),"installed":installed}))`;
 
+// Sous Windows, Python lit et écrit ses flux en cp1252 par défaut, alors que Node envoie et attend de l'UTF-8 :
+// « ⭐ » devenait « \udc90 » (« surrogates not allowed »). Le mode UTF-8 est donc imposé à chaque processus Python.
+const pythonEnv = () => ({ ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" });
+
 function run(command, args, { input, timeoutMs=30000, cwd }={}) {
   return new Promise((resolve,reject)=>{
     let stdout="",stderr="",settled=false;
-    const child=spawn(command,args,{windowsHide:true,stdio:["pipe","pipe","pipe"],...(cwd?{cwd}:{})});
+    const child=spawn(command,args,{windowsHide:true,stdio:["pipe","pipe","pipe"],env:pythonEnv(),...(cwd?{cwd}:{})});
     const timer=setTimeout(()=>{child.kill();finish(Object.assign(new Error("Délai d'exécution Python dépassé."),{code:"python_timeout"}));},timeoutMs);
     const finish=(error,result)=>{if(settled)return;settled=true;clearTimeout(timer);error?reject(error):resolve(result);};
-    child.stdout.on("data",b=>{stdout+=b.toString();if(stdout.length>2_000_000)child.kill();});
-    child.stderr.on("data",b=>{stderr+=b.toString();if(stderr.length>200_000)stderr=stderr.slice(-200_000);});
+    child.stdout.setEncoding("utf8"); child.stderr.setEncoding("utf8"); // un caractère peut être coupé entre deux paquets
+    child.stdout.on("data",b=>{stdout+=b;if(stdout.length>2_000_000)child.kill();});
+    child.stderr.on("data",b=>{stderr+=b;if(stderr.length>200_000)stderr=stderr.slice(-200_000);});
     child.on("error",()=>finish(Object.assign(new Error("Python est introuvable. Installez Python 3.10+ et ajoutez-le au PATH."),{code:"python_not_found"})));
     child.on("close",code=>finish(null,{code,stdout,stderr}));
     child.stdin.end(input);
@@ -196,10 +201,10 @@ _builtin_print(json.dumps(_result))`;
 const PYTHON_SESSION_WORKER = String.raw`import sys,json,contextlib,io,traceback,math
 _ns={"__name__":"__main__"}
 while True:
- line=sys.stdin.readline()
+ line=sys.stdin.buffer.readline()
  if not line: break
  try:
-  req=json.loads(line); src=req["code"]; out=io.StringIO(); err=io.StringIO(); widgets=[]; before={k:v for k,v in _ns.items() if not k.startswith("_") and isinstance(v,(str,int,float,bool))}
+  req=json.loads(line.decode("utf-8")); src=req["code"]; out=io.StringIO(); err=io.StringIO(); widgets=[]; before={k:v for k,v in _ns.items() if not k.startswith("_") and isinstance(v,(str,int,float,bool))}
   def _print(*values,sep=" ",end="\n",file=None,flush=False,target=None,component=None,to=None):
    dest=target if target is not None else (component if component is not None else to); value=sep.join(str(v) for v in values)+end
    if dest is None: (file if file is not None else out).write(value)
@@ -212,7 +217,7 @@ while True:
    payload={"ok":True,"stdout":out.getvalue(),"stderr":err.getvalue(),"widget_outputs":widgets,"exports":exports}
   except BaseException as exc: payload={"ok":False,"stdout":out.getvalue(),"stderr":err.getvalue(),"widget_outputs":widgets,"error":str(exc),"traceback":traceback.format_exc(),"exports":{}}
  except BaseException as exc: payload={"ok":False,"stdout":"","stderr":"","widget_outputs":[],"error":str(exc),"exports":{}}
- sys.__stdout__.write(json.dumps(payload,ensure_ascii=False,default=str)+"\n"); sys.__stdout__.flush()
+ sys.__stdout__.write(json.dumps(payload,default=str)+"\n"); sys.__stdout__.flush()
 `;
 const livePythonSessions = new Map();
 const LIVE_SESSION_TTL = 15 * 60 * 1000;
@@ -226,7 +231,7 @@ function getLiveSession(id, py, cwd) {
   s=livePythonSessions.get(id); if(s){s.lastUsed=Date.now();return s;}
   for(const [key,value] of livePythonSessions) if(Date.now()-value.lastUsed>LIVE_SESSION_TTL) stopLiveSession(key);
   if(livePythonSessions.size>=30){const oldest=[...livePythonSessions.entries()].sort((a,b)=>a[1].lastUsed-b[1].lastUsed)[0];if(oldest)stopLiveSession(oldest[0]);}
-  const child=spawn(py.command,[...(py.prefix||[]),"-u","-c",PYTHON_SESSION_WORKER],{windowsHide:true,stdio:["pipe","pipe","pipe"],...(cwd?{cwd}:{})});
+  const child=spawn(py.command,[...(py.prefix||[]),"-u","-c",PYTHON_SESSION_WORKER],{windowsHide:true,stdio:["pipe","pipe","pipe"],env:pythonEnv(),...(cwd?{cwd}:{})});
   s={child,cwd,lastUsed:Date.now(),buffer:"",pending:null,stderr:"",queue:Promise.resolve()};livePythonSessions.set(id,s);
   child.stdout.setEncoding("utf8"); child.stdout.on("data",chunk=>{s.buffer+=chunk;let at;while((at=s.buffer.indexOf("\n"))>=0){const line=s.buffer.slice(0,at).trim();s.buffer=s.buffer.slice(at+1);if(!line||!s.pending)continue;const p=s.pending;s.pending=null;clearTimeout(p.timer);try{p.resolve(JSON.parse(line));}catch{p.reject(new Error("Réponse invalide du moteur Python persistant."));}}});
   child.stderr.setEncoding("utf8");child.stderr.on("data",chunk=>{s.stderr=(s.stderr+chunk).slice(-20000);});

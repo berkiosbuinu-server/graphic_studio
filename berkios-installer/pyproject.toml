@@ -16,4 +16,4 @@ berkios-installer = "berkios_installer.cli:main"
 
 [tool.setuptools]
 packages = ["berkios_installer"]
-package-data = { berkios_installer = ["client/main.dart"] }
+package-data = { berkios_installer = ["client/main.dart", "default_icon.png"] }

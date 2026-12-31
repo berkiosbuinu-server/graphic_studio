@@ -65,6 +65,7 @@ export function pyCodeScript(code: string, event: string, name: string, values: 
     "            return function",
     "        return register",
     "app = _App()",
+    "def berkios_open(name): berkios_set('__berkios_open__', str(name))",
     ...code.replace(/\r/g, "").split("\n"),
     `for _handler in app.handlers.get((${JSON.stringify(event)}, ${JSON.stringify(name)}), []):`,
     `    _handler(app[${JSON.stringify(name)}])`,

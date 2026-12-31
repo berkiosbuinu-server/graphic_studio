@@ -14,7 +14,9 @@ class Client extends StatefulWidget {
 }
 
 class _ClientState extends State<Client> {
-  final http = HttpClient();
+  // Connexion locale : jamais à travers un proxy système.
+  final http = HttpClient()..findProxy = (_) => 'DIRECT';
+  final log = File(Directory.systemTemp.path + '/berkios_backend.log');
   final values = <String, String>{};
   final inputs = <String, TextEditingController>{};
   Map<String, dynamic>? ui;
@@ -45,7 +47,8 @@ class _ClientState extends State<Client> {
       final folder = File(Platform.resolvedExecutable).parent.path;
       final name = Platform.isWindows ? 'berkios_backend.exe' : 'berkios_backend';
       backend = await Process.start(folder + '/backend/' + name, const []);
-      backend!.stderr.drain<void>();
+      final sink = log.openWrite();
+      backend!.stderr.listen(sink.add, onDone: sink.close);
       final ready = Completer<String>();
       backend!.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen((line) {
         if (!ready.isCompleted && line.startsWith('BERKIOS_READY ')) ready.complete(line);
@@ -99,7 +102,7 @@ class _ClientState extends State<Client> {
         }
         if (mounted) setState(() { ui = state; failure = (state['error'] ?? '').toString(); });
       } catch (error) {
-        if (mounted) setState(() => failure = error.toString());
+        if (mounted) setState(() => failure = 'Le moteur Python ne répond pas. Détails : ' + log.path + '\n' + error.toString());
       }
     });
   }
@@ -280,7 +283,7 @@ class _ClientState extends State<Client> {
     return Scaffold(
       backgroundColor: color(canvas['background'], Colors.white),
       body: Column(children: [
-        Expanded(child: Center(child: FittedBox(child: SizedBox(width: number(canvas['width'], 800), height: number(canvas['height'], 600),
+        Expanded(child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: number(canvas['width'], 800), height: number(canvas['height'], 600),
           child: Stack(children: [for (final w in all) if (w['parent'] == null) place(w as Map<String, dynamic>, all, 0, 0)]))))),
         if (failure.isNotEmpty) Container(width: double.infinity, color: Colors.red.shade100, padding: const EdgeInsets.all(8), child: Text(failure)),
       ]),

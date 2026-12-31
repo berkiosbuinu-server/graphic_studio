@@ -1,0 +1,20 @@
+BERKIOS GRAPHIC — patch « Installateur des applications Python » (base : v0.7.344)
+
+Installation : extraire ce zip PAR-DESSUS le dossier du projet, puis fermer et relancer le Bridge.
+
+Créer l'installateur :
+  - nouvelle compilation : bouton « Application Python » ; l'installateur est créé à la fin ;
+  - application déjà compilée : glisser le fichier .berkios.json du projet sur creer-installateur-python.bat
+    (application ailleurs que dans Documents :
+     node bridge\python-installer.mjs MonProjet.berkios.json "C:\...\windows").
+
+Résultat, dans le dossier « installateur » à côté de « windows » :
+  <Nom>_Setup_<version>.exe   à donner aux utilisateurs
+  <Nom>_<version>.bksp        paquet pour BERKIOS Store
+
+berkios_setup\bin contient le moteur précompilé (Windows x64) : Rust n'est plus nécessaire.
+Ces .exe ont été compilés sous Linux (MinGW) et essayés sous Wine ; build-engine.bat les reconstruit sous Windows.
+
+À vérifier sur un vrai Windows : raccourcis Bureau / menu Démarrer, suppression de Uninstall.exe après désinstallation.
+L'installateur n'est pas signé : Windows SmartScreen affichera un avertissement
+(Informations complémentaires > Exécuter quand même). Signature : berkios_setup\tools\sign_setup.ps1.

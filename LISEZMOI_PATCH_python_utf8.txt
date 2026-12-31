@@ -1,0 +1,14 @@
+BERKIOS GRAPHIC — patch « Python : accents et emojis sous Windows » (base : v0.7.344)
+
+Erreur corrigée :
+  Script : ligne N — 'utf-8' codec can't encode character '\udc90' in position …: surrogates not allowed
+
+Cause : le Bridge envoyait le code en UTF-8, mais Python sous Windows le lisait en cp1252
+(session persistante de bridge/python-engine.mjs). « ⭐ » devenait un caractère invalide.
+
+Correction : UTF-8 imposé à tous les processus Python du moteur, et lecture/écriture de la session en UTF-8.
+
+Installation : extraire ce zip PAR-DESSUS le dossier du projet (remplacer les fichiers),
+puis FERMER ET RELANCER le Bridge (start-backend.bat ou start.bat).
+
+Vérification : node --test bridge/tests/python-engine.test.mjs

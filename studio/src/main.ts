@@ -9554,12 +9554,62 @@ async function bridgePost(route: string, body: unknown): Promise<{ ok: boolean; 
   if (response.status === 401 && (data.error === "account_session_invalid" || data.error === "account_login_required")) showAccountPanel();
   return { ok: response.ok, status: response.status, data };
 }
+/** Choix du dossier de compilation (Documents par défaut) ; null si l'utilisateur annule. */
+async function askPythonOutputDir(): Promise<string | null> {
+  const key = "berkios.pythonAppDir";
+  let initial = "";
+  try { initial = localStorage.getItem(key) || ""; } catch { /* stockage indisponible */ }
+  if (!initial) initial = String((await bridgePost("/api/python/documents", {}).catch(() => null))?.data.path ?? "");
+  const box = document.createElement("dialog");
+  box.innerHTML = `<h3>Dossier de compilation</h3><p>Laissez vide pour utiliser le dossier Documents.</p><p><input data-dir size="60" aria-label="Dossier de compilation"> <button type="button" data-browse>Parcourir…</button></p><p data-msg></p><p><button type="button" data-ok>Compiler</button> <button type="button" data-cancel>Annuler</button></p>`;
+  document.body.append(box);
+  const input = box.querySelector<HTMLInputElement>("[data-dir]")!;
+  input.value = initial;
+  box.querySelector("[data-browse]")!.addEventListener("click", async () => {
+    const r = await bridgePost("/api/pick-folder", { initial: input.value }).catch(() => null);
+    if (r?.data.path) input.value = String(r.data.path);
+    else if (!r?.data.cancelled) box.querySelector("[data-msg]")!.textContent = "Sélecteur indisponible : saisissez le chemin complet.";
+  });
+  return new Promise((resolve) => {
+    const done = (value: string | null) => { box.remove(); resolve(value); };
+    box.querySelector("[data-ok]")!.addEventListener("click", () => {
+      const value = input.value.trim();
+      try { localStorage.setItem(key, value); } catch { /* facultatif */ }
+      done(value);
+    });
+    box.querySelector("[data-cancel]")!.addEventListener("click", () => done(null));
+    box.addEventListener("cancel", () => done(null));
+    box.showModal();
+  });
+}
+
+/** Projet envoyé au compilateur : l'icône (tous formats) est convertie en PNG de 256 px. */
+async function pythonBuildProject() {
+  const data = JSON.parse(serializeProject(project));
+  if (data.icon) {
+    try {
+      const image = new Image();
+      image.src = data.icon;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 256;
+      const w = image.naturalWidth || 256, h = image.naturalHeight || 256, scale = 256 / Math.max(w, h);
+      canvas.getContext("2d")!.drawImage(image, (256 - w * scale) / 2, (256 - h * scale) / 2, w * scale, h * scale);
+      data.icon = canvas.toDataURL("image/png");
+    } catch { toast("Icône illisible : l'icône BERKIOS sera utilisée.", "error"); }
+  }
+  return data;
+}
+
 async function deployPythonApp() {
   if (project.programming !== "python") { toast("Ce bouton compile les projets « Python uniquement » (Projet → Langage de programmation).", "error"); return; }
   // La fenêtre existe déjà : la compilation continue, on la réaffiche seulement.
   const current = document.querySelector<HTMLDialogElement>("#python-build-dialog");
   if (current?.dataset.running) { if (!current.open) current.showModal(); return; }
   current?.remove();
+  if (!(await ensureBridgeToken())) return;
+  const outputDir = await askPythonOutputDir();
+  if (outputDir === null) return;
   const box = document.createElement("dialog");
   box.id = "python-build-dialog";
   box.dataset.running = "1";
@@ -9582,7 +9632,7 @@ async function deployPythonApp() {
     if (!box.open) box.showModal();
   };
   try {
-    const started = await bridgePost("/api/python/app-build", { project: JSON.parse(serializeProject(project)) });
+    const started = await bridgePost("/api/python/app-build", { project: await pythonBuildProject(), outputDir });
     if (!started.ok) { finish("Compilation refusée", started.data.message || `${started.data.error || started.status}`); return; }
     const jobId = started.data.jobId;
     cancel.disabled = false;

@@ -114,3 +114,19 @@ test("une session Python conserve les objets non picklables entre segments", asy
     assert.equal(second.sessionPersistent, true);
   } finally { await endPythonSession(sessionId); }
 });
+
+// Régression : sous Windows (cp1252), « ⭐ » provoquait « surrogates not allowed ».
+test("les emojis et accents passent quel que soit l'encodage du système", async () => {
+  const before = process.env.PYTHONIOENCODING;
+  process.env.PYTHONIOENCODING = "cp1252:surrogateescape"; // simule Windows
+  try {
+    for (const sessionId of ["utf8-test", undefined]) {
+      const result = await executePython({ code: 'print("⭐ é 📚")', sessionId });
+      assert.equal(result.ok, true, result.error);
+      assert.equal(result.stdout.trim(), "⭐ é 📚");
+    }
+  } finally {
+    if (before === undefined) delete process.env.PYTHONIOENCODING; else process.env.PYTHONIOENCODING = before;
+    await endPythonSession("utf8-test");
+  }
+});

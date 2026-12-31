@@ -1385,7 +1385,10 @@ function execute(st: ScriptStatement, host: ScriptHost): Promise<void> | void {
           if (!output || typeof output.target !== "string" || !output.target.trim()) continue;
           targetedText.set(output.target, output.replace ? (output.text ?? "") : (targetedText.get(output.target) || "") + (output.text ?? ""));
         }
+        const opened = targetedText.get("__berkios_open__"); // berkios_open("interface") : après les écritures
+        targetedText.delete("__berkios_open__");
         for (const [target, text] of targetedText) host.set(target, text);
+        if (opened) host.goto?.(opened);
         // Les variables Python simples (texte, nombre, booléen) créées ou modifiées deviennent des variables BERKIOS : $nom.
         // (seulement pour le Python écrit en ligne : un bloc « python: » explicite garde l'ancien comportement.)
         for (const [name, value] of a[1] === "inline" ? Object.entries(result.exports || {}) : []) {

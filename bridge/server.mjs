@@ -17,7 +17,7 @@ import { pickFolder, validateOutputDir, openFolder } from "./folder-picker.mjs";
 import { fetchCatalog, installFromCatalog, listInstalled, removeInstalled, librariesHome } from "./libraries.mjs";
 import { pythonStatus, pythonCatalog, pythonInstalled, installPythonLibrary, removePythonLibrary, executePython, analyzePythonImports } from "./python-engine.mjs";
 import { createPythonBuildPlan, buildPythonRuntime } from "./python-build.mjs";
-import { startAppBuild, appBuildStatus, cancelAppBuild } from "./python-app.mjs";
+import { startAppBuild, appBuildStatus, cancelAppBuild, documentsDir } from "./python-app.mjs";
 import { createPythonPlatformPlan } from "./python-platforms.mjs";
 import { fetchNativeExtensionCatalog, installNativeExtension, listInstalledNativeExtensions, removeNativeExtension, nativeExtensionsHome } from "./extensions.mjs";
 import { resolvePlayer } from "./engines/common/runtime.mjs";
@@ -700,7 +700,7 @@ const server = http.createServer(async (req, res) => {
     }
     return excelRelay.handleStudioRequest(req, res, url, cors);
   } // BERKIOS-EXCEL-RELAY
-  const postRoutes = ["/api/runapp/start", "/api/runapp/stop", "/api/runapp/compat", "/api/libraries/catalog", "/api/libraries/installed", "/api/libraries/install", "/api/libraries/remove", "/api/python/status", "/api/python/catalog", "/api/python/installed", "/api/python/install", "/api/python/remove", "/api/python/execute", "/api/python/analyze", "/api/python/build-plan", "/api/python/platform-plan", "/api/python/build", "/api/python/app-build", "/api/python/app-status", "/api/python/app-cancel", "/api/packages/registry", "/api/packages/resolve", "/api/packages/publish", "/api/packages/download", "/api/packages/install", "/api/extensions/catalog", "/api/extensions/installed", "/api/extensions/install", "/api/extensions/remove", "/api/analyze", "/api/site/archive", "/api/generate", "/api/compile", "/api/pick-folder", "/api/validate-output", "/api/store/inspect", "/api/store/publish", "/api/open-folder", "/api/launch-app", "/api/launch-web", "/api/serve-web", "/api/system/execute", "/api/system/sql-session", "/api/system/commands", "/api/system/resolve", "/api/donnees/schema", "/api/donnees/lire", "/api/donnees/creer", "/api/donnees/modifier", "/api/donnees/supprimer", ...EDITOR_ROUTES];
+  const postRoutes = ["/api/runapp/start", "/api/runapp/stop", "/api/runapp/compat", "/api/libraries/catalog", "/api/libraries/installed", "/api/libraries/install", "/api/libraries/remove", "/api/python/status", "/api/python/catalog", "/api/python/installed", "/api/python/install", "/api/python/remove", "/api/python/execute", "/api/python/analyze", "/api/python/build-plan", "/api/python/platform-plan", "/api/python/build", "/api/python/documents", "/api/python/app-build", "/api/python/app-status", "/api/python/app-cancel", "/api/packages/registry", "/api/packages/resolve", "/api/packages/publish", "/api/packages/download", "/api/packages/install", "/api/extensions/catalog", "/api/extensions/installed", "/api/extensions/install", "/api/extensions/remove", "/api/analyze", "/api/site/archive", "/api/generate", "/api/compile", "/api/pick-folder", "/api/validate-output", "/api/store/inspect", "/api/store/publish", "/api/open-folder", "/api/launch-app", "/api/launch-web", "/api/serve-web", "/api/system/execute", "/api/system/sql-session", "/api/system/commands", "/api/system/resolve", "/api/donnees/schema", "/api/donnees/lire", "/api/donnees/creer", "/api/donnees/modifier", "/api/donnees/supprimer", ...EDITOR_ROUTES];
   if (!postRoutes.includes(url.pathname) || req.method !== "POST") return send(res, 404, { error: "not_found" }, cors);
   if (!token) return send(res, 503, { error: "bridge_token_not_configured", message: "Définissez BERKIOS_BRIDGE_TOKEN avant de démarrer le Bridge." }, cors);
   const auth = req.headers.authorization || "";
@@ -1038,7 +1038,16 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === "/api/python/install") return send(res, 200, await installPythonLibrary(String(body?.id ?? "")), cors);
       if (url.pathname === "/api/python/remove") return send(res, 200, await removePythonLibrary(String(body?.id ?? "")), cors);
       if (url.pathname === "/api/python/execute") return send(res, 200, await executePython({ code:body?.code, timeoutMs:body?.timeoutMs, workingDirectory:body?.workingDirectory, sessionId:body?.sessionId }), cors);
-      if (url.pathname === "/api/python/app-build") return send(res, 200, await startAppBuild({ project: body?.project, outputRoot: outputDir }), cors);
+      if (url.pathname === "/api/python/documents") return send(res, 200, { path: documentsDir() }, cors);
+      if (url.pathname === "/api/python/app-build") {
+        let chosen = "";
+        if (typeof body?.outputDir === "string" && body.outputDir.trim()) {
+          const v = await validateOutputDir(body.outputDir, { create: true });
+          if (!v.ok) return send(res, 400, v, cors);
+          chosen = v.path; knownDirs.add(v.path);
+        }
+        return send(res, 200, await startAppBuild({ project: body?.project, outputRoot: chosen }), cors);
+      }
       if (url.pathname === "/api/python/app-status") return send(res, 200, appBuildStatus(String(body?.jobId ?? "")), cors);
       if (url.pathname === "/api/python/app-cancel") return send(res, 200, cancelAppBuild(String(body?.jobId ?? "")), cors);
       if (url.pathname === "/api/python/analyze") return send(res, 200, await analyzePythonImports(String(body?.source ?? "")), cors);
