@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() => runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: Client()));
 
@@ -22,6 +23,9 @@ class _ClientState extends State<Client> {
   String token = '';
   String failure = '';
   Future<void> queue = Future.value();
+  Timer? timer;
+  int tick = 0;
+  List<Offset> stroke = [];
 
   @override
   void initState() {
@@ -31,6 +35,7 @@ class _ClientState extends State<Client> {
 
   @override
   void dispose() {
+    timer?.cancel();
     backend?.kill();
     super.dispose();
   }
@@ -68,10 +73,20 @@ class _ClientState extends State<Client> {
         values.clear();
         for (final w in state['widgets'] as List) {
           final id = w['id'] as String;
-          const valued = ['checkbox', 'switch', 'radio', 'slider', 'dropdown', 'select', 'datepicker'];
+          const valued = ['gamecanvas', 'qrscanner', 'audiorecorder', 'pdfreader', 'drawing', 'checkbox', 'switch', 'radio', 'slider', 'dropdown', 'select', 'datepicker'];
           values[id] = ((valued.contains(w['type']) ? w['value'] : w['text']) ?? '').toString();
           final input = inputs[id];
           if (input != null && input.text != values[id]) input.text = values[id]!;
+        }
+        final next = (state['tick'] ?? 0) as int;
+        if (next != tick && mounted) {
+          tick = next;
+          timer?.cancel();
+          timer = next == 0 ? null : Timer.periodic(Duration(milliseconds: next), (_) {
+            for (final w in (ui?['widgets'] as List? ?? const [])) {
+              if (w['type'] == 'gamecanvas') emit(w['id'] as String, 'tick');
+            }
+          });
         }
         if (mounted) setState(() { ui = state; failure = (state['error'] ?? '').toString(); });
       } catch (error) {
@@ -89,6 +104,13 @@ class _ClientState extends State<Client> {
     final parsed = text.length == 6 ? int.tryParse(text, radix: 16) : null;
     return parsed == null ? fallback : Color(0xFF000000 | parsed);
   }
+
+  Widget picture(dynamic source) {
+    final uri = (source ?? '').toString();
+    return uri.isEmpty ? const Center(child: Icon(Icons.image_outlined)) : Image.memory(base64Decode(uri.substring(uri.indexOf(',') + 1)), fit: BoxFit.contain, gaplessPlayback: true);
+  }
+
+  Widget button(String label, VoidCallback action) => TextButton(onPressed: action, child: Text(label));
 
   Widget component(Map<String, dynamic> w, List<dynamic> all) {
     final id = w['id'] as String;
@@ -163,6 +185,54 @@ class _ClientState extends State<Client> {
         return DropdownButton<String>(isExpanded: true, value: options.contains(text) ? text : null,
           items: [for (final o in options) DropdownMenuItem(value: o, child: Text(o))],
           onChanged: (v) { setState(() => values[id] = v ?? ''); emit(id, 'change'); });
+      case 'camera':
+      case 'qrscanner':
+        return Container(decoration: decoration, child: Column(children: [
+          Expanded(child: picture(w['image'])),
+          if (w['type'] == 'qrscanner') SelectableText(text),
+          button(w['type'] == 'camera' ? 'Prendre une photo' : 'Lire un QR code', () => emit(id, 'capture')),
+        ]));
+      case 'audiorecorder':
+        return Container(decoration: decoration, child: Wrap(alignment: WrapAlignment.center, children: [
+          button(w['recording'] == true ? 'Arrêter' : 'Enregistrer', () => emit(id, 'record')),
+          if (text.isNotEmpty) button('Écouter', () => emit(id, 'open')),
+        ]));
+      case 'video':
+        return Container(decoration: decoration, child: Center(child: button('Lire la vidéo', () => emit(id, 'open'))));
+      case 'pdfreader':
+        final controller = inputs.putIfAbsent(id, () => TextEditingController(text: text));
+        return Container(decoration: decoration, child: Column(children: [
+          TextField(controller: controller, decoration: const InputDecoration(hintText: 'Chemin du fichier PDF', isDense: true),
+            onChanged: (v) => values[id] = v, onSubmitted: (_) => emit(id, 'change')),
+          Expanded(child: picture(w['image'])),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            button('Précédent', () => emit(id, 'previous')),
+            Text(((w['page'] ?? 0) + 1).toString() + ' / ' + (w['pages'] ?? 0).toString()),
+            button('Suivant', () => emit(id, 'next')),
+          ]),
+        ]));
+      case 'drawing':
+        final strokes = text.startsWith('[') ? jsonDecode(text) as List : <dynamic>[];
+        return Container(decoration: BoxDecoration(color: Colors.white, border: Border.all(color: Colors.grey)), child: ClipRect(child: Stack(children: [
+          Positioned.fill(child: GestureDetector(
+            onPanStart: (d) => setState(() => stroke = [d.localPosition]),
+            onPanUpdate: (d) => setState(() => stroke = [...stroke, d.localPosition]),
+            onPanEnd: (_) {
+              setState(() { values[id] = jsonEncode([...strokes, [for (final p in stroke) [p.dx.round(), p.dy.round()]]]); stroke = []; });
+              emit(id, 'change');
+            },
+            child: CustomPaint(painter: StrokePainter(strokes, stroke)))),
+          Positioned(right: 0, top: 0, child: button('Effacer', () { setState(() => values[id] = ''); emit(id, 'change'); })),
+        ])));
+      case 'gamecanvas':
+        return Focus(autofocus: true, onKeyEvent: (node, event) {
+          if (event is! KeyDownEvent) return KeyEventResult.ignored;
+          values[id] = event.logicalKey.keyLabel;
+          emit(id, 'key');
+          return KeyEventResult.handled;
+        }, child: Builder(builder: (context) => GestureDetector(
+          onTapDown: (d) { Focus.of(context).requestFocus(); emit(id, 'click'); },
+          child: Container(decoration: decoration, child: ClipRect(child: CustomPaint(size: Size.infinite, painter: ShapePainter(w['shapes'] as List? ?? const [])))))));
       case 'image':
         final source = (w['src'] ?? w['imageSource'] ?? text).toString();
         final comma = source.indexOf(',');
@@ -247,4 +317,49 @@ class ChartPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(ChartPainter old) => true;
+}
+
+class StrokePainter extends CustomPainter {
+  StrokePainter(this.strokes, this.current);
+  final List<dynamic> strokes;
+  final List<Offset> current;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.black..strokeWidth = 3..strokeCap = StrokeCap.round;
+    final all = [for (final s in strokes) [for (final p in s as List) Offset((p[0] as num).toDouble(), (p[1] as num).toDouble())], current];
+    for (final line in all) {
+      for (var i = 1; i < line.length; i++) {
+        canvas.drawLine(line[i - 1], line[i], paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(StrokePainter old) => true;
+}
+
+class ShapePainter extends CustomPainter {
+  ShapePainter(this.shapes);
+  final List<dynamic> shapes;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    double n(dynamic v) => v is num ? v.toDouble() : 0;
+    for (final s in shapes) {
+      final hex = int.tryParse((s['color'] ?? '').toString().replaceFirst('#', ''), radix: 16);
+      final paint = Paint()..color = Color(0xFF000000 | (hex ?? 0));
+      if (s['type'] == 'circle') {
+        canvas.drawCircle(Offset(n(s['x']), n(s['y'])), n(s['r']), paint);
+      } else if (s['type'] == 'text') {
+        final painter = TextPainter(textDirection: TextDirection.ltr, text: TextSpan(text: (s['text'] ?? '').toString(), style: TextStyle(color: paint.color, fontSize: 16)))..layout();
+        painter.paint(canvas, Offset(n(s['x']), n(s['y'])));
+      } else {
+        canvas.drawRect(Rect.fromLTWH(n(s['x']), n(s['y']), n(s['w']), n(s['h'])), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(ShapePainter old) => true;
 }

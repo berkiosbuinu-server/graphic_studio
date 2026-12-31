@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
 import os
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ from pathlib import Path
 
 import berkios
 
+from .media import REQUIRES
 from .runtime import SUPPORTED, serve
 
 CLIENT = Path(__file__).parent / "client" / "main.dart"
@@ -50,6 +52,10 @@ def build(project_file: Path, platform: str, output: Path):
     if unsupported:
         sys.exit("Composants non pris en charge pour l'instant : " + ", ".join(unsupported))
     output = output.resolve()
+    types = {w["type"] for i in app.data["interfaces"] for w in i["widgets"]}
+    missing = sorted({REQUIRES[t][1] for t in types & REQUIRES.keys() if not importlib.util.find_spec(REQUIRES[t][0])})
+    if missing:
+        sys.exit("Installez d'abord : pip install " + " ".join(missing))
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         payload = work / "app"

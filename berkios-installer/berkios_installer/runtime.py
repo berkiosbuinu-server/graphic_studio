@@ -10,10 +10,13 @@ from pathlib import Path
 
 import berkios
 
+from . import media
+
 SUPPORTED = {"label", "button", "input", "checkbox", "switch", "slider", "dropdown", "select", "panel", "image",
-             "radio", "datepicker", "kpi", "chart", "table", "datatable"}
+             "radio", "datepicker", "kpi", "chart", "table", "datatable",
+             "camera", "qrscanner", "audiorecorder", "video", "pdfreader", "drawing", "gamecanvas"}
 # Pour ces composants, « text » est le libellé ; la saisie va dans « value ».
-VALUED = {"checkbox", "switch", "radio", "slider", "dropdown", "select", "datepicker"}
+VALUED = {"gamecanvas", "qrscanner", "audiorecorder", "pdfreader", "drawing", "checkbox", "switch", "radio", "slider", "dropdown", "select", "datepicker"}
 
 
 def grid(widget: dict) -> tuple[list[str], list[list[str]]]:
@@ -50,7 +53,13 @@ class Runtime:
         for widget in self.app._records():  # app["case"].value existe avant toute saisie
             if widget.get("type") in VALUED:
                 widget.setdefault("value", "")
-        self.space = {"app": self.app, "berkios_set": self.set_text, "berkios_open": self.open}
+        name = "".join(c for c in data.get("name", "app") if c.isalnum()) or "app"
+        self.folder = Path.home() / ".berkios" / name
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.data = Data(data, self.folder)
+        self.recorders: dict[str, media.Recorder] = {}
+        self.tick = 0
+        self.space = {"data_model": self.data, "set_timer": self.set_timer, "app": self.app, "berkios_set": self.set_text, "berkios_open": self.open}
         main = path.parent / "pyCode" / "main.py"
         code = main.read_text(encoding="utf-8-sig") if main.exists() else data.get("pyCode", "")
         self.space.update(__file__=str(main), __name__="__main__")
@@ -63,6 +72,43 @@ class Runtime:
         except Exception as error:  # l'erreur du code utilisateur est affichée dans la fenêtre
             traceback.print_exc()
             self.error = f"{type(error).__name__}: {error}"
+
+    def set_timer(self, milliseconds: int):
+        """Émet l'événement « tick » des composants de jeu (0 pour arrêter)."""
+        self.tick = max(30, int(milliseconds)) if milliseconds else 0
+
+    def _native(self, event: str, widget: dict) -> str:
+        """Action intégrée du composant, avant le code utilisateur ; renvoie l'événement à émettre."""
+        kind = widget["type"]
+        if event == "capture" and kind in ("camera", "qrscanner"):
+            frame = media.capture()
+            widget["image"] = media.frame_uri(frame)
+            if kind == "qrscanner":
+                widget["value"] = media.read_qr(frame)
+            return "change"
+        if event == "record" and kind == "audiorecorder":
+            recorder = self.recorders.pop(widget["id"], None)
+            widget["recording"] = recorder is None
+            if recorder:
+                widget["value"] = recorder.stop()
+                return "change"
+            self.recorders[widget["id"]] = media.Recorder(self.folder / (widget["id"] + ".wav"))
+        if event == "open" and kind in ("video", "audiorecorder"):
+            media.open_external(widget.get("videoSrc") or widget.get("src") or widget.get("value", ""), self.folder)
+        if event in ("previous", "next") and kind == "pdfreader":
+            widget["page"] = int(widget.get("page", 0)) + (1 if event == "next" else -1)
+        return event
+
+    def _computed(self, widget: dict):
+        """Valeurs calculées à l'affichage : modèles de données et page PDF."""
+        kind, model = widget["type"], widget.get(f"{widget['type']}DataModelId")
+        if kind == "kpi" and model:
+            widget["kpiValue"] = aggregate(self.data(model), widget.get("kpiField", ""), widget.get("kpiAggregation", "sum"))
+        if kind == "chart" and model:
+            widget["chartLabels"], widget["chartValues"] = series(
+                self.data(model), widget.get("chartLabelField", ""), widget.get("chartValueField", ""))
+        if kind == "pdfreader" and widget.get("value"):
+            widget["image"], widget["page"], widget["pages"] = media.pdf_page(widget["value"], int(widget.get("page", 0)))
 
     def interface(self) -> dict:
         return next(i for i in self.app.data["interfaces"] if i["id"] == self.interface_id)
@@ -93,8 +139,10 @@ class Runtime:
 
     def dispatch(self, event: str, widget: dict):
         def run():
-            self._component_script(widget, event)
-            self.app.emit(event, widget["name"])
+            name = self._native(event, widget)
+            self._component_script(widget, name)
+            self.app.emit(name, widget["name"])
+            self.data.save()
 
         self._safe(run)
 
@@ -119,6 +167,8 @@ class Runtime:
             panels = [(n, w) for n, w in enumerate(widgets) if w.get("panelScroll")]
             for n, widget in enumerate(widgets):
                 widget.pop("script", None)
+                widget.pop("videoSrc", None)  # lu par Python, inutile au client
+                self._safe(lambda: self._computed(widget))
                 if widget["type"] in ("table", "datatable"):
                     self._safe(lambda: widget.update(zip(("header", "cells"), grid(widget))))
                 host = widget.get("hostId")
@@ -128,7 +178,48 @@ class Runtime:
                                  and p["y"] <= widget["y"] < p["y"] + p["height"]), None)
                 widget["parent"] = host if any(p["id"] == host for _, p in panels) else None
             return {"title": self.app.data.get("name", "BERKIOS"), "canvas": self.interface()["canvas"],
-                    "widgets": widgets, "error": self.error}
+                    "widgets": widgets, "error": self.error, "tick": self.tick}
+
+
+def aggregate(records: list, field: str, how: str) -> float:
+    if how == "count":
+        return len(records)
+    numbers = []
+    for record in records:
+        try:
+            numbers.append(float(str(record.get(field, "")).replace(",", ".")))
+        except ValueError:
+            pass
+    if not numbers:
+        return 0
+    value = {"avg": lambda n: sum(n) / len(n), "min": min, "max": max}.get(how, sum)(numbers)
+    return round(value, 2)
+
+
+def series(records: list, label: str, value: str) -> tuple[list[str], list[float]]:
+    """Somme des valeurs par libellé, dans l'ordre d'apparition."""
+    groups: dict[str, list] = {}
+    for record in records:
+        groups.setdefault(str(record.get(label, "")), []).append(record)
+    return list(groups), [aggregate(g, value, "sum") for g in groups.values()]
+
+
+class Data:
+    """Enregistrements des modèles : app.data_model("Ventes") renvoie une liste, enregistrée après chaque événement."""
+
+    def __init__(self, project: dict, folder: Path):
+        self.models = project.get("dataModels", [])
+        self.file = folder / "data.json"
+        saved = json.loads(self.file.read_text(encoding="utf-8")) if self.file.exists() else {}
+        self.records = {m["id"]: saved.get(m["id"], [dict(r) for r in m.get("seed", [])]) for m in self.models}
+
+    def __call__(self, name: str) -> list:
+        model = next(m for m in self.models if name in (m["id"], m["name"]))
+        return self.records[model["id"]]
+
+    def save(self):
+        if self.models:
+            self.file.write_text(json.dumps(self.records, ensure_ascii=False), encoding="utf-8")
 
 
 def make_server(runtime: Runtime, token: str) -> ThreadingHTTPServer:
