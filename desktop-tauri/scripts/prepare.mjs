@@ -190,6 +190,13 @@ if (!noHost && !dev && triple.includes("windows") && existsSync(path.join(root, 
   }
 }
 
+// 4d. berkios_android (APK des projets Python) : le client précompilé et les sources Python qu'il emballe.
+step("Copie de berkios_android → src-tauri/resources/");
+cpSync(path.join(root, "berkios_android"), path.join(resources, "berkios_android"), { recursive: true });
+cpSync(path.join(root, "python", "berkios"), path.join(resources, "python", "berkios"), { recursive: true, filter: (src) => path.basename(src) !== "__pycache__" });
+mkdirSync(path.join(resources, "berkios-installer", "berkios_installer"), { recursive: true });
+for (const f of ["__init__.py", "runtime.py", "media.py"]) copyFileSync(path.join(root, "berkios-installer", "berkios_installer", f), path.join(resources, "berkios-installer", "berkios_installer", f));
+
 // 5. Icônes.
 if (!existsSync(path.join(tauri, "icons", "icon.ico"))) {
   fail("Icônes manquantes : placez une image carrée dans app-icon.png puis lancez « npx tauri icon app-icon.png ».");

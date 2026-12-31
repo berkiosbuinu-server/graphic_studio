@@ -9655,6 +9655,32 @@ async function deployPythonApp() {
   }
 }
 
+/** APK d'un projet Python : le Bridge emballe le projet dans le client Android (quelques secondes). */
+async function deployPythonAndroid() {
+  if (document.querySelector("#python-android-dialog")) return;
+  if (!(await ensureBridgeToken())) return;
+  const outputDir = await askPythonOutputDir();
+  if (outputDir === null) return;
+  const box = document.createElement("dialog");
+  box.id = "python-android-dialog";
+  box.innerHTML = `<h3 data-title>Création de l’APK…</h3><p data-detail style="white-space:pre-wrap;max-width:640px;word-break:break-word">berkios_android emballe votre projet.</p><p><button type="button" data-close>Fermer</button></p>`;
+  document.body.append(box);
+  box.querySelector("[data-close]")!.addEventListener("click", () => box.remove());
+  box.addEventListener("cancel", () => box.remove());
+  box.showModal();
+  const finish = (title: string, detail: string) => {
+    box.querySelector("[data-title]")!.textContent = title;
+    box.querySelector("[data-detail]")!.textContent = detail;
+  };
+  try {
+    const built = await bridgePost("/api/python/android-build", { project: await pythonBuildProject(), outputDir, buildTarget: "android-apk" });
+    if (!built.ok) { finish("L’APK n’a pas été créé", built.data.message || `${built.data.error || built.status}`); return; }
+    finish("APK créé", `${built.data.apkPath}\n\n${built.data.log}\n\nCopiez l’APK sur le téléphone et ouvrez-le pour l’installer.`);
+  } catch {
+    finish("Bridge injoignable", "Lancez le Bridge puis réessayez.");
+  }
+}
+
 async function bridgeHealth(): Promise<Record<string, any> | null> {
   try { const r = await fetch(`${BRIDGE_URL}/health`, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; }
 }
@@ -9882,6 +9908,12 @@ function openBuildDialog(target: BuildTarget) {
   }
   const requiredPlatform = target === "windows" ? "windows" : target === "web" ? "web" : "android";
   if (!project.targets.includes(requiredPlatform)) { toast(`Cochez d’abord la cible ${requiredPlatform === "windows" ? "Windows" : "Android"} dans Plateformes cibles.`, "error"); return; }
+  // Les projets « Python uniquement » ne passent ni par Flutter ni par le SDK Android : berkios_android.
+  if (project.programming === "python" && target.startsWith("android")) {
+    if (target === "android-aab") toast("Projet Python : berkios_android produit un APK ; l’AAB (Play Store) n’est pas encore pris en charge.", "warning");
+    else void deployPythonAndroid();
+    return;
+  }
   document.querySelector("#build-dialog")?.remove();
   const savedEngine = lsGet(ENGINE_KEY);
   let engine: EngineId = savedEngine === "flutter" || savedEngine === "native" || savedEngine === "site" ? savedEngine : (target === "windows" ? "native" : "flutter");

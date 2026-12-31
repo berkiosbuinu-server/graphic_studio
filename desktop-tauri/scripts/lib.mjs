@@ -59,6 +59,7 @@ export function officeAddinFilter(relPath) {
  */
 export const RESOURCE_CHECKS = [
   { path: "bridge/server.mjs", required: true, why: "Bridge local" },
+  { path: "berkios_android/prebuilt/client.apk", required: true, why: "client Android des projets Python (importé par le Bridge)" },
   { path: "bridge/editor-routes.mjs", required: true, why: "routes de BERKIOS Editor (importées par le Bridge)" },
   { path: "berkios_setup/engine/Cargo.toml", required: true, why: "BERKIOS SETUP : installateur des applications générées" },
   { path: "compiler/bin/berkios.mjs", required: true, why: "CLI lancé par BERKIOS Editor pour l'exécution réelle" },

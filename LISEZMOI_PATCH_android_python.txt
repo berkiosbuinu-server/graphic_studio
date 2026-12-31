@@ -1,0 +1,16 @@
+PATCH — Android pour les projets Python (berkios_android)
+
+Installation : décompressez à la racine du Studio (remplacez les fichiers), puis relancez le Bridge
+et le Studio (version bureau ou compilée : reconstruisez-la, « npm run build » dans studio/).
+
+Utilisation : ouvrez un projet « Python uniquement », cible Android cochée, puis
+Déploiement → « Android · APK ». L'APK est créé dans Documents\<nom>\android\ (ou le dossier choisi).
+En ligne de commande :  node berkios_android\pack.mjs mon-projet.berkios.json
+
+Sauvegardez %USERPROFILE%\.berkios\android\signature.pem (clé de signature de vos applications).
+
+Corrige aussi le diagnostic Flutter sous Windows (« '""flutter" doctor -v"' n'est pas reconnu ») :
+les projets non Python, toujours compilés avec Flutter, verront désormais la vraie réponse de
+« flutter doctor ». Il faut quand même un SDK Android pour ceux-là.
+
+Détails et limites : berkios_android\README.md
