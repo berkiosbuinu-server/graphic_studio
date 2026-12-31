@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import secrets
 import sys
 import threading
@@ -65,6 +66,25 @@ class Runtime:
         self.space.update(__file__=str(main), __name__="__main__")
         self._safe(lambda: exec(compile(code, "pyCode/main.py", "exec"), self.space))
         self.app = self.space["app"]  # main.py peut recharger le projet avec berkios.load
+        self.space["app"] = self.app
+        self.interface_spaces: dict[str, dict] = {}
+        self._load_scopes(self.app.data)
+
+    def _load_scopes(self, data: dict):
+        """Application et modules (globaux), puis interfaces et composants."""
+        for source in [(data.get("application") or {}).get("source", "")] + [m.get("source", "") for m in data.get("modules", [])]:
+            self._safe(lambda: exec(compile(python_source(source), "application", "exec"), self.space))
+        for interface in data["interfaces"]:
+            space = dict(self.space)
+            source = python_source((interface.get("script") or {}).get("source", ""))
+            self._safe(lambda: exec(compile(source, interface.get("name", "interface"), "exec"), space))
+            self.interface_spaces[interface["id"]] = space
+            for widget in interface["widgets"]:
+                source = python_source((widget.get("script") or {}).get("source", ""))
+                if source.strip():
+                    local = dict(space)
+                    self._safe(lambda: exec(compile(source, widget["name"], "exec"), local))
+                    self.scripts[widget["id"]] = local
 
     def _safe(self, action):
         try:
@@ -126,14 +146,12 @@ class Runtime:
 
     def _component_script(self, widget, event):
         """Scripts de composant d'un projet Python : def on_click(), def on_change()…"""
-        source = (widget.get("script") or {}).get("source", "")
-        if not source.strip():
-            return
         if widget["id"] not in self.scripts:
-            space = dict(self.space)
-            exec(compile(source, widget["name"], "exec"), space)
-            self.scripts[widget["id"]] = space
-        handler = self.scripts[widget["id"]].get(f"on_{event}")
+            return
+        space = self.scripts[widget["id"]]
+        handler = space.get(f"on_{event}")
+        if handler and handler.__code__.co_filename != widget["name"]:
+            handler = None  # « on_load » hérité de l’interface : pas celui du composant
         if handler:
             handler()
 
@@ -161,6 +179,9 @@ class Runtime:
         with self.lock:
             if self.interface_id not in self.loaded:
                 self.loaded.add(self.interface_id)
+                opened = self.interface_spaces.get(self.interface_id, {}).get("on_load")
+                if opened:
+                    self._safe(opened)
                 for widget in list(self.widgets()):
                     self.dispatch("load", widget)
             widgets = [dict(w) for w in self.widgets() if w.get("visible", True)]
@@ -222,14 +243,37 @@ class Data:
             self.file.write_text(json.dumps(self.records, ensure_ascii=False), encoding="utf-8")
 
 
+def python_source(source: str) -> str:
+    """Ignore les modèles de code BERKIOS laissés dans le projet."""
+    return "" if re.search(r"^\s*(quand|lorsque|fonction|when)\s", source, re.M) else source
+
+
 def make_server(runtime: Runtime, token: str) -> ThreadingHTTPServer:
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
 
-        def _reply(self):
-            body = json.dumps(runtime.state()).encode()
-            self.send_response(200)
+        def _body(self) -> bytes:
+            if "chunked" not in self.headers.get("Transfer-Encoding", "").lower():
+                return self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            parts = []
+            while size := int(self.rfile.readline().split(b";")[0], 16):
+                parts.append(self.rfile.read(size))
+                self.rfile.readline()
+            self.rfile.readline()
+            return b"".join(parts)
+
+        def _answer(self, event: bytes | None = None):
+            """Toujours répondre : une erreur est affichée dans la fenêtre et notée dans erreurs.log."""
+            try:
+                if event is not None:
+                    runtime.event(json.loads(event))
+                status, body = 200, json.dumps(runtime.state()).encode()
+            except Exception as error:
+                with open(runtime.folder / "erreurs.log", "a", encoding="utf-8") as log:
+                    traceback.print_exc(file=log)
+                status, body = 500, json.dumps({"fatal": f"{type(error).__name__}: {error} (détails : {runtime.folder / 'erreurs.log'})"}).encode()
+            self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -243,13 +287,11 @@ def make_server(runtime: Runtime, token: str) -> ThreadingHTTPServer:
 
         def do_GET(self):
             if self._allowed():
-                self._reply()
+                self._answer()
 
         def do_POST(self):
             if self._allowed():
-                size = int(self.headers.get("Content-Length", 0))
-                runtime.event(json.loads(self.rfile.read(size)))
-                self._reply()
+                self._answer(self._body())
 
     return ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 

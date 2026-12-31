@@ -43,3 +43,26 @@ class RuntimeTest(unittest.TestCase):
             finally:
                 server.shutdown()
                 server.server_close()
+
+class ChunkedRequestTest(unittest.TestCase):
+    """Le client Dart envoie ses événements sans Content-Length (« chunked »)."""
+
+    def test_chunked_click_and_bad_request_get_an_answer(self):
+        import http.client
+        box = {"id": "e", "name": "etat", "type": "label", "text": "", "x": 0, "y": 0, "width": 9, "height": 9}
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder, "p.berkios.json")
+            project.write_text(json.dumps({"interfaces": [{"id": "i", "canvas": {}, "widgets": [box]}]}))
+            server = make_server(Runtime(project), "t")
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                for body, expected in ((b'{"id": "e", "event": "click"}', 200), (b"pas du json", 500)):
+                    link = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=10)
+                    link.request("POST", "/", iter([body]), {"X-Berkios-Token": "t"}, encode_chunked=True)
+                    answer = link.getresponse()
+                    self.assertEqual(answer.status, expected)
+                    json.load(answer)
+                    link.close()
+            finally:
+                server.shutdown()
+                server.server_close()

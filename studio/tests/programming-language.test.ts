@@ -32,3 +32,12 @@ test("pyCode : le gestionnaire est détecté et le script est valide dans les de
   }
   setProgramming("both");
 });
+
+test("éditeur du composant : lit et réécrit seulement ses gestionnaires", async () => {
+  const { componentPython, replaceComponentPython } = await import("../src/model/programming-language.ts");
+  const code = 'import math\n\n# saluer\n@app.on("click", "a")\ndef f(b):\n    pass\n\n\n@app.on("click", "b")\ndef g(b):\n    pass\n';
+  assert.equal(componentPython(code, "a"), '@app.on("click", "a")\ndef f(b):\n    pass');
+  const next = replaceComponentPython(code, "a", '@app.on("click", "a")\ndef f(b):\n    print(1)');
+  assert.match(next, /import math[\s\S]*print\(1\)[\s\S]*def g/);
+  assert.equal(componentPython(next, "b"), '@app.on("click", "b")\ndef g(b):\n    pass');
+});

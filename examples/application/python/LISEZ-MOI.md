@@ -5,4 +5,4 @@
 3. **Déploiements → Application Python** : crée l'application de bureau.
 
 En ligne de commande : `berkios-installer build windows application-python.berkios.json -o dist`
-(ici, `pyCode/main.py` est prioritaire sur le code enregistré dans le projet).
+Le code se trouve dans l’éditeur : clic droit sur un bouton, sur l’interface, ou « Cette application ».

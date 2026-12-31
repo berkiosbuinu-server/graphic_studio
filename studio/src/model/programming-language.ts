@@ -73,3 +73,39 @@ export function pyCodeScript(code: string, event: string, name: string, values: 
   const indent = mode === "python" ? "    " : "        ";
   return [...header, ...python.map((line) => indent + line)].join("\n");
 }
+
+/** Découpe pyCode/main.py en blocs de premier niveau (les décorateurs restent avec leur fonction). */
+function pyBlocks(code: string): string[] {
+  const blocks: string[][] = [];
+  for (const line of code.replace(/\r/g, "").split("\n")) {
+    const current = blocks.at(-1);
+    const starts = /^[^\s#)\]}]/.test(line);
+    const decorated = current && current.filter((l) => l.trim() && !l.startsWith("#")).every((l) => l.startsWith("@"));
+    if (!current || (starts && !(decorated && current.some((l) => l.startsWith("@"))))) blocks.push([line]);
+    else current.push(line);
+  }
+  return blocks.map((b) => b.join("\n"));
+}
+
+const attachedTo = (block: string, name: string) => {
+  const safe = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^@app\\.on\\(\\s*["'][a-z]+["']\\s*,\\s*["']${safe}["']\\s*\\)`, "m").test(block);
+};
+
+/** Gestionnaires « @app.on » d'un composant, tels qu'affichés dans son éditeur de code. */
+export function componentPython(code: string, name: string): string {
+  return pyBlocks(code).filter((b) => attachedTo(b, name)).map((b) => b.trimEnd()).join("\n\n\n");
+}
+
+/** Remplace les gestionnaires du composant par le texte édité, sans toucher au reste du fichier. */
+export function replaceComponentPython(code: string, name: string, edited: string): string {
+  const out: string[] = [];
+  let placed = false;
+  for (const block of pyBlocks(code)) {
+    if (!attachedTo(block, name)) out.push(block.trimEnd());
+    else if (!placed) { out.push(edited.trimEnd()); placed = true; }
+  }
+  if (!placed) out.push(edited.trimEnd());
+  const text = out.filter((b) => b.trim()).join("\n\n\n");
+  return text ? text + "\n" : "";
+}

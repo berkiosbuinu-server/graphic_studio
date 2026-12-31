@@ -1,3 +1,4 @@
+import { migratePyCode } from "./python-scopes.ts";
 import { normalizeRichText, isImagePath, resolveImage, type RichText } from "./rich-text.ts";
 import { normalizeTextAreaConfig, type TextAreaConfig } from "./textarea.ts";
 import { normalizeTextFieldConfig, type TextFieldConfig } from "./textfield.ts";
@@ -1482,6 +1483,12 @@ function sanitizeInterfaceContract(value: unknown): InterfaceContract | undefine
 }
 
 export function parseProject(value: unknown): ParseResult {
+  const result = parseRawProject(value);
+  if (result.ok) migratePyCode(result.project);
+  return result;
+}
+
+function parseRawProject(value: unknown): ParseResult {
   const fail = (error: string): ParseResult => ({ ok: false, error });
   if (!isRecord(value)) return fail("Le fichier ne contient pas un objet de projet.");
   const version = value.schemaVersion;

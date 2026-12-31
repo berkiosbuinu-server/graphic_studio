@@ -67,9 +67,18 @@ class _ClientState extends State<Client> {
         final uri = Uri.parse('http://127.0.0.1:' + port.toString() + '/');
         final request = event == null ? await http.getUrl(uri) : await http.postUrl(uri);
         request.headers.set('X-Berkios-Token', token);
-        if (event != null) request.add(utf8.encode(jsonEncode(event)));
+        if (event != null) {
+          final body = utf8.encode(jsonEncode(event));
+          request.headers.contentType = ContentType.json;
+          request.contentLength = body.length;
+          request.add(body);
+        }
         final response = await request.close();
         final state = jsonDecode(await utf8.decodeStream(response)) as Map<String, dynamic>;
+        if (state.containsKey('fatal')) {
+          if (mounted) setState(() => failure = state['fatal'].toString());
+          return;
+        }
         values.clear();
         for (final w in state['widgets'] as List) {
           final id = w['id'] as String;

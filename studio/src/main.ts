@@ -16,6 +16,7 @@ import { coerceCellValue, gridRecords, type GridRecord } from "./model/data-grid
 import { PROGRESS_STYLES, defaultProgressStyleFor, formatPercent, isRoundProgressStyle, normalizeProgressStyle, progressCount, progressStyleInfo, renderProgress, type ProgressStyle } from "./model/progress-styles.ts";
 import { DataTable, DataTableError, renderDataTable, runDataTableOp } from "./model/datatable.ts";
 import { DatePicker, DatePickerError, DP_DEFAULT_SIZE, DP_DEFAULT_TEXT, DP_STYLES, DP_STYLE_LABELS, datePickerFromProps, dpCloseOpen, dpDispatch, dpPlacePopover, renderDatePicker, runDatePickerOp, type DpDispatchResult, type DpStyle } from "./model/datepicker.ts";
+import { pyTemplate, pythonEvent } from "./model/python-scopes.ts";
 import { PROGRAMMING_CHOICES, hasPyHandler, isProgramming, programming, pyCodeScript, setProgramming } from "./model/programming-language.ts";
 import { cloneItems, installBrowserGuard, toggleShortcutHelp } from "./shortcuts";
 import { CONFIRM_DIALOG_ID, VERTICAL_TABS_ID, clampTab, currentTab, dialogTexts, hostedHidden, isContainerComponent, isDialogComponent, isDialogOpen, isTabsComponent, orderByLayer, parseTabs, type ContainerState } from "./model/containers.ts";
@@ -3551,7 +3552,7 @@ function renderCanvas() {
       lastRuntimeInterface = shownInterface;
       interfaceInitReady = runInterfaceInit(); // variables globales de l'interface, avant les « quand chargement » des composants
     }
-    for (const widget of runtimeWidgets().filter((item) => item.visible && (item.events?.some((event) => event.event === "load") || (hasPyHandler(project.pyCode, "load", item.name)) || (item.script?.source && parseComponentScript(item.script.source, { interfaceSource: interfaceCode() }).handlers.load?.length)))) {
+    for (const widget of runtimeWidgets().filter((item) => item.visible && (item.events?.some((event) => event.event === "load") || (project.programming === "python" && pythonEvent(project, "load", item, {}) !== null) || (hasPyHandler(project.pyCode, "load", item.name)) || (item.script?.source && parseComponentScript(item.script.source, { interfaceSource: interfaceCode() }).handlers.load?.length)))) {
       const eventKey = `${project.activeInterfaceId || "main"}:${widget.id}`;
       if (!runtimeLoadedEvents.has(eventKey)) {
         runtimeLoadedEvents.add(eventKey);
@@ -4191,7 +4192,6 @@ function websiteProjectPanel(): string {
     <label>Auteur / société<input data-p="author" value="${esc(project.author)}"></label>
     <label>Adresse publique du site<input data-p="web:siteUrl" type="url" spellcheck="false" value="${esc(web.siteUrl)}" placeholder="https://www.mon-site.com"><small class="muted">Utilisée pour sitemap.xml, les adresses canoniques et le manifeste PWA.</small></label>
     <label>Langage de programmation<select data-p="programming">${PROGRAMMING_CHOICES.map(([v, l]) => `<option value="${v}" ${(project.programming || "both") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-    ${project.programming === "berkios" ? "" : `<label>pyCode/main.py<textarea data-p="pyCode" rows="10" spellcheck="false" style="font-family:monospace" placeholder='@app.on("click", "bouton")&#10;def clic(bouton):&#10;    bouton.text = "Cliqué"'>${esc(project.pyCode || "")}</textarea></label>`}
     <label>Langue principale<select data-p="primaryLanguage">${[["fr","Français"],["en","English"],["es","Español"],["sw","Kiswahili"],["ar","العربية"]].map(([v,l])=>`<option value="${v}" ${(project.primaryLanguage || "fr")===v?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Langues disponibles (codes séparés par des virgules)<input data-p="availableLanguages" value="${esc((project.availableLanguages || ["fr"]).join(", "))}" placeholder="fr, en, es"></label>
     <label>Page d’accueil<select data-p="mainInterfaceId">${project.interfaces.filter((i)=>i.kind==="page").map((i)=>`<option value="${esc(i.id)}" ${(project.mainInterfaceId || project.interfaces[0]?.id)===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select></label>
@@ -4242,7 +4242,6 @@ function projectPanel(): string {
     <label>Image de démarrage (chemin du fichier)<input data-p="splashScreen" value="${esc(project.splashScreen || "")}" placeholder="assets/splash.png"></label>
     <label>Langue du code BERKIOS<select data-p="codeLanguage">${[["fr","Français"],["en","English"],["es","Español"],["sw","Kiswahili"]].map(([v,l])=>`<option value="${v}" ${(project.codeLanguage || "fr")===v?"selected":""}>${l}</option>`).join("")}</select><small class="muted">Détermine les mots-clés autorisés par le compilateur. Indépendante de la langue de l’interface.</small></label>
     <label>Langage de programmation<select data-p="programming">${PROGRAMMING_CHOICES.map(([v, l]) => `<option value="${v}" ${(project.programming || "both") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-    ${project.programming === "berkios" ? "" : `<label>pyCode/main.py<textarea data-p="pyCode" rows="10" spellcheck="false" style="font-family:monospace" placeholder='@app.on("click", "bouton")&#10;def clic(bouton):&#10;    bouton.text = "Cliqué"'>${esc(project.pyCode || "")}</textarea></label>`}
     <label>Langue principale<select data-p="primaryLanguage">${[["fr","Français"],["en","English"],["es","Español"],["sw","Kiswahili"],["ar","العربية"]].map(([v,l])=>`<option value="${v}" ${(project.primaryLanguage || "fr")===v?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Langues disponibles (codes séparés par des virgules)<input data-p="availableLanguages" value="${esc((project.availableLanguages || ["fr"]).join(", "))}" placeholder="fr, en, es"></label>
     <label>Interface principale au démarrage<select data-p="mainInterfaceId">${project.interfaces.map((i)=>`<option value="${esc(i.id)}" ${(project.mainInterfaceId || project.interfaces[0]?.id)===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select></label>
@@ -8184,9 +8183,18 @@ function syncScriptTimers() {
 let scriptDepth = 0;
 /** Code de l'interface active (variables globales et fonctions partagées par ses composants). */
 const interfaceCode = () => activeInterface(project).script?.source || "";
+
+/** Projet Python : exécute le code de l'application, des modules, de l'interface et du composant. */
+function runPythonScope(event: string, widget?: BerkiosWidget) {
+  const host = createScriptHost();
+  const values = Object.fromEntries(project.widgets.map((w) => [w.name, String(host.get(w.name) ?? "")]));
+  const script = pythonEvent(project, event, widget, values);
+  if (script) runComponentScriptSource(script, event as WidgetEvent["event"], host);
+}
 let interfaceInitReady: Promise<void> = Promise.resolve();
 function runInterfaceInit(): Promise<void> {
   const source = interfaceCode();
+  if (mode === "preview" && project.programming === "python") { runPythonScope("load"); return Promise.resolve(); }
   if (mode !== "preview" || !source.trim()) return Promise.resolve();
   const result = runInterfaceScript(source, createScriptHost());
   return result.pending ? result.pending.then(() => undefined) : Promise.resolve();
@@ -8194,6 +8202,7 @@ function runInterfaceInit(): Promise<void> {
 function runComponentScript(widget: BerkiosWidget | undefined, eventName: WidgetEvent["event"]): void {
   const source = widget?.script?.source;
   if (!widget || mode !== "preview") return;
+  if (project.programming === "python") { runPythonScope(eventName, widget); return; }
   const py = project.programming !== "berkios" && hasPyHandler(project.pyCode, eventName, widget.name);
   if (!source?.trim() && !py) return;
   if (scriptDepth >= 6) return; // protège contre les scripts qui se déclenchent mutuellement
@@ -9547,29 +9556,53 @@ async function bridgePost(route: string, body: unknown): Promise<{ ok: boolean; 
 }
 async function deployPythonApp() {
   if (project.programming !== "python") { toast("Ce bouton compile les projets « Python uniquement » (Projet → Langage de programmation).", "error"); return; }
+  // La fenêtre existe déjà : la compilation continue, on la réaffiche seulement.
+  const current = document.querySelector<HTMLDialogElement>("#python-build-dialog");
+  if (current?.dataset.running) { if (!current.open) current.showModal(); return; }
+  current?.remove();
+  const box = document.createElement("dialog");
+  box.id = "python-build-dialog";
+  box.dataset.running = "1";
+  box.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><span data-spin style="width:28px;height:28px;border:4px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;display:inline-block"></span><h3 data-title style="margin:0">Compilation en cours…</h3></div><p data-time>Préparation…</p><textarea readonly rows="16" cols="90" style="font-family:monospace" aria-label="Journal de compilation"></textarea><p><button type="button" data-cancel disabled>Annuler la compilation</button> <button type="button" data-close>Masquer</button></p>`;
+  document.body.append(box);
+  const spin = box.querySelector<HTMLElement>("[data-spin]")!;
+  const animation = spin.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], { duration: 900, iterations: Infinity });
+  const cancel = box.querySelector<HTMLButtonElement>("[data-cancel]")!;
+  const close = box.querySelector<HTMLButtonElement>("[data-close]")!;
+  close.addEventListener("click", () => box.close());
+  box.showModal();
+  const finish = (title: string, detail: string) => {
+    delete box.dataset.running;
+    animation.cancel();
+    spin.style.display = "none";
+    cancel.hidden = true;
+    close.textContent = "Fermer";
+    box.querySelector("[data-title]")!.textContent = title;
+    box.querySelector("[data-time]")!.textContent = detail;
+    if (!box.open) box.showModal();
+  };
   try {
     const started = await bridgePost("/api/python/app-build", { project: JSON.parse(serializeProject(project)) });
-    if (!started.ok) { toast(started.data.message || "Compilation refusée par le Bridge.", "error"); return; }
-    toast("Compilation Python lancée : plusieurs minutes sont possibles.", "info");
+    if (!started.ok) { finish("Compilation refusée", started.data.message || `${started.data.error || started.status}`); return; }
+    const jobId = started.data.jobId;
+    cancel.disabled = false;
+    cancel.addEventListener("click", () => { cancel.disabled = true; void bridgePost("/api/python/app-cancel", { jobId }); });
     for (;;) {
-      await new Promise((resolve) => setTimeout(resolve, 3000));
-      const status = await bridgePost("/api/python/app-status", { jobId: started.data.jobId });
-      if (!status.ok) { toast(status.data.message || "Suivi de la compilation impossible.", "error"); return; }
-      if (status.data.state === "done") { toast(`Application créée : ${status.data.output}`, "success"); return; }
-      if (status.data.state === "failed") { showPythonBuildLog(String(status.data.log || "Aucun détail.")); return; }
+      const status = await bridgePost("/api/python/app-status", { jobId });
+      if (!status.ok) { finish("Suivi impossible", status.data.message || "Le Bridge ne connaît plus cette compilation."); return; }
+      const { state, log, output, seconds, name } = status.data;
+      const journal = box.querySelector("textarea")!;
+      journal.value = String(log || "");
+      journal.scrollTop = journal.scrollHeight;
+      box.querySelector("[data-time]")!.textContent = `${name} — ${Math.floor(seconds / 60)} min ${seconds % 60} s. Plusieurs minutes sont normales.`;
+      if (state === "done") { finish("Application créée", String(output)); return; }
+      if (state === "failed") { finish("Échec de la compilation", "Copiez le journal ci-dessous pour le diagnostic."); return; }
+      if (state === "cancelled") { finish("Compilation annulée", ""); return; }
+      await new Promise((resolve) => setTimeout(resolve, 1500));
     }
   } catch {
-    toast("Bridge injoignable : lancez-le puis réessayez.", "error");
+    finish("Bridge injoignable", "Lancez le Bridge puis réessayez.");
   }
-}
-
-/** Sortie complète d'une compilation en échec, à copier pour le diagnostic. */
-function showPythonBuildLog(log: string) {
-  const box = document.createElement("dialog");
-  box.innerHTML = `<h3>Échec de la compilation Python</h3><textarea readonly rows="20" cols="90" style="font-family:monospace">${esc(log)}</textarea><form method="dialog"><button>Fermer</button></form>`;
-  box.addEventListener("close", () => box.remove());
-  document.body.append(box);
-  box.showModal();
 }
 
 async function bridgeHealth(): Promise<Record<string, any> | null> {
@@ -12256,6 +12289,7 @@ function openBerkiosCodeForWidget(w?: BerkiosWidget) {
   const drafts = readCodeDrafts();
   const key = w?.id || `project:${currentProjectId || project.name}`;
   editor.value = w ? (w.script?.source || drafts[key] || `# Code du composant : ${w.name || w.type}\n# Commandes : message (message.info, message.modal, message.confirmer…), set, increment, decrement, show, hide, toggle, open, calculate, append (ajouter), clear (effacer), backspace (retirer), evaluate (evaluer)\n# + 100 commandes (v0.7.76) : majuscules, remplacer, arrondir, somme, pourcentage, maintenant, ajouter-jours, liste-trier, est-email, convertir, couleur, activer, confirmer, telecharger, repeter, attendre… (voir formation/08)\n\nquand clic\n  message "Bonjour depuis BERKIOS CODE"`) : (drafts[key] || `langue français\n\napplication "${project.name}"\n type interface`);
+  if (w && project.programming === "python" && !w.script?.source) editor.value = pyTemplate(`du composant ${w.name}`, w.type === "button" ? "click" : "change");
   editor.dataset.widgetId = w?.id || "";
   editor.dataset.interfaceId = "";
   editor.dataset.moduleId = ""; editor.dataset.application = "";
@@ -12288,7 +12322,7 @@ function openBerkiosCodeForInterface() {
   const workspace = document.querySelector<HTMLElement>("#berkios-code-workspace");
   if (!editor || !workspace) return;
   const iface = activeInterface(project);
-  editor.value = iface.script?.source || INTERFACE_CODE_TEMPLATE;
+  editor.value = iface.script?.source || (project.programming === "python" ? pyTemplate(`de l’interface ${iface.name}`, "load") : INTERFACE_CODE_TEMPLATE);
   editor.dataset.widgetId = "";
   editor.dataset.interfaceId = iface.id;
   editor.dataset.moduleId = ""; editor.dataset.application = "";
@@ -12338,7 +12372,7 @@ function analyzeBerkiosCode(): CodeProblem[] {
   const interfaceScope = Boolean(editor.dataset.interfaceId);
   const lineCount = Math.max(1, editor.value.split("\n").length);
   try {
-    const parsed = parseComponentScript(editor.value, interfaceScope ? { scope: "interface" } : { interfaceSource: interfaceCode() });
+    const parsed = parseComponentScript(project.programming === "python" ? "" : editor.value, interfaceScope ? { scope: "interface" } : { interfaceSource: interfaceCode() });
     codeKnownFunctions = new Set(parsed.functions.byName.keys());
     return parsed.diagnostics.map((d) => ({
       line: Math.min(lineCount, Math.max(1, d.line)),
@@ -13062,6 +13096,7 @@ function openBerkiosCodeForAppFile(id: string | null) {
   if (id && !module) return;
   if (!id && !project.application) return;
   editor.value = module ? module.source : project.application!.source;
+  if (project.programming === "python" && /^\s*(quand|fonction)\s|^#.*BERKIOS/im.test(editor.value)) editor.value = pyTemplate(module ? `du module ${module.name}` : "de CetteApplication");
   editor.dataset.widgetId = ""; editor.dataset.interfaceId = "";
   editor.dataset.moduleId = module?.id ?? ""; editor.dataset.application = module ? "" : "1";
   editor.dataset.savedValue = editor.value;
