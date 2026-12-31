@@ -29,6 +29,7 @@ test("emballe un projet Python dans un APK signé, avec la même clé d'une comp
     const entries = new Map(readZip(apk).map((e) => [e.name, e]));
     for (const name of ["classes.dex", "assets/www/index.html", "assets/www/pyodide/pyodide.asm.wasm", "assets/www/engine/berkios_installer/runtime.py"]) assert.ok(entries.has(name), name);
     assert.equal(entries.get("resources.arsc").method, 0);
+    for (const name of ["META-INF/MANIFEST.MF", "META-INF/BERKIOS.SF", "META-INF/BERKIOS.RSA"]) assert.ok(entries.has(name), name);
     assert.ok(content(entries.get("AndroidManifest.xml")).includes(Buffer.from("com.berkios.ete_demo", "utf16le")));
     assert.match(content(entries.get("assets/www/app/projet.berkios.json")).toString(), /Bonjour/);
   } finally {

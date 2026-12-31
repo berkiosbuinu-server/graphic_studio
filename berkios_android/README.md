@@ -9,7 +9,10 @@ un **client générique** précompilé reçoit votre projet. Ni Flutter, ni SDK 
 - `prebuilt/client.apk` : le client Android (une activité Java qui affiche une page web locale).
 - `web/` : affichage des écrans (`app.js`) et démarrage de Python (`boot.py`).
 - `vendor/pyodide/` : Python 3.14 compilé en WebAssembly (Pyodide 314.0.8, licence MPL-2.0, https://pyodide.org).
-- `pack.mjs`, `lib/` : emballage, manifeste, alignement et signature APK (schéma v2).
+- `pack.mjs`, `lib/` : emballage, manifeste, alignement et signature APK (schémas v1 et v2).
+- `web/layout.js` : sur un téléphone tenu en portrait, réorganise les écrans conçus en largeur
+  (colonnes empilées, rangées à la ligne, groupes de touches en grille). En paysage, l'écran est
+  affiché tel que dessiné. L'application suit la rotation du téléphone.
 - `client/`, `build-client.mjs` : sources du client, à recompiler seulement si on les modifie.
 
 Le moteur `runtime.py` et le module `berkios` sont ceux de l'application de bureau : ils sont lus dans

@@ -6,7 +6,7 @@ body { display: flex; flex-direction: column; }
 #canvas { position: absolute; transform-origin: 0 0; }
 #waiting { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #475569; }
 #error { background: #ffcdd2; padding: 8px; font-size: 13px; max-height: 40%; overflow: auto; white-space: pre-wrap; }
-.w { position: absolute; overflow: hidden; }
+.w { position: absolute; overflow: hidden; transform-origin: 0 0; }
 .label { display: flex; align-items: center; white-space: pre-wrap; user-select: none; }
 .panel-fixed { display: flex; align-items: center; justify-content: center; }
 .scroll { overflow: auto; }

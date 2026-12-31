@@ -10,6 +10,8 @@ const errorBox = document.getElementById("error");
 
 const values = {};
 const nodes = new Map();
+const PORTRAIT_WIDTH = 460;
+const MARGIN = 10;
 let step = null;
 let ui = null;
 let tick = 0;
@@ -333,14 +335,56 @@ function drawChart(plot, kind, data) {
   });
 }
 
+function place(box, x, y, width, height, k = 1) {
+  box.style.left = x + "px";
+  box.style.top = y + "px";
+  box.style.width = width + "px";
+  box.style.height = height + "px";
+  box.style.transform = k === 1 ? "" : `scale(${k})`;
+}
+
+// Un écran conçu en largeur est réorganisé (layout.js) quand le téléphone est tenu en portrait.
+// « screen » et non la fenêtre : l'ouverture du clavier ne doit pas changer la disposition.
+// En portrait, un texte sans fond n'occupe que sa propre largeur : un bandeau tient alors sur une ligne.
+const ruler = document.createElement("canvas").getContext("2d");
+function textWidth(w) {
+  const style = w.style || {}, width = number(w.width);
+  if (w.type !== "label" || (style.background && style.background !== "transparent") || !values[w.id]) return width;
+  ruler.font = `${style.fontWeight || "normal"} ${number(style.fontSize, 14)}px Roboto, sans-serif`;
+  return Math.min(width, Math.ceil(Math.max(...values[w.id].split("\n").map((line) => ruler.measureText(line).width))) + 16);
+}
+
 function fit() {
   if (!ui) return;
-  const width = number(ui.canvas.width, 800), height = number(ui.canvas.height, 600);
-  const scale = Math.min(stage.clientWidth / width, stage.clientHeight / height);
+  let width = number(ui.canvas.width, 800), height = number(ui.canvas.height, 600);
+  const top = ui.widgets.filter((w) => !w.parent && nodes.has(w.id));
+  const narrow = width > height && screen.height > screen.width;
+  let positions, scale;
+  if (narrow) {
+    const flow = BerkiosLayout.portrait(top.map((w) => ({ id: w.id, type: w.type, x: number(w.x), y: number(w.y), w: textWidth(w), h: number(w.height) })), PORTRAIT_WIDTH);
+    positions = new Map(flow.items.map((i) => [i.id, i]));
+    width = PORTRAIT_WIDTH + 2 * MARGIN;
+    height = flow.height + 2 * MARGIN;
+    scale = stage.clientWidth / width;
+  } else {
+    positions = new Map(top.map((w) => [w.id, { x: number(w.x), y: number(w.y), w: number(w.width), h: number(w.height), k: 1 }]));
+    scale = Math.min(stage.clientWidth / width, stage.clientHeight / height);
+  }
+  const edge = narrow ? MARGIN : 0;
+  for (const [id, p] of positions) place(nodes.get(id).box, p.x + edge, p.y + edge, p.w, p.h, p.k);
+  // Un texte qui passe à la ligne dans une zone rétrécie est réduit jusqu'à tenir.
+  for (const w of top) {
+    if (w.type !== "label") continue;
+    const { box } = nodes.get(w.id);
+    let size = number(w.style?.fontSize, 14);
+    box.style.fontSize = size + "px";
+    while (narrow && size > 10 && box.scrollHeight > box.clientHeight) box.style.fontSize = --size + "px";
+  }
+  stage.style.overflowY = narrow ? "auto" : "hidden";
   canvas.style.width = width + "px";
   canvas.style.height = height + "px";
   canvas.style.left = (stage.clientWidth - width * scale) / 2 + "px";
-  canvas.style.top = (stage.clientHeight - height * scale) / 2 + "px";
+  canvas.style.top = Math.max(0, (stage.clientHeight - height * scale) / 2) + "px";
   canvas.style.transform = `scale(${scale})`;
 }
 
@@ -369,10 +413,7 @@ function render(state) {
     const { box, update } = nodes.get(w.id);
     const parent = w.parent ? byId.get(w.parent) : null;
     const target = parent ? nodes.get(parent.id).box : canvas;
-    box.style.left = number(w.x) - (parent ? number(parent.x) : 0) + "px";
-    box.style.top = number(w.y) - (parent ? number(parent.y) : 0) + "px";
-    box.style.width = number(w.width) + "px";
-    box.style.height = number(w.height) + "px";
+    if (parent) place(box, number(w.x) - number(parent.x), number(w.y) - number(parent.y), number(w.width), number(w.height));
     update(w);
     target.append(box);  // l'ordre du projet fixe la superposition
   }

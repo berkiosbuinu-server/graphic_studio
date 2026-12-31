@@ -1,8 +1,9 @@
-// Signature APK « v2 » avec le module crypto de Node : ni JDK ni apksigner.
+// Signature APK « v1 » (JAR, META-INF) et « v2 » avec le module crypto de Node : ni JDK ni apksigner.
 import { X509Certificate, createHash, createPrivateKey, createPublicKey, generateKeyPairSync, randomBytes, sign } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { content, makeEntry } from "./zip.mjs";
 
 const RSA_SHA256 = 0x0103;
 
@@ -40,7 +41,64 @@ export async function signingKey(file) {
   return { privateKey: createPrivateKey(pem), certificate: new X509Certificate(pem).raw };
 }
 
-// ── Bloc de signature ──
+// ── Signature JAR (v1) : lue par les outils et les analyseurs qui ignorent le bloc v2 ──
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("base64");
+
+/** Lignes de 72 octets au plus, les suites commencent par une espace. */
+function attributes(pairs) {
+  const lines = [];
+  for (const [name, value] of pairs) {
+    let rest = Buffer.from(`${name}: ${value}`, "utf8");
+    lines.push(rest.subarray(0, 70), Buffer.from("\r\n"));
+    for (rest = rest.subarray(70); rest.length; rest = rest.subarray(69)) lines.push(Buffer.from(" "), rest.subarray(0, 69), Buffer.from("\r\n"));
+  }
+  return Buffer.concat([...lines, Buffer.from("\r\n")]);
+}
+
+/** Longueur totale et début du contenu de l'élément DER situé en « at ». */
+function element(buffer, at) {
+  let start = at + 2, length = buffer[at + 1];
+  if (length & 0x80) {
+    const count = length & 0x7f;
+    length = buffer.readUIntBE(start, count);
+    start += count;
+  }
+  return { start, end: start + length };
+}
+
+function pkcs7(signature, cert) {
+  let at = element(cert, element(cert, 0).start).start; // début du TBSCertificate
+  if (cert[at] === 0xa0) at = element(cert, at).end; // version
+  const serial = cert.subarray(at, element(cert, at).end);
+  at = element(cert, element(cert, at).end).end; // après l'algorithme
+  const issuer = cert.subarray(at, element(cert, at).end);
+  const oid = (hex) => Buffer.from(hex, "hex");
+  const digestAlgorithm = sequence(oid("0609608648016503040201"), oid("0500"));
+  const one = der(0x02, Buffer.from([1]));
+  const signer = sequence(one, sequence(issuer, serial), digestAlgorithm,
+    sequence(oid("06092a864886f70d010101"), oid("0500")), der(0x04, signature));
+  const data = sequence(one, der(0x31, digestAlgorithm), sequence(oid("06092a864886f70d010701")), der(0xa0, cert), der(0x31, signer));
+  return sequence(oid("06092a864886f70d010702"), der(0xa0, data));
+}
+
+/** Entrées META-INF à ajouter à l'archive. */
+export function jarSignature(entries, { privateKey, certificate: cert }) {
+  const head = attributes([["Manifest-Version", "1.0"], ["Created-By", "BERKIOS"]]);
+  const sections = entries.map((e) => [e.name, attributes([["Name", e.name], ["SHA-256-Digest", sha256(content(e))]])]);
+  const manifest = Buffer.concat([head, ...sections.map(([, section]) => section)]);
+  // « X-Android-APK-Signed » empêche de retirer la signature v2 à l'insu d'Android.
+  const file = Buffer.concat([
+    attributes([["Signature-Version", "1.0"], ["Created-By", "BERKIOS"], ["SHA-256-Digest-Manifest", sha256(manifest)], ["X-Android-APK-Signed", "2"]]),
+    ...sections.map(([name, section]) => attributes([["Name", name], ["SHA-256-Digest", sha256(section)]])),
+  ]);
+  return [
+    makeEntry("META-INF/MANIFEST.MF", manifest),
+    makeEntry("META-INF/BERKIOS.SF", file),
+    makeEntry("META-INF/BERKIOS.RSA", pkcs7(sign("sha256", file, privateKey), cert)),
+  ];
+}
+
+// ── Bloc de signature v2 ──
 const u32 = (value) => { const b = Buffer.alloc(4); b.writeUInt32LE(value >>> 0); return b; };
 const u64 = (value) => { const b = Buffer.alloc(8); b.writeBigUInt64LE(BigInt(value)); return b; };
 const prefixed = (...parts) => { const body = Buffer.concat(parts); return Buffer.concat([u32(body.length), body]); };

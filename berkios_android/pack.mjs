@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { patchManifest } from "./lib/axml.mjs";
-import { signApk, signingKey } from "./lib/sign.mjs";
+import { jarSignature, signApk, signingKey } from "./lib/sign.mjs";
 import { content, makeEntry, readZip, writeZip } from "./lib/zip.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -15,7 +15,7 @@ const at = (...parts) => path.join(here, ...parts);
 
 export const SUPPORTED = new Set(["label", "button", "input", "checkbox", "switch", "slider", "dropdown", "select", "panel", "image",
   "radio", "datepicker", "kpi", "chart", "table", "datatable", "drawing", "gamecanvas"]);
-const WEB = ["index.html", "style.css", "app.js"];
+const WEB = ["index.html", "style.css", "layout.js", "app.js"];
 const PYODIDE = ["pyodide.js", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 
 export const defaultKeyFile = () => process.env.BERKIOS_ANDROID_KEY || path.join(os.homedir(), ".berkios", "android", "signature.pem");
@@ -74,8 +74,6 @@ export async function buildAndroidApk({ project, outputDir, keyFile = defaultKey
   const version = String(project.appVersion || "1.0.0");
   const [major = 1, minor = 0, patch = 0] = version.split(/[^0-9]+/).filter(Boolean).map(Number);
   const versionCode = Math.min(Math.max(1, major * 10000 + Math.min(minor, 99) * 100 + Math.min(patch, 99)), 2100000000);
-  const main = project.interfaces.find((i) => i.id === (project.mainInterfaceId || project.activeInterfaceId)) || project.interfaces[0];
-  const portrait = Number(main.canvas?.height) > Number(main.canvas?.width);
 
   log("Préparation du client Android…");
   const icon = iconPng(project);
@@ -83,7 +81,7 @@ export async function buildAndroidApk({ project, outputDir, keyFile = defaultKey
     if (entry.name === "AndroidManifest.xml") {
       return makeEntry(entry.name, patchManifest(content(entry), {
         texts: { "com.berkios.client": id, BERKIOSAPPLABEL: name, BERKIOSVERSION: version },
-        numbers: { versionCode, screenOrientation: portrait ? 7 : 6 },
+        numbers: { versionCode, screenOrientation: 13 }, // fullUser : suit la rotation du téléphone
       }));
     }
     if (icon && entry.name.endsWith("ic_launcher.png")) return makeEntry(entry.name, icon, { store: true });
@@ -112,7 +110,8 @@ export async function buildAndroidApk({ project, outputDir, keyFile = defaultKey
 
   log("Signature de l'APK…");
   const newKey = !existsSync(keyFile);
-  const apk = signApk(writeZip(entries), await signingKey(keyFile));
+  const key = await signingKey(keyFile);
+  const apk = signApk(writeZip([...entries, ...jarSignature(entries, key)]), key);
   if (newKey) log(`Nouvelle clé de signature : ${keyFile}\nSauvegardez ce fichier : sans lui, les mises à jour ne s'installeront pas par-dessus l'application.`);
   await mkdir(outputDir, { recursive: true });
   const slug = ascii(name).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "application";
