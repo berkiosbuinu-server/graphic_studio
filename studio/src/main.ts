@@ -71,6 +71,7 @@ import { componentStylePreset, type ComponentStylePreset } from "./model/compone
 import { ICON_ACCEPT, ICON_RASTER_SIZE, iconKindOf, iconMimeFor, isValidIconDataUrl } from "./model/icon.ts";
 import { findLibraryCommand, setActiveLibraries, type LibraryDef } from "./model/library-registry.ts";
 import { escapeHtml as escapeCodeHtml, highlightCode, opensBlock, toggleComment, type CodeMode, type HighlightContext } from "./model/code-highlight.ts";
+import { findPythonLines } from "./model/python-inline.ts";
 import { validateLibrary } from "./model/libraries.ts";
 import { scriptStoreKey, scriptStoreScope } from "./model/script-store.ts";
 import { ALL_BERKIOS_ICONS, BERKIOS_ICONS, findBerkiosIcon } from "./model/icon-library.ts";
@@ -791,7 +792,7 @@ app.innerHTML = `
         <button id="berkios-code-open" class="rb-btn rb-btn-lg" type="button"><span class="rb-ico rb-ico-svg">${rbIcon("keyboard")}</span>Ouvrir l’éditeur de code</button>
         <button id="berkios-code-check" class="rb-btn" type="button"><span class="rb-ico rb-ico-svg">${rbIcon("check")}</span>Vérifier le code</button>
         <button id="berkios-code-save" class="rb-btn" type="button"><span class="rb-ico rb-ico-svg">${rbIcon("save")}</span>Enregistrer le code</button>
-      </div><div class="rb-title">Éditeur BERKIOS CODE</div></div>
+      </div><div class="rb-title">Éditeur de code</div></div>
       <div class="rb-group"><div class="rb-items">
         <button id="libraries-open" class="rb-btn" type="button" title="Ajouter des bibliothèques de commandes BERKIOS CODE (extensions)"><span class="rb-ico rb-ico-svg">${rbIcon("puzzle")}</span>Bibliothèques</button>
       </div><div class="rb-title">Extensions</div></div>
@@ -1072,8 +1073,8 @@ installRibbonSvgIcons();
 app.insertAdjacentHTML("beforeend", `
 <section id="berkios-code-workspace" class="code-workspace" hidden aria-label="Éditeur de code BERKIOS">
   <header class="code-workspace-header">
-    <div class="code-workspace-brand"><span class="code-brand-icon">B</span><div><strong>BERKIOS CODE</strong><small id="code-workspace-target">Code du projet</small></div></div>
-    <div class="code-workspace-actions"><label>Langue <select id="berkios-code-language-editor"><option value="fr">Français</option><option value="en">English</option></select></label><button id="berkios-code-workspace-check" type="button">✓ Vérifier</button><button id="berkios-code-workspace-save" class="primary" type="button">💾 Enregistrer</button><button id="berkios-code-close" type="button">← Retour au Studio</button></div>
+    <div class="code-workspace-brand"><span class="code-brand-icon">B</span><div><strong>Éditeur de code</strong><small id="code-workspace-target">Code du projet</small></div></div>
+    <div class="code-workspace-actions"><span id="berkios-code-kind" class="code-kind">BERKIOS</span><label>Langue <select id="berkios-code-language-editor"><option value="fr">Français</option><option value="en">English</option></select></label><button id="berkios-code-workspace-check" type="button">✓ Vérifier</button><button id="berkios-code-workspace-save" class="primary" type="button">💾 Enregistrer</button><button id="berkios-code-close" type="button">← Retour au Studio</button></div>
   </header>
   <nav class="code-snippet-toolbar" aria-label="Insérer une commande">
     <span>Insérer :</span>
@@ -1084,6 +1085,8 @@ app.insertAdjacentHTML("beforeend", `
     <button type="button" data-code-snippet="for">Pour…</button>
     <button type="button" data-code-snippet="message">Message modal</button>
     <button type="button" data-code-snippet="confirm">Confirmer Oui/Non</button>
+    <button type="button" data-code-snippet="pydef">Fonction Python</button>
+    <button type="button" data-code-snippet="pyfor">Boucle Python</button>
     <span class="code-snippet-sep" aria-hidden="true">|</span>
     <button type="button" data-code-snippet="class" title="Classe avec champs, constructeur et méthode">Classe…</button>
     <button type="button" data-code-snippet="subclass" title="Classe fille : héritage et parent.méthode">Classe fille…</button>
@@ -12390,6 +12393,12 @@ function updateCodeCursor() {
     marker.style.opacity = document.activeElement === editor && selected === 0 ? "1" : "0";
   }
 }
+function codePython() {
+  const editor = codeEditorEl();
+  if (!editor || codeEditorMode() !== "script") return { lines: new Set<number>(), pure: false };
+  return findPythonLines(editor.value, codeHighlightContext().isCommand);
+}
+const indentUnit = () => (codePython().lines.size ? "    " : "  ");
 function renderBerkiosCodeEditor() {
   const editor = codeEditorEl();
   const layer = document.querySelector<HTMLElement>("#berkios-code-highlight");
@@ -12404,6 +12413,8 @@ function renderBerkiosCodeEditor() {
     layer.textContent = "";
   }
   renderCodeGutter(editor);
+  const kind = document.querySelector<HTMLElement>("#berkios-code-kind");
+  if (kind) { const py = codePython(); kind.textContent = py.pure ? "Python" : py.lines.size ? "BERKIOS + Python" : "BERKIOS"; }
   syncCodeScroll();
 }
 function renderCodeProblems() {
@@ -12511,9 +12522,9 @@ function handleBerkiosCodeKeys(event: KeyboardEvent, editor: HTMLTextAreaElement
   if (event.key === "F8") { event.preventDefault(); jumpToCodeProblem(event.shiftKey ? -1 : 1); return; }
   if (event.key === "Tab" && !mod && !event.altKey) {
     event.preventDefault();
-    if (event.shiftKey) transformCodeLines(editor, (lines) => lines.map((l) => l.replace(/^(?: {1,2}|\t)/, "")));
-    else if (value.slice(start, end).includes("\n")) transformCodeLines(editor, (lines) => lines.map((l) => (l ? `  ${l}` : l)));
-    else replaceCodeRange(editor, start, end, "  ");
+    if (event.shiftKey) transformCodeLines(editor, (lines) => lines.map((l) => l.replace(new RegExp(`^(?: {1,${indentUnit().length}}|\t)`), "")));
+    else if (value.slice(start, end).includes("\n")) transformCodeLines(editor, (lines) => lines.map((l) => (l ? `${indentUnit()}${l}` : l)));
+    else replaceCodeRange(editor, start, end, indentUnit());
     return;
   }
   if (event.key === "Enter" && !mod && !event.shiftKey && !event.altKey) {
@@ -12521,10 +12532,17 @@ function handleBerkiosCodeKeys(event: KeyboardEvent, editor: HTMLTextAreaElement
     const lineStart = value.lastIndexOf("\n", start - 1) + 1;
     const beforeCaret = value.slice(lineStart, start);
     const indent = /^[ \t]*/.exec(beforeCaret)?.[0] ?? "";
-    const extra = opensBlock(beforeCaret, codeEditorMode()) ? "  " : "";
+    const extra = opensBlock(beforeCaret, codeEditorMode()) ? indentUnit() : "";
     replaceCodeRange(editor, start, end, `\n${indent}${extra}`);
     return;
   }
+  const pair = ({ "(": ")", "[": "]", "{": "}" } as Record<string, string>)[event.key];
+  if (pair && !mod && (end > start || !/[\p{L}\p{N}_$"']/u.test(value[start] ?? ""))) {
+    event.preventDefault();
+    replaceCodeRange(editor, start, end, `${event.key}${value.slice(start, end)}${pair}`, start + 1, end + 1);
+    return;
+  }
+  if (/^[)\]}]$/.test(event.key) && start === end && value[start] === event.key) { event.preventDefault(); editor.setSelectionRange(start + 1, start + 1); return; }
   if (event.key === "\"" && !mod && !event.altKey) {
     const lineStart = value.lastIndexOf("\n", start - 1) + 1;
     const beforeCaret = value.slice(lineStart, start);
@@ -12566,6 +12584,8 @@ function initBerkiosCodeEditor() {
   document.querySelectorAll<HTMLButtonElement>("[data-code-snippet]").forEach((button) => button.addEventListener("click", () => {
     if (!editor) return;
     const snippets: Record<string, string> = {
+      pydef: 'def total(prix, quantite):\n    return prix * quantite\n\nprint(total(12, 3))',
+      pyfor: 'for i in range(5):\n    print(i)',
       repeat: 'repeter 5 fois message "Bonjour !"',
       while: 'pendant-que "$compteur" < 5 alors incrementer "$compteur" 1',
       foreach: 'pour-chaque "$element" dans "pomme,poire,kiwi" alors message "Élément : {$element}"',
@@ -12582,7 +12602,11 @@ function initBerkiosCodeEditor() {
     const snippet = snippets[button.dataset.codeSnippet || ""];
     if (!snippet) return;
     const start = editor.selectionStart; const end = editor.selectionEnd;
-    replaceCodeRange(editor, start, end, `${start > 0 && editor.value[start - 1] !== "\n" ? "\n" : ""}${snippet}\n`);
+    // L'insertion respecte l'indentation de la ligne courante.
+    const before = editor.value.slice(editor.value.lastIndexOf("\n", start - 1) + 1, start);
+    const indent = /^[ \t]*/.exec(before)![0];
+    const body = snippet.split("\n").join(`\n${indent}`);
+    replaceCodeRange(editor, start, end, `${before.trim() ? `\n${indent}` : ""}${body}\n${indent}`);
   }));
   editor?.addEventListener("keydown", (event) => handleBerkiosCodeKeys(event, editor));
   document.querySelector<HTMLButtonElement>("#berkios-code-open")?.addEventListener("click", () => openBerkiosCodeForWidget());
@@ -12620,10 +12644,11 @@ function initBerkiosCodeEditor() {
     }
     if (widgetId) {
       const widget = getWidget(widgetId);
-      if (widget) { widget.script = { language: (document.querySelector<HTMLSelectElement>("#berkios-code-language-editor")?.value === "en" ? "en" : "fr"), source: editor.value, target: widget.name }; }
+      if (widget && !editor.value.trim()) delete widget.script;
+      else if (widget) { widget.script = { language: (document.querySelector<HTMLSelectElement>("#berkios-code-language-editor")?.value === "en" ? "en" : "fr"), source: editor.value, target: widget.name }; }
     }
     drafts[widgetId || `project:${currentProjectId || project.name}`] = editor.value;
-    localStorage.setItem(BERKIOS_CODE_KEY, JSON.stringify(drafts));
+    try { localStorage.setItem(BERKIOS_CODE_KEY, JSON.stringify(drafts)); } catch { /* stockage plein : le code reste dans le projet */ }
     commit();
     if (status) status.textContent = widgetId ? "Code enregistré dans le composant et dans le projet .berkios." : "Code enregistré dans le projet.";
     markBerkiosCodeSaved();
@@ -12690,7 +12715,7 @@ function widgetMenuItems(w: BerkiosWidget): CtxItem[] {
   const several = multiSelectedIds.size >= 2 && multiSelectedIds.has(w.id);
   return [
     { label: "Propriétés", run: () => showInspectorTab("widget") },
-    { label: "Écrire du code BERKIOS…", run: () => openBerkiosCodeForWidget(w) },
+    { label: "Écrire du code…", run: () => openBerkiosCodeForWidget(w) },
     "sep",
     { label: "Dupliquer", hint: "Ctrl+D", run: duplicateSelected },
     { label: "Supprimer", hint: "Suppr", run: deleteSelected },
@@ -12712,7 +12737,7 @@ function widgetMenuItems(w: BerkiosWidget): CtxItem[] {
 function canvasMenuItems(): CtxItem[] {
   return [
     { label: "Propriétés de l'interface", run: () => showInspectorTab("interface") },
-    { label: "Écrire du code de l'interface…", run: () => openBerkiosCodeForInterface() },
+    { label: "Écrire le code de l'interface…", run: () => openBerkiosCodeForInterface() },
     "sep",
     { label: "Afficher la grille", checked: gridOn, run: () => { gridOn = !gridOn; renderCanvas(); renderToolbar(); } },
     { label: "Aimantation à la grille", checked: snapOn, run: () => { snapOn = !snapOn; renderToolbar(); } },

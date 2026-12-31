@@ -8,6 +8,8 @@
  * La reconnaissance des commandes est injectée (isCommand) pour rester synchronisée avec le moteur d'exécution.
  */
 
+import { findPythonLines, scanPythonLine as scanState, type ScanState } from "./python-inline.ts";
+
 export type CodeMode = "script" | "bk";
 
 export interface HighlightContext {
@@ -222,10 +224,25 @@ export function spansToHtml(spans: readonly CodeSpan[]): string {
 export function highlightCode(source: string, ctx: HighlightContext, marks: readonly CodeLineMark[] = []): string {
   const severity = new Map<number, "error" | "warning">();
   for (const m of marks) if (severity.get(m.line) !== "error") severity.set(m.line, m.severity === "warning" ? "warning" : "error");
+  const python = ctx.mode === "script" ? findPythonLines(source, (w) => ctx.functions.has(w) || ctx.isCommand(w)).lines : new Set<number>();
+  let state: ScanState = { depth: 0, triple: null };
   return source.split("\n").map((raw, index) => {
     const line = raw.replace(/\r$/, "");
     const cls = severity.get(index + 1);
-    const html = line ? spansToHtml(scanLine(line, ctx)) : "\u200b";
+    let spans: CodeSpan[];
+    if (python.has(index)) {
+      const open = state.triple;
+      const next = scanState(line, state);
+      if (open) {
+        const end = line.indexOf(open);
+        spans = end < 0 ? [{ text: line, cls: "string" }] : [{ text: line.slice(0, end + 3), cls: "string" }, ...scanPythonLine(line.slice(end + 3))];
+      } else {
+        const at = next.triple ? line.indexOf(next.triple) : -1;
+        spans = at >= 0 ? [...scanPythonLine(line.slice(0, at)), { text: line.slice(at), cls: "string" }] : scanPythonLine(line);
+      }
+      state = next;
+    } else spans = scanLine(line, ctx);
+    const html = line ? spansToHtml(spans) : "\u200b";
     return `<span class="hl-line${cls ? ` hl-${cls}` : ""}">${html}</span>`;
   }).join("");
 }

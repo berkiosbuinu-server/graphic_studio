@@ -5,7 +5,7 @@
 import { programming, pythonToScript } from "./programming-language.ts";
 import { findLibraryCommand, type RegisteredCommand } from "./library-registry.ts";
 import { EXTRA_COMMAND_BY_ID, EXTRA_COMMAND_INDEX, type CommandContext } from "./component-script-commands.ts";
-import { collectInlinePython, substituteBerkiosVariables } from "./python-inline.ts";
+import { collectInlinePython, isPythonClass, substituteBerkiosVariables } from "./python-inline.ts";
 import { MESSAGE_TYPE_LIST, MessageSyntaxError, booleanWord, defaultMessageTitle, looksLikeTypedMessage, normalizeMessageParentheses, parseMessageArgs, resolveMessageType, type MessageBranch, type MessageSpec } from "./message-command.ts";
 export { MESSAGE_TYPES, MESSAGE_TYPE_LIST, resolveMessageType, parseMessageArgs } from "./message-command.ts";
 export { EXTRA_COMMANDS } from "./component-script-commands.ts";
@@ -556,7 +556,7 @@ function parseBerkiosScript(source: string, options: ParseOptions = {}): ParsedS
     if (!raw || raw.startsWith("#") || raw.startsWith("//")) continue;
     const lineIndent = indentOf(lines[i]);
     while (blocks.length && lineIndent <= blocks[blocks.length - 1].indent) blocks.pop();
-    const classHeader = CLASS_RE.exec(raw);
+    const classHeader = isPythonClass(lines, i) ? null : CLASS_RE.exec(raw);
     const interfaceHeader = classHeader ? null : INTERFACE_RE.exec(raw);
     if (classHeader || interfaceHeader) {
       currentTimer = null; currentKey = null; currentKeyUp = null; currentFunction = null; currentProperty = null;

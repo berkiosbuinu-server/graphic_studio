@@ -1,39 +1,149 @@
-# Dépendances et builds
-node_modules/
-dist/
-build/
+==========================================
 
-# Flutter / Dart
+
+Systèmes & Éditeurs
+
+
+==========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+
+==========================================
+
+
+Environnement & Secrets (ne jamais versionner)
+
+
+==========================================
+
+.env
+.env.*
+!.env.example
+store/.env
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+
+==========================================
+
+
+Node.js / Studio / Bridge / Backend
+
+
+==========================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.eslintcache
+dist/
+dist-ssr/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+==========================================
+
+
+Python (python/, berkios_python/, berkios-installer/)
+
+
+==========================================
+
+pycache/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+pip-wheel-metadata/
+*.egg-info/
+.installed.cfg
+*.egg
+*.whl
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+==========================================
+
+
+Rust, Tauri, Desktop & BERKIOS SETUP
+
+
+==========================================
+
+target/
+desktop/dist/
+host/target/
+berkios_setup/engine/target/
+**/*.rs.bk
+Cargo.lock
+
+==========================================
+
+
+Flutter & Dart (runtime_flutter/, builds générés)
+
+
+==========================================
+
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/ios/Pods/
+**/ios/.symlinks/
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
 
-# Projets Flutter générés par le Bridge (on conserve le dossier)
+==========================================
+
+
+Données locales, Bridge, Store & Logs
+
+
+==========================================
+
 bridge/output/*
 !bridge/output/.gitkeep
-
 bridge/berkios-data/
-
-# Données locales : bases SQLite du backend de développement
+store/repository-data/
 *.sqlite
+*.sqlite3
 *.sqlite-wal
 *.sqlite-shm
 *.sqlite-journal
-
-# Secrets et configuration locale : ne jamais versionner
-.env
-.env.*
-
-# Journaux et fichiers système
+*.db
 *.log
-.DS_Store
-Thumbs.db
-
-# Desktop
-desktop/dist/
-host/target/
-
-# BERKIOS SETUP et Store
-berkios_setup/engine/target/
-store/.env
-store/repository-data/
+logs/
+tmp/
+temp/
+*.tmp
+*.bak

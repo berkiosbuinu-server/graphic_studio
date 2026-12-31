@@ -29,7 +29,7 @@ const BARE_STATEMENT = /^(?:pass|break|continue|raise(?:\s+.+)?|assert\s+.+|del\
 const CALL_LINE = new RegExp(`^(${IDENT}(?:\\.${IDENT})*)\\s*\\(`);
 /** Cible d'une affectation Python : nom, attribut, indice ou tuple — jamais une variable BERKIOS (« $x »). */
 const ASSIGN = new RegExp(`^(${IDENT}(?:\\s*(?:\\.${IDENT}|\\[[^\\]]*\\]))*(?:\\s*,\\s*${IDENT}(?:\\s*(?:\\.${IDENT}|\\[[^\\]]*\\]))*)*)\\s*(=|\\+=|-=|\\*=|/=|//=|%=|\\*\\*=|\\|=|&=|:=)(?!=)\\s*(.*)$`);
-const PYTHON_VALUE = new RegExp(`${IDENT}(?:\\.${IDENT})*\\(|\\[|\\{|\\bNone\\b|\\bTrue\\b|\\bFalse\\b|\\b[fFrRbB]["']|\\blambda\\b|\\bnot\\s|\\s(?:and|or|in|is)\\s|\\*\\*|\\/\\/|^\\(`);
+const PYTHON_VALUE = new RegExp(`^(?:"""|''')|${IDENT}(?:\\.${IDENT})*\\(|\\[|\\{|\\bNone\\b|\\bTrue\\b|\\bFalse\\b|\\b[fFrRbB]["']|\\blambda\\b|\\bnot\\s|\\s(?:and|or|in|is)\\s|\\*\\*|\\/\\/|^\\(`);
 
 /** Prochain état d'analyse d'une ligne : parenthèses ouvertes et chaîne triple en cours (pour les appels sur plusieurs lignes). */
 export interface ScanState { depth: number; triple: string | null }
@@ -52,6 +52,24 @@ export function scanPythonLine(line: string, state: ScanState): ScanState {
 
 /** Vrai pour « message.info(...) » : seule forme à parenthèses du langage BERKIOS. */
 const isBerkiosParenForm = (head: string) => /^message\./i.test(head);
+
+const OPERAND = `[-+~]?\\s*\\(*\\s*(?:\\d+(?:\\.\\d+)?|"[^"]*"|'[^']*'|${IDENT}(?:\\.${IDENT})*)\\s*\\)*`;
+const OPERATOR = `\\s*(?:\\*\\*|//|==|!=|<=|>=|[-+*/%<>])\\s*`;
+/** « x * 2 », « (a + b) / 2 » : un calcul sur des noms sans « $ », propre à Python. */
+const CALCULATION = new RegExp(`^${OPERAND}(?:${OPERATOR}${OPERAND})+\\s*(?:#.*)?$`);
+const startsWithCommand = (value: string, ctx: InlinePythonContext) => ctx.isBerkiosWord((/^[A-Za-z_][\w.-]*/.exec(value)?.[0] ?? "").toLowerCase());
+
+/** Script composé uniquement d'affectations « nom = valeur » ou « nom = autre_nom » : Python seul. */
+function onlyAssignments(lines: string[], ctx: InlinePythonContext): boolean {
+  return lines.every((line) => {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) return true;
+    if (/^\s/.test(line)) return false;
+    if (LITERAL_ASSIGN.test(t)) return true;
+    const m = ASSIGN.exec(t);
+    return Boolean(m && m[2] === "=" && (CALCULATION.test(m[3]) || /^[A-Za-z_]\w*$/.test(m[3])) && !startsWithCommand(m[3], ctx));
+  });
+}
 
 /**
  * Cette ligne (déjà sans indentation) est-elle du Python ?
@@ -77,6 +95,7 @@ export function isPythonStart(raw: string, ctx: InlinePythonContext, sticky = fa
     if (op !== "=") return true;                                  // +=, -=, := … n'existent pas en BERKIOS
     if (/[.\[,]/.test(target)) return true;                      // df["a"] = …, obj.champ = …, a, b = …
     if (ctx.pythonNames.has(root)) return true;                  // déjà affecté par du Python
+    if (CALCULATION.test(value) && !startsWithCommand(value, ctx)) return true;
     if (PYTHON_VALUE.test(value)) return true;                  // appel, liste, dictionnaire, None, f"…", lambda…
     if (sticky && !ctx.isBerkiosWord(root.toLowerCase())) return true;
   }
@@ -103,6 +122,45 @@ const strip = (line: string, n: number) => {
 
 export interface InlineBlock { code: string; endIndex: number; names: string[] }
 
+const LITERAL_ASSIGN = /^[A-Za-z_]\w*\s*=\s*(?:-?\d+(?:\.\d+)?|"[^"]*"|'[^']*'|True|False|None)\s*(?:#.*)?$/;
+/** « x = 4 » suivi (au même niveau) d'une ligne sûrement Python : tout le bloc est du Python. */
+function leadsToPython(lines: string[], start: number, ctx: InlinePythonContext): boolean {
+  if (!LITERAL_ASSIGN.test(lines[start].trim())) return false;
+  if (onlyAssignments(lines, ctx)) return true;
+  const base = leading(lines[start]);
+  for (let j = start + 1; j < lines.length; j++) {
+    const t = lines[j].trim();
+    if (!t || t.startsWith("#")) continue;
+    if (leading(lines[j]) !== base) return false;
+    if (!LITERAL_ASSIGN.test(t)) return isPythonStart(t, ctx);
+  }
+  return false;
+}
+
+/** Vrai si « class X: » a un corps Python (et non des « champ / methode » BERKIOS). */
+export function isPythonClass(lines: string[], index: number): boolean {
+  if (!/^class\s+\w+\s*(?:\([^)]*\))?\s*:\s*$/.test(lines[index].trim())) return false;
+  const body = lines.slice(index + 1).find((l) => l.trim() && !l.trim().startsWith("#"))?.trim() ?? "";
+  return /^(?:(?:async\s+)?def\s+\w+\s*\(|pass$|@|"""|\x27\x27\x27|[A-Za-z_]\w*\s*[=:])/.test(body);
+}
+
+/** Lignes Python d'un script (index à partir de 0) et indicateur « Python seul ». */
+export function findPythonLines(source: string, isBerkiosWord: (word: string) => boolean): { lines: Set<number>; pure: boolean } {
+  const all = source.split("\n").map((l) => l.replace(/\r$/, ""));
+  const ctx: InlinePythonContext = { isBerkiosWord, pythonNames: new Set() };
+  const found = new Set<number>();
+  let other = 0;
+  for (let i = 0; i < all.length; i++) {
+    const t = all[i].trim();
+    if (!t || t.startsWith("#")) continue;
+    const block = collectInlinePython(all, i, ctx);
+    if (!block) { other++; continue; }
+    for (let k = i; k < block.endIndex; k++) found.add(k);
+    i = block.endIndex - 1;
+  }
+  return { lines: found, pure: found.size > 0 && other === 0 };
+}
+
 /**
  * Lit le bloc Python qui commence à la ligne `start`. Il continue tant que les lignes suivantes sont :
  *  - plus indentées que la première (corps d'un if / for / def / class) ou à l'intérieur de parenthèses ouvertes ;
@@ -111,7 +169,7 @@ export interface InlineBlock { code: string; endIndex: number; names: string[] }
  */
 export function collectInlinePython(lines: string[], start: number, ctx: InlinePythonContext): InlineBlock | null {
   const first = lines[start].trim();
-  if (!isPythonStart(first, ctx)) return null;
+  if (!isPythonStart(first, ctx) && !leadsToPython(lines, start, ctx)) return null;
   const base = leading(lines[start]);
   const body: string[] = []; const names: string[] = [];
   let state: ScanState = { depth: 0, triple: null };

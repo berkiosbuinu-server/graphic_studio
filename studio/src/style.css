@@ -2881,3 +2881,13 @@ body:has(.bg-modal:not([hidden])) .toast{z-index:10200}
 #store-dialog textarea, #store-dialog select, #store-dialog input { box-sizing: border-box; width: 100%; font: inherit; }
 #store-dialog textarea { padding: 8px 10px; border: 1px solid #d0d5dd; border-radius: 8px; resize: vertical; }
 #store-dialog details .bd-folder-row { margin-top: 8px; }
+
+/* Éditeur de code : présentation moderne */
+.code-workspace .code-workspace-header { min-height: 56px; padding-block: 8px; }
+.code-workspace .code-brand-icon { border-radius: 10px; }
+.code-workspace-actions button, .code-workspace-actions select { border-radius: 8px; min-height: 34px; cursor: pointer; }
+.code-kind { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 99px; border: 1px solid currentColor; }
+.code-workspace .code-snippet-toolbar { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: thin; }
+.code-workspace .code-snippet-toolbar button { flex: 0 0 auto; border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+.code-workspace button:focus-visible { outline: 2px solid #82aaff; outline-offset: 2px; }
+.code-workspace .code-curline { box-shadow: inset 2px 0 #82aaff; }
