@@ -7,6 +7,7 @@
 //
 // Aucune compilation, aucun outil externe : Node.js seul. Rien n'est exécuté depuis le projet : tout texte est échappé
 // et toute valeur de style est filtrée avant d'être écrite.
+import { ADAPT_CSS, isWideCell } from "../../adaptator/site.mjs";
 import { embedProjectImages } from "../../project-assets.mjs";
 import { normalizeRichText, richTextHtml } from "./richtext.generated.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -620,7 +621,7 @@ function renderNodes(nodes, container, ctx) {
       const growing = n.w.type === "panel" || isTextAreaComponent(n.w) || ["table", "chart"].includes(n.w.type);
       const width = Math.round(n.r.w);
       const startHidden = ctx.hiddenAtStart?.has(n.w.id) ? " hidden" : "";
-      return `<div class="cell" data-wid="${esc(n.w.id)}" style="flex:${growing ? "1 1" : "0 1"} ${width}px;max-width:100%"${startHidden}>${inner}</div>`;
+      return `<div class="cell${isWideCell(width, growing) ? " wide" : ""}" data-wid="${esc(n.w.id)}" style="flex:${growing ? "1 1" : "0 1"} ${width}px;max-width:100%"${startHidden}>${inner}</div>`;
     }).filter(Boolean);
     if (!items.length) { prevBottom = Math.max(prevBottom, row.bottom); continue; }
     const first = row.items[0].r; const last = row.items[row.items.length - 1].r;
@@ -810,7 +811,7 @@ caption{text-align:left;font-weight:600;padding-bottom:6px}
 .nav-page-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .nav-page-gap{opacity:.6}
 .nav-pages-status{flex-basis:100%;text-align:center;font-size:.85em;opacity:.75}
-@media (max-width:640px){.cell{flex-basis:100%!important}.nav-page-btn{min-width:42px;min-height:42px}}
+@media (max-width:640px){.nav-page-btn{min-width:42px;min-height:42px}}${ADAPT_CSS}
 `;
 
 const WARNINGS = {

@@ -2,7 +2,7 @@
  * Exemple navigateur : relie des modules à des interfaces .berkios.json.
  * Fournir `project` (objet chargé depuis votre fichier .berkios.json) et un élément #app.
  */
-import { mountModularApp } from '../../compiler/web/berkios-web.mjs';
+import { mountModularApp } from '../../../compiler/web/berkios-web.mjs';
 
 export async function startBerkiosExample(project, container) {
   return mountModularApp(container, project, [

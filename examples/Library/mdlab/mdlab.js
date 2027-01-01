@@ -403,7 +403,7 @@ function stringifyYaml(data, indent = 0) {
 function splitFrontMatter(text) {
   const src = normalizeNewlines(stripBom(String(text)));
   if (!src.startsWith("---\n")) return { data: null, raw: null, body: src, error: null };
-  const m = /^---\n(?:([\s\S]*?)\n)?(?:---|\.\.\.)[ \t]*(?:\n|$)/.exec(src);
+  const m = /^---\n(?:([\s\S]*?)\n)?(?:---|\.)[ \t]*(?:\n|$)/.exec(src);
   if (!m) return { data: null, raw: null, body: src, error: null };
   const raw = m[1] ?? "";
   const first = raw.split("\n").find((l) => l.trim() !== "" && !l.trim().startsWith("#"));

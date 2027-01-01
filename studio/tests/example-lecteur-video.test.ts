@@ -1,4 +1,4 @@
-// Exemple examples/application/media/lecteur-video.berkios.json : projet valide, bibliothèque embarquée, scripts sans diagnostic, session simulée.
+// Exemple examples/Library/video/lecteur-video.berkios.json : projet valide, bibliothèque embarquée, scripts sans diagnostic, session simulée.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { parseComponentScript, resolveScriptCommand, runComponentScriptSource, t
 import { clearActiveLibraries, setActiveLibraries } from "../src/model/library-registry.ts";
 import { isEmbeddedVideo, isVideoRef, newVideoState, readVideoProp, reduceVideo, videoPropOf } from "../src/model/video.ts";
 
-const raw = readFileSync(new URL("../../examples/application/media/lecteur-video.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/Library/video/lecteur-video.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const isBuiltin = (n: string) => resolveScriptCommand(n) !== undefined;

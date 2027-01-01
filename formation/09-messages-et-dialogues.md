@@ -67,7 +67,7 @@ quand clic
 - La commande après `alors` ne peut pas contenir elle-même `sinon`.
 - Dans l'application Flutter générée, les fenêtres s'ouvrent avec `showDialog` (Material) ; `message.modal` ouvert pendant `quand chargement` s'affiche au premier affichage de l'interface.
 
-Exemple complet : `examples/code-composants/14-messages-types.berkios.json`.
+Exemple complet : `examples/berkios-code/1.3/code-composants/14-messages-types.berkios.json`.
 
 ## Le même principe dans le langage `.bk` (v0.7.123)
 

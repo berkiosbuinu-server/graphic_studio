@@ -64,4 +64,4 @@ toutes les 250 ms
   temps-video "temps"
   progression-video "barre"
 ```
-L'exemple complet est dans `examples/application/media/lecteur-video.berkios.json`.
+L'exemple complet est dans `examples/Library/video/lecteur-video.berkios.json`.

@@ -61,7 +61,7 @@ Client FTP et FTPS (TLS explicite par défaut, certificat vérifié, fichiers lo
 
 ## mdLab — fichiers Markdown (moteur JavaScript)
 
-Lecture, écriture, génération et mise en forme de fichiers `.md` (CommonMark + GFM), rendu HTML assaini, outils d'analyse. Moteur dans `../mdlab/` (sans dépendance), référence `docs/mdlab.md`, application `../examples/application/markdown/`. **Pas encore exposé par une bibliothèque `.bkl` ni une commande native** (voir `docs/mdlab.md`, « Limites »).
+Lecture, écriture, génération et mise en forme de fichiers `.md` (CommonMark + GFM), rendu HTML assaini, outils d'analyse. Moteur dans `../mdlab/` (sans dépendance), référence `docs/mdlab.md`, application `../examples/Library/mdlab/`. **Pas encore exposé par une bibliothèque `.bkl` ni une commande native** (voir `docs/mdlab.md`, « Limites »).
 
 
 ## comptaLib — comptabilité en partie double (bibliothèque native)

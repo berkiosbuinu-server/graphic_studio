@@ -1,0 +1,6 @@
+PATCH BERKIOS GRAPHIC STUDIO - reclassement des exemples (inclut le patch adaptateur v2)
+
+1. Faire une copie du projet.
+2. SUPPRIMER le dossier « examples » actuel (sinon les anciens fichiers restent en double).
+3. Décompresser ce ZIP à la racine et remplacer les fichiers.
+4. Vos propres fichiers ajoutés dans examples/ sont à recopier depuis la copie.

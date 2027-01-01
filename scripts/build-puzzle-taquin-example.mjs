@@ -1,12 +1,12 @@
-// Génère examples/application/jeux/puzzle-taquin.berkios.json — puzzle coulissant 4×4 (taquin).
+// Génère examples/berkios-code/1.3/jeux/puzzle-taquin.berkios.json — puzzle coulissant 4×4 (taquin).
 // Usage : node scripts/build-puzzle-taquin-example.mjs   (depuis la racine du projet)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outFile = path.join(root, "examples/application/jeux/puzzle-taquin.berkios.json");
-const base = JSON.parse(readFileSync(path.join(root, "examples/evenements/01-compteur.berkios.json"), "utf8"));
+const outFile = path.join(root, "examples/berkios-code/1.3/jeux/puzzle-taquin.berkios.json");
+const base = JSON.parse(readFileSync(path.join(root, "examples/visuel/1.3/evenements/01-compteur.berkios.json"), "utf8"));
 const tplLabel = base.interfaces[0].widgets.find((w) => w.type === "label");
 const tplButton = base.interfaces[0].widgets.find((w) => w.type === "button");
 

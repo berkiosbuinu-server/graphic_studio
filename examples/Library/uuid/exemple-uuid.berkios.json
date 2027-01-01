@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Identifiant unique (bibliothèque uuid)",
+  "description": "Exemple de la bibliothèque « uuid ».",
+  "author": "BERKIOS GRAPHIC — Formation",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 480,
+    "height": 200,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 480,
+        "height": 200,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "essayer",
+          "name": "essayer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "sauvegarder",
+            "source": "quand clic\n  uuid4 \"$r\"\n  definir \"resultat\" \"$r\""
+          },
+          "text": "Essayer",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 24,
+          "width": 160,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "resultat",
+          "name": "resultat",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Résultat",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 88,
+          "width": 420,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "essayer",
+      "name": "essayer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "sauvegarder",
+        "source": "quand clic\n  uuid4 \"$r\"\n  definir \"resultat\" \"$r\""
+      },
+      "text": "Essayer",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 24,
+      "width": 160,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "resultat",
+      "name": "resultat",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Résultat",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 88,
+      "width": 420,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-24T00:00:00.000Z",
+  "updatedAt": "2026-10-24T00:00:00.000Z",
+  "libraries": [
+    {
+      "format": "berkios-library/1",
+      "id": "uuid",
+      "version": "1.0.0",
+      "title": "UUID",
+      "description": "Identifiants uniques universels (UUID), inspirés du module uuid de Python : génération v4 (standard, hexadécimal, URN, court, sécurisé, reproductible), UUID nul et maximal, validation, lecture de la version, normalisation et comparaison. 12 commandes en français, anglais, espagnol et swahili.",
+      "author": "BERKIOS",
+      "license": "MIT",
+      "permissions": [],
+      "commands": [
+        {
+          "id": "uuid4",
+          "names": [
+            "uuid4",
+            "nouvel-uuid",
+            "nuevo-uuid",
+            "uuid-mpya"
+          ],
+          "usage": "uuid4 \"Résultat\"",
+          "summary": "Génère un identifiant unique aléatoire (UUID version 4) comme uuid.uuid4() de Python, par exemple 3f2b8c1e-9a4d-4e57-b1c6-0d2f7a9e5b34.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "identifiant %1"
+          ]
+        },
+        {
+          "id": "uuid4-hex",
+          "names": [
+            "uuid4-hex",
+            "uuid-hexa",
+            "uuid-hexadecimal",
+            "uuid-heksadesimali"
+          ],
+          "usage": "uuid4-hex \"Résultat\"",
+          "summary": "UUID v4 sans tirets : 32 caractères hexadécimaux (uuid.uuid4().hex).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "identifiant %1",
+            "remplacer %1 \"-\" \"\""
+          ]
+        },
+        {
+          "id": "uuid-urn",
+          "names": [
+            "uuid-urn",
+            "urn-uuid",
+            "urn-de-uuid",
+            "urn-ya-uuid"
+          ],
+          "usage": "uuid-urn \"Résultat\"",
+          "summary": "UUID v4 au format URN : urn:uuid:… (uuid.uuid4().urn).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "identifiant \"$uuid_tmp\"",
+            "concatener %1 \"urn:uuid:\" \"$uuid_tmp\""
+          ]
+        },
+        {
+          "id": "uuid-court",
+          "names": [
+            "uuid-short",
+            "uuid-court",
+            "uuid-corto",
+            "uuid-fupi"
+          ],
+          "usage": "uuid-court \"Résultat\"",
+          "summary": "Identifiant court : les 8 premiers caractères d'un UUID v4. Pratique pour un code lisible, mais moins unique qu'un UUID complet.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "identifiant %1",
+            "sous-texte %1 1 8 %1"
+          ]
+        },
+        {
+          "id": "uuid4-secure",
+          "names": [
+            "uuid4-secure",
+            "uuid-securise",
+            "uuid-seguro",
+            "uuid-salama"
+          ],
+          "usage": "uuid4-secure \"Résultat\"",
+          "summary": "UUID v4 issu du générateur sécurisé de l'hôte (generer-identifiant) : à préférer pour un jeton ou une clé qui doit rester imprévisible.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "generer-identifiant %1"
+          ]
+        },
+        {
+          "id": "uuid4-seeded",
+          "names": [
+            "uuid4-seeded",
+            "uuid-graine",
+            "uuid-semilla",
+            "uuid-mbegu"
+          ],
+          "usage": "uuid4-seeded \"Résultat\"",
+          "summary": "UUID v4 tiré avec la graine courante (voir randomy.seed) : même graine, mêmes identifiants. Pour des tests reproductibles, jamais pour un secret.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "uuid-reproductible %1"
+          ]
+        },
+        {
+          "id": "uuid-nil",
+          "names": [
+            "uuid-nil",
+            "uuid-nul",
+            "uuid-nulo",
+            "uuid-tupu"
+          ],
+          "usage": "uuid-nil \"Résultat\"",
+          "summary": "L'UUID nul 00000000-0000-0000-0000-000000000000 (« aucun identifiant »).",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "set %1 \"00000000-0000-0000-0000-000000000000\""
+          ]
+        },
+        {
+          "id": "uuid-max",
+          "names": [
+            "uuid-max",
+            "uuid-maximal",
+            "uuid-maximo",
+            "uuid-upeo"
+          ],
+          "usage": "uuid-max \"Résultat\"",
+          "summary": "L'UUID maximal ffffffff-ffff-ffff-ffff-ffffffffffff.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "set %1 \"ffffffff-ffff-ffff-ffff-ffffffffffff\""
+          ]
+        },
+        {
+          "id": "uuid-valide",
+          "names": [
+            "is-uuid",
+            "uuid-valide",
+            "uuid-valido",
+            "uuid-halali"
+          ],
+          "usage": "uuid-valide \"Source\" \"Résultat\"",
+          "summary": "Écrit true si la source est un UUID de forme 8-4-4-4-12 chiffres hexadécimaux (majuscules ou minuscules), sinon false.",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "correspond %1 \"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$\" %2"
+          ]
+        },
+        {
+          "id": "uuid-version",
+          "names": [
+            "uuid-version",
+            "version-uuid",
+            "version-del-uuid",
+            "toleo-la-uuid"
+          ],
+          "usage": "uuid-version \"Source\" \"Résultat\"",
+          "summary": "Écrit la version de l'UUID (1 à 8 ; 4 pour un UUID aléatoire). Arrête le script si la source n'est pas un UUID valide.",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "correspond %1 \"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$\" \"$uuid_ok\"",
+            "verifier \"$uuid_ok\" == \"true\" \"UUID invalide : 8-4-4-4-12 chiffres hexadécimaux attendus.\"",
+            "sous-texte %1 15 1 %2"
+          ]
+        },
+        {
+          "id": "uuid-normaliser",
+          "names": [
+            "uuid-normalize",
+            "uuid-normaliser",
+            "uuid-normalizar",
+            "uuid-sanifisha"
+          ],
+          "usage": "uuid-normaliser \"Cible\"",
+          "summary": "Met l'UUID de la cible en minuscules, sans espaces, accolades {…} ni préfixe urn:uuid:.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "nettoyer %1",
+            "minuscules %1",
+            "supprimer-texte %1 \"urn:uuid:\"",
+            "supprimer-texte %1 \"{\"",
+            "supprimer-texte %1 \"}\""
+          ]
+        },
+        {
+          "id": "uuid-egal",
+          "names": [
+            "uuid-equal",
+            "uuid-egal",
+            "uuid-igual",
+            "uuid-sawa"
+          ],
+          "usage": "uuid-egal \"A\" \"B\" \"Résultat\"",
+          "summary": "Écrit true si deux UUID sont identiques, sans tenir compte de la casse, des accolades ni du préfixe urn:uuid:.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "concatener \"$uuid_a\" %1",
+            "concatener \"$uuid_b\" %2",
+            "nettoyer \"$uuid_a\"",
+            "minuscules \"$uuid_a\"",
+            "supprimer-texte \"$uuid_a\" \"urn:uuid:\"",
+            "supprimer-texte \"$uuid_a\" \"{\"",
+            "supprimer-texte \"$uuid_a\" \"}\"",
+            "nettoyer \"$uuid_b\"",
+            "minuscules \"$uuid_b\"",
+            "supprimer-texte \"$uuid_b\" \"urn:uuid:\"",
+            "supprimer-texte \"$uuid_b\" \"{\"",
+            "supprimer-texte \"$uuid_b\" \"}\"",
+            "egalite-securisee \"$uuid_a\" \"$uuid_b\" %3"
+          ]
+        }
+      ]
+    }
+  ]
+}

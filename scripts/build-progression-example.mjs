@@ -1,13 +1,13 @@
-// Génère examples/application/progression/atelier-progression.berkios.json — application de démonstration des 12 styles de barre de progression.
+// Génère examples/berkios-code/1.3/progression/atelier-progression.berkios.json — application de démonstration des 12 styles de barre de progression.
 // Usage : node scripts/build-progression-example.mjs   (depuis la racine du projet)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outFile = path.join(root, "examples/application/progression/atelier-progression.berkios.json");
-const base = JSON.parse(readFileSync(path.join(root, "examples/chargement-bienvenue.berkios.json"), "utf8"));
-const counter = JSON.parse(readFileSync(path.join(root, "examples/evenements/01-compteur.berkios.json"), "utf8"));
+const outFile = path.join(root, "examples/berkios-code/1.3/progression/atelier-progression.berkios.json");
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/chargement-bienvenue.berkios.json"), "utf8"));
+const counter = JSON.parse(readFileSync(path.join(root, "examples/visuel/1.3/evenements/01-compteur.berkios.json"), "utf8"));
 const tplProgress = base.interfaces[0].widgets.find((w) => w.componentId === "layout.linearprogress");
 const tplLabel = counter.interfaces[0].widgets.find((w) => w.type === "label");
 const tplButton = counter.interfaces[0].widgets.find((w) => w.type === "button");

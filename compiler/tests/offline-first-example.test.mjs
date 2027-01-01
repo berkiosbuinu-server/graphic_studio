@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { demarrerApplication } from '../../examples/application/offline-first/demo.mjs';
-import { brancherRendu } from '../../examples/application/offline-first/rapports-rendu.mjs';
+import { demarrerApplication } from '../../examples/berkios-core/offline-first/demo.mjs';
+import { brancherRendu } from '../../examples/berkios-core/offline-first/rapports-rendu.mjs';
 
 const HEURE = 3600e3;
 const ecrire = (host, n, version = n) => host.call('sync_manager', 'enregistrerEcriture', ['clients', 'upsert', { id: n, nom: `Client ${n}` }, version]);

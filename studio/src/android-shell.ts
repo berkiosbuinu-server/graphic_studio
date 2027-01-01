@@ -7,7 +7,7 @@
  *  - Rails de fenêtres d'outils verticaux (gauche : Projet / Interfaces / Palette / Calques ; droite : Propriétés),
  *    une seule fenêtre d'outils par côté, comme « Project » ou « Attributes » dans Android Studio.
  *  - Barre d'outils de l'éditeur (mode, appareil simulé, zoom, aimantation, grille) au-dessus du canevas.
- *  - Menu déroulant du ruban (Exécuter, Émulateur, Design app) ; l'émulateur s'ouvre dans un panneau du bas, comme VS Code.
+ *  - Menu déroulant du ruban (Exécuter, Émulateur) ; l'émulateur s'ouvre dans un panneau du bas, comme VS Code.
  *  - ≤ 1180 px : fenêtres d'outils en tiroirs ; ≤ 600 px : barre de navigation basse + feuilles du bas,
  *    ruban « à la demande » et menu ⋮ pour les réglages secondaires.
  *
@@ -226,7 +226,7 @@ function buildTitlebar(titlebar: HTMLElement) {
   });
 }
 
-// ───────────────────────── Ruban : menu déroulant Exécuter / Émulateur / Design app ─────────────────────────
+// ───────────────────────── Ruban : menu déroulant Exécuter / Émulateur ─────────────────────────
 
 function initRibbonMenu() {
   const wrap = q("#rb-menu");
@@ -263,7 +263,7 @@ function initRibbonMenu() {
   q("#rb-menu-main")?.addEventListener("click", () => { setOpen(false); runApp(); });
   q("#rb-menu-run")?.addEventListener("click", () => { setOpen(false); runApp(); });
   q("#rb-menu-emulator")?.addEventListener("click", () => { setOpen(false); toggleEmulatorDock(); });
-  q("#btn-app-design")?.addEventListener("click", () => setOpen(false)); // main.ts ouvre la boîte de dialogue
+  
   window.addEventListener("berkios:emulator-dock", syncEmulatorItem);
 
   document.addEventListener("click", (e) => { if (!pop.hidden && !(e.target as HTMLElement).closest("#rb-menu")) setOpen(false); });

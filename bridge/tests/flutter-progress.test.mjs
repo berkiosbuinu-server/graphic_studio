@@ -12,7 +12,7 @@ import { checkDartStructure, checkPrivateCallScope } from "./dart-structure.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const progressDart = readFileSync(path.join(root, "bridge/runtime/berkios_progress.dart"), "utf8");
-const example = JSON.parse(readFileSync(path.join(root, "examples/application/progression/atelier-progression.berkios.json"), "utf8"));
+const example = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/progression/atelier-progression.berkios.json"), "utf8"));
 const STYLES = ["linear", "striped", "playstore", "segments", "dots", "steps", "battery", "circular", "snake", "clock", "gauge", "wave"];
 
 test("le moteur Dart des styles est structurellement valide et porte les 12 styles du Studio", () => {

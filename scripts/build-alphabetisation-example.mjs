@@ -1,4 +1,4 @@
-// Génère examples/application/education/alphabetisation-syllabique.berkios.json
+// Génère examples/berkios-code/1.3/education/alphabetisation-syllabique.berkios.json
 // Application d'alphabétisation (méthode syllabique) : alphabet, syllabes, mots, écriture, dictée, jeux.
 // Usage : node scripts/build-alphabetisation-example.mjs   (depuis la racine du projet)
 // Le contenu pédagogique (consonnes, voyelles, mots) est défini en haut de ce fichier : modifiez-le puis régénérez.
@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outFile = path.join(root, "examples/application/education/alphabetisation-syllabique.berkios.json");
-const base = JSON.parse(readFileSync(path.join(root, "examples/evenements/01-compteur.berkios.json"), "utf8"));
+const outFile = path.join(root, "examples/berkios-code/1.3/education/alphabetisation-syllabique.berkios.json");
+const base = JSON.parse(readFileSync(path.join(root, "examples/visuel/1.3/evenements/01-compteur.berkios.json"), "utf8"));
 const tplLabel = base.interfaces[0].widgets.find((w) => w.type === "label");
 const tplButton = base.interfaces[0].widgets.find((w) => w.type === "button");
 const tplInput = base.interfaces[0].widgets.find((w) => w.type === "input");

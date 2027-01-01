@@ -139,7 +139,7 @@ test("les noms existent en français, anglais, espagnol et swahili, ainsi que la
 import { parseProject } from "../src/model/project.ts";
 
 function openExample(file: string) {
-  const project: any = (parseProject(JSON.parse(readFileSync(new URL(`../../examples/bibliotheques/${file}`, import.meta.url), "utf8"))) as any).project;
+  const project: any = (parseProject(JSON.parse(readFileSync(new URL(`../../examples/Library/${file}`, import.meta.url), "utf8"))) as any).project;
   setActiveLibraries(project.libraries, isBuiltin);
   const values = new Map<string, string>(project.widgets.filter((w: any) => w.type === "input").map((w: any) => [w.id, ""]));
   const store: Record<string, string> = {};
@@ -157,7 +157,7 @@ function openExample(file: string) {
 }
 
 test("exemple 03 : navigation, progression, signets, mémorisation puis reprise", () => {
-  const app = openExample("03-liseuse-pdf.berkios.json");
+  const app = openExample("pdfreader/03-liseuse-pdf.berkios.json");
   try {
     assert.equal(app.press("titre", "load").ok, true);
     assert.equal(app.values.get("total"), "12");
@@ -184,7 +184,7 @@ test("exemple 03 : navigation, progression, signets, mémorisation puis reprise"
 });
 
 test("exemple 04 : temps restant, citation, copie et export", async () => {
-  const app = openExample("04-fiche-lecture-pdf.berkios.json");
+  const app = openExample("pdfreader/04-fiche-lecture-pdf.berkios.json");
   try {
     assert.equal(app.press("titre", "load").ok, true);
     assert.equal(app.values.get("total"), "40");

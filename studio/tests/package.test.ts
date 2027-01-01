@@ -38,7 +38,7 @@ test("le paquet refuse les enveloppes d’un format inconnu", async () => {
 
 test("l’exemple empaqueté dashboard-commercial.berkios est lisible et vérifié", async () => {
   const { readFile } = await import("node:fs/promises");
-  const raw = JSON.parse(await readFile(new URL("../../examples/dashboard-commercial.berkios", import.meta.url), "utf8"));
+  const raw = JSON.parse(await readFile(new URL("../../examples/visuel/1.2/dashboard-commercial.berkios", import.meta.url), "utf8"));
   const result = await readBerkiosPackage(raw);
   assert.equal(result.ok, true);
   if (result.ok) {

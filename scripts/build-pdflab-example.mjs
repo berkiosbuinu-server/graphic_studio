@@ -1,4 +1,4 @@
-// Génère examples/application/pdf/pdflab-facture.berkios.json : générateur de facture PDF construit avec la bibliothèque « pdflab ».
+// Génère examples/Library/pdflab/pdflab-facture.berkios.json : générateur de facture PDF construit avec la bibliothèque « pdflab ».
 // Usage : node scripts/build-requeto-example.mjs   (depuis la racine du projet)
 // L'exemple embarque la bibliothèque (libraries-repo/libraries/pdflab.bkl) : il s'ouvre sans rien installer.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(root, "examples/application/pdf");
+const outDir = path.join(root, "examples/Library/pdflab");
 mkdirSync(outDir, { recursive: true });
-const base = JSON.parse(readFileSync(path.join(root, "examples/application-meteo.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/application-meteo.berkios.json"), "utf8"));
 const lib = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/pdflab.bkl"), "utf8"));
 const tpl = base.interfaces[0].widgets.find((w) => w.id === "titre");
 const inTpl = base.interfaces[0].widgets.find((w) => w.id === "ville");
@@ -70,4 +70,4 @@ const project = {
   createdAt: "2026-11-09T00:00:00.000Z", updatedAt: "2026-11-09T00:00:00.000Z",
 };
 writeFileSync(path.join(outDir, "pdflab-facture.berkios.json"), JSON.stringify(project, null, 2) + "\n");
-console.log(`✓ examples/application/pdf/pdflab-facture.berkios.json (${widgets.length} composants, bibliothèque pdflab ${lib.version})`);
+console.log(`✓ examples/Library/pdflab/pdflab-facture.berkios.json (${widgets.length} composants, bibliothèque pdflab ${lib.version})`);

@@ -37,7 +37,7 @@ for (const f of readdirSync(join(root, "protocol", "vectors")).filter((n) => n.e
 }
 
 test("buildInit : projet exemple multi-interfaces", () => {
-  const p = JSON.parse(readFileSync(join(root, "examples", "multi-interface.berkios.json"), "utf8"));
+  const p = JSON.parse(readFileSync(join(root, "examples", "visuel", "1.2", "multi-interface.berkios.json"), "utf8"));
   const init = buildInit(p);
   assert.equal(init.interfaces.length, p.interfaces.length);
   assert.ok(init.interfaces.some((i) => i.id === init.app.mainInterfaceId));
@@ -66,7 +66,7 @@ test("moteur statique : hello → init, clic → goto/patch/toast", () => {
 });
 
 test("processus stdio : le moteur répond sur stdout", async () => {
-  const proc = spawn(process.execPath, [join(root, "protocol", "static-backend.mjs"), join(root, "examples", "multi-interface.berkios.json")]);
+  const proc = spawn(process.execPath, [join(root, "protocol", "static-backend.mjs"), join(root, "examples", "visuel", "1.2", "multi-interface.berkios.json")]);
   let buf = "";
   const got = new Promise((res, rej) => {
     proc.stdout.on("data", (d) => { buf += d; if (buf.includes("\n")) res(buf.split("\n")[0]); });

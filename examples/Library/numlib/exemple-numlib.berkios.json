@@ -1,0 +1,2577 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Calcul matriciel (bibliothèque numlib)",
+  "description": "Exemple de la bibliothèque « numlib ».",
+  "author": "BERKIOS GRAPHIC — Formation",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 480,
+    "height": 200,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 480,
+        "height": 200,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "essayer",
+          "name": "essayer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "sauvegarder",
+            "source": "quand clic\n  set \"$a\" \"1, 2; 3, 4\"\n  np_sum \"$r\" \"$a\"\n  definir \"resultat\" \"$r\""
+          },
+          "text": "Essayer",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 24,
+          "width": 160,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "resultat",
+          "name": "resultat",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Résultat",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 88,
+          "width": 420,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "essayer",
+      "name": "essayer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "sauvegarder",
+        "source": "quand clic\n  set \"$a\" \"1, 2; 3, 4\"\n  np_sum \"$r\" \"$a\"\n  definir \"resultat\" \"$r\""
+      },
+      "text": "Essayer",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 24,
+      "width": 160,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "resultat",
+      "name": "resultat",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Résultat",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 88,
+      "width": 420,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-24T00:00:00.000Z",
+  "updatedAt": "2026-10-24T00:00:00.000Z",
+  "libraries": [
+    {
+      "format": "berkios-library/1",
+      "id": "numlib",
+      "version": "1.0.0",
+      "title": "numLib",
+      "description": "Équivalent de NumPy : tableaux numériques N-D (vecteurs, matrices, tenseurs), diffusion, axes, tranches, statistiques, tri, ensembles, algèbre linéaire (det, inv, solve, qr, svd, eigh…), polynômes, interpolation. 164 commandes sous leur nom NumPy et en français.",
+      "author": "BERKIOS",
+      "license": "MIT",
+      "permissions": [],
+      "commands": [
+        {
+          "id": "array",
+          "names": [
+            "array",
+            "tableau-num",
+            "creer-tableau"
+          ],
+          "usage": "array \"Résultat\" \"Texte\"",
+          "summary": "Lit un tableau (« 1, 2; 3, 4 » ou « [[1, 2], [3, 4]] ») et le réécrit proprement (true/false deviennent 1/0). Style crochets si le texte en contient.",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-array %*"
+          ]
+        },
+        {
+          "id": "zeros",
+          "names": [
+            "zeros",
+            "zeros-tableau"
+          ],
+          "usage": "zeros \"Résultat\" \"forme\"",
+          "summary": "Tableau de zéros ; forme « 3 » ou « 2, 3 » (numpy.zeros).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-zeros %*"
+          ]
+        },
+        {
+          "id": "ones",
+          "names": [
+            "ones",
+            "uns-tableau"
+          ],
+          "usage": "ones \"Résultat\" \"forme\"",
+          "summary": "Tableau de uns (numpy.ones).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-ones %*"
+          ]
+        },
+        {
+          "id": "full",
+          "names": [
+            "full",
+            "tableau-rempli"
+          ],
+          "usage": "full \"Résultat\" \"forme\" valeur",
+          "summary": "Tableau rempli d'une valeur (numpy.full).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-full %*"
+          ]
+        },
+        {
+          "id": "eye",
+          "names": [
+            "eye",
+            "identity",
+            "identite",
+            "matrice-unite"
+          ],
+          "usage": "eye \"Résultat\" n [m] [k=d]",
+          "summary": "Matrice identité n×m avec la diagonale décalée de k (numpy.eye ; identity n = eye n).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-eye %*"
+          ]
+        },
+        {
+          "id": "arange",
+          "names": [
+            "arange",
+            "suite",
+            "plage"
+          ],
+          "usage": "arange \"Résultat\" [début] fin [pas]",
+          "summary": "Suite régulière : arange 5 → 0..4 ; arange 2 10 3 → 2, 5, 8 (fin exclue, numpy.arange).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-arange %*"
+          ]
+        },
+        {
+          "id": "linspace",
+          "names": [
+            "linspace",
+            "suite-lineaire"
+          ],
+          "usage": "linspace \"Résultat\" début fin [nombre] [endpoint=false]",
+          "summary": "Nombre de points régulièrement espacés (50 par défaut), fin incluse sauf endpoint=false (numpy.linspace).",
+          "minArgs": 3,
+          "maxArgs": 5,
+          "body": [
+            "np-linspace %*"
+          ]
+        },
+        {
+          "id": "logspace",
+          "names": [
+            "logspace",
+            "suite-log"
+          ],
+          "usage": "logspace \"Résultat\" début fin [nombre] [base=b]",
+          "summary": "Points espacés en échelle logarithmique : base^début … base^fin (numpy.logspace).",
+          "minArgs": 3,
+          "maxArgs": 5,
+          "body": [
+            "np-logspace %*"
+          ]
+        },
+        {
+          "id": "diag",
+          "names": [
+            "diag",
+            "diagonale"
+          ],
+          "usage": "diag \"Résultat\" \"Tableau\" [k=d]",
+          "summary": "Vecteur → matrice diagonale ; matrice → sa diagonale d (numpy.diag).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-diag %*"
+          ]
+        },
+        {
+          "id": "tril",
+          "names": [
+            "tril",
+            "triangle-inferieur"
+          ],
+          "usage": "tril \"Résultat\" \"Tableau\" [k=d]",
+          "summary": "Garde le triangle inférieur (zéro au-dessus de la diagonale d) (numpy.tril).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-tril %*"
+          ]
+        },
+        {
+          "id": "triu",
+          "names": [
+            "triu",
+            "triangle-superieur"
+          ],
+          "usage": "triu \"Résultat\" \"Tableau\" [k=d]",
+          "summary": "Garde le triangle supérieur (zéro sous la diagonale d) (numpy.triu).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-triu %*"
+          ]
+        },
+        {
+          "id": "zeros-like",
+          "names": [
+            "zeros_like",
+            "zeros-comme"
+          ],
+          "usage": "zeros_like \"Résultat\" \"Tableau\"",
+          "summary": "Zéros de la même forme que le tableau (numpy.zeros_like).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-zeros-like %*"
+          ]
+        },
+        {
+          "id": "ones-like",
+          "names": [
+            "ones_like",
+            "uns-comme"
+          ],
+          "usage": "ones_like \"Résultat\" \"Tableau\"",
+          "summary": "Uns de la même forme que le tableau (numpy.ones_like).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-ones-like %*"
+          ]
+        },
+        {
+          "id": "rand",
+          "names": [
+            "rand",
+            "aleatoire-uniforme"
+          ],
+          "usage": "rand \"Résultat\" [\"forme\"]",
+          "summary": "Réels uniformes dans [0, 1) ; même générateur à graine que Randomy (graine-aleatoire / seed), mais pas les mêmes tirages que NumPy.",
+          "minArgs": 1,
+          "maxArgs": 2,
+          "body": [
+            "np-rand %*"
+          ]
+        },
+        {
+          "id": "randn",
+          "names": [
+            "randn",
+            "aleatoire-normal"
+          ],
+          "usage": "randn \"Résultat\" [\"forme\"]",
+          "summary": "Réels de loi normale centrée réduite (générateur à graine de Randomy).",
+          "minArgs": 1,
+          "maxArgs": 2,
+          "body": [
+            "np-randn %*"
+          ]
+        },
+        {
+          "id": "random-randint",
+          "names": [
+            "random_randint",
+            "entiers-aleatoires"
+          ],
+          "usage": "random_randint \"Résultat\" bas [haut] [\"forme\"]",
+          "summary": "Entiers aléatoires dans [bas, haut) ; avec une seule borne : [0, bas) (numpy.random.randint).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-random-randint %*"
+          ]
+        },
+        {
+          "id": "random-choice",
+          "names": [
+            "random_choice",
+            "choix-aleatoire-np"
+          ],
+          "usage": "random_choice \"Résultat\" \"Tableau\" [taille] [replace=false]",
+          "summary": "Tire des éléments du vecteur (ou de 0..n-1 si un entier est donné), avec remise par défaut (numpy.random.choice).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-random-choice %*"
+          ]
+        },
+        {
+          "id": "permutation",
+          "names": [
+            "permutation",
+            "np_permutation",
+            "permuter-aleatoire"
+          ],
+          "usage": "permutation \"Résultat\" \"Tableau\"",
+          "summary": "Mélange aléatoire : un entier n donne une permutation de 0..n-1 ; un tableau est mélangé le long de son premier axe (numpy.random.permutation).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-permutation %*"
+          ]
+        },
+        {
+          "id": "shape",
+          "names": [
+            "shape",
+            "forme"
+          ],
+          "usage": "shape \"Résultat\" \"Tableau\"",
+          "summary": "Dimensions du tableau (« 2, 3 »).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-shape %*"
+          ]
+        },
+        {
+          "id": "ndim",
+          "names": [
+            "ndim",
+            "dimensions"
+          ],
+          "usage": "ndim \"Résultat\" \"Tableau\"",
+          "summary": "Nombre de dimensions (0 pour un scalaire, 1 vecteur, 2 matrice).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-ndim %*"
+          ]
+        },
+        {
+          "id": "size",
+          "names": [
+            "size",
+            "taille"
+          ],
+          "usage": "size \"Résultat\" \"Tableau\"",
+          "summary": "Nombre total de valeurs.",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-size %*"
+          ]
+        },
+        {
+          "id": "reshape",
+          "names": [
+            "reshape",
+            "remodeler"
+          ],
+          "usage": "reshape \"Résultat\" \"Tableau\" \"forme\"",
+          "summary": "Change la forme sans changer les valeurs ; un -1 est calculé (« -1, 2 »).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-reshape %*"
+          ]
+        },
+        {
+          "id": "ravel",
+          "names": [
+            "ravel",
+            "flatten",
+            "aplatir"
+          ],
+          "usage": "ravel \"Résultat\" \"Tableau\"",
+          "summary": "Aplatit en vecteur, ligne après ligne (numpy.ravel / flatten).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-ravel %*"
+          ]
+        },
+        {
+          "id": "transpose",
+          "names": [
+            "transpose",
+            "transposer"
+          ],
+          "usage": "transpose \"Résultat\" \"Tableau\" [\"axes\"]",
+          "summary": "Transposée ; en 3D et plus, ordre des axes optionnel (« 1, 0, 2 »).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-transpose %*"
+          ]
+        },
+        {
+          "id": "swapaxes",
+          "names": [
+            "swapaxes",
+            "echanger-axes"
+          ],
+          "usage": "swapaxes \"Résultat\" \"Tableau\" axe1 axe2",
+          "summary": "Échange deux axes (numpy.swapaxes).",
+          "minArgs": 4,
+          "maxArgs": 4,
+          "body": [
+            "np-swapaxes %*"
+          ]
+        },
+        {
+          "id": "expand-dims",
+          "names": [
+            "expand_dims",
+            "ajouter-axe"
+          ],
+          "usage": "expand_dims \"Résultat\" \"Tableau\" axe",
+          "summary": "Insère un axe de taille 1 (numpy.expand_dims).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-expand-dims %*"
+          ]
+        },
+        {
+          "id": "squeeze",
+          "names": [
+            "squeeze",
+            "retirer-axes"
+          ],
+          "usage": "squeeze \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Supprime les axes de taille 1 (tous, ou celui indiqué).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-squeeze %*"
+          ]
+        },
+        {
+          "id": "concatenate",
+          "names": [
+            "concatenate",
+            "concat-np",
+            "concatener-np"
+          ],
+          "usage": "concatenate \"Résultat\" \"A\" \"B\" … [axis=n]",
+          "summary": "Assemble des tableaux le long d'un axe existant (0 par défaut ; axis=none aplatit) — jusqu'à 7 tableaux.",
+          "minArgs": 3,
+          "maxArgs": 9,
+          "body": [
+            "np-concatenate %*"
+          ]
+        },
+        {
+          "id": "stack",
+          "names": [
+            "stack",
+            "empiler"
+          ],
+          "usage": "stack \"Résultat\" \"A\" \"B\" … [axis=n]",
+          "summary": "Empile des tableaux de même forme sur un NOUVEL axe (0 par défaut).",
+          "minArgs": 3,
+          "maxArgs": 9,
+          "body": [
+            "np-stack %*"
+          ]
+        },
+        {
+          "id": "vstack",
+          "names": [
+            "vstack",
+            "empiler-lignes"
+          ],
+          "usage": "vstack \"Résultat\" \"A\" \"B\" …",
+          "summary": "Empile verticalement (les vecteurs deviennent des lignes).",
+          "minArgs": 3,
+          "maxArgs": 9,
+          "body": [
+            "np-vstack %*"
+          ]
+        },
+        {
+          "id": "hstack",
+          "names": [
+            "hstack",
+            "empiler-colonnes"
+          ],
+          "usage": "hstack \"Résultat\" \"A\" \"B\" …",
+          "summary": "Empile horizontalement (colle les colonnes ; vecteurs bout à bout).",
+          "minArgs": 3,
+          "maxArgs": 9,
+          "body": [
+            "np-hstack %*"
+          ]
+        },
+        {
+          "id": "flip",
+          "names": [
+            "flip",
+            "inverser-ordre"
+          ],
+          "usage": "flip \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Inverse l'ordre des éléments le long d'un axe (tous les axes par défaut).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-flip %*"
+          ]
+        },
+        {
+          "id": "roll",
+          "names": [
+            "roll",
+            "np_roll",
+            "decaler"
+          ],
+          "usage": "roll \"Résultat\" \"Tableau\" décalage [axis=n]",
+          "summary": "Décalage circulaire ; sans axe, le tableau est aplati puis remis en forme.",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-roll %*"
+          ]
+        },
+        {
+          "id": "repeat",
+          "names": [
+            "repeat",
+            "np_repeat",
+            "repeter-elements"
+          ],
+          "usage": "repeat \"Résultat\" \"Tableau\" fois [axis=n]",
+          "summary": "Répète chaque élément (fois : un entier, ou un vecteur — un nombre par élément).",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-repeat %*"
+          ]
+        },
+        {
+          "id": "tile",
+          "names": [
+            "tile",
+            "paver"
+          ],
+          "usage": "tile \"Résultat\" \"Tableau\" \"fois\"",
+          "summary": "Répète le tableau entier (fois : « 3 » ou « 2, 3 ») (numpy.tile).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-tile %*"
+          ]
+        },
+        {
+          "id": "delete",
+          "names": [
+            "delete",
+            "supprimer-elements"
+          ],
+          "usage": "delete \"Résultat\" \"Tableau\" \"indices\" [axis=n]",
+          "summary": "Supprime des éléments (ou lignes/colonnes avec axis) par indice (numpy.delete).",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-delete %*"
+          ]
+        },
+        {
+          "id": "item",
+          "names": [
+            "item",
+            "element-np"
+          ],
+          "usage": "item \"Résultat\" \"Tableau\" i [j …]",
+          "summary": "Valeur à la position donnée (un indice par dimension, à partir de 0 ; -1 = dernier).",
+          "minArgs": 3,
+          "maxArgs": 9,
+          "body": [
+            "np-item %*"
+          ]
+        },
+        {
+          "id": "slice",
+          "names": [
+            "slice",
+            "tranche"
+          ],
+          "usage": "slice \"Résultat\" \"Tableau\" \"indexation\"",
+          "summary": "Extrait comme a[...] en Python : « 1:3, ::2 », « -1 », « ..., 0 » ; un entier retire sa dimension.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-slice %*"
+          ]
+        },
+        {
+          "id": "setitem",
+          "names": [
+            "setitem",
+            "modifier-element"
+          ],
+          "usage": "setitem \"Tableau\" \"indexation\" valeur",
+          "summary": "Équivalent de a[...] = valeur : remplace la zone désignée (« 0, 1:3 ») par un nombre ou un tableau diffusable ; modifie le tableau cible.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-setitem %*"
+          ]
+        },
+        {
+          "id": "take",
+          "names": [
+            "take",
+            "prendre"
+          ],
+          "usage": "take \"Résultat\" \"Tableau\" \"indices\" [axis=n]",
+          "summary": "Éléments aux indices donnés, sur un axe ou dans le tableau aplati (numpy.take).",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-take %*"
+          ]
+        },
+        {
+          "id": "mask",
+          "names": [
+            "mask",
+            "filtrer-masque"
+          ],
+          "usage": "mask \"Résultat\" \"Tableau\" \"masque\"",
+          "summary": "a[masque] : garde les éléments où le masque (0/1, true/false) est vrai ; résultat à une dimension.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-mask %*"
+          ]
+        },
+        {
+          "id": "where",
+          "names": [
+            "where",
+            "selectionner"
+          ],
+          "usage": "where \"Résultat\" \"condition\" \"si-vrai\" \"si-faux\"",
+          "summary": "Choisit terme à terme : valeur de si-vrai là où la condition est non nulle, sinon de si-faux (numpy.where).",
+          "minArgs": 4,
+          "maxArgs": 4,
+          "body": [
+            "np-where %*"
+          ]
+        },
+        {
+          "id": "argwhere",
+          "names": [
+            "argwhere",
+            "positions-non-nulles"
+          ],
+          "usage": "argwhere \"Résultat\" \"Tableau\"",
+          "summary": "Positions (une ligne par élément) des valeurs non nulles (numpy.argwhere).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-argwhere %*"
+          ]
+        },
+        {
+          "id": "abs",
+          "names": [
+            "abs",
+            "np_abs",
+            "valeur-absolue"
+          ],
+          "usage": "abs \"Résultat\" \"Tableau\"",
+          "summary": "Valeur absolue. Appliquée à chaque valeur (numpy.abs).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-abs %*"
+          ]
+        },
+        {
+          "id": "sqrt",
+          "names": [
+            "sqrt",
+            "np_sqrt",
+            "racine-carree"
+          ],
+          "usage": "sqrt \"Résultat\" \"Tableau\"",
+          "summary": "Racine carrée (nan pour un négatif). Appliquée à chaque valeur (numpy.sqrt).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-sqrt %*"
+          ]
+        },
+        {
+          "id": "cbrt",
+          "names": [
+            "cbrt",
+            "racine-cubique-np"
+          ],
+          "usage": "cbrt \"Résultat\" \"Tableau\"",
+          "summary": "Racine cubique. Appliquée à chaque valeur (numpy.cbrt).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-cbrt %*"
+          ]
+        },
+        {
+          "id": "square",
+          "names": [
+            "square",
+            "carre"
+          ],
+          "usage": "square \"Résultat\" \"Tableau\"",
+          "summary": "Carré. Appliquée à chaque valeur (numpy.square).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-square %*"
+          ]
+        },
+        {
+          "id": "exp",
+          "names": [
+            "exp",
+            "np_exp",
+            "exponentielle-np"
+          ],
+          "usage": "exp \"Résultat\" \"Tableau\"",
+          "summary": "Exponentielle e^x. Appliquée à chaque valeur (numpy.exp).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-exp %*"
+          ]
+        },
+        {
+          "id": "expm1",
+          "names": [
+            "expm1",
+            "np_expm1",
+            "exponentielle-moins-un-np"
+          ],
+          "usage": "expm1 \"Résultat\" \"Tableau\"",
+          "summary": "e^x − 1 (précis près de 0). Appliquée à chaque valeur (numpy.expm1).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-expm1 %*"
+          ]
+        },
+        {
+          "id": "log",
+          "names": [
+            "log",
+            "np_log",
+            "logarithme-neperien-np"
+          ],
+          "usage": "log \"Résultat\" \"Tableau\"",
+          "summary": "Logarithme népérien. Appliquée à chaque valeur (numpy.log).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-log %*"
+          ]
+        },
+        {
+          "id": "log2",
+          "names": [
+            "log2",
+            "np_log2",
+            "logarithme-base2"
+          ],
+          "usage": "log2 \"Résultat\" \"Tableau\"",
+          "summary": "Logarithme base 2. Appliquée à chaque valeur (numpy.log2).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-log2 %*"
+          ]
+        },
+        {
+          "id": "log10",
+          "names": [
+            "log10",
+            "np_log10",
+            "logarithme-decimal"
+          ],
+          "usage": "log10 \"Résultat\" \"Tableau\"",
+          "summary": "Logarithme décimal. Appliquée à chaque valeur (numpy.log10).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-log10 %*"
+          ]
+        },
+        {
+          "id": "log1p",
+          "names": [
+            "log1p",
+            "np_log1p",
+            "logarithme-un-plus"
+          ],
+          "usage": "log1p \"Résultat\" \"Tableau\"",
+          "summary": "ln(1 + x) (précis près de 0). Appliquée à chaque valeur (numpy.log1p).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-log1p %*"
+          ]
+        },
+        {
+          "id": "sin",
+          "names": [
+            "sin",
+            "np_sin",
+            "sinus-np"
+          ],
+          "usage": "sin \"Résultat\" \"Tableau\"",
+          "summary": "Sinus (radians). Appliquée à chaque valeur (numpy.sin).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-sin %*"
+          ]
+        },
+        {
+          "id": "cos",
+          "names": [
+            "cos",
+            "np_cos",
+            "cosinus-np"
+          ],
+          "usage": "cos \"Résultat\" \"Tableau\"",
+          "summary": "Cosinus (radians). Appliquée à chaque valeur (numpy.cos).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-cos %*"
+          ]
+        },
+        {
+          "id": "tan",
+          "names": [
+            "tan",
+            "np_tan",
+            "tangente-np"
+          ],
+          "usage": "tan \"Résultat\" \"Tableau\"",
+          "summary": "Tangente (radians). Appliquée à chaque valeur (numpy.tan).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-tan %*"
+          ]
+        },
+        {
+          "id": "arcsin",
+          "names": [
+            "arcsin",
+            "arc-sinus"
+          ],
+          "usage": "arcsin \"Résultat\" \"Tableau\"",
+          "summary": "Arc sinus (radians). Appliquée à chaque valeur (numpy.arcsin).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-arcsin %*"
+          ]
+        },
+        {
+          "id": "arccos",
+          "names": [
+            "arccos",
+            "arc-cosinus"
+          ],
+          "usage": "arccos \"Résultat\" \"Tableau\"",
+          "summary": "Arc cosinus (radians). Appliquée à chaque valeur (numpy.arccos).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-arccos %*"
+          ]
+        },
+        {
+          "id": "arctan",
+          "names": [
+            "arctan",
+            "arc-tangente"
+          ],
+          "usage": "arctan \"Résultat\" \"Tableau\"",
+          "summary": "Arc tangente (radians). Appliquée à chaque valeur (numpy.arctan).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-arctan %*"
+          ]
+        },
+        {
+          "id": "sinh",
+          "names": [
+            "sinh",
+            "np_sinh",
+            "sinus-hyperbolique-np"
+          ],
+          "usage": "sinh \"Résultat\" \"Tableau\"",
+          "summary": "Sinus hyperbolique. Appliquée à chaque valeur (numpy.sinh).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-sinh %*"
+          ]
+        },
+        {
+          "id": "cosh",
+          "names": [
+            "cosh",
+            "np_cosh",
+            "cosinus-hyperbolique-np"
+          ],
+          "usage": "cosh \"Résultat\" \"Tableau\"",
+          "summary": "Cosinus hyperbolique. Appliquée à chaque valeur (numpy.cosh).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-cosh %*"
+          ]
+        },
+        {
+          "id": "tanh",
+          "names": [
+            "tanh",
+            "np_tanh",
+            "tangente-hyperbolique-np"
+          ],
+          "usage": "tanh \"Résultat\" \"Tableau\"",
+          "summary": "Tangente hyperbolique. Appliquée à chaque valeur (numpy.tanh).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-tanh %*"
+          ]
+        },
+        {
+          "id": "floor",
+          "names": [
+            "floor",
+            "np_floor",
+            "plancher-np"
+          ],
+          "usage": "floor \"Résultat\" \"Tableau\"",
+          "summary": "Plus grand entier ≤ x. Appliquée à chaque valeur (numpy.floor).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-floor %*"
+          ]
+        },
+        {
+          "id": "ceil",
+          "names": [
+            "ceil",
+            "np_ceil",
+            "plafond-np"
+          ],
+          "usage": "ceil \"Résultat\" \"Tableau\"",
+          "summary": "Plus petit entier ≥ x. Appliquée à chaque valeur (numpy.ceil).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-ceil %*"
+          ]
+        },
+        {
+          "id": "trunc",
+          "names": [
+            "trunc",
+            "np_trunc",
+            "tronquer-np"
+          ],
+          "usage": "trunc \"Résultat\" \"Tableau\"",
+          "summary": "Partie entière (vers zéro). Appliquée à chaque valeur (numpy.trunc).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-trunc %*"
+          ]
+        },
+        {
+          "id": "sign",
+          "names": [
+            "sign",
+            "np_sign",
+            "signe"
+          ],
+          "usage": "sign \"Résultat\" \"Tableau\"",
+          "summary": "Signe : -1, 0 ou 1. Appliquée à chaque valeur (numpy.sign).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-sign %*"
+          ]
+        },
+        {
+          "id": "negative",
+          "names": [
+            "negative",
+            "oppose"
+          ],
+          "usage": "negative \"Résultat\" \"Tableau\"",
+          "summary": "Opposé −x. Appliquée à chaque valeur (numpy.negative).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-negative %*"
+          ]
+        },
+        {
+          "id": "reciprocal",
+          "names": [
+            "reciprocal",
+            "inverse-terme"
+          ],
+          "usage": "reciprocal \"Résultat\" \"Tableau\"",
+          "summary": "Inverse 1/x. Appliquée à chaque valeur (numpy.reciprocal).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-reciprocal %*"
+          ]
+        },
+        {
+          "id": "radians",
+          "names": [
+            "radians",
+            "en-radians"
+          ],
+          "usage": "radians \"Résultat\" \"Tableau\"",
+          "summary": "Degrés → radians. Appliquée à chaque valeur (numpy.radians).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-radians %*"
+          ]
+        },
+        {
+          "id": "degrees",
+          "names": [
+            "degrees",
+            "en-degres"
+          ],
+          "usage": "degrees \"Résultat\" \"Tableau\"",
+          "summary": "Radians → degrés. Appliquée à chaque valeur (numpy.degrees).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-degrees %*"
+          ]
+        },
+        {
+          "id": "isnan",
+          "names": [
+            "isnan",
+            "est-nan"
+          ],
+          "usage": "isnan \"Résultat\" \"Tableau\"",
+          "summary": "1 si la valeur est nan, sinon 0. Appliquée à chaque valeur (numpy.isnan).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-isnan %*"
+          ]
+        },
+        {
+          "id": "isinf",
+          "names": [
+            "isinf",
+            "est-inf"
+          ],
+          "usage": "isinf \"Résultat\" \"Tableau\"",
+          "summary": "1 si la valeur est infinie, sinon 0. Appliquée à chaque valeur (numpy.isinf).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-isinf %*"
+          ]
+        },
+        {
+          "id": "isfinite",
+          "names": [
+            "isfinite",
+            "est-fini"
+          ],
+          "usage": "isfinite \"Résultat\" \"Tableau\"",
+          "summary": "1 si la valeur est finie, sinon 0. Appliquée à chaque valeur (numpy.isfinite).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-isfinite %*"
+          ]
+        },
+        {
+          "id": "logical-not",
+          "names": [
+            "logical_not",
+            "non-logique"
+          ],
+          "usage": "logical_not \"Résultat\" \"Tableau\"",
+          "summary": "1 si la valeur est nulle, sinon 0. Appliquée à chaque valeur (numpy.logical_not).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-logical-not %*"
+          ]
+        },
+        {
+          "id": "round",
+          "names": [
+            "round",
+            "np_round",
+            "around",
+            "arrondi-tableau"
+          ],
+          "usage": "round \"Résultat\" \"Tableau\" [decimals=n]",
+          "summary": "Arrondit à n décimales (0 par défaut ; n négatif = dizaines…) ; demi-valeurs vers le pair, comme NumPy.",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-round %*"
+          ]
+        },
+        {
+          "id": "clip",
+          "names": [
+            "clip",
+            "borner-np"
+          ],
+          "usage": "clip \"Résultat\" \"Tableau\" min max",
+          "summary": "Borne les valeurs entre min et max (« none » pour une borne absente).",
+          "minArgs": 4,
+          "maxArgs": 4,
+          "body": [
+            "np-clip %*"
+          ]
+        },
+        {
+          "id": "nan-to-num",
+          "names": [
+            "nan_to_num",
+            "nan-en-nombre"
+          ],
+          "usage": "nan_to_num \"Résultat\" \"Tableau\" [nan] [posinf=x] [neginf=x]",
+          "summary": "Remplace nan (0 par défaut) et les infinis par des nombres finis (numpy.nan_to_num).",
+          "minArgs": 2,
+          "maxArgs": 5,
+          "body": [
+            "np-nan-to-num %*"
+          ]
+        },
+        {
+          "id": "add",
+          "names": [
+            "add",
+            "additionner"
+          ],
+          "usage": "add \"Résultat\" \"A\" \"B\"",
+          "summary": "Somme terme à terme, avec diffusion des dimensions (numpy.add).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-add %*"
+          ]
+        },
+        {
+          "id": "subtract",
+          "names": [
+            "subtract",
+            "soustraire"
+          ],
+          "usage": "subtract \"Résultat\" \"A\" \"B\"",
+          "summary": "Différence A − B, avec diffusion des dimensions (numpy.subtract).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-subtract %*"
+          ]
+        },
+        {
+          "id": "multiply",
+          "names": [
+            "multiply",
+            "multiplier"
+          ],
+          "usage": "multiply \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit terme à terme, avec diffusion des dimensions (numpy.multiply).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-multiply %*"
+          ]
+        },
+        {
+          "id": "divide",
+          "names": [
+            "divide",
+            "diviser"
+          ],
+          "usage": "divide \"Résultat\" \"A\" \"B\"",
+          "summary": "Quotient A / B (inf ou nan si B vaut 0), avec diffusion des dimensions (numpy.divide).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-divide %*"
+          ]
+        },
+        {
+          "id": "floor-divide",
+          "names": [
+            "floor_divide",
+            "division-entiere"
+          ],
+          "usage": "floor_divide \"Résultat\" \"A\" \"B\"",
+          "summary": "Quotient entier (arrondi par défaut), avec diffusion des dimensions (numpy.floor_divide).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-floor-divide %*"
+          ]
+        },
+        {
+          "id": "mod",
+          "names": [
+            "mod",
+            "np_mod",
+            "remainder",
+            "reste"
+          ],
+          "usage": "mod \"Résultat\" \"A\" \"B\"",
+          "summary": "Reste de la division (du signe de B, comme Python), avec diffusion des dimensions (numpy.mod).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-mod %*"
+          ]
+        },
+        {
+          "id": "power",
+          "names": [
+            "power",
+            "np_power",
+            "puissance-np"
+          ],
+          "usage": "power \"Résultat\" \"A\" \"B\"",
+          "summary": "A puissance B, avec diffusion des dimensions (numpy.power).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-power %*"
+          ]
+        },
+        {
+          "id": "maximum",
+          "names": [
+            "maximum",
+            "np_maximum",
+            "maximum-terme"
+          ],
+          "usage": "maximum \"Résultat\" \"A\" \"B\"",
+          "summary": "Plus grande des deux valeurs, avec diffusion des dimensions (numpy.maximum).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-maximum %*"
+          ]
+        },
+        {
+          "id": "minimum",
+          "names": [
+            "minimum",
+            "np_minimum",
+            "minimum-terme"
+          ],
+          "usage": "minimum \"Résultat\" \"A\" \"B\"",
+          "summary": "Plus petite des deux valeurs, avec diffusion des dimensions (numpy.minimum).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-minimum %*"
+          ]
+        },
+        {
+          "id": "arctan2",
+          "names": [
+            "arctan2",
+            "arc-tangente2"
+          ],
+          "usage": "arctan2 \"Résultat\" \"A\" \"B\"",
+          "summary": "Angle de (B, A) en radians, avec diffusion des dimensions (numpy.arctan2).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-arctan2 %*"
+          ]
+        },
+        {
+          "id": "hypot",
+          "names": [
+            "hypot",
+            "np_hypot",
+            "hypotenuse-np"
+          ],
+          "usage": "hypot \"Résultat\" \"A\" \"B\"",
+          "summary": "√(A² + B²), avec diffusion des dimensions (numpy.hypot).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-hypot %*"
+          ]
+        },
+        {
+          "id": "gcd",
+          "names": [
+            "gcd",
+            "np_gcd",
+            "pgcd-np"
+          ],
+          "usage": "gcd \"Résultat\" \"A\" \"B\"",
+          "summary": "Plus grand commun diviseur (entiers), avec diffusion des dimensions (numpy.gcd).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-gcd %*"
+          ]
+        },
+        {
+          "id": "lcm",
+          "names": [
+            "lcm",
+            "np_lcm",
+            "ppcm-np"
+          ],
+          "usage": "lcm \"Résultat\" \"A\" \"B\"",
+          "summary": "Plus petit commun multiple (entiers), avec diffusion des dimensions (numpy.lcm).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-lcm %*"
+          ]
+        },
+        {
+          "id": "equal",
+          "names": [
+            "equal",
+            "egal"
+          ],
+          "usage": "equal \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A = B, avec diffusion des dimensions (numpy.equal).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-equal %*"
+          ]
+        },
+        {
+          "id": "not-equal",
+          "names": [
+            "not_equal",
+            "different"
+          ],
+          "usage": "not_equal \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A ≠ B, avec diffusion des dimensions (numpy.not_equal).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-not-equal %*"
+          ]
+        },
+        {
+          "id": "greater",
+          "names": [
+            "greater",
+            "superieur"
+          ],
+          "usage": "greater \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A > B, avec diffusion des dimensions (numpy.greater).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-greater %*"
+          ]
+        },
+        {
+          "id": "greater-equal",
+          "names": [
+            "greater_equal",
+            "superieur-ou-egal"
+          ],
+          "usage": "greater_equal \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A ≥ B, avec diffusion des dimensions (numpy.greater_equal).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-greater-equal %*"
+          ]
+        },
+        {
+          "id": "less",
+          "names": [
+            "less",
+            "inferieur"
+          ],
+          "usage": "less \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A < B, avec diffusion des dimensions (numpy.less).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-less %*"
+          ]
+        },
+        {
+          "id": "less-equal",
+          "names": [
+            "less_equal",
+            "inferieur-ou-egal"
+          ],
+          "usage": "less_equal \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A ≤ B, avec diffusion des dimensions (numpy.less_equal).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-less-equal %*"
+          ]
+        },
+        {
+          "id": "logical-and",
+          "names": [
+            "logical_and",
+            "et-logique"
+          ],
+          "usage": "logical_and \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A et B sont non nuls, avec diffusion des dimensions (numpy.logical_and).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-logical-and %*"
+          ]
+        },
+        {
+          "id": "logical-or",
+          "names": [
+            "logical_or",
+            "ou-logique"
+          ],
+          "usage": "logical_or \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si A ou B est non nul, avec diffusion des dimensions (numpy.logical_or).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-logical-or %*"
+          ]
+        },
+        {
+          "id": "logical-xor",
+          "names": [
+            "logical_xor",
+            "ou-exclusif"
+          ],
+          "usage": "logical_xor \"Résultat\" \"A\" \"B\"",
+          "summary": "1 si exactement l'un des deux est non nul, avec diffusion des dimensions (numpy.logical_xor).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-logical-xor %*"
+          ]
+        },
+        {
+          "id": "isclose",
+          "names": [
+            "isclose",
+            "proche"
+          ],
+          "usage": "isclose \"Résultat\" \"A\" \"B\" [rtol=x] [atol=x]",
+          "summary": "1 là où |A − B| ≤ atol + rtol·|B| (rtol 1e-5, atol 1e-8) (numpy.isclose).",
+          "minArgs": 3,
+          "maxArgs": 5,
+          "body": [
+            "np-isclose %*"
+          ]
+        },
+        {
+          "id": "allclose",
+          "names": [
+            "allclose",
+            "tous-proches"
+          ],
+          "usage": "allclose \"Résultat\" \"A\" \"B\" [rtol=x] [atol=x]",
+          "summary": "true si tous les éléments sont proches (numpy.allclose).",
+          "minArgs": 3,
+          "maxArgs": 5,
+          "body": [
+            "np-allclose %*"
+          ]
+        },
+        {
+          "id": "array-equal",
+          "names": [
+            "array_equal",
+            "tableaux-egaux"
+          ],
+          "usage": "array_equal \"Résultat\" \"A\" \"B\"",
+          "summary": "true si les deux tableaux ont la même forme et les mêmes valeurs.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-array-equal %*"
+          ]
+        },
+        {
+          "id": "sum",
+          "names": [
+            "sum",
+            "np_sum",
+            "somme-np"
+          ],
+          "usage": "sum \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Somme. Sur tout le tableau, ou le long d'un axe (numpy.sum).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-sum %*"
+          ]
+        },
+        {
+          "id": "prod",
+          "names": [
+            "prod",
+            "produit-np"
+          ],
+          "usage": "prod \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Produit. Sur tout le tableau, ou le long d'un axe (numpy.prod).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-prod %*"
+          ]
+        },
+        {
+          "id": "mean",
+          "names": [
+            "mean",
+            "moyenne-np"
+          ],
+          "usage": "mean \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Moyenne. Sur tout le tableau, ou le long d'un axe (numpy.mean).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-mean %*"
+          ]
+        },
+        {
+          "id": "median",
+          "names": [
+            "median",
+            "np_median",
+            "mediane-np"
+          ],
+          "usage": "median \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Médiane. Sur tout le tableau, ou le long d'un axe (numpy.median).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-median %*"
+          ]
+        },
+        {
+          "id": "std",
+          "names": [
+            "std",
+            "ecart-type-np"
+          ],
+          "usage": "std \"Résultat\" \"Tableau\" [axis=n] [ddof=d]",
+          "summary": "Écart type (ddof=1 pour l'échantillon). Sur tout le tableau, ou le long d'un axe (numpy.std).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-std %*"
+          ]
+        },
+        {
+          "id": "var",
+          "names": [
+            "var",
+            "variance-np"
+          ],
+          "usage": "var \"Résultat\" \"Tableau\" [axis=n] [ddof=d]",
+          "summary": "Variance (ddof=1 pour l'échantillon). Sur tout le tableau, ou le long d'un axe (numpy.var).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-var %*"
+          ]
+        },
+        {
+          "id": "min",
+          "names": [
+            "min",
+            "np_min",
+            "amin",
+            "plus-petit"
+          ],
+          "usage": "min \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Plus petite valeur (nan si une valeur est nan). Sur tout le tableau, ou le long d'un axe (numpy.min).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-min %*"
+          ]
+        },
+        {
+          "id": "max",
+          "names": [
+            "max",
+            "np_max",
+            "amax",
+            "plus-grand"
+          ],
+          "usage": "max \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Plus grande valeur (nan si une valeur est nan). Sur tout le tableau, ou le long d'un axe (numpy.max).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-max %*"
+          ]
+        },
+        {
+          "id": "ptp",
+          "names": [
+            "ptp",
+            "etendue-np"
+          ],
+          "usage": "ptp \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Étendue : max − min. Sur tout le tableau, ou le long d'un axe (numpy.ptp).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-ptp %*"
+          ]
+        },
+        {
+          "id": "argmin",
+          "names": [
+            "argmin",
+            "indice-min"
+          ],
+          "usage": "argmin \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Indice de la plus petite valeur (dans le tableau aplati sans axe). Sur tout le tableau, ou le long d'un axe (numpy.argmin).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-argmin %*"
+          ]
+        },
+        {
+          "id": "argmax",
+          "names": [
+            "argmax",
+            "indice-max"
+          ],
+          "usage": "argmax \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Indice de la plus grande valeur (dans le tableau aplati sans axe). Sur tout le tableau, ou le long d'un axe (numpy.argmax).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-argmax %*"
+          ]
+        },
+        {
+          "id": "count-nonzero",
+          "names": [
+            "count_nonzero",
+            "compter-non-nuls"
+          ],
+          "usage": "count_nonzero \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Nombre de valeurs non nulles. Sur tout le tableau, ou le long d'un axe (numpy.count_nonzero).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-count-nonzero %*"
+          ]
+        },
+        {
+          "id": "nansum",
+          "names": [
+            "nansum",
+            "somme-sans-nan"
+          ],
+          "usage": "nansum \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Somme en ignorant les nan. Sur tout le tableau, ou le long d'un axe (numpy.nansum).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-nansum %*"
+          ]
+        },
+        {
+          "id": "nanmean",
+          "names": [
+            "nanmean",
+            "moyenne-sans-nan"
+          ],
+          "usage": "nanmean \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Moyenne en ignorant les nan. Sur tout le tableau, ou le long d'un axe (numpy.nanmean).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-nanmean %*"
+          ]
+        },
+        {
+          "id": "nanmin",
+          "names": [
+            "nanmin",
+            "min-sans-nan"
+          ],
+          "usage": "nanmin \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Plus petite valeur en ignorant les nan. Sur tout le tableau, ou le long d'un axe (numpy.nanmin).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-nanmin %*"
+          ]
+        },
+        {
+          "id": "nanmax",
+          "names": [
+            "nanmax",
+            "max-sans-nan"
+          ],
+          "usage": "nanmax \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Plus grande valeur en ignorant les nan. Sur tout le tableau, ou le long d'un axe (numpy.nanmax).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-nanmax %*"
+          ]
+        },
+        {
+          "id": "any",
+          "names": [
+            "any",
+            "au-moins-un"
+          ],
+          "usage": "any \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "true si au moins une valeur est non nulle ; avec un axe, un tableau de 1/0 (numpy.any).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-any %*"
+          ]
+        },
+        {
+          "id": "all",
+          "names": [
+            "all",
+            "tous"
+          ],
+          "usage": "all \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "true si toutes les valeurs sont non nulles ; avec un axe, un tableau de 1/0 (numpy.all).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-all %*"
+          ]
+        },
+        {
+          "id": "percentile",
+          "names": [
+            "percentile",
+            "np_percentile",
+            "centile"
+          ],
+          "usage": "percentile \"Résultat\" \"Tableau\" q [axis=n]",
+          "summary": "Percentile q (de 0 à 100), interpolation linéaire (numpy.percentile).",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-percentile %*"
+          ]
+        },
+        {
+          "id": "quantile",
+          "names": [
+            "quantile",
+            "quantile-valeur"
+          ],
+          "usage": "quantile \"Résultat\" \"Tableau\" q [axis=n]",
+          "summary": "Quantile q (de 0 à 1), interpolation linéaire (numpy.quantile).",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-quantile %*"
+          ]
+        },
+        {
+          "id": "average",
+          "names": [
+            "average",
+            "np_average",
+            "moyenne-ponderee-np"
+          ],
+          "usage": "average \"Résultat\" \"Tableau\" [\"poids\"] [axis=n]",
+          "summary": "Moyenne pondérée : poids de même forme que le tableau, ou un vecteur le long de l'axe (numpy.average).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-average %*"
+          ]
+        },
+        {
+          "id": "cumsum",
+          "names": [
+            "cumsum",
+            "somme-cumulee"
+          ],
+          "usage": "cumsum \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Sommes cumulées (numpy.cumsum ; sans axe, le tableau est aplati).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-cumsum %*"
+          ]
+        },
+        {
+          "id": "cumprod",
+          "names": [
+            "cumprod",
+            "produit-cumule"
+          ],
+          "usage": "cumprod \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Produits cumulés (numpy.cumprod ; sans axe, le tableau est aplati).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-cumprod %*"
+          ]
+        },
+        {
+          "id": "diff",
+          "names": [
+            "diff",
+            "differences"
+          ],
+          "usage": "diff \"Résultat\" \"Tableau\" [n] [axis=n]",
+          "summary": "Différences entre éléments consécutifs (n fois), le long du dernier axe par défaut (numpy.diff).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-diff %*"
+          ]
+        },
+        {
+          "id": "cov",
+          "names": [
+            "cov",
+            "covariance-np"
+          ],
+          "usage": "cov \"Résultat\" \"Tableau\" [\"y\"] [ddof=d]",
+          "summary": "Matrice de covariance (une variable par ligne, ddof=1) (numpy.cov).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-cov %*"
+          ]
+        },
+        {
+          "id": "corrcoef",
+          "names": [
+            "corrcoef",
+            "correlation-np"
+          ],
+          "usage": "corrcoef \"Résultat\" \"Tableau\" [\"y\"]",
+          "summary": "Coefficients de corrélation de Pearson (une variable par ligne) (numpy.corrcoef).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-corrcoef %*"
+          ]
+        },
+        {
+          "id": "sort",
+          "names": [
+            "sort",
+            "trier"
+          ],
+          "usage": "sort \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Trie par ordre croissant le long du dernier axe (axis=none : tableau aplati) ; nan à la fin (numpy.sort).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-sort %*"
+          ]
+        },
+        {
+          "id": "argsort",
+          "names": [
+            "argsort",
+            "indices-tri"
+          ],
+          "usage": "argsort \"Résultat\" \"Tableau\" [axis=n]",
+          "summary": "Indices qui trient le tableau (tri stable) (numpy.argsort).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-argsort %*"
+          ]
+        },
+        {
+          "id": "unique",
+          "names": [
+            "unique",
+            "valeurs-uniques"
+          ],
+          "usage": "unique \"Résultat\" \"Tableau\"",
+          "summary": "Valeurs distinctes, triées (numpy.unique).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-unique %*"
+          ]
+        },
+        {
+          "id": "unique-counts",
+          "names": [
+            "unique_counts",
+            "compter-uniques"
+          ],
+          "usage": "unique_counts \"Valeurs\" \"Effectifs\" \"Tableau\"",
+          "summary": "Valeurs distinctes triées et nombre d'occurrences de chacune (numpy.unique(return_counts=True)).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-unique-counts %*"
+          ]
+        },
+        {
+          "id": "searchsorted",
+          "names": [
+            "searchsorted",
+            "chercher-trie"
+          ],
+          "usage": "searchsorted \"Résultat\" \"Trié\" \"valeurs\" [side=left]",
+          "summary": "Position où insérer chaque valeur pour garder le vecteur trié ; side=right place après les égaux.",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-searchsorted %*"
+          ]
+        },
+        {
+          "id": "isin",
+          "names": [
+            "isin",
+            "est-dans"
+          ],
+          "usage": "isin \"Résultat\" \"Tableau\" \"ensemble\"",
+          "summary": "1 pour chaque élément présent dans l'ensemble (numpy.isin).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-isin %*"
+          ]
+        },
+        {
+          "id": "union1d",
+          "names": [
+            "union1d",
+            "union-tableaux"
+          ],
+          "usage": "union1d \"Résultat\" \"A\" \"B\"",
+          "summary": "Union triée sans doublon.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-union1d %*"
+          ]
+        },
+        {
+          "id": "intersect1d",
+          "names": [
+            "intersect1d",
+            "intersection-tableaux"
+          ],
+          "usage": "intersect1d \"Résultat\" \"A\" \"B\"",
+          "summary": "Valeurs communes, triées sans doublon.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-intersect1d %*"
+          ]
+        },
+        {
+          "id": "setdiff1d",
+          "names": [
+            "setdiff1d",
+            "difference-tableaux"
+          ],
+          "usage": "setdiff1d \"Résultat\" \"A\" \"B\"",
+          "summary": "Valeurs de A absentes de B, triées sans doublon.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-setdiff1d %*"
+          ]
+        },
+        {
+          "id": "bincount",
+          "names": [
+            "bincount",
+            "compter-entiers"
+          ],
+          "usage": "bincount \"Résultat\" \"Tableau\" [minlength=n]",
+          "summary": "Nombre d'occurrences de chaque entier 0, 1, 2… (numpy.bincount).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-bincount %*"
+          ]
+        },
+        {
+          "id": "histogram",
+          "names": [
+            "histogram",
+            "histogramme"
+          ],
+          "usage": "histogram \"Effectifs\" \"Bornes\" \"Tableau\" classes [min max]",
+          "summary": "Histogramme : effectifs par classe et bornes des classes ; plage = min..max des données par défaut (numpy.histogram).",
+          "minArgs": 4,
+          "maxArgs": 6,
+          "body": [
+            "np-histogram %*"
+          ]
+        },
+        {
+          "id": "dot",
+          "names": [
+            "dot",
+            "produit-point"
+          ],
+          "usage": "dot \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit scalaire (vecteurs) ou matriciel (matrices) (numpy.dot).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-dot %*"
+          ]
+        },
+        {
+          "id": "matmul",
+          "names": [
+            "matmul",
+            "produit-matriciel"
+          ],
+          "usage": "matmul \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit matriciel A @ B, avec diffusion des dimensions de tête (numpy.matmul).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-matmul %*"
+          ]
+        },
+        {
+          "id": "inner",
+          "names": [
+            "inner",
+            "produit-interne"
+          ],
+          "usage": "inner \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit interne sur le dernier axe (numpy.inner).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-inner %*"
+          ]
+        },
+        {
+          "id": "outer",
+          "names": [
+            "outer",
+            "produit-externe"
+          ],
+          "usage": "outer \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit externe de deux vecteurs : matrice des A[i]·B[j] (numpy.outer).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-outer %*"
+          ]
+        },
+        {
+          "id": "cross",
+          "names": [
+            "cross",
+            "produit-croise"
+          ],
+          "usage": "cross \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit vectoriel de vecteurs à 3 composantes (numpy.cross).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-cross %*"
+          ]
+        },
+        {
+          "id": "kron",
+          "names": [
+            "kron",
+            "produit-kronecker"
+          ],
+          "usage": "kron \"Résultat\" \"A\" \"B\"",
+          "summary": "Produit de Kronecker (vecteurs et matrices) (numpy.kron).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-kron %*"
+          ]
+        },
+        {
+          "id": "trace",
+          "names": [
+            "trace",
+            "trace-matrice"
+          ],
+          "usage": "trace \"Résultat\" \"Tableau\" [k=d]",
+          "summary": "Somme de la diagonale d (numpy.trace).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-trace %*"
+          ]
+        },
+        {
+          "id": "det",
+          "names": [
+            "det",
+            "determinant"
+          ],
+          "usage": "det \"Résultat\" \"Tableau\"",
+          "summary": "Déterminant d'une matrice carrée (numpy.linalg.det).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-det %*"
+          ]
+        },
+        {
+          "id": "inv",
+          "names": [
+            "inv",
+            "inverse"
+          ],
+          "usage": "inv \"Résultat\" \"Tableau\"",
+          "summary": "Inverse d'une matrice carrée ; erreur si elle est singulière (numpy.linalg.inv).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-inv %*"
+          ]
+        },
+        {
+          "id": "solve",
+          "names": [
+            "solve",
+            "resoudre-systeme"
+          ],
+          "usage": "solve \"Résultat\" \"A\" \"B\"",
+          "summary": "Résout A·x = B (B vecteur ou matrice) (numpy.linalg.solve).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-solve %*"
+          ]
+        },
+        {
+          "id": "matrix-power",
+          "names": [
+            "matrix_power",
+            "puissance-matrice"
+          ],
+          "usage": "matrix_power \"Résultat\" \"Tableau\" n",
+          "summary": "Puissance entière d'une matrice carrée ; n négatif utilise l'inverse (-1024 à 1024).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-matrix-power %*"
+          ]
+        },
+        {
+          "id": "matrix-rank",
+          "names": [
+            "matrix_rank",
+            "rang-matrice"
+          ],
+          "usage": "matrix_rank \"Résultat\" \"Tableau\"",
+          "summary": "Rang d'une matrice (par valeurs singulières, comme NumPy).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-matrix-rank %*"
+          ]
+        },
+        {
+          "id": "norm",
+          "names": [
+            "norm",
+            "norme"
+          ],
+          "usage": "norm \"Résultat\" \"Tableau\" [ord=x] [axis=n]",
+          "summary": "Norme : euclidienne/Frobenius par défaut ; ord = 1, 2, inf, -inf, 0, p, fro, nuc ; avec axis, norme de chaque vecteur (numpy.linalg.norm).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-norm %*"
+          ]
+        },
+        {
+          "id": "cholesky",
+          "names": [
+            "cholesky",
+            "decomposition-cholesky"
+          ],
+          "usage": "cholesky \"Résultat\" \"Tableau\"",
+          "summary": "Facteur triangulaire inférieur L tel que A = L·Lᵀ (matrice symétrique définie positive).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-cholesky %*"
+          ]
+        },
+        {
+          "id": "qr",
+          "names": [
+            "qr",
+            "decomposition-qr"
+          ],
+          "usage": "qr \"Q\" \"R\" \"Tableau\"",
+          "summary": "Décomposition A = Q·R (mode réduit : Q m×k, R k×n ; mêmes signes que LAPACK).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-qr %*"
+          ]
+        },
+        {
+          "id": "eigh",
+          "names": [
+            "eigh",
+            "valeurs-propres"
+          ],
+          "usage": "eigh \"Valeurs\" \"Vecteurs\" \"Tableau\"",
+          "summary": "Valeurs propres (croissantes) et vecteurs propres (en colonnes) d'une matrice symétrique ; le signe des vecteurs est arbitraire.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-eigh %*"
+          ]
+        },
+        {
+          "id": "svd",
+          "names": [
+            "svd",
+            "valeurs-singulieres"
+          ],
+          "usage": "svd \"U\" \"S\" \"Vt\" \"Tableau\"",
+          "summary": "Décomposition en valeurs singulières réduite : A = U·diag(S)·Vt, S décroissantes (numpy.linalg.svd, full_matrices=False).",
+          "minArgs": 4,
+          "maxArgs": 4,
+          "body": [
+            "np-svd %*"
+          ]
+        },
+        {
+          "id": "pinv",
+          "names": [
+            "pinv",
+            "pseudo-inverse"
+          ],
+          "usage": "pinv \"Résultat\" \"Tableau\"",
+          "summary": "Pseudo-inverse de Moore-Penrose (numpy.linalg.pinv).",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "np-pinv %*"
+          ]
+        },
+        {
+          "id": "lstsq",
+          "names": [
+            "lstsq",
+            "moindres-carres"
+          ],
+          "usage": "lstsq \"Résultat\" \"A\" \"B\"",
+          "summary": "Solution x de A·x ≈ B au sens des moindres carrés (numpy.linalg.lstsq, solution seule).",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-lstsq %*"
+          ]
+        },
+        {
+          "id": "polyfit",
+          "names": [
+            "polyfit",
+            "ajuster-polynome"
+          ],
+          "usage": "polyfit \"Résultat\" \"x\" \"y\" degré",
+          "summary": "Coefficients du polynôme de degré donné qui approche (x, y) au sens des moindres carrés, puissance la plus haute en premier.",
+          "minArgs": 4,
+          "maxArgs": 4,
+          "body": [
+            "np-polyfit %*"
+          ]
+        },
+        {
+          "id": "polyval",
+          "names": [
+            "polyval",
+            "evaluer-polynome"
+          ],
+          "usage": "polyval \"Résultat\" \"coefficients\" \"x\"",
+          "summary": "Valeur du polynôme (coefficients, puissance la plus haute en premier) en chaque x.",
+          "minArgs": 3,
+          "maxArgs": 3,
+          "body": [
+            "np-polyval %*"
+          ]
+        },
+        {
+          "id": "interp",
+          "names": [
+            "interp",
+            "interpoler-np"
+          ],
+          "usage": "interp \"Résultat\" \"x\" \"xp\" \"fp\"",
+          "summary": "Interpolation linéaire de la courbe (xp croissant, fp) aux abscisses x ; constante hors de xp (numpy.interp).",
+          "minArgs": 4,
+          "maxArgs": 4,
+          "body": [
+            "np-interp %*"
+          ]
+        },
+        {
+          "id": "trapezoid",
+          "names": [
+            "trapezoid",
+            "trapz",
+            "integrer-trapezes"
+          ],
+          "usage": "trapezoid \"Résultat\" \"y\" [\"x\"] [dx=h]",
+          "summary": "Intégrale par la méthode des trapèzes (pas dx = 1 par défaut, ou abscisses x).",
+          "minArgs": 2,
+          "maxArgs": 4,
+          "body": [
+            "np-trapezoid %*"
+          ]
+        },
+        {
+          "id": "gradient",
+          "names": [
+            "gradient",
+            "derivee-numerique"
+          ],
+          "usage": "gradient \"Résultat\" \"f\" [pas]",
+          "summary": "Dérivée numérique d'un vecteur (différences centrées, bords d'ordre 1) (numpy.gradient).",
+          "minArgs": 2,
+          "maxArgs": 3,
+          "body": [
+            "np-gradient %*"
+          ]
+        },
+        {
+          "id": "convolve",
+          "names": [
+            "convolve",
+            "convoluer"
+          ],
+          "usage": "convolve \"Résultat\" \"a\" \"v\" [mode=full]",
+          "summary": "Convolution discrète de deux vecteurs ; mode = full, same ou valid (numpy.convolve).",
+          "minArgs": 3,
+          "maxArgs": 4,
+          "body": [
+            "np-convolve %*"
+          ]
+        }
+      ]
+    }
+  ]
+}

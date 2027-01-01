@@ -41,7 +41,7 @@ Les modules Core sont indépendants : ils restent déclarés avec `modules[].ent
 Depuis le dossier `compiler` :
 
 ```bash
-node bin/berkios.mjs apercu ../examples/application-modulaire/main.bk
+node bin/berkios.mjs apercu ../examples/berkios-core/application-modulaire/main.bk
 ```
 
 Le manifeste `berkios.project.json` doit se trouver à côté de `main.bk`.

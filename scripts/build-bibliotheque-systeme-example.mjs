@@ -1,4 +1,4 @@
-// Génère examples/bibliotheques/01-bloc-notes-systeme.berkios.json
+// Génère examples/Library/systeme/01-bloc-notes-systeme.berkios.json
 // Usage : node scripts/build-bibliotheque-systeme-example.mjs   (depuis la racine du projet)
 // L'exemple utilise la bibliothèque « systeme » : sa définition (libraries-repo/libraries/systeme.bkl) est EMBARQUÉE dans le projet
 // (champ `libraries`), ce qui le rend ouvrable sans connexion et génère une application Flutter autonome.
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const base = JSON.parse(readFileSync(path.join(root, "examples/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
 const systeme = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/systeme.bkl"), "utf8"));
 const [labelTpl, inputTpl, , , buttonTpl] = base.interfaces[0].widgets;
 
@@ -64,6 +64,6 @@ const project = {
   createdAt: "2026-10-24T00:00:00.000Z",
   updatedAt: "2026-10-24T00:00:00.000Z",
 };
-const out = path.join(root, "examples/bibliotheques/01-bloc-notes-systeme.berkios.json");
+const out = path.join(root, "examples/Library/systeme/01-bloc-notes-systeme.berkios.json");
 writeFileSync(out, JSON.stringify(project, null, 2) + "\n");
 console.log("✓", path.relative(root, out), `(${widgets.length} composants, bibliothèque ${systeme.id}@${systeme.version})`);

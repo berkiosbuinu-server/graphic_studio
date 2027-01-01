@@ -1,4 +1,4 @@
-// Exemple examples/application/progression/atelier-progression.berkios.json : projet valide, scripts sans diagnostic, scénarios simulés.
+// Exemple examples/berkios-code/1.3/progression/atelier-progression.berkios.json : projet valide, scripts sans diagnostic, scénarios simulés.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { parseProject } from "../src/model/project.ts";
 import { parseComponentScript, runComponentScriptSource, runInterfaceScript, type ScriptHost } from "../src/model/component-script.ts";
 import { PROGRESS_STYLES, defaultProgressStyleFor, renderProgress } from "../src/model/progress-styles.ts";
 
-const raw = readFileSync(new URL("../../examples/application/progression/atelier-progression.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/berkios-code/1.3/progression/atelier-progression.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const face = (id: string) => project.interfaces.find((i: any) => i.id === id);

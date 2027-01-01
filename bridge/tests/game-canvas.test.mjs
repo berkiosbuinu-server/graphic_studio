@@ -11,8 +11,8 @@ import { checkDartStructure } from "./dart-structure.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const runtimeDart = readFileSync(path.join(root, "bridge/runtime/berkios_script.dart"), "utf8");
-const dino = JSON.parse(readFileSync(path.join(root, "examples/bibliotheques/06-dino-chrome.berkios.json"), "utf8"));
-const solitaire = JSON.parse(readFileSync(path.join(root, "examples/solitaire.berkios.json"), "utf8"));
+const dino = JSON.parse(readFileSync(path.join(root, "examples/Library/mygame/06-dino-chrome.berkios.json"), "utf8"));
+const solitaire = JSON.parse(readFileSync(path.join(root, "examples/Library/mygame/solitaire.berkios.json"), "utf8"));
 const mygame = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/mygame.bkl"), "utf8"));
 
 test("l'application générée pour le Dino contient le canevas, le peintre, l'hôte canvasOp et les touches relâchées", async () => {

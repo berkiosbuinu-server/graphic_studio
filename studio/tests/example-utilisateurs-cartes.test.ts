@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseComponentScript, runComponentScriptSource, type BuiltWidget, type ScriptHost } from "../src/model/component-script.ts";
 
-const project = JSON.parse(readFileSync(new URL("../../examples/application/utilisateurs-cartes-par-code.berkios.json", import.meta.url), "utf8"));
+const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/utilisateurs-cartes-par-code.berkios.json", import.meta.url), "utf8"));
 const interfaceSource: string = project.interfaces[0].script.source;
 const FIXED = new Set<string>(project.widgets.map((w: { id: string }) => w.id));
 

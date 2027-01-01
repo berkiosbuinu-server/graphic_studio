@@ -1,4 +1,4 @@
-import { ModuleRuntime } from '../../compiler/src/module-runtime.mjs';
+import { ModuleRuntime } from '../../../compiler/src/module-runtime.mjs';
 
 const runtime = new ModuleRuntime({
   renderer: (screen, { params }) => console.log(`Écran affiché : ${screen.name}`, params),

@@ -1123,4 +1123,4 @@ quand clic
 ```
 Les lectures et les conditions (`si … alors …`) du bloc voient les écritures précédentes. Si `verifier` échoue ou si une erreur survient, toutes les écritures du bloc sont annulées et le script s'arrête ; `quitter` valide et termine le bloc. Le bloc ne s'imbrique pas et reste dans un même événement ou une même fonction. Dans l'aperçu, la transaction dure 60 secondes au plus.
 
-Application complète : `examples/code-composants/11-carnet-depenses-100-commandes.berkios.json`.
+Application complète : `examples/berkios-code/1.3/code-composants/11-carnet-depenses-100-commandes.berkios.json`.

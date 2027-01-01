@@ -10,7 +10,7 @@ const load = async (name: string): Promise<unknown> =>
   JSON.parse(await readFile(new URL(`../../examples/${name}`, import.meta.url), "utf8"));
 
 test("l'exemple v1.1 est valide et conserve ses paramètres", async () => {
-  const r = parseProject(await load("dashboard.berkios.json"));
+  const r = parseProject(await load("visuel/1.1/dashboard.berkios.json"));
   assert.ok(r.ok);
   if (!r.ok) return;
   assert.equal(r.migratedFrom, undefined);
@@ -24,7 +24,7 @@ test("l'exemple v1.1 est valide et conserve ses paramètres", async () => {
 });
 
 test("un projet v1.0 (v0.1) est migré vers le schéma courant", async () => {
-  const r = parseProject(await load("legacy-v1.0.berkios.json"));
+  const r = parseProject(await load("visuel/1/legacy-v1.0.berkios.json"));
   assert.ok(r.ok);
   if (!r.ok) return;
   assert.equal(r.migratedFrom, "1.0");
@@ -255,7 +255,7 @@ test("les actions de soumission et de réinitialisation survivent à l’export/
 });
 
 test("un projet 1.1 devient un projet à une seule interface « Interface 1 »", async () => {
-  const r = parseProject(await load("dashboard.berkios.json"));
+  const r = parseProject(await load("visuel/1.1/dashboard.berkios.json"));
   assert.ok(r.ok);
   if (!r.ok) return;
   assert.equal(r.project.interfaces.length, 1);
@@ -317,7 +317,7 @@ test("sauvegarde/réouverture d'un projet à plusieurs interfaces sans perte", a
 });
 
 test("l'exemple multi-interfaces est valide", async () => {
-  const r = parseProject(await load("multi-interface.berkios.json"));
+  const r = parseProject(await load("visuel/1.2/multi-interface.berkios.json"));
   assert.ok(r.ok);
   if (r.ok) {
     assert.deepEqual(r.project.interfaces.map((i) => i.name), ["Connexion", "Accueil", "À propos"]);
@@ -370,7 +370,7 @@ test("l'icône du projet est conservée si valide, ignorée sinon", () => {
 
 
 test("les cinq exemples de la bibliothèque sont importables et documentent les actions API", async () => {
-  const names = ["dashboard-commercial.berkios.json", "gestion-stock.berkios.json", "gestion-clients.berkios.json", "excel-ventes.berkios.json", "test-api-rest.berkios.json"];
+  const names = ["visuel/1.2/dashboard-commercial.berkios.json", "visuel/1.3/gestion-stock.berkios.json", "visuel/1.2/gestion-clients.berkios.json", "excel/1.2/excel-ventes.berkios.json", "visuel/1.2/test-api-rest.berkios.json"];
   for (const name of names) {
     const result = parseProject(await load(name));
     assert.ok(result.ok, `${name}: ${result.ok ? "" : result.error}`);
@@ -379,7 +379,7 @@ test("les cinq exemples de la bibliothèque sont importables et documentent les 
       assert.ok(result.project.widgets.length > 0, `${name} doit contenir des composants`);
     }
   }
-  const api = parseProject(await load("test-api-rest.berkios.json"));
+  const api = parseProject(await load("visuel/1.2/test-api-rest.berkios.json"));
   assert.ok(api.ok);
   if (api.ok) {
     const action = api.project.widgets.find((widget) => widget.name === "appeler_api")?.buttonAction;
@@ -571,7 +571,7 @@ test("la navigation par zone de contenu conserve le shell et normalise les réf�
 });
 
 test("l’exemple de navigation latérale utilise un shell unique et quatre contenus", async () => {
-  const parsed = parseProject(await load("navigation-laterale-contenu-droit.berkios.json"));
+  const parsed = parseProject(await load("visuel/1.3/navigation-laterale-contenu-droit.berkios.json"));
   assert.equal(parsed.ok, true);
   if (!parsed.ok) return;
   const shell = parsed.project.interfaces.find((item) => item.id === "dashboard");
@@ -588,7 +588,7 @@ test("l’exemple de navigation latérale utilise un shell unique et quatre cont
 
 
 test("l’exemple de navigation latérale repliable configure le bouton et le panneau hôte", async () => {
-  const parsed = parseProject(await load("navigation-laterale-repliable.berkios.json"));
+  const parsed = parseProject(await load("visuel/1.3/navigation-laterale-repliable.berkios.json"));
   assert.equal(parsed.ok, true);
   if (!parsed.ok) return;
   const shell = parsed.project.interfaces.find((item) => item.id === "dashboard");

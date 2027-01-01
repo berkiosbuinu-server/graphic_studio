@@ -1,4 +1,4 @@
-// Exemple examples/application/education/atelier-dessin-pedagogique.berkios.json : projet valide, quatre dessins fidèles aux préréglages, aucun chevauchement.
+// Exemple examples/berkios-code/1.3/education/atelier-dessin-pedagogique.berkios.json : projet valide, quatre dessins fidèles aux préréglages, aucun chevauchement.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { presetScene } from "../src/model/drawing-presets.ts";
 import { drawingToSvg } from "../src/model/drawing-render.ts";
 import { sanitizeDrawingScene, type DrawingScene } from "../src/model/drawing.ts";
 
-const raw = readFileSync(new URL("../../examples/application/education/atelier-dessin-pedagogique.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/berkios-code/1.3/education/atelier-dessin-pedagogique.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const drawings = (): any[] => project.widgets.filter((w: any) => w.type === "drawing");

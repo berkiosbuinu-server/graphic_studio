@@ -13,7 +13,7 @@ import { writeZip } from './fixtures/zip-writer.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const RICH = path.join(here, 'fixtures', 'ooxml-rich.xlsm');
-const EXAMPLES = path.join(here, '..', '..', 'examples', 'excel', 'vba');
+const EXAMPLES = path.join(here, '..', '..', 'examples', 'excel', '1.2', 'vba');
 const example = name => fs.readFileSync(path.join(EXAMPLES, name), 'utf8');
 const lf = s => s.replace(/\r\n?/g, '\n');
 const codes = r => r.diagnostics.map(d => d.code);

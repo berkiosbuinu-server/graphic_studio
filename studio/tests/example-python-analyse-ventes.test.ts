@@ -1,4 +1,4 @@
-// Exemple examples/application/python/analyse-ventes-numpy-pandas.berkios.json :
+// Exemple examples/python/1.3/python/analyse-ventes-numpy-pandas.berkios.json :
 // BERKIOS CODE + blocs Python (NumPy, pandas) exécutés par le VRAI moteur Python du Bridge (pas de simulation de Python).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -11,7 +11,7 @@ import { DataTable, runDataTableOp } from "../src/model/datatable.ts";
 import { executePython } from "../../bridge/python-engine.mjs";
 
 const hasLibs = ["python3", "python"].some((bin) => spawnSync(bin, ["-c", "import numpy, pandas"]).status === 0);
-const raw = readFileSync(new URL("../../examples/application/python/analyse-ventes-numpy-pandas.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/python/1.3/python/analyse-ventes-numpy-pandas.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const iface = project.interfaces[0];

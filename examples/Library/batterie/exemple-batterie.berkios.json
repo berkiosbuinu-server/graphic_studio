@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "1.3",
+  "mode": "standalone",
+  "name": "Niveau de batterie (application Flutter) (bibliothèque batterie)",
+  "description": "Exemple de la bibliothèque « batterie ».",
+  "author": "BERKIOS GRAPHIC — Formation",
+  "appVersion": "1.0.0",
+  "primaryLanguage": "fr",
+  "availableLanguages": [
+    "fr",
+    "en",
+    "es",
+    "sw",
+    "ar"
+  ],
+  "codeLanguage": "fr",
+  "targets": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "edition": "pro",
+  "canvas": {
+    "width": 480,
+    "height": 200,
+    "background": "#f8fafc"
+  },
+  "layout": {
+    "mode": "absolute"
+  },
+  "dataModels": [],
+  "mainInterfaceId": "main",
+  "activeInterfaceId": "main",
+  "interfaces": [
+    {
+      "id": "main",
+      "name": "Accueil",
+      "kind": "page",
+      "canvas": {
+        "width": 480,
+        "height": 200,
+        "background": "#f8fafc"
+      },
+      "layout": {
+        "mode": "absolute"
+      },
+      "widgets": [
+        {
+          "id": "essayer",
+          "name": "essayer",
+          "type": "button",
+          "componentId": "",
+          "catalogType": "",
+          "script": {
+            "language": "fr",
+            "target": "sauvegarder",
+            "source": "quand clic\n  niveau-batterie \"$r\"\n  definir \"resultat\" \"$r\""
+          },
+          "text": "Essayer",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 24,
+          "width": 160,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        },
+        {
+          "id": "resultat",
+          "name": "resultat",
+          "type": "label",
+          "componentId": "",
+          "catalogType": "",
+          "script": null,
+          "text": "Résultat",
+          "options": [],
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "x": 24,
+          "y": 88,
+          "width": 420,
+          "height": 44,
+          "visible": true,
+          "locked": false,
+          "icon": "",
+          "style": {},
+          "validation": {},
+          "inputKind": "text",
+          "buttonAction": {
+            "type": "none"
+          },
+          "layout": {},
+          "events": [],
+          "binding": {},
+          "chartLabels": [],
+          "chartValues": [],
+          "chartKind": "bar",
+          "chartDataModelId": "",
+          "chartLabelField": "",
+          "chartValueField": "",
+          "kpiUnit": "FC",
+          "kpiDataModelId": "",
+          "kpiField": "",
+          "kpiAggregation": "sum"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "essayer",
+      "name": "essayer",
+      "type": "button",
+      "componentId": "",
+      "catalogType": "",
+      "script": {
+        "language": "fr",
+        "target": "sauvegarder",
+        "source": "quand clic\n  niveau-batterie \"$r\"\n  definir \"resultat\" \"$r\""
+      },
+      "text": "Essayer",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 24,
+      "width": 160,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    },
+    {
+      "id": "resultat",
+      "name": "resultat",
+      "type": "label",
+      "componentId": "",
+      "catalogType": "",
+      "script": null,
+      "text": "Résultat",
+      "options": [],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "x": 24,
+      "y": 88,
+      "width": 420,
+      "height": 44,
+      "visible": true,
+      "locked": false,
+      "icon": "",
+      "style": {},
+      "validation": {},
+      "inputKind": "text",
+      "buttonAction": {
+        "type": "none"
+      },
+      "layout": {},
+      "events": [],
+      "binding": {},
+      "chartLabels": [],
+      "chartValues": [],
+      "chartKind": "bar",
+      "chartDataModelId": "",
+      "chartLabelField": "",
+      "chartValueField": "",
+      "kpiUnit": "FC",
+      "kpiDataModelId": "",
+      "kpiField": "",
+      "kpiAggregation": "sum"
+    }
+  ],
+  "createdAt": "2026-10-24T00:00:00.000Z",
+  "updatedAt": "2026-10-24T00:00:00.000Z",
+  "libraries": [
+    {
+      "format": "berkios-library/1",
+      "id": "batterie",
+      "version": "1.0.0",
+      "title": "Batterie et alimentation",
+      "description": "Lecture native du niveau et de l’état de batterie dans les applications Flutter générées.",
+      "author": "BERKIOS",
+      "license": "MIT",
+      "permissions": [
+        "stockage"
+      ],
+      "commands": [
+        {
+          "id": "niveau-batterie",
+          "names": [
+            "lire-niveau-batterie",
+            "read-battery-level",
+            "soma-kiwango-betri"
+          ],
+          "usage": "niveau-batterie \"$niveau\"",
+          "summary": "Écrit le niveau de batterie de 0 à 100 dans la variable ou le composant cible. Disponible dans les applications Flutter générées sur les appareils compatibles.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "battery-level %1"
+          ]
+        },
+        {
+          "id": "etat-batterie",
+          "names": [
+            "lire-etat-batterie",
+            "read-battery-state",
+            "soma-hali-betri"
+          ],
+          "usage": "etat-batterie \"$etat\"",
+          "summary": "Écrit charge, décharge, pleine, branchée ou inconnu dans la variable ou le composant cible. Disponible dans les applications Flutter générées sur les appareils compatibles.",
+          "minArgs": 1,
+          "maxArgs": 1,
+          "body": [
+            "battery-state %1"
+          ]
+        },
+        {
+          "id": "lire-batterie",
+          "names": [
+            "lire-batterie",
+            "read-battery",
+            "soma-betri"
+          ],
+          "usage": "lire-batterie \"$niveau\" \"$etat\"",
+          "summary": "Lit en une commande le niveau et l’état de batterie dans deux variables ou composants.",
+          "minArgs": 2,
+          "maxArgs": 2,
+          "body": [
+            "battery-level %1",
+            "battery-state %2"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Génère examples/application/dates/reservations-datepicker.berkios.json — application « Réservations & rendez-vous » qui utilise les 5 styles du sélecteur de date
+// Génère examples/berkios-code/1.3/dates/reservations-datepicker.berkios.json — application « Réservations & rendez-vous » qui utilise les 5 styles du sélecteur de date
 // (déroulant, calendrier, bande de semaine, molettes, listes) et les pilote par le code (commandes dp-*).
 // Usage : node scripts/build-datepicker-example.mjs   (depuis la racine du projet ; Node 22.18+ exécute directement le TypeScript)
 import { writeFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { parseProject } = await import(pathToFileURL(path.join(root, "studio/src/model/project.ts")).href);
-const outFile = path.join(root, "examples/application/dates/reservations-datepicker.berkios.json");
+const outFile = path.join(root, "examples/berkios-code/1.3/dates/reservations-datepicker.berkios.json");
 
 const W = 1280, H = 830;
 const canvas = { width: W, height: H, background: "#f3f5f9" };

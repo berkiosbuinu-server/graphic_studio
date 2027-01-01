@@ -4,7 +4,7 @@
 
 > **v0.7.305 :** un seul numéro de version pour le Studio et le projet (pied du Studio, `studio/package.json`, Bridge, README, manifeste Office : `node scripts/sync-version.mjs` les réaligne et `check-consistency.mjs` le vérifie) ; nouvel onglet **Aide** du ruban qui affiche la documentation `https://docs.berkios.online` dans le Studio ; accueil façon Android Studio, pied du Studio et onglet Design. Voir `RELEASE_NOTES_v0.7.305_accueil_style_android_studio.md`.
 
-> **v0.7.283 :** 100 nouvelles commandes BERKIOS CODE réparties en dix catégories métier et dix exemples importables dans `examples/domaines-metier/`. Catalogue de formation mis à jour à 379 commandes. Voir `RELEASE_NOTES_v0.7.283_100_commandes_domaines_metier.md`.
+> **v0.7.283 :** 100 nouvelles commandes BERKIOS CODE réparties en dix catégories métier et dix exemples importables dans `examples/berkios-code/1.3/domaines-metier/`. Catalogue de formation mis à jour à 379 commandes. Voir `RELEASE_NOTES_v0.7.283_100_commandes_domaines_metier.md`.
 
 > **v0.7.281 :** ajout de l’émulateur mobile LAN : aperçu sur Android et iPhone par QR Code, sessions locales multi-appareils et rechargement automatique après sauvegarde du projet. Voir `RELEASE_NOTES_v0.7.281.md`.
 
@@ -265,12 +265,12 @@ Le champ `mode` du projet distingue `excel` et `standalone` et est exporté dans
 
 ## v0.5.18 — Première génération Flutter via BERKIOS BRIDGE
 
-Cette version introduit un analyseur de paquet `.berkios` et un générateur de projet Flutter source. Le nouvel exemple est `examples/gestion-stock.berkios`; son code généré est également fourni dans `examples/gestion-stock-flutter/`.
+Cette version introduit un analyseur de paquet `.berkios` et un générateur de projet Flutter source. Le nouvel exemple est `examples/visuel/1.3/gestion-stock.berkios`; son code généré est également fourni dans `examples/flutter/gestion-stock-flutter/`.
 
 ### Tester le générateur
 
 1. Consultez `bridge/README.md` pour démarrer le Bridge local avec un jeton Bearer.
-2. Envoyez `examples/gestion-stock.berkios` à `POST /api/analyze`, puis à `POST /api/generate`.
+2. Envoyez `examples/visuel/1.3/gestion-stock.berkios` à `POST /api/analyze`, puis à `POST /api/generate`.
 3. Le Bridge écrit un nouveau dossier dans `bridge/output/` avec `lib/main.dart`, `pubspec.yaml` et les instructions de build.
 4. Pour lancer le projet généré, installez Flutter stable et exécutez `flutter pub get` puis `flutter run -d windows` depuis le dossier généré.
 5. La compilation Windows par le Bridge est désactivée par défaut ; voir `bridge/README.md` pour l'activer explicitement.
@@ -373,7 +373,7 @@ BERKIOS Core prend en charge l'héritage simple avec `class Enfant extends Paren
 
 ## Exemples BERKIOS CODE et formation (v0.7.62)
 
-- Dix applications nouvelles : `examples/code-composants/`.
+- Dix applications nouvelles : `examples/berkios-code/1.3/code-composants/`.
 - Parcours développeur : `formation/README.md` et les leçons `formation/*.md`.
 - Les interactions des exemples sont décrites par `widget.script.source`; `events` est vide dans ces projets.
 

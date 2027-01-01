@@ -80,7 +80,7 @@ test("une erreur de script est notifiée avec sa ligne et interrompt l'exécutio
 });
 
 test("calculatrice : un seul label « ecran » reçoit la saisie et affiche le résultat après =", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/calculatrice-scientifique.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/calculatrice-scientifique.berkios.json", import.meta.url), "utf8"));
   const widgets = project.interfaces[0].widgets;
   assert.deepEqual(widgets.filter((w: any) => w.type === "label" && w.id !== "title" && w.id !== "hint").map((w: any) => w.id), ["ecran"]);
   assert.equal(widgets.filter((w: any) => w.type === "input").length, 0);
@@ -107,7 +107,7 @@ test("calculatrice : un seul label « ecran » reçoit la saisie et affiche le r
 });
 
 test("chaque touche de l'exemple compile sans diagnostic", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/calculatrice-scientifique.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/calculatrice-scientifique.berkios.json", import.meta.url), "utf8"));
   for (const w of project.interfaces[0].widgets.filter((x: any) => x.type === "button")) {
     assert.deepEqual(parseComponentScript(w.script.source).diagnostics, [], `touche ${w.text}`);
   }
@@ -137,7 +137,7 @@ test("minuteries, condition « si … alors … » et texte en circulation", () 
 });
 
 test("exemple « chargement-bienvenue » : deux interfaces, barre → interface 2, message en circulation", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/chargement-bienvenue.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/chargement-bienvenue.berkios.json", import.meta.url), "utf8"));
   assert.equal(parseProject(project).ok, true);
   const [first, second] = project.interfaces;
   assert.equal(first.name, "Chargement"); assert.equal(second.name, "Bienvenue");
@@ -194,7 +194,7 @@ test("déplacements et touches du clavier : « quand touche espace » + avancer/
 });
 
 test("exemple « brique-qui-avance » : bouton Avancer, barre d'espace et arrivée", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/brique-qui-avance.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/brique-qui-avance.berkios.json", import.meta.url), "utf8"));
   const widgets: any[] = project.widgets;
   const byName = (n: string) => widgets.find((w) => w.name === n);
   const brick = byName("brique");
@@ -248,7 +248,7 @@ test("compte : stocker / lire, variables $x, {composant}, quitter et comparaison
 });
 
 test("exemple « compte-connexion-accueil » : 3 interfaces, mot de passe masqué, menus", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/compte-connexion-accueil.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/compte-connexion-accueil.berkios.json", import.meta.url), "utf8"));
   assert.deepEqual(project.interfaces.map((i: any) => i.name), ["Inscription", "Connexion", "Accueil"]);
   for (const i of project.interfaces) for (const w of i.widgets) {
     assert.deepEqual(w.events, []);
@@ -273,7 +273,7 @@ test("commande audio : actions, alias FR/EN et exemple « lecteur-audio-mp3 »",
   run("audio pause"); run("son basculer"); run("audio arreter"); run("audio volume -10"); run("audio avancer 10"); run('audio source "morceau"'); run("audio loop oui");
   assert.deepEqual(calls, ["play:", "pause:", "toggle:", "stop:", "volume:-10", "forward:10", "source:morceau", "loop:oui"]);
   assert.equal(run("audio danser").ok, false);
-  const project = JSON.parse(readFileSync(new URL("../../examples/lecteur-audio-mp3.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/lecteur-audio-mp3.berkios.json", import.meta.url), "utf8"));
   const ws: any[] = project.widgets;
   for (const w of ws) { assert.deepEqual(w.events, []); if (w.script) assert.deepEqual(parseComponentScript(w.script.source).diagnostics, [], w.id); }
   assert.match(ws.find((w) => w.id === "morceau_demo").text, /^data:audio\/mpeg;base64,/);
@@ -306,7 +306,7 @@ test("requete / extraire / associer : exécution asynchrone, JSON, table de code
   const out = await bad.pending;
   assert.equal(out.ok, false); assert.equal(vars.get("ville"), "21.5 °C Pluie");
 
-  const project = JSON.parse(readFileSync(new URL("../../examples/application-meteo.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/application-meteo.berkios.json", import.meta.url), "utf8"));
   const ws: any[] = project.widgets;
   for (const w of ws) { assert.deepEqual(w.events, []); if (w.script) assert.deepEqual(parseComponentScript(w.script.source).diagnostics, [], w.id); }
   assert.deepEqual(getScriptKeys(ws.find((w) => w.id === "btn_rechercher").script.source), ["enter"]);
@@ -431,7 +431,7 @@ test("une fonction reste utilisable dans une minuterie et après une commande as
 });
 
 test("l'exemple 13 (facture avec fonctions) s'exécute dans le Studio", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/code-composants/13-fonctions-facture.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/code-composants/13-fonctions-facture.berkios.json", import.meta.url), "utf8"));
   const widgets = project.interfaces[0].widgets;
   const { host, values } = makeHost(widgets);
   values.set("price", "12,5"); values.set("qty", "4");

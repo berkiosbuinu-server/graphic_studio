@@ -1,4 +1,4 @@
-// Génère examples/bibliotheques/03-liseuse-pdf.berkios.json et 04-fiche-lecture-pdf.berkios.json
+// Génère examples/Library/pdfreader/03-liseuse-pdf.berkios.json et 04-fiche-lecture-pdf.berkios.json
 // Usage : node scripts/build-bibliotheque-pdfreader-example.mjs   (depuis la racine du projet)
 // Les deux exemples embarquent la bibliothèque « pdfreader » (l'exemple 04 ajoute « datetime » et « systeme ») : ils s'ouvrent sans rien installer.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const base = JSON.parse(readFileSync(path.join(root, "examples/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
 const lib = (id) => JSON.parse(readFileSync(path.join(root, `libraries-repo/libraries/${id}.bkl`), "utf8"));
 const [labelTpl, inputTpl, , , buttonTpl] = base.interfaces[0].widgets;
 const SAMPLE = "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
@@ -26,7 +26,7 @@ function write(file, name, description, canvas, interfaceName, widgets, librarie
     interfaces: [{ ...base.interfaces[0], name: interfaceName, canvas, widgets }],
     widgets, libraries, createdAt: "2026-10-24T00:00:00.000Z", updatedAt: "2026-10-24T00:00:00.000Z",
   };
-  const out = path.join(root, "examples/bibliotheques", file);
+  const out = path.join(root, "examples/Library/pdfreader", file);
   writeFileSync(out, JSON.stringify(project, null, 2) + "\n");
   console.log("✓", path.relative(root, out), `(${widgets.length} composants, bibliothèques ${libraries.map((l) => `${l.id}@${l.version}`).join(", ")})`);
 }

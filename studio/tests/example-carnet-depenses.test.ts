@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 import { parseComponentScript, runComponentScriptSource, type ScriptHost } from "../src/model/component-script.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const project = JSON.parse(readFileSync(resolve(here, "../../examples/code-composants/11-carnet-depenses-100-commandes.berkios.json"), "utf8"));
+const project = JSON.parse(readFileSync(resolve(here, "../../examples/berkios-code/1.3/code-composants/11-carnet-depenses-100-commandes.berkios.json"), "utf8"));
 const widgets: any[] = project.interfaces[0].widgets;
 
 /** Simule le Studio : composants retrouvés par id, nom ou libellé ; variables « $nom » en mémoire. */

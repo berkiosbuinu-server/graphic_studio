@@ -1,4 +1,4 @@
-// Génère examples/application/python/atelier-facturation-pdf-excel.berkios.json
+// Génère examples/python/1.3/python/atelier-facturation-pdf-excel.berkios.json
 // Application « Atelier de facturation » : BERKIOS CODE (saisie, validation, totaux, suivi) + blocs Python (Pillow, ReportLab, openpyxl).
 // Usage : node scripts/build-python-facturation-example.mjs   (depuis la racine du projet ; Node 22.18+)
 import { writeFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { parseProject } = await import(pathToFileURL(path.join(root, "studio/src/model/project.ts")).href);
-const outFile = path.join(root, "examples/application/python/atelier-facturation-pdf-excel.berkios.json");
+const outFile = path.join(root, "examples/python/1.3/python/atelier-facturation-pdf-excel.berkios.json");
 
 const W = 1200, H = 800;
 const canvas = { width: W, height: H, background: "#f3f5f9" };

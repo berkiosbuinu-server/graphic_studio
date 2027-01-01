@@ -188,7 +188,7 @@ test("réseau : http(s) seulement ; la réponse alimente le script, exécutée p
 });
 
 test("projet réel : la calculatrice scientifique du dépôt calcule 12+3 = 15 via le moteur, sans code Flutter", async () => {
-  const p = JSON.parse(readFileSync(join(root, "examples", "calculatrice-scientifique.berkios.json"), "utf8"));
+  const p = JSON.parse(readFileSync(join(root, "examples", "berkios-code", "1.3", "calculatrice-scientifique.berkios.json"), "utf8"));
   const out = [];
   const e = new BrpEngine(p, (m) => out.push(m), {});
   e.receive({ t: "hello", v: 1, client: "test" });

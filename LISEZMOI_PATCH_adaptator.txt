@@ -1,0 +1,8 @@
+PATCH BERKIOS GRAPHIC STUDIO - adaptateur multiplateforme (v2, cumulatif : remplace le précédent)
+
+Installation
+1. Décompresser à la racine du projet et remplacer les fichiers.
+2. Relancer le Studio (start.bat) ou reconstruire desktop-tauri.
+3. Python : pip install --upgrade --force-reinstall ./berkios-installer
+
+Nouveau : panneaux défilants, moteur de sites Web, berkios-installer et client BRP.

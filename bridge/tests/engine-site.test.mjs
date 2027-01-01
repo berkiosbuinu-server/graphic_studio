@@ -103,7 +103,8 @@ test("projet sans page : erreur claire", () => {
 test("tous les exemples du dépôt se génèrent sans erreur", () => {
   const dir = new URL("../../examples/", import.meta.url);
   let n = 0;
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".berkios.json"))) {
+  const all = ["visuel/1.1/", "visuel/1.2/", "visuel/1.3/", "berkios-code/1.3/", "Library/mygame/"].flatMap((d) => readdirSync(new URL(d, dir)).map((x) => d + x));
+  for (const f of all.filter((x) => x.endsWith(".berkios.json"))) {
     let p; try { p = JSON.parse(readFileSync(new URL(f, dir), "utf8")); } catch { continue; }
     p = p.project || p;
     const g = generateSiteFiles({ project: p });

@@ -1,9 +1,9 @@
 """Test navigateur du lecteur Markdown (Chromium via Playwright).
 Usage : python3 mdlab/tests/lecteur-browser.py   (nécessite `pip install playwright` + `playwright install chromium`)
-Les fichiers d'essai sont créés dans un dossier temporaire ; la page testée est examples/application/markdown/index.html."""
+Les fichiers d'essai sont créés dans un dossier temporaire ; la page testée est examples/Library/mdlab/index.html."""
 import base64, json, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
-URL = "file://" + os.path.abspath(os.path.join(HERE, "..", "..", "examples", "application", "markdown", "index.html"))
+URL = "file://" + os.path.abspath(os.path.join(HERE, "..", "..", "examples", "Library", "mdlab", "index.html"))
 FILES = tempfile.mkdtemp(prefix="mdlab-lecteur-")
 def w(name, data):
     with open(os.path.join(FILES, name), "wb") as f: f.write(data)

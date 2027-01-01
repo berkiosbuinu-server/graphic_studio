@@ -308,7 +308,7 @@ quand clic
 });
 
 test("exemple 17 (interfaces + propriétés) s'exécute et donne le résultat attendu", () => {
-  const source = readFileSync(new URL("../../examples/code-composants/17-interfaces-proprietes.berkios-code.txt", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../../examples/berkios-code/1.3/code-composants/17-interfaces-proprietes.berkios-code.txt", import.meta.url), "utf8");
   const r = run(source);
   assert.equal(r.result.ok, true, r.result.error);
   assert.equal(r.messages.at(-1)?.message, "FACTURE n°7 : 2360 — taxe 360 — Facture taxable : 1 — Devis taxable : 0 (Devis)");

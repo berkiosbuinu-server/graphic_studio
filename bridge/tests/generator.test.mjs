@@ -42,7 +42,7 @@ test("rejette les schémas et plateformes inconnus", () => {
 test("l'exemple de gestion de stock passe par le générateur unique (modèle + seed + tableau lié)", async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "berkios-bridge-test-"));
   try {
-    const project = JSON.parse(await readFile(new URL("../../examples/gestion-stock.berkios.json", import.meta.url), "utf8"));
+    const project = JSON.parse(await readFile(new URL("../../examples/visuel/1.3/gestion-stock.berkios.json", import.meta.url), "utf8"));
     const result = await generateFlutterProject(project, dir);
     const main = await readFile(path.join(dir, "lib", "main.dart"), "utf8");
     const pubspec = await readFile(path.join(dir, "pubspec.yaml"), "utf8");
@@ -356,7 +356,8 @@ test("le README généré cite la version de la distribution, pas un numéro fig
 
 test("tous les exemples livrés génèrent un Dart structurellement valide (délimiteurs et chaînes)", async () => {
   const dir0 = new URL("../../examples/", import.meta.url);
-  const names = (await readdir(dir0)).filter((n) => /\.berkios(\.json)?$/.test(n) && !n.startsWith("legacy-"));
+  const all = (await Promise.all(["visuel/1.1/", "visuel/1.2/", "visuel/1.3/", "berkios-code/1.3/", "Library/mygame/"].map(async (d) => (await readdir(new URL(d, dir0))).map((n) => d + n)))).flat();
+  const names = all.filter((n) => /\.berkios(\.json)?$/.test(n));
   assert.ok(names.length >= 8);
   for (const name of names) {
     let project = JSON.parse(await readFile(new URL(name, dir0), "utf8"));

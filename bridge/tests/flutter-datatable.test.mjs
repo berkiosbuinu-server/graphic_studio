@@ -13,7 +13,7 @@ import { checkDartStructure, checkPrivateCallScope } from "./dart-structure.mjs"
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const runtimeDart = readFileSync(path.join(root, "bridge/runtime/berkios_script.dart"), "utf8");
 const tableDart = readFileSync(path.join(root, "bridge/runtime/berkios_datatable.dart"), "utf8");
-const example = JSON.parse(readFileSync(path.join(root, "examples/application/donnees/suivi-stock-datatable.berkios.json"), "utf8"));
+const example = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/donnees/suivi-stock-datatable.berkios.json"), "utf8"));
 const project = example.project ?? example;
 
 test("le moteur Dart du tableau est structurellement valide et porte les mêmes opérations que le Studio", async () => {

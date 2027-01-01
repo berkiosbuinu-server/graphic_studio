@@ -13,7 +13,7 @@ function writeBundle(root, files) {
 }
 
 test('le manifeste d’exemple référence les fichiers existants', () => {
-  const manifest = new URL('../../examples/excel/05-manifeste-import-classeur.json', import.meta.url);
+  const manifest = new URL('../../examples/excel/1.2/05-manifeste-import-classeur.json', import.meta.url);
   const result = inspectExcelBundle(manifest.pathname);
   assert.equal(result.workbook.role, 'workbook');
   assert.ok(result.files.some(f => f.role === 'vba-module' && f.exists));

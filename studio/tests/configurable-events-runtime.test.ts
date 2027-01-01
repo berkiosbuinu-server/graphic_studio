@@ -46,7 +46,7 @@ test("les événements prennent en charge les messages localisés et les actions
 
 
 test("les dix exemples d’événements sont importables et fournissent cinq langues", () => {
-  const folder = resolve(new URL("../../examples/evenements/", import.meta.url).pathname);
+  const folder = resolve(new URL("../../examples/visuel/1.3/evenements/", import.meta.url).pathname);
   const files = readdirSync(folder).filter((name: string) => name.endsWith(".berkios.json"));
   assert.equal(files.length, 10);
   for (const file of files) {
@@ -83,7 +83,7 @@ test("les calculs acceptent les symboles mathématiques et ne retombent pas sur 
 
 
 test("chaque bouton de la calculatrice scientifique contient du code BERKIOS CODE exécuté par le Studio", () => {
-  const project = JSON.parse(readFileSync(new URL("../../examples/calculatrice-scientifique.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/calculatrice-scientifique.berkios.json", import.meta.url), "utf8"));
   const widgets = project.interfaces[0].widgets;
   assert.equal(widgets.find((widget: any) => widget.id === "ecran")?.type, "label");
   const buttons = widgets.filter((widget: any) => widget.type === "button");

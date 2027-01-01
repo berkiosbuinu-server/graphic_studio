@@ -79,7 +79,7 @@ test('les scripts de build respectent pubspec.lock et les mises à jour restent 
 test('berkios.lock est vérifié avant build et détecte un manifeste modifié', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'berkios-lock-verify-'));
   try {
-    const pdfProject = JSON.parse(await readFile(new URL('../../examples/bibliotheques/05-lecteur-pdf-natif.berkios.json', import.meta.url), 'utf8'));
+    const pdfProject = JSON.parse(await readFile(new URL('../../examples/Library/pdfreader/05-lecteur-pdf-natif.berkios.json', import.meta.url), 'utf8'));
     await generateFlutterProject(pdfProject, dir);
     const runVerifier = () => spawnSync(process.execPath, [path.join(dir, 'verify-berkios-lock.mjs')], { cwd: dir, encoding: 'utf8' });
     let result = runVerifier();

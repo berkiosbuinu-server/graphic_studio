@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'berkios_adaptator.dart';
 
 void main() => runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: Client()));
 
@@ -283,8 +284,25 @@ class _ClientState extends State<Client> {
     return Scaffold(
       backgroundColor: color(canvas['background'], Colors.white),
       body: Column(children: [
-        Expanded(child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: number(canvas['width'], 800), height: number(canvas['height'], 600),
-          child: Stack(children: [for (final w in all) if (w['parent'] == null) place(w as Map<String, dynamic>, all, 0, 0)]))))),
+        Expanded(child: LayoutBuilder(builder: (context, box) {
+          final designWidth = number(canvas['width'], 800);
+          if (!berkiosNeedsAdaptation(designWidth, box.maxWidth)) {
+            return Center(child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: designWidth, height: number(canvas['height'], 600),
+              child: Stack(children: [for (final w in all) if (w['parent'] == null) place(w as Map<String, dynamic>, all, 0, 0)]))));
+          }
+          // Mobile / tablette : les composants sont réorganisés et la page défile.
+          final sideways = {for (final w in all) if (w['panelScroll'] == 'horizontal') w['id']};
+          final flat = <Map<String, dynamic>>[
+            for (final w in all)
+              if (!sideways.contains(w['parent']))
+                (w['panelScroll'] == 'horizontal' ? w as Map<String, dynamic> : (Map<String, dynamic>.from(w as Map)..remove('panelScroll'))),
+          ];
+          final plan = berkiosAdaptLayout(flat, designWidth, box.maxWidth, box.maxHeight);
+          return SingleChildScrollView(child: SizedBox(width: box.maxWidth, height: plan.height, child: Stack(children: [
+            for (final w in flat)
+              Positioned.fromRect(key: ValueKey(w['id']), rect: plan.rects[w['id'].toString()]!, child: component(w, all)),
+          ])));
+        })),
         if (failure.isNotEmpty) Container(width: double.infinity, color: Colors.red.shade100, padding: const EdgeInsets.all(8), child: Text(failure)),
       ]),
     );

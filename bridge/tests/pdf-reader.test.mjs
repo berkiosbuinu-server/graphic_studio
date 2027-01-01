@@ -6,7 +6,7 @@ import path from 'node:path';
 import { generateFlutterProject } from '../generator.mjs';
 
 test('le lecteur PDF natif est intégré au générateur Flutter multiplateforme', async () => {
-  const projectPath = new URL('../../examples/bibliotheques/05-lecteur-pdf-natif.berkios.json', import.meta.url);
+  const projectPath = new URL('../../examples/Library/pdfreader/05-lecteur-pdf-natif.berkios.json', import.meta.url);
   const project = JSON.parse(await readFile(projectPath, 'utf8'));
   const dir = await mkdtemp(path.join(os.tmpdir(), 'berkios-pdf-reader-'));
   try {

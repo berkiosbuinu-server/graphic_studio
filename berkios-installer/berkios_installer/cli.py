@@ -43,6 +43,7 @@ def _flutter_project(folder: Path, platform: str) -> str:
         sys.exit("Flutter est introuvable dans le PATH.")
     _run([flutter, "create", f"--platforms={platform}", "--project-name", "berkios_app", str(folder)])
     shutil.copy(CLIENT, folder / "lib" / "main.dart")
+    shutil.copy(CLIENT.with_name("berkios_adaptator.dart"), folder / "lib" / "berkios_adaptator.dart")
     shutil.rmtree(folder / "test", ignore_errors=True)
     return flutter
 

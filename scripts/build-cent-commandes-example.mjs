@@ -1,4 +1,4 @@
-// Génère examples/code-composants/11-carnet-depenses-100-commandes.berkios.json
+// Génère examples/berkios-code/1.3/code-composants/11-carnet-depenses-100-commandes.berkios.json
 // Usage : node scripts/build-cent-commandes-example.mjs   (depuis la racine du projet)
 // Les modèles de composants sont repris de l'exemple 05 pour rester fidèles au schéma 1.3.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const base = JSON.parse(readFileSync(path.join(root, "examples/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
 const [labelTpl, inputTpl, , , buttonTpl] = base.interfaces[0].widgets;
 
 const HEADER = "# BERKIOS CODE v0.7.76 — script du composant\n";
@@ -97,6 +97,6 @@ const project = {
   createdAt: "2026-10-21T00:00:00.000Z",
   updatedAt: "2026-10-21T00:00:00.000Z",
 };
-const out = path.join(root, "examples/code-composants/11-carnet-depenses-100-commandes.berkios.json");
+const out = path.join(root, "examples/berkios-code/1.3/code-composants/11-carnet-depenses-100-commandes.berkios.json");
 writeFileSync(out, JSON.stringify(project, null, 2) + "\n");
 console.log("✓", path.relative(root, out), `(${widgets.length} composants)`);

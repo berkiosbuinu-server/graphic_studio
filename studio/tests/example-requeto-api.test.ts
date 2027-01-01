@@ -1,4 +1,4 @@
-// Exemple examples/application/api/requeto-client-api.berkios.json : scripts valides et comportement réel (réseau simulé).
+// Exemple examples/Library/requeto/requeto-client-api.berkios.json : scripts valides et comportement réel (réseau simulé).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { resolveScriptCommand, runComponentScriptSource, parseComponentScript, t
 import { clearActiveLibraries, setActiveLibraries } from "../src/model/library-registry.ts";
 import { sanitizeLibraries } from "../src/model/libraries.ts";
 
-const project = JSON.parse(readFileSync(new URL("../../examples/application/api/requeto-client-api.berkios.json", import.meta.url), "utf8"));
+const project = JSON.parse(readFileSync(new URL("../../examples/Library/requeto/requeto-client-api.berkios.json", import.meta.url), "utf8"));
 const libs = sanitizeLibraries(project.libraries);
 const widgets: any[] = project.widgets;
 const byId = (id: string) => widgets.find((w) => w.id === id);

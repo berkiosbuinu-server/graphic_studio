@@ -125,7 +125,7 @@ test("l'hôte Flutter généré implémente spawnWidget / despawnWidgets / spawn
   assert.match(scriptDart, /void spawnCommit\(\);/);
   const dir = await mkdtemp(path.join(tmpdir(), "berkios-cards-"));
   try {
-    const project = JSON.parse(read("examples/brique-qui-avance.berkios.json"));
+    const project = JSON.parse(read("examples/berkios-code/1.3/brique-qui-avance.berkios.json"));
     const result = await generateFlutterProject(project, dir);
     const main = await readFile(path.join(dir, "lib/main.dart"), "utf8");
     const copied = await readFile(path.join(dir, "lib/berkios_builder.dart"), "utf8");
@@ -155,7 +155,7 @@ test("le code Dart de l'hôte n'utilise ni interpolation JS ni antislash dans le
 test("l'exemple « Utilisateurs par cartes » génère une application Flutter qui transmet la boucle cartes au runtime", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "berkios-cards-ex-"));
   try {
-    const project = JSON.parse(read("examples/application/utilisateurs-cartes-par-code.berkios.json"));
+    const project = JSON.parse(read("examples/berkios-code/1.3/utilisateurs-cartes-par-code.berkios.json"));
     await generateFlutterProject(project, dir);
     const main = await readFile(path.join(dir, "lib/main.dart"), "utf8");
     assert.match(main, /cartes \\*"usr\\*" pour/);

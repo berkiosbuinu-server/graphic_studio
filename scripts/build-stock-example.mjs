@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { generateFlutterProject, analyzeProject } from "../bridge/generator.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const old = JSON.parse(readFileSync(path.join(root, "examples", "gestion-stock.berkios.json"), "utf8"));
+const old = JSON.parse(readFileSync(path.join(root, "examples", "visuel", "1.3", "gestion-stock.berkios.json"), "utf8"));
 // Première exécution : on part des données de l'ancien modèle « inventory » ; ensuite, on réutilise le seed déjà présent.
 const oldSeed = old.application?.seedData ?? [];
 const seed = oldSeed.length
@@ -58,9 +58,9 @@ const project = {
 const analysis = analyzeProject(project);
 if (!analysis.ok) { console.error(analysis.errors.join("\n")); process.exit(1); }
 
-writeFileSync(path.join(root, "examples", "gestion-stock.berkios.json"), JSON.stringify(project, null, 2) + "\n", "utf8");
+writeFileSync(path.join(root, "examples", "visuel", "1.3", "gestion-stock.berkios.json"), JSON.stringify(project, null, 2) + "\n", "utf8");
 const canonical = JSON.stringify(project, null, 2);
 const envelope = { format: "BERKIOS_PACKAGE", packageVersion: "1.0", createdAt: "2026-10-18T00:00:00.000Z", mode: project.mode, targets: project.targets, integrity: `sha256:${createHash("sha256").update(canonical).digest("hex")}`, note: "Checksum SHA-256 pour détecter les corruptions accidentelles ; pas une signature numérique.", project };
-writeFileSync(path.join(root, "examples", "gestion-stock.berkios"), JSON.stringify(envelope, null, 2) + "\n", "utf8");
-await generateFlutterProject(project, path.join(root, "examples", "gestion-stock-flutter"));
+writeFileSync(path.join(root, "examples", "visuel", "1.3", "gestion-stock.berkios"), JSON.stringify(envelope, null, 2) + "\n", "utf8");
+await generateFlutterProject(project, path.join(root, "examples", "flutter", "gestion-stock-flutter"));
 console.log(`Exemple reconstruit : ${seed.length} produits, générateur « ${analysis.summary.generator} ».`);

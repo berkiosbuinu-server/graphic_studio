@@ -508,7 +508,7 @@ function lookupImage(src) {
   if (!src || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(src)) return null;
   let p = src.split(/[?#]/)[0];
   try { p = decodeURIComponent(p); } catch { /* adresse déjà brute */ }
-  p = p.replace(/\\/g, "/").replace(/^\.\//, "").toLowerCase();
+  p = p.replace(/\\/g, "/").replace(/^\.\, "").toLowerCase();
   return state.images.get(p) || state.images.get(p.split("/").pop()) || null;
 }
 

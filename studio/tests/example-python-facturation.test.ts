@@ -1,4 +1,4 @@
-// Exemple examples/application/python/atelier-facturation-pdf-excel.berkios.json :
+// Exemple examples/python/1.3/python/atelier-facturation-pdf-excel.berkios.json :
 // BERKIOS CODE + blocs Python (Pillow, ReportLab, openpyxl) exécutés par le VRAI moteur Python du Bridge.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ import { DataTable, runDataTableOp } from "../src/model/datatable.ts";
 import { executePython } from "../../bridge/python-engine.mjs";
 
 const python = ["python3", "python"].find((bin) => spawnSync(bin, ["-c", "import PIL, reportlab, openpyxl"]).status === 0);
-const raw = readFileSync(new URL("../../examples/application/python/atelier-facturation-pdf-excel.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/python/1.3/python/atelier-facturation-pdf-excel.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const iface = project.interfaces[0];

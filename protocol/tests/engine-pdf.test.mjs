@@ -28,7 +28,7 @@ test("commande pdf : téléchargement protégé par mot de passe", async () => {
 
 import { readFileSync } from "node:fs";
 test("exemple pdflab-facture.berkios.json : aperçu et version protégée produisent de vrais PDF", async () => {
-  const proj = JSON.parse(readFileSync(new URL("../../examples/application/pdf/pdflab-facture.berkios.json", import.meta.url), "utf8"));
+  const proj = JSON.parse(readFileSync(new URL("../../examples/Library/pdflab/pdflab-facture.berkios.json", import.meta.url), "utf8"));
   for (const [btn, svcName, encrypted] of [["b_apercu", "pdf.apercu", false], ["b_protege", "pdf.telecharger", true]]) {
     const out = []; const e = new BrpEngine(structuredClone(proj), (m) => out.push(m), {}); e.receive({ t: "hello", v: 1, client: "t" }); await wait();
     for (const [id, v] of [["client", "Amina"], ["objet", "Matériel"], ["d1", "Clavier"], ["q1", "2"], ["p1", "40"]]) e.receive({ t: "event", iface: "main", id, name: "change", value: v });

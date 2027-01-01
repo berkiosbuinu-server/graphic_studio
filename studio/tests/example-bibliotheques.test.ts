@@ -6,8 +6,9 @@ import { parseProject } from "../src/model/project.ts";
 import { parseComponentScript, resolveScriptCommand } from "../src/model/component-script.ts";
 import { clearActiveLibraries, setActiveLibraries } from "../src/model/library-registry.ts";
 
-const dir = new URL("../../examples/bibliotheques/", import.meta.url);
-const files = readdirSync(dir).filter((f) => f.endsWith(".berkios.json"));
+const dir = new URL("../../examples/Library/", import.meta.url);
+// Un sous-dossier par bibliothèque ; les exemples numérotés « 0x- » sont les applications complètes.
+const files = (readdirSync(dir, { recursive: true }) as string[]).map((f) => f.replaceAll("\\", "/")).filter((f) => /(^|\/)0\d-[^/]+\.berkios\.json$/.test(f));
 
 test("il existe au moins un exemple avec bibliothèque", () => assert.ok(files.length >= 1));
 
@@ -32,7 +33,7 @@ for (const file of files) {
 }
 
 test("le bloc-notes développe les commandes de la bibliothèque systeme en commandes intégrées", () => {
-  const project: any = (parseProject(JSON.parse(readFileSync(new URL("01-bloc-notes-systeme.berkios.json", dir), "utf8"))) as any).project;
+  const project: any = (parseProject(JSON.parse(readFileSync(new URL("systeme/01-bloc-notes-systeme.berkios.json", dir), "utf8"))) as any).project;
   setActiveLibraries(project.libraries, (n) => resolveScriptCommand(n) !== undefined);
   try {
     const steps = (id: string) => Object.values(parseComponentScript(project.widgets.find((w: any) => w.id === id).script.source).handlers).flat().map((s: any) => [s.command, ...s.args]);
@@ -51,7 +52,7 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 const isoPlus = (days: number) => { const n = new Date(); const d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() + days)); return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`; };
 
 function openExample02() {
-  const project: any = (parseProject(JSON.parse(readFileSync(new URL("02-echeances-datetime.berkios.json", dir), "utf8"))) as any).project;
+  const project: any = (parseProject(JSON.parse(readFileSync(new URL("datetime/02-echeances-datetime.berkios.json", dir), "utf8"))) as any).project;
   setActiveLibraries(project.libraries, (n) => resolveScriptCommand(n) !== undefined);
   const values = new Map<string, string>(project.widgets.filter((w: any) => w.type === "input").map((w: any) => [w.id, ""]));
   const store: Record<string, string> = {};

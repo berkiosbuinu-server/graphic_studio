@@ -1,14 +1,14 @@
-// Génère examples/application/media/lecteur-video.berkios.json (lecteur vidéo complet, vidéo de démonstration intégrée).
+// Génère examples/Library/video/lecteur-video.berkios.json (lecteur vidéo complet, vidéo de démonstration intégrée).
 // Usage : node scripts/build-lecteur-video-example.mjs   (depuis la racine du projet)
 // L'exemple embarque la bibliothèque « video » : il s'ouvre sans rien installer.
-// Régénérer la vidéo : voir examples/application/media/README.md (ffmpeg, WebM VP8 + Opus, 8 s, ≈ 100 Ko).
+// Régénérer la vidéo : voir examples/Library/video/README.md (ffmpeg, WebM VP8 + Opus, 8 s, ≈ 100 Ko).
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dir = path.join(root, "examples/application/media");
-const base = JSON.parse(readFileSync(path.join(root, "examples/lecteur-audio-mp3.berkios.json"), "utf8"));
+const dir = path.join(root, "examples/Library/video");
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/lecteur-audio-mp3.berkios.json"), "utf8"));
 const lib = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/video.bkl"), "utf8"));
 const demo = `data:video/webm;base64,${readFileSync(path.join(dir, "demo.webm")).toString("base64")}`;
 const tpl = base.interfaces[0].widgets.find((w) => w.id === "titre");

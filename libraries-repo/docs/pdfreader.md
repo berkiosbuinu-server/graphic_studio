@@ -7,7 +7,7 @@ Permission demandée : `stockage` (uniquement `pdf-memoriser` et `pdf-reprendre`
 ## Bibliothèque de macros et lecteur natif : deux responsabilités distinctes
 Une bibliothèque BERKIOS (format `berkios-library/1`) est un ensemble de **macros** : elle combine les commandes intégrées et ne peut pas, à elle seule, ouvrir un fichier ni décoder son contenu.
 
-Le runtime Flutter de BERKIOS GRAPHIC intègre désormais le composant natif **Lecteur PDF** (`type: "pdfreader"`), disponible dans la catégorie *Affichage & contenu* et utilisé par l'exemple `examples/bibliotheques/05-lecteur-pdf-natif.berkios.json`. Ce composant ouvre le sélecteur de fichiers de l'appareil et affiche le PDF réellement sélectionné via `file_picker` et `pdfrx`/PDFium. Le document est lisible à l'écran, avec défilement, zoom et sélection de texte.
+Le runtime Flutter de BERKIOS GRAPHIC intègre désormais le composant natif **Lecteur PDF** (`type: "pdfreader"`), disponible dans la catégorie *Affichage & contenu* et utilisé par l'exemple `examples/Library/pdfreader/05-lecteur-pdf-natif.berkios.json`. Ce composant ouvre le sélecteur de fichiers de l'appareil et affiche le PDF réellement sélectionné via `file_picker` et `pdfrx`/PDFium. Le document est lisible à l'écran, avec défilement, zoom et sélection de texte.
 
 La bibliothèque `pdfreader` reste responsable de l'**état de lecture** (page, progression, signets, reprise, calculs et citations). Ses macros seules ne rendent pas le PDF et ne remplissent pas automatiquement les champs page/total. L'extraction du texte du document dans une variable BERKIOS CODE n'est pas encore exposée par une commande dédiée.
 
@@ -77,7 +77,7 @@ quand clic
   pdf-citation "citation" "document" "page" "extrait"
 ```
 
-Deux projets complets, qui embarquent la bibliothèque, sont dans `examples/bibliotheques/` :
+Deux projets complets, qui embarquent la bibliothèque, sont dans `examples/Library/` :
 `03-liseuse-pdf.berkios.json` (navigation, progression, signets, zoom, reprise) et `04-fiche-lecture-pdf.berkios.json` (temps restant, citation, copie et export).
 Régénérer : `node scripts/build-bibliotheque-pdfreader-example.mjs`.
 

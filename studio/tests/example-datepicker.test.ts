@@ -1,4 +1,4 @@
-// Exemple examples/application/dates/reservations-datepicker.berkios.json : projet valide, scripts sans diagnostic, 5 sélecteurs vivants pilotés par le code.
+// Exemple examples/berkios-code/1.3/dates/reservations-datepicker.berkios.json : projet valide, scripts sans diagnostic, 5 sélecteurs vivants pilotés par le code.
 import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { parseProject } from "../src/model/project.ts";
 import { parseComponentScript, runComponentScriptSource, runInterfaceScript, type ScriptHost } from "../src/model/component-script.ts";
 import { DatePicker, DatePickerError, datePickerFromProps, renderDatePicker, runDatePickerOp } from "../src/model/datepicker.ts";
 
-const raw = readFileSync(new URL("../../examples/application/dates/reservations-datepicker.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/berkios-code/1.3/dates/reservations-datepicker.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const iface = project.interfaces[0];

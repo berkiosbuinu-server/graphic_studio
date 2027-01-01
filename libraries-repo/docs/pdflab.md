@@ -43,7 +43,7 @@ Navigateur : `<script src="pdflab.js">` expose `window.pdfLab` (`downloadPdf`, `
 ## Permissions et limites
 Permissions inférées : `impression` (commande `pdf`), `fichiers` (téléchargement). Non gérés : signatures numériques, chiffrement AES-256 (R6), polices à variantes, boutons radio. L'aperçu en iframe n'est pas pris en charge par certains navigateurs mobiles (utiliser Télécharger).
 
-Régénération : `node scripts/build-bibliotheque-pdflab.mjs` ; exemple : `node scripts/build-pdflab-example.mjs` ; bundle : `node pdflab/tools/build-bundle.mjs` puis recopier `pdflab/dist/pdflab.js` dans `examples/application/pdf/`.
+Régénération : `node scripts/build-bibliotheque-pdflab.mjs` ; exemple : `node scripts/build-pdflab-example.mjs` ; bundle : `node pdflab/tools/build-bundle.mjs` puis recopier `pdflab/dist/pdflab.js` dans `examples/Library/pdflab/`.
 
 ## Reçu, ticket et partage (v0.7.351)
 

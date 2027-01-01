@@ -1,4 +1,4 @@
-// Génère examples/bibliotheques/06-dino-chrome.berkios.json : clone du jeu du dinosaure hors ligne de Chrome,
+// Génère examples/Library/mygame/06-dino-chrome.berkios.json : clone du jeu du dinosaure hors ligne de Chrome,
 // écrit entièrement en BERKIOS CODE avec la bibliothèque « mygame » (embarquée dans le projet) et le composant « Canevas de jeu ».
 // Usage : node scripts/build-bibliotheque-mygame-example.mjs   (depuis la racine du projet)
 import { readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const base = JSON.parse(readFileSync(path.join(root, "examples/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
 const mygame = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/mygame.bkl"), "utf8"));
 const sp = JSON.parse(readFileSync(path.join(root, "scripts/dino-sprites.json"), "utf8"));
 const [labelTpl] = base.interfaces[0].widgets;
@@ -275,6 +275,6 @@ const project = {
   createdAt: "2026-10-25T00:00:00.000Z",
   updatedAt: "2026-10-25T00:00:00.000Z",
 };
-const out = path.join(root, "examples/bibliotheques/06-dino-chrome.berkios.json");
+const out = path.join(root, "examples/Library/mygame/06-dino-chrome.berkios.json");
 writeFileSync(out, JSON.stringify(project, null, 2) + "\n");
 console.log("✓", path.relative(root, out), `(${widgets.length} composants, bibliothèque ${mygame.id}@${mygame.version})`);

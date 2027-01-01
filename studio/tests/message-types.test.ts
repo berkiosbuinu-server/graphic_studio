@@ -183,7 +183,7 @@ test("un message d'information fermé sans OK (Échap, clic à côté) enchaîne
 
 test("l'exemple 14 (messages typés) s'analyse sans erreur et s'exécute dans le Studio", async () => {
   const { readFileSync } = await import("node:fs");
-  const project = JSON.parse(readFileSync(new URL("../../examples/code-composants/14-messages-types.berkios.json", import.meta.url), "utf8"));
+  const project = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/code-composants/14-messages-types.berkios.json", import.meta.url), "utf8"));
   const widgets = project.interfaces[0].widgets;
   const scripts = new Map<string, string>(widgets.filter((w: any) => w.script).map((w: any) => [w.id, w.script.source]));
   for (const [id, source] of scripts) assert.deepEqual(parseComponentScript(source).diagnostics, [], `script « ${id} »`);

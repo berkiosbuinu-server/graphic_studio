@@ -1,4 +1,4 @@
-// Exemple examples/application/api/client-serveur : projet valide, scripts EasyAPI, essai dans le Studio et session réelle contre serveur.mjs.
+// Exemple examples/Library/easyapi/client-serveur : projet valide, scripts EasyAPI, essai dans le Studio et session réelle contre serveur.mjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -11,7 +11,7 @@ import { clearActiveLibraries, setActiveLibraries } from "../src/model/library-r
 import { sanitizeLibraries } from "../src/model/libraries.ts";
 import { parseProject } from "../src/model/project.ts";
 
-const dir = new URL("../../examples/application/api/client-serveur/", import.meta.url);
+const dir = new URL("../../examples/Library/easyapi/client-serveur/", import.meta.url);
 const project = JSON.parse(readFileSync(new URL("taches-client-serveur.berkios.json", dir), "utf8"));
 const libs = sanitizeLibraries(project.libraries);
 const widgets: any[] = project.widgets;

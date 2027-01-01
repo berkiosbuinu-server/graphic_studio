@@ -1,13 +1,13 @@
 # Bibliothèque `mdlab` — fichiers Markdown par le code
 
-Moteur JavaScript pur (ESM, aucune dépendance) dans `mdlab/` : analyse CommonMark + extensions GFM, rendu HTML assaini, **mise en forme** (réécriture normalisée), **génération** (générateur fluide ou objet JSON), lecture/écriture de fichiers (Node et navigateur), outils d'analyse. L'application `examples/application/markdown/` (lecteur) l'utilise.
+Moteur JavaScript pur (ESM, aucune dépendance) dans `mdlab/` : analyse CommonMark + extensions GFM, rendu HTML assaini, **mise en forme** (réécriture normalisée), **génération** (générateur fluide ou objet JSON), lecture/écriture de fichiers (Node et navigateur), outils d'analyse. L'application `examples/Library/mdlab/` (lecteur) l'utilise.
 
 > **Pas encore branchée à BERKIOS CODE** : il n'y a ni `mdlab.bkl` ni commande native `md` (voir « Limites »). `MdSession` est prête pour ce branchement, sur le modèle de `PdfSession` / commande `pdf`.
 
 ## Utilisation
 - Navigateur : `<script src="mdlab.js"></script>` → `window.mdLab` (`mdlab/dist/mdlab.js`, 115 Ko).
 - Node / modules : `import * as md from "mdlab/dist/mdlab.mjs"` ; fichiers : `import { readMarkdown, … } from "mdlab/src/node.mjs"`.
-- Régénérer le bundle : `node mdlab/tools/build-bundle.mjs`, puis recopier `mdlab/dist/mdlab.js` dans `examples/application/markdown/`.
+- Régénérer le bundle : `node mdlab/tools/build-bundle.mjs`, puis recopier `mdlab/dist/mdlab.js` dans `examples/Library/mdlab/`.
 
 ## Ce qui est pris en charge
 Titres ATX et Setext, paragraphes, sauts de ligne, citations, **alertes** (`> [!NOTE]`, TIP, IMPORTANT, WARNING, CAUTION), listes (ordonnées, imbriquées, serrées/espacées), **listes de tâches**, code indenté et encadré (``` et ~~~, info), lignes horizontales, HTML brut, références de liens, **notes de bas de page**, **tableaux** (alignements), emphase (règles CommonMark), `~~barré~~`, code en ligne, liens, images, liens automatiques (`<url>`, adresses brutes `https://…` et `www.…`), échappements, entités, **front matter YAML** (sous-ensemble : objets, listes, scalaires, `[a, b]`, `{a: 1}`, blocs `|` et `>`).

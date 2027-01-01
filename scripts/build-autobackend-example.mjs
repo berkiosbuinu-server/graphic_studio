@@ -1,4 +1,4 @@
-// Génère examples/application/autobackend/clients-commandes/ : une application client-serveur qui utilise
+// Génère examples/Library/easyapi/clients-commandes/ : une application client-serveur qui utilise
 // la base BERKIOS SQL (schéma dessiné dans le Studio) hébergée par AutoBackend.
 //   clients-commandes.berkios.json  client (interface + scripts EasyAPI) — architecture « client-serveur »
 //   schema-berkios-sql.json         schéma de la base tel que dessiné dans BERKIOS SQL (tables + relation)
@@ -9,7 +9,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { designerToModels } = await import(pathToFileURL(path.join(root, "studio/src/autobackend-sql.ts")).href);
-const dir = path.join(root, "examples/application/autobackend/clients-commandes");
+const dir = path.join(root, "examples/Library/easyapi/clients-commandes");
 mkdirSync(dir, { recursive: true });
 
 // ── Schéma BERKIOS SQL (même format que le concepteur) ──
@@ -34,7 +34,7 @@ const schema = { models: converted.models, relations: converted.relations };
 writeFileSync(path.join(dir, "schema-berkios-sql.json"), JSON.stringify({ tables: TABLES, relations: RELATIONS, autobackend: schema }, null, 2) + "\n");
 
 // ── Client ──
-const base = JSON.parse(readFileSync(path.join(root, "examples/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
 const easyapi = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/easyapi.bkl"), "utf8"));
 const [labelTpl, inputTpl, , , buttonTpl] = base.interfaces[0].widgets;
 const HEADER = "# BERKIOS CODE — script du composant (bibliothèque : easyapi)\n";

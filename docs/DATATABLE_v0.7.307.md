@@ -2,7 +2,7 @@
 
 Composant **Données & tableaux › Tableau de données** (`type: "datatable"`, id catalogue `data.datatable.moderne`). Contrairement au composant « Tableau » (lié à un modèle de données ou à des lignes fixes), le DataTable est conçu pour être **rempli et piloté par le code BERKIOS** : colonnes typées, lignes ajoutées/modifiées/supprimées, tri, recherche, filtres, pagination, sélection, totaux, export.
 
-Exemple complet : `examples/application/donnees/` (Suivi de stock). Moteur : `studio/src/model/datatable.ts` (module pur, sans DOM). Tests : `studio/tests/datatable*.test.ts`, `example-datatable.test.ts`.
+Exemple complet : `examples/berkios-code/1.3/donnees/` (Suivi de stock). Moteur : `studio/src/model/datatable.ts` (module pur, sans DOM). Tests : `studio/tests/datatable*.test.ts`, `example-datatable.test.ts`.
 
 ## Colonnes
 `dt-colonnes "Table" "clé:Libellé:type[:option], …"` — séparées par des virgules ou des lignes (ou un tableau JSON).

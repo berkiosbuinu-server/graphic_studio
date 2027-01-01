@@ -67,6 +67,7 @@ import {
   type CanvasSettings, type InterfaceKind, type InterfaceLayout, type LayoutMode, type WidgetAnchors,
 } from "./model/project.ts";
 import { DEVICE_PRESETS, anchorsOf, breakpointsOf, canvasLayoutCss, placementStyle, viewportFor, type DeviceId } from "./model/responsive.ts";
+import { adaptLayout, needsAdaptation, type AdaptResult } from "./adaptator/index.ts";
 import { DEFAULT_DESIGN_THEME, normalizeDesignTheme, designThemeCssVariables, type DesignTheme } from "./model/design-tokens.ts";
 import { componentStylePreset, type ComponentStylePreset } from "./model/component-style.ts";
 import { ICON_ACCEPT, ICON_RASTER_SIZE, iconKindOf, iconMimeFor, isValidIconDataUrl } from "./model/icon.ts";
@@ -468,6 +469,7 @@ let zoom = 1;
 let fitMode = true;
 /** Appareil simulé dans l'aperçu (v0.7.71) et indicateur « rendu responsive en cours » pour widgetHtml. */
 let previewDevice: DeviceId = "design";
+let adapted: AdaptResult | null = null; // disposition réorganisée pour mobile/tablette
 let responsiveCanvas = false;
 let snapOn = true;
 let gridOn = true;
@@ -633,7 +635,6 @@ app.innerHTML = `
       <div id="rb-menu-pop" class="rb-menu-pop" role="menu" aria-label="Exécution et design" hidden>
         <button id="rb-menu-run" class="rb-menu-item" type="button" role="menuitem"><span class="rb-menu-item-ico is-run"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 4.2v11.6L16 10z"/></svg></span><span class="rb-menu-item-txt"><b>Exécuter</b><small>Lancer l’application dans une fenêtre</small></span></button>
         <button id="rb-menu-emulator" class="rb-menu-item" type="button" role="menuitem"><span class="rb-menu-item-ico is-emu"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M9 14.8h2"/></svg></span><span class="rb-menu-item-txt"><b>Émulateur</b><small>Tester sur un téléphone, panneau du bas</small></span></button>
-        <button id="btn-app-design" class="rb-menu-item" type="button" role="menuitem" title="Personnaliser le thème de l’application"><span class="rb-menu-item-ico is-design"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.1 0 1.7-.8 1.7-1.6 0-.6-.4-1-.4-1.5 0-.8.6-1.4 1.4-1.4h1.4a3.4 3.4 0 0 0 3.4-3.4C17.5 5.5 14.2 2.5 10 2.5z"/><circle cx="6.3" cy="9.2" r=".9" fill="currentColor"/><circle cx="8.6" cy="5.9" r=".9" fill="currentColor"/><circle cx="12.4" cy="5.9" r=".9" fill="currentColor"/></svg></span><span class="rb-menu-item-txt"><b>Design app</b><small>Couleurs, typographie, espacement, arrondis</small></span></button>
       </div>
     </div>
     <button class="ribbon-tab" type="button" role="tab" data-ribbon="home">Accueil</button>
@@ -3192,6 +3193,7 @@ function layoutCanvas() {
   stage.style.overflow = chain ? "hidden" : "";
   let css = `width:${c.width}px;height:${c.height}px;background-color:${c.background};${canvasBackgroundCss(c)}transform:scale(${z});--z:${1 / z};`;
   if (responsiveOn()) css += canvasLayoutCss(project.layout, project.widgets, c.width);
+  if (responsiveOn() && adapted) css += "overflow-x:hidden;overflow-y:auto;"; // le contenu réorganisé défile comme sur l'appareil
   if (chain) {
     const place = placeOverlay(activeInterface(project).kind, c.width, c.height, base.width, base.height, z);
     css += `left:${place.content.left}px;top:${place.content.top}px;z-index:3;`;
@@ -3518,6 +3520,13 @@ function renderCanvas() {
   canvas.classList.toggle("preview", mode === "preview");
   if (mode !== "preview") restoreMovedWidgets();
   responsiveCanvas = responsiveOn();
+  adapted = null;
+  if (responsiveCanvas && (project.layout?.mode ?? "absolute") === "absolute") {
+    const view = viewportFor(previewDevice, project.canvas);
+    if (needsAdaptation(previewDevice, project.canvas.width, view.width)) {
+      adapted = adaptLayout([...project.widgets, ...builtWidgetsOfActive()].map((w) => runtimeRenderedWidget(w)).filter((w): w is BerkiosWidget => Boolean(w)), project.canvas.width, view.width, view.height, activeInterface(project).footerWidgetId);
+    }
+  }
   if (mode === "preview" && lastRuntimeInterface !== builtInterfaceId()) runtimeBuiltWidgets.delete(builtInterfaceId()); // arrivée sur l'interface : les cartes de la visite précédente disparaissent
   const paintedWidgets = mode === "preview" ? [...project.widgets, ...builtWidgetsOfActive()] : project.widgets;
   canvas.innerHTML = (mode === "preview" ? orderByLayer(paintedWidgets.map((w) => runtimeRenderedWidget(w)).filter((w): w is BerkiosWidget => Boolean(w)), paintedWidgets) : project.widgets.map((w) => runtimeRenderedWidget(w)).filter((w): w is BerkiosWidget => Boolean(w))).map((w) => widgetHtml(w)).join("")
@@ -3528,8 +3537,8 @@ function renderCanvas() {
   if (mode === "preview") {
     const footer = paintedWidgets.find((w) => w.id === activeInterface(project).footerWidgetId);
     const inFooter = new Set(footer ? footerMembers(footer, paintedWidgets) : []);
-    mountPanelScroll(canvas, paintedWidgets.filter((w) => !inFooter.has(w))); // la barre d'état ne défile jamais
-    mountFooter(canvas, footer, paintedWidgets);
+    mountPanelScroll(canvas, paintedWidgets.filter((w) => adapted || !inFooter.has(w))); // la barre d'état ne défile jamais
+    if (!adapted) mountFooter(canvas, footer, paintedWidgets); // adapté : le pied de page est déjà en fin de page
     mountScriptVideos();
     applyScriptUiState();
     restoreSignaturePads();
@@ -11646,7 +11655,7 @@ function initAppDesignDialog() {
   const dialog = document.getElementById("app-design-dialog") as HTMLDialogElement | null;
   if (!dialog) return;
   const open = () => { designThemeDraft = appDesignDialogTheme(); syncDesignDialog(designThemeDraft); (document.getElementById("design-preset") as HTMLSelectElement).value = Object.keys(DESIGN_PRESETS).find(k => DESIGN_PRESETS[k].name === designThemeDraft.name) || "ocean"; dialog.showModal(); };
-  document.getElementById("btn-app-design")?.addEventListener("click", open);
+  document.getElementById("rb-design-theme")?.addEventListener("click", open);
   document.getElementById("app-design-close")?.addEventListener("click", () => dialog.close());
   document.getElementById("design-cancel")?.addEventListener("click", () => dialog.close());
   document.getElementById("design-preset")?.addEventListener("change", (event) => { const preset = DESIGN_PRESETS[(event.target as HTMLSelectElement).value]; if (preset) syncDesignDialog(normalizeDesignTheme({ ...DEFAULT_DESIGN_THEME, ...preset })); });
@@ -11807,7 +11816,6 @@ function initRibbon() {
   on("rb-open-library", openLibrary);
   on("rb-reset-layout", resetLayout);
   // Onglet Design : raccourcis vers des fonctions déjà présentes ailleurs dans le Studio.
-  on("rb-design-theme", () => $("#btn-app-design").click());
   on("rb-design-icons", () => void openIconLibraryManager());
   on("rb-design-styles", () => { if (!uiState("inspector")) toggleUi("inspector"); (document.querySelector('.inspector [data-tab="widget"]') as HTMLElement | null)?.click(); toast("Sélectionnez un composant : la section Style de la palette Propriétés permet d’enregistrer et d’appliquer des styles."); });
   document.querySelectorAll<HTMLElement>("[data-design-device]").forEach((b) => b.addEventListener("click", () => {
@@ -13459,7 +13467,14 @@ function scrollContainer(): HTMLElement {
 function scrollZoom(): number { return appVisible() ? appZoom() : zoom; }
 function placementCss(w: BerkiosWidget): string {
   if (!responsiveCanvas) return `left:${w.x}px;top:${w.y}px;width:${w.width}px;height:${w.height}px;`;
-  return placementStyle(w, project.canvas, viewportFor(previewDevice, project.canvas), project.layout);
+  const view = viewportFor(previewDevice, project.canvas);
+  const r = adapted?.rects.get(w.id);
+  if (r) return `left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px;`;
+  // Écran plus large que la conception et aucun ancrage : la page est centrée, comme dans l'application compilée.
+  if ((project.layout?.mode ?? "absolute") === "absolute" && view.width > project.canvas.width && !project.widgets.some((item) => item.anchors)) {
+    return `left:${w.x + Math.round((view.width - project.canvas.width) / 2)}px;top:${w.y + Math.max(0, Math.round((view.height - project.canvas.height) / 2))}px;width:${w.width}px;height:${w.height}px;`;
+  }
+  return placementStyle(w, project.canvas, view, project.layout);
 }
 
 function stageCanvas(): CanvasSettings {

@@ -103,9 +103,9 @@ test('Site : le script pagine réellement un tableau (DOM simulé)', async () =>
   assert.ok(nav.children.some((c) => c.getAttribute?.('aria-label') === 'Page suivante'));
 });
 
-// ── Application d'exemple : examples/application/navigation ──
+// ── Application d'exemple : examples/berkios-code/1.3/navigation ──
 import { readFileSync } from 'node:fs';
-const example = () => JSON.parse(readFileSync(new URL('../../examples/application/navigation/atelier-navigation.berkios.json', import.meta.url), 'utf8'));
+const example = () => JSON.parse(readFileSync(new URL('../../examples/berkios-code/1.3/navigation/atelier-navigation.berkios.json', import.meta.url), 'utf8'));
 
 test('Exemple « Atelier de navigation » : génération Flutter valide avec les 7 composants', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'berkios-nav-example-'));

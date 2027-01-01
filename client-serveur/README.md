@@ -33,7 +33,7 @@ npm --prefix data-core test          # 19 tests
 npm --prefix client-serveur test     # 15 tests (API, ORM, hébergeur)
 
 # Générer le backend d'un projet
-node client-serveur/api-berkios/cli.mjs generate examples/gestion-stock.berkios --out ./backend-stock
+node client-serveur/api-berkios/cli.mjs generate examples/visuel/1.3/gestion-stock.berkios --out ./backend-stock
 node client-serveur/api-berkios/cli.mjs new-key admin
 ```
 

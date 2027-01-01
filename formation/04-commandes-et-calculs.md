@@ -68,7 +68,7 @@ quand clic
   ajouter "panneau_expression" "7"
   evaluer "panneau_expression" "panneau_resultat" silencieux
 ```
-Voir `examples/calculatrice-scientifique.berkios.json` : chaque touche contient son code.
+Voir `examples/berkios-code/1.3/calculatrice-scientifique.berkios.json` : chaque touche contient son code.
 
 ## Limites
 Il n'existe pas ici de fonctions définies par l'utilisateur ni d'exécution JavaScript générale (les variables `$nom` et, depuis la v0.7.76, `repeter` et `sauf-si` existent). N'inventez pas de commandes : vérifiez la syntaxe prise en charge par le moteur.

@@ -54,4 +54,4 @@ Il n'y a **pas de fond de carte en ligne** : l'application reste hors ligne ; fo
 
 ## Fichiers
 `studio/src/model/drawing.ts` (scène, assainissement, géométrie, formules, géo) · `drawing-render.ts` (SVG) · `drawing-presets.ts` · `studio/src/drawing-editor.ts` · `drawing-ui.ts` (aperçu) ·
-tests : `studio/tests/drawing.test.ts`, `example-dessin.test.ts` · exemple : `examples/application/education/atelier-dessin-pedagogique.berkios.json`.
+tests : `studio/tests/drawing.test.ts`, `example-dessin.test.ts` · exemple : `examples/berkios-code/1.3/education/atelier-dessin-pedagogique.berkios.json`.

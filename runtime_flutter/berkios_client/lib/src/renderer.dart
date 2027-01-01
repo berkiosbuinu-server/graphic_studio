@@ -11,6 +11,7 @@ import 'package:printing/printing.dart';
 
 import 'protocol.dart';
 import 'session.dart';
+import 'berkios_adaptator.dart';
 
 /// Callback hôte pour exécuter une action RunApp via Cloud ou FFI natif.
 typedef RunAppActionHandler = Future<void> Function(
@@ -207,7 +208,23 @@ class BerkiosInterfaceView extends StatelessWidget {
             ]),
           ),
         );
-        return scaleToFit ? FittedBox(fit: BoxFit.contain, alignment: Alignment.topLeft, child: stack) : stack;
+        if (!scaleToFit) return stack;
+        return LayoutBuilder(builder: (context, box) {
+          if (!berkiosNeedsAdaptation(cw, box.maxWidth)) return FittedBox(fit: BoxFit.contain, alignment: Alignment.topLeft, child: stack);
+          // Mobile / tablette : les composants sont réorganisés et la page défile.
+          final shown = <Map<String, dynamic>>[
+            for (final w in session.tree.widgets(interfaceId) ?? const <Map<String, dynamic>>[])
+              if (w['visible'] != false) w,
+          ];
+          final plan = berkiosAdaptLayout(shown, cw, box.maxWidth, box.maxHeight);
+          return ColoredBox(
+            color: brpColor(canvas['background'], Colors.white),
+            child: SingleChildScrollView(child: SizedBox(width: box.maxWidth, height: plan.height, child: Stack(children: [
+              for (final w in shown)
+                Positioned.fromRect(key: ValueKey('$interfaceId/${w['id']}'), rect: plan.rects[w['id'].toString()]!, child: _buildNode(interfaceId, w)),
+            ]))),
+          );
+        });
       },
     );
   }

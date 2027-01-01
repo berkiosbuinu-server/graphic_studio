@@ -5,7 +5,7 @@ Prise en charge des fichiers **Markdown** (`.md`) en JavaScript (ESM, sans dépe
 - Sources : `src/` — bundle navigateur : `npm run build` → `dist/mdlab.js` (IIFE, `window.mdLab`) et `dist/mdlab.mjs`
 - Tests : `node --test tests/mdlab.test.mjs` (46 tests) ; lecteur dans un navigateur : `python3 tests/lecteur-browser.py` (Playwright + Chromium)
 - Référence complète : `../libraries-repo/docs/mdlab.md`
-- Application : `../examples/application/markdown/` (lecteur de fichiers Markdown)
+- Application : `../examples/Library/mdlab/` (lecteur de fichiers Markdown)
 
 ```js
 import * as md from "./dist/mdlab.mjs";

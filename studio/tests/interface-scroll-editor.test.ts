@@ -10,7 +10,7 @@ const main = readFileSync(new URL("../src/main.ts", import.meta.url), "utf8");
 const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
 
 test("les tailles de contenu traversent le chargement et le clonage du projet", () => {
-  const raw: any = JSON.parse(readFileSync(new URL("../../examples/application/defilement/application-defilante.berkios.json", import.meta.url), "utf8"));
+  const raw: any = JSON.parse(readFileSync(new URL("../../examples/berkios-code/1.3/defilement/application-defilante.berkios.json", import.meta.url), "utf8"));
   raw.interfaces[1].windowSettings.scrollContentHeight = 4000;
   const parsed: any = parseProject(raw);
   assert.equal(parsed.ok, true, JSON.stringify(parsed.error));
@@ -38,7 +38,7 @@ test("l'éditeur lève les bornes du canevas dans le sens du défilement", () =>
 });
 
 test("exemple « application défilante » : valide, scripts sans diagnostic, contenu plus grand que la fenêtre", () => {
-  const raw = readFileSync(new URL("../../examples/application/defilement/application-defilante.berkios.json", import.meta.url), "utf8");
+  const raw = readFileSync(new URL("../../examples/berkios-code/1.3/defilement/application-defilante.berkios.json", import.meta.url), "utf8");
   const parsed: any = parseProject(JSON.parse(raw));
   assert.equal(parsed.ok, true, JSON.stringify(parsed.error));
   const faces: any[] = parsed.project.interfaces;

@@ -119,7 +119,7 @@ await host.stop();
 
 ## Exemple complet
 
-`examples/application/offline-first` : client offline-first avec les modules `gestionnaire_chemins`, `connection_manager`, `abonnement_manager`, `sync_manager`, `rapports` et un `CetteApplication.bk`. `node examples/application/offline-first/demo.mjs` déroule un scénario hors ligne → en ligne.
+`examples/berkios-core/offline-first` : client offline-first avec les modules `gestionnaire_chemins`, `connection_manager`, `abonnement_manager`, `sync_manager`, `rapports` et un `CetteApplication.bk`. `node examples/berkios-core/offline-first/demo.mjs` déroule un scénario hors ligne → en ligne.
 
 ## Flutter (runtime Dart) — nouveau, non exécuté ici
 

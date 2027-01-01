@@ -52,4 +52,4 @@ La même implémentation existe dans le Studio (`studio/src/model/component-buil
 
 > **Non compilé ici** : le code Dart a été vérifié structurellement et par comparaison avec le Studio, mais aucun SDK Dart/Flutter n'était disponible. Lancez `flutter analyze` puis un essai de l'exemple sur un appareil avant publication.
 
-Exemple complet : `examples/application/utilisateurs-cartes-par-code.berkios.json`.
+Exemple complet : `examples/berkios-code/1.3/utilisateurs-cartes-par-code.berkios.json`.

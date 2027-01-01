@@ -1,11 +1,11 @@
-// Exemple examples/application/jeux/puzzle-taquin.berkios.json : projet valide, scripts sans diagnostic, parties simulées.
+// Exemple examples/berkios-code/1.3/jeux/puzzle-taquin.berkios.json : projet valide, scripts sans diagnostic, parties simulées.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseProject } from "../src/model/project.ts";
 import { parseComponentScript, runComponentScriptSource, runInterfaceScript, type ScriptHost } from "../src/model/component-script.ts";
 
-const raw = readFileSync(new URL("../../examples/application/jeux/puzzle-taquin.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/berkios-code/1.3/jeux/puzzle-taquin.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const iface = project.interfaces[0];

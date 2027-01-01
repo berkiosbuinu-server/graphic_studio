@@ -1,4 +1,4 @@
-// Exemple examples/application/autobackend/clients-commandes : projet valide, schéma BERKIOS SQL → modèles AutoBackend,
+// Exemple examples/Library/easyapi/clients-commandes : projet valide, schéma BERKIOS SQL → modèles AutoBackend,
 // et session réelle des scripts EasyAPI contre un AutoBackend en processus (PostgreSQL de test requis, sinon ignoré).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ import { sanitizeLibraries } from "../src/model/libraries.ts";
 import { parseProject } from "../src/model/project.ts";
 import { designerToModels } from "../src/autobackend-sql.ts";
 
-const dir = new URL("../../examples/application/autobackend/clients-commandes/", import.meta.url);
+const dir = new URL("../../examples/Library/easyapi/clients-commandes/", import.meta.url);
 const project = JSON.parse(readFileSync(new URL("clients-commandes.berkios.json", dir), "utf8"));
 const schema = JSON.parse(readFileSync(new URL("schema-berkios-sql.json", dir), "utf8"));
 const libs = sanitizeLibraries(project.libraries);

@@ -1,4 +1,4 @@
-// Génère examples/application/api/client-serveur/ : une application client-serveur complète avec la bibliothèque EasyAPI.
+// Génère examples/Library/easyapi/client-serveur/ : une application client-serveur complète avec la bibliothèque EasyAPI.
 //   taches-client-serveur.berkios.json  client (interface + scripts EasyAPI) — architecture « client-serveur »
 //   serveur.mjs                         serveur Node.js autonome exporté par le moteur d'API (même définition que celle du client)
 //   openapi.json                        description OpenAPI 3.1 de l'API
@@ -9,7 +9,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { ApiBuilder } = await import(pathToFileURL(path.join(root, "studio/src/model/rest-api-engine.ts")).href);
-const dir = path.join(root, "examples/application/api/client-serveur");
+const dir = path.join(root, "examples/Library/easyapi/client-serveur");
 mkdirSync(dir, { recursive: true });
 
 // ── Définition de l'API : la même pour le serveur exporté et pour l'essai dans le Studio ──
@@ -30,7 +30,7 @@ writeFileSync(path.join(dir, "serveur.mjs"), api.exportServer());
 writeFileSync(path.join(dir, "openapi.json"), api.openapi() + "\n");
 
 // ── Client ──
-const base = JSON.parse(readFileSync(path.join(root, "examples/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/code-composants/05-calculateur-facture.berkios.json"), "utf8"));
 const easyapi = JSON.parse(readFileSync(path.join(root, "libraries-repo/libraries/easyapi.bkl"), "utf8"));
 const [labelTpl, inputTpl, , , buttonTpl] = base.interfaces[0].widgets;
 const HEADER = "# BERKIOS CODE — script du composant (bibliothèque : easyapi)\n";

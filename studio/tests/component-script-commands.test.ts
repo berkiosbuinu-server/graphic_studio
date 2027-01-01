@@ -426,7 +426,7 @@ test("les nouvelles commandes métier exécutent leurs calculs", () => {
 test("les dix nouveaux projets domaines-metier sont des JSON valides et leurs scripts sont reconnus", async () => {
   const { readFileSync, readdirSync } = await import("node:fs");
   const { resolve, dirname } = await import("node:path");
-  const dir = resolve(dirname(new URL(import.meta.url).pathname), "../../examples/domaines-metier");
+  const dir = resolve(dirname(new URL(import.meta.url).pathname), "../../examples/berkios-code/1.3/domaines-metier");
   const files = readdirSync(dir).filter((f) => f.endsWith(".berkios.json"));
   assert.equal(files.length, 10);
   for (const file of files) {

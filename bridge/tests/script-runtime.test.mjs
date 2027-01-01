@@ -22,7 +22,7 @@ async function generate(project) {
 }
 
 test("le projet Flutter embarque l'interpréteur BERKIOS CODE et ses dépendances", async () => {
-  const g = await generate(loadExample("brique-qui-avance.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/brique-qui-avance.berkios.json"));
   try {
     assert.equal(g.script, runtimeDart, "lib/berkios_script.dart est la copie exacte du runtime");
     assert.ok(g.result.sourceFiles.includes("lib/berkios_script.dart"));
@@ -37,7 +37,7 @@ test("le projet Flutter embarque l'interpréteur BERKIOS CODE et ses dépendance
 });
 
 test("l'application ne montre plus le nom de l'interface et grandit avec la fenêtre", async () => {
-  const g = await generate(loadExample("brique-qui-avance.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/brique-qui-avance.berkios.json"));
   try {
     assert.doesNotMatch(g.main, /appBar:\s*AppBar/, "aucune barre de titre avec le nom de l'interface");
     assert.doesNotMatch(g.main, /Text\(current\['name'\]/);
@@ -48,7 +48,7 @@ test("l'application ne montre plus le nom de l'interface et grandit avec la fen�
 });
 
 test("main.dart branche les événements, touches, minuteries et chargement sur les scripts", async () => {
-  const g = await generate(loadExample("brique-qui-avance.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/brique-qui-avance.berkios.json"));
   try {
     assert.match(g.main, /await _runScript\(iface, widget, eventName\);\n    final events =/, "click/change/submit/focus/blur/load passent par _runScript");
     assert.match(g.main, /HardwareKeyboard\.instance\.addHandler\(_onScriptKey\)/);
@@ -62,7 +62,7 @@ test("main.dart branche les événements, touches, minuteries et chargement sur 
 });
 
 test("l'application hôte implémente toute l'interface BerkiosScriptHost", async () => {
-  const g = await generate(loadExample("brique-qui-avance.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/brique-qui-avance.berkios.json"));
   try {
     const abstract = runtimeDart.slice(runtimeDart.indexOf("abstract class BerkiosScriptHost"), runtimeDart.indexOf("/// Erreur levée par l'application hôte"));
     const methods = [...abstract.matchAll(/^\s+(?:[\w<>?]+)\s+(\w+)\(/gm)].map((m) => m[1]);
@@ -73,7 +73,7 @@ test("l'application hôte implémente toute l'interface BerkiosScriptHost", asyn
 });
 
 test("le code généré n'utilise pas de syntaxe dangereuse pour le gabarit (pas d'interpolation JS résiduelle)", async () => {
-  const g = await generate(loadExample("code-composants/11-carnet-depenses-100-commandes.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/code-composants/11-carnet-depenses-100-commandes.berkios.json"));
   try {
     assert.doesNotMatch(g.main, /undefined|\[object Object\]/);
     assert.match(g.main, /berkios_store_[a-z0-9_]+\.json/);
@@ -126,7 +126,7 @@ test("l'interpréteur Dart gère les messages typés (message.info / modal / con
 });
 
 test("l'application générée ouvre une vraie fenêtre pour message.modal / confirmer / demander", async () => {
-  const g = await generate(loadExample("code-composants/14-messages-types.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/code-composants/14-messages-types.berkios.json"));
   try {
     assert.match(g.main, /message\.confirmer/);
     assert.match(g.main, /message\.modal/);
@@ -146,7 +146,7 @@ test("l'interpréteur Dart gère les variables locales, l'affectation et le code
 });
 
 test("l'application générée exécute le code d'interface avant les « quand chargement » et le transmet aux composants", async () => {
-  const project = loadExample("brique-qui-avance.berkios.json");
+  const project = loadExample("berkios-code/1.3/brique-qui-avance.berkios.json");
   const source = '$total = 0\nfonction ttc montant\n  renvoyer "{$montant}"';
   project.interfaces = (project.interfaces || []).map((it, i) => (i === 0 ? { ...it, script: { language: "fr", source } } : it));
   const g = await generate(project);
@@ -178,7 +178,7 @@ test("l'application générée gère le thème clair / sombre (commandes theme e
   for (const needle of ["case 'theme':", "case 'theme-actuel':", "case 'theme-config':", "String setTheme(String request)", "String getTheme()", "Thème inconnu « "]) {
     assert.ok(runtimeDart.includes(needle), `élément Dart manquant : ${needle}`);
   }
-  const g = await generate(loadExample("brique-qui-avance.berkios.json"));
+  const g = await generate(loadExample("berkios-code/1.3/brique-qui-avance.berkios.json"));
   try {
     assert.match(g.main, /final ValueNotifier<ThemeMode> _berkiosThemeModeNotifier/);
     assert.match(g.main, /ValueListenableBuilder<ThemeMode>/);

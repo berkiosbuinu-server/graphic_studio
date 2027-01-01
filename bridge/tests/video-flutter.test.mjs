@@ -7,7 +7,7 @@ import path from 'node:path';
 import { generateFlutterProject } from '../generator.mjs';
 import { EXTENSION_IMPORT_RE, loadExtensionRegistry } from '../extensions.mjs';
 
-const example = async () => JSON.parse(await readFile(new URL('../../examples/application/media/lecteur-video.berkios.json', import.meta.url), 'utf8'));
+const example = async () => JSON.parse(await readFile(new URL('../../examples/Library/video/lecteur-video.berkios.json', import.meta.url), 'utf8'));
 
 test("l'extension media.video est découverte et son manifeste est valide", async () => {
   const registry = await loadExtensionRegistry();

@@ -142,9 +142,12 @@ const exSrc = path.join(root, "examples");
 const exOut = path.join(resources, "examples");
 mkdirSync(exOut, { recursive: true });
 if (existsSync(exSrc)) {
-  for (const f of readdirSync(exSrc)) {
-    const p = path.join(exSrc, f);
-    if (exampleFilter(f) && statSync(p).isFile()) copyFileSync(p, path.join(exOut, f));
+  // Les exemples sont classés en sous-dossiers : on les parcourt tous en gardant le classement.
+  for (const f of readdirSync(exSrc, { recursive: true })) {
+    const p = path.join(exSrc, String(f));
+    if (!exampleFilter(String(f)) || !statSync(p).isFile()) continue;
+    mkdirSync(path.dirname(path.join(exOut, String(f))), { recursive: true });
+    copyFileSync(p, path.join(exOut, String(f)));
   }
 }
 

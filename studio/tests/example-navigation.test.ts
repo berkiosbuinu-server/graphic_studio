@@ -1,4 +1,4 @@
-// Exemple examples/application/navigation/atelier-navigation.berkios.json : projet valide, 7 composants de navigation utilisés, liens et scripts corrects.
+// Exemple examples/berkios-code/1.3/navigation/atelier-navigation.berkios.json : projet valide, 7 composants de navigation utilisés, liens et scripts corrects.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { parseProject } from "../src/model/project.ts";
 import { COMPONENT_CATALOG } from "../src/model/component-catalog.ts";
 import { parseComponentScript, runComponentScriptSource, type ScriptHost } from "../src/model/component-script.ts";
 
-const raw = readFileSync(new URL("../../examples/application/navigation/atelier-navigation.berkios.json", import.meta.url), "utf8");
+const raw = readFileSync(new URL("../../examples/berkios-code/1.3/navigation/atelier-navigation.berkios.json", import.meta.url), "utf8");
 const parsed: any = parseProject(JSON.parse(raw));
 const project = parsed.project;
 const all: any[] = project.interfaces.flatMap((i: any) => i.widgets.map((w: any) => ({ ...w, iface: i.id })));

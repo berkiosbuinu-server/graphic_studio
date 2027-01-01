@@ -4,4 +4,4 @@ Génération de PDF en JavaScript (ESM, sans dépendance), API inspirée de Repo
 
 - Sources : `src/` — bundle : `npm run build` → `dist/pdflab.js` (IIFE, `window.pdfLab`) et `dist/pdflab.mjs`
 - Tests : `node --test tests/pdflab.test.mjs`
-- Documentation : `../libraries-repo/docs/pdflab.md` — application : `../examples/application/pdf/`
+- Documentation : `../libraries-repo/docs/pdflab.md` — application : `../examples/Library/pdflab/`

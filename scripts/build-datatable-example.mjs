@@ -1,4 +1,4 @@
-// Génère examples/application/donnees/suivi-stock-datatable.berkios.json — application « Suivi de stock » qui remplit et pilote un DataTable par le code.
+// Génère examples/berkios-code/1.3/donnees/suivi-stock-datatable.berkios.json — application « Suivi de stock » qui remplit et pilote un DataTable par le code.
 // Usage : node scripts/build-datatable-example.mjs   (depuis la racine du projet ; Node 22.18+ exécute directement le TypeScript)
 import { writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -6,7 +6,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { parseProject } = await import(pathToFileURL(path.join(root, "studio/src/model/project.ts")).href);
-const outFile = path.join(root, "examples/application/donnees/suivi-stock-datatable.berkios.json");
+const outFile = path.join(root, "examples/berkios-code/1.3/donnees/suivi-stock-datatable.berkios.json");
 
 const W = 1200, H = 760;
 const canvas = { width: W, height: H, background: "#f3f5f9" };

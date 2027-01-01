@@ -1,4 +1,4 @@
-// Génère examples/application/python/analyse-ventes-numpy-pandas.berkios.json
+// Génère examples/python/1.3/python/analyse-ventes-numpy-pandas.berkios.json
 // Application « Analyse des ventes » : BERKIOS CODE (interface, validation, DataTable, couleurs) + blocs Python (NumPy, pandas).
 // Usage : node scripts/build-python-ventes-example.mjs   (depuis la racine du projet ; Node 22.18+ exécute directement le TypeScript)
 import { writeFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { parseProject } = await import(pathToFileURL(path.join(root, "studio/src/model/project.ts")).href);
-const outFile = path.join(root, "examples/application/python/analyse-ventes-numpy-pandas.berkios.json");
+const outFile = path.join(root, "examples/python/1.3/python/analyse-ventes-numpy-pandas.berkios.json");
 
 const W = 1200, H = 800;
 const canvas = { width: W, height: H, background: "#f3f5f9" };

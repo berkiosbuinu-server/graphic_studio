@@ -400,6 +400,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'berkios_script.dart';
+import 'berkios_adaptator.dart';
 import 'berkios_builder.dart' show maxBuiltWidgets;
 import 'berkios_app_host.dart';
 import 'data_command_runtime.dart';
@@ -3359,7 +3360,7 @@ ${customCases}
     return null;
   }
 
-  Widget? _contentOutlet(BuildContext context, Map<String, dynamic> iface) {
+  Widget? _contentOutlet(BuildContext context, Map<String, dynamic> iface, [Rect? adapted]) {
     final hostId = iface['contentHostWidgetId']?.toString();
     if (hostId == null || iface['id']?.toString() != homeInterfaceId) return null;
     Map<String, dynamic>? host;
@@ -3374,6 +3375,7 @@ ${customCases}
       final canvas = Map<String, dynamic>.from((iface['canvas'] as Map?) ?? const {});
       x = 0; y = 56; width = (canvas['width'] as num?)?.toDouble() ?? width; height = (((canvas['height'] as num?)?.toDouble() ?? height) - 56).clamp(100, 4000).toDouble();
     }
+    if (adapted != null) { x = adapted.left; y = adapted.top; width = adapted.width; height = adapted.height; }
     final scroll = host['panelScroll']?.toString() ?? '';
     Widget zone = _canvas(context, child);
     if (scroll.isNotEmpty) {
@@ -3516,7 +3518,23 @@ ${customCases}
           children: visibleWidgets.map<Widget>((w) => _buildWidget(context, iface, w)).toList());
       } else {
         final anchored = widgets.any((w) => w['anchors'] is Map);
-        if (scrollable) {
+        if (berkiosNeedsAdaptation(width, availW)) {
+          // Mobile / tablette : les composants sont réorganisés et la page défile.
+          final footerHeight = footerItems.isEmpty ? 0.0 : (footerItems.first['height'] as num?)?.toDouble() ?? 0.0;
+          final sideways = widgets.where((p) => p is Map && p['panelScroll']?.toString() == 'horizontal').toList();
+          final flat = <Map<String, dynamic>>[
+            for (final w in layered)
+              if ((footerItems.isEmpty || !_inFooter(footerItems.first, w)) && !sideways.any((p) => _isPanelMember(widgets, Map<String, dynamic>.from(p as Map), w)))
+                (w['panelScroll']?.toString() == 'horizontal' ? w : (Map<String, dynamic>.from(w)..remove('panelScroll'))),
+          ];
+          final plan = berkiosAdaptLayout(flat, width, availW, availH);
+          final outlet = _contentOutlet(context, iface, plan.rects[iface['contentHostWidgetId']?.toString()]);
+          content = SingleChildScrollView(controller: _ifaceScroll(ifaceId, false), child: SizedBox(width: availW, height: plan.height + footerHeight, child: DecoratedBox(decoration: BoxDecoration(image: bgImage), child: Stack(children: [
+            for (final w in flat)
+              Positioned.fromRect(rect: plan.rects[w['id'].toString()]!, child: _buildWidget(context, iface, w)),
+            if (outlet != null) outlet,
+          ]))));
+        } else if (scrollable) {
           // Défilement actif : taille naturelle (ajustée seulement en largeur ou en hauteur) ; le contenu qui dépasse défile.
           var contentW = width, contentH = height;
           final wantW = (windowSettings['scrollContentWidth'] as num?)?.toDouble() ?? 0.0;
@@ -5373,6 +5391,7 @@ export async function generateFlutterProject(project, outputDir, bundledResource
   url_launcher: ^6.3.1\n  http: ^1.2.2\n  crypto: ^3.0.3${bundled.needsSvg ? "\n  flutter_svg: ^2.0.17" : ""}${extensionDependencies}\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^5.0.0${hasAndroidPngIcon ? "\n  flutter_launcher_icons: ^0.14.3" : ""}\n${hasAndroidPngIcon ? "flutter_launcher_icons:\n  android: true\n  image_path: assets/app_icon.png\n  min_sdk_android: 21\n" : ""}flutter:\n  uses-material-design: true\n${bundled.assetEntries.length ? `  assets:\n${bundled.assetEntries.map((entry) => `    - ${entry}\n`).join("")}` : ""}${bundled.fontEntries.length ? `  fonts:\n${bundled.fontEntries.map((font) => `    - family: ${JSON.stringify(font.family)}\n      fonts:\n        - asset: ${font.asset}\n`).join("")}` : ""}` + "dependency_overrides:\n  record_linux: ^1.3.1\n";
   await writeFile(path.join(outputDir, "lib", "main.dart"), main, "utf8");
   await copyFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "runtime", "berkios_script.dart"), path.join(outputDir, "lib", "berkios_script.dart"));
+  await copyFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "adaptator", "berkios_adaptator.dart"), path.join(outputDir, "lib", "berkios_adaptator.dart"));
   // BERKIOS PYTHON ENGINE 1.4 : intégration Android/Web automatique et ressources de runtime.
   const python13Root = path.join(path.dirname(fileURLToPath(import.meta.url)), "templates", "python-engine-1.4");
   await copyFile(path.join(python13Root, "android", "berkios_python_android.dart"), path.join(outputDir, "lib", "berkios_python_android.dart"));

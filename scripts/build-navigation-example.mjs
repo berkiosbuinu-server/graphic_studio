@@ -1,15 +1,15 @@
-// Génère examples/application/navigation/atelier-navigation.berkios.json — application de démonstration des 7 composants « Navigation & menus ».
+// Génère examples/berkios-code/1.3/navigation/atelier-navigation.berkios.json — application de démonstration des 7 composants « Navigation & menus ».
 // Usage : node scripts/build-navigation-example.mjs   (depuis la racine du projet)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outFile = path.join(root, "examples/application/navigation/atelier-navigation.berkios.json");
-const base = JSON.parse(readFileSync(path.join(root, "examples/chargement-bienvenue.berkios.json"), "utf8"));
-const counter = JSON.parse(readFileSync(path.join(root, "examples/evenements/01-compteur.berkios.json"), "utf8"));
-const multi = JSON.parse(readFileSync(path.join(root, "examples/multi-interface.berkios.json"), "utf8"));
-const stock = JSON.parse(readFileSync(path.join(root, "examples/gestion-stock.berkios.json"), "utf8"));
+const outFile = path.join(root, "examples/berkios-code/1.3/navigation/atelier-navigation.berkios.json");
+const base = JSON.parse(readFileSync(path.join(root, "examples/berkios-code/1.3/chargement-bienvenue.berkios.json"), "utf8"));
+const counter = JSON.parse(readFileSync(path.join(root, "examples/visuel/1.3/evenements/01-compteur.berkios.json"), "utf8"));
+const multi = JSON.parse(readFileSync(path.join(root, "examples/visuel/1.2/multi-interface.berkios.json"), "utf8"));
+const stock = JSON.parse(readFileSync(path.join(root, "examples/visuel/1.3/gestion-stock.berkios.json"), "utf8"));
 const tplLabel = counter.interfaces[0].widgets.find((w) => w.type === "label");
 const tplButton = counter.interfaces[0].widgets.find((w) => w.type === "button");
 const tplPanel = multi.interfaces.flatMap((i) => i.widgets).find((w) => w.type === "panel");

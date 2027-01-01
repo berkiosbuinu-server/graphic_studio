@@ -52,7 +52,7 @@ test("touche relâchée : « quand touche-relachee bas »", () => {
 
 // ───────────────────────── hôte de simulation ─────────────────────────
 function openDino() {
-  const parsed: any = parseProject(JSON.parse(readFileSync(new URL("../../examples/bibliotheques/06-dino-chrome.berkios.json", import.meta.url), "utf8")));
+  const parsed: any = parseProject(JSON.parse(readFileSync(new URL("../../examples/Library/mygame/06-dino-chrome.berkios.json", import.meta.url), "utf8")));
   assert.equal(parsed.ok, true, JSON.stringify(parsed.errors));
   const project = parsed.project;
   setActiveLibraries(project.libraries, (n) => resolveScriptCommand(n) !== undefined);

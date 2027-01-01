@@ -1,6 +1,6 @@
 # Formation développeur BERKIOS GRAPHIC
 
-Bienvenue dans le parcours de formation. Les leçons utilisent les dix projets du dossier `examples/code-composants/`.
+Bienvenue dans le parcours de formation. Les leçons utilisent les dix projets du dossier `examples/berkios-code/1.3/code-composants/`.
 
 ## Parcours conseillé
 

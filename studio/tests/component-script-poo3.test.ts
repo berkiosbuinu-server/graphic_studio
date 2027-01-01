@@ -234,7 +234,7 @@ quand clic
 
 test("exemple 18 (récursion, défaut d'interface, propriété statique)", async () => {
   const { readFileSync } = await import("node:fs");
-  const source = readFileSync(new URL("../../examples/code-composants/18-recursion-defauts-statiques.berkios-code.txt", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../../examples/berkios-code/1.3/code-composants/18-recursion-defauts-statiques.berkios-code.txt", import.meta.url), "utf8");
   const r = run(source);
   assert.equal(r.result.ok, true, r.result.error);
   assert.equal(r.messages.at(-1)?.message, "6! = 720 — Bonjour Awa — total 3");
