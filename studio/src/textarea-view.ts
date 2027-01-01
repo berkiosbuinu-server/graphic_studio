@@ -9,6 +9,8 @@ import {
   tabInsertion, textAreaConfigOf, textAreaLayout, TA_LABELS, TA_TEXT_EFFECTS,
   type TaTextEffect, type TextAreaConfig,
 } from "./model/textarea.ts";
+import { docxToHtml } from "./model/docx-import.ts";
+import { lengthToCm, paragraphCss, readParagraphFormat, type ParagraphFormat } from "./model/paragraph.ts";
 
 const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c] as string));
 
@@ -18,7 +20,26 @@ export function forgetTextAreaValues(): void { richValues.clear(); }
 
 const FONT_SIZES = [12, 14, 16, 18, 24, 32, 48];
 
-function toolbarMarkup(cfg: TextAreaConfig, inert: boolean): string {
+const PARA_FIELDS: readonly [keyof ParagraphFormat, string, number][] = [
+  ["first", "1re ligne (cm)", 0.25], ["following", "Lignes suivantes (cm)", 0.25], ["right", "Retrait droit (cm)", 0.25],
+  ["before", "Espace avant (pt)", 1], ["after", "Espace après (pt)", 1],
+];
+const PARA_PRESETS: readonly [string, string, Partial<ParagraphFormat>][] = [
+  ["alinea", "Alinéa", { first: 1.25, following: 0 }],
+  ["hanging", "Suspendu", { first: 0, following: 1.25 }],
+  ["none", "Aucun retrait", { first: 0, following: 0, right: 0 }],
+];
+
+function paragraphPanelMarkup(inert: boolean): string {
+  const off = inert ? " disabled" : "";
+  return `<div class="ta-para" role="group" aria-label="Paragraphe" hidden>
+    ${PARA_FIELDS.map(([key, label, step]) => `<label>${label}<input type="number" min="0" step="${step}" data-ta-para="${key}"${off}></label>`).join("")}
+    <label>Interligne<select data-ta-line${off}><option value="">Par défaut</option>${[1, 1.15, 1.5, 2].map((v) => `<option value="${v}">${v}</option>`).join("")}</select></label>
+    <div class="ta-presets">${PARA_PRESETS.map(([key, label]) => `<button type="button" class="ta-btn" data-ta-preset="${key}"${off}>${label}</button>`).join("")}</div>
+  </div>`;
+}
+
+function toolbarMarkup(cfg: TextAreaConfig, inert: boolean, designer: boolean): string {
   const b = (cmd: string, label: string, title: string, extra = "") =>
     `<button type="button" class="ta-btn" data-ta-cmd="${cmd}" title="${esc(title)}" aria-label="${esc(title)}" aria-pressed="false" ${inert ? 'tabindex="-1"' : ""}${extra}>${label}</button>`;
   return `<div class="ta-toolbar" role="toolbar" aria-label="Mise en forme du texte"${inert ? ' aria-hidden="true"' : ""}>
@@ -32,10 +53,12 @@ function toolbarMarkup(cfg: TextAreaConfig, inert: boolean): string {
     <span class="ta-sep"></span>
     ${b("justifyLeft", "⇤", "Aligner à gauche")}${b("justifyCenter", "↔", "Centrer")}${b("justifyRight", "⇥", "Aligner à droite")}${b("justifyFull", "☰", "Justifier")}
     <span class="ta-sep"></span>
+    ${b("paragraph", "¶", "Paragraphe : retraits et espacements")}${designer ? `${b("importDocx", "Word…", "Importer un document Word (.docx) avec sa mise en forme")}<input type="file" accept=".docx" data-ta-docx hidden>` : ""}
+    <span class="ta-sep"></span>
     ${b("insertUnorderedList", "•", "Liste à puces")}${b("insertOrderedList", "1.", "Liste numérotée")}
     <span class="ta-sep"></span>
     ${b("undo", "↶", "Annuler (Ctrl+Z)")}${b("redo", "↷", "Rétablir (Ctrl+Y)")}${b("removeFormat", "✕", "Effacer la mise en forme")}
-  </div>`;
+  </div>${paragraphPanelMarkup(inert)}`;
 }
 
 export interface TextAreaMarkupOptions {
@@ -77,7 +100,7 @@ export function textAreaMarkup(w: { id: string; textArea?: unknown }, o: TextAre
     : `contenteditable="false"`;
   const label = o.label ? `<label class="w-text">${o.iconHtml}${o.labelHtml ?? o.label}</label>` : "";
   return `<div class="w-body w-form-special w-textarea-body ta-root" data-textarea-root data-ta-config="${esc(JSON.stringify({ ...cfg, html: "" }))}" style="${o.bodyStyle};align-items:stretch;flex-direction:column;--ta-accent:${cfg.effectColor}">
-    ${o.designer ? "" : label}${showToolbar ? toolbarMarkup(cfg, !editable) : ""}
+    ${o.designer ? "" : label}${showToolbar ? toolbarMarkup(cfg, !editable, Boolean(o.designer)) : ""}
     <div class="ta-frame ${layout.classes.join(" ")}" style="${frameStyle}"><div class="ta-scroll" style="${layout.scroll}"><div class="ta-editor${plain === "" ? " is-empty" : ""}" ${editorAttrs} role="textbox" aria-multiline="true" aria-label="${o.label || "Zone de texte"}" data-placeholder="${esc(placeholder)}" style="${layout.editor}">${content}</div></div></div>
     ${o.designer ? "" : `<textarea class="w-native ta-shadow" hidden tabindex="-1" aria-hidden="true" data-bound-control="input"${o.bindingAttr}>${esc(plain)}</textarea><small class="validation-message" data-validation-message aria-live="polite"></small>`}
   </div>`;
@@ -104,6 +127,81 @@ function ensureSelectionListener() {
 }
 
 const hexToRgb = (h: string): string => { const n = parseInt(h.slice(1), 16); return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`; };
+
+// ───────────────────────── Paragraphes ─────────────────────────
+
+const BLOCKS = "p,li";
+
+/** Transforme les lignes (<br>, <div>) en paragraphes <p>, seuls porteurs des retraits. La sélection est conservée. */
+function ensureParagraphs(editor: HTMLElement, range: Range): Range {
+  const loose = [...editor.childNodes].some((n) => !(n instanceof HTMLElement && /^(P|UL|OL)$/.test(n.tagName)));
+  if (!loose && editor.firstChild) return range;
+  const start = document.createElement("span"), end = document.createElement("span");
+  const head = range.cloneRange(); head.collapse(true);
+  const tail = range.cloneRange(); tail.collapse(false);
+  tail.insertNode(end); head.insertNode(start);
+  const out = document.createDocumentFragment();
+  // Une ligne finit par un <br> ou par un caractère « saut de ligne » (Chrome l'insère tel quel en texte préformaté),
+  // éventuellement à l'intérieur d'un <span> : le découpage par Range duplique alors la mise en forme des deux côtés.
+  const paragraph = (content: DocumentFragment | HTMLDivElement) => {
+    const p = document.createElement("p");
+    const style = content instanceof HTMLDivElement ? content.getAttribute("style") : null;
+    if (style) p.setAttribute("style", style);
+    p.append(...content.childNodes);
+    if (!p.textContent && !p.querySelector("br")) p.appendChild(document.createElement("br"));
+    out.appendChild(p);
+  };
+  const isBlock = (n: Node | null): boolean => n instanceof HTMLElement && /^(P|UL|OL|DIV)$/.test(n.tagName);
+  const nextBreak = (node: Node): { node: Node; at: number } | null => {
+    if (node instanceof Text) { const at = node.data.indexOf("\n"); return at < 0 ? null : { node, at }; }
+    if (node instanceof HTMLBRElement) return { node, at: -1 };
+    for (const c of node.childNodes) { const found = nextBreak(c); if (found) return found; }
+    return null;
+  };
+  while (editor.firstChild) {
+    const first = editor.firstChild;
+    if (isBlock(first)) {
+      if (first instanceof HTMLDivElement) { paragraph(first); first.remove(); }
+      else out.appendChild(first);
+      continue;
+    }
+    let found: { node: Node; at: number } | null = null;
+    let limit: Node | null = first;
+    for (; limit && !isBlock(limit) && !found; limit = limit.nextSibling) found = nextBreak(limit);
+    const line = document.createRange();
+    line.setStartBefore(first);
+    if (!found) { if (limit) line.setEndBefore(limit); else line.setEndAfter(editor.lastChild!); paragraph(line.extractContents()); continue; }
+    if (found.at < 0) line.setEndBefore(found.node); else line.setEnd(found.node, found.at);
+    const content = line.extractContents();
+    if (found.at < 0) (found.node as HTMLElement).remove(); else (found.node as Text).deleteData(0, 1);
+    paragraph(content);
+    // Enveloppe vidée par le découpage (ex. <span> réduit au saut de ligne).
+    while (editor.firstChild && !isBlock(editor.firstChild) && !editor.firstChild.textContent && !nextBreak(editor.firstChild)) {
+      const rest = editor.firstChild as ChildNode;
+      if (rest === start || rest === end || (rest instanceof Element && (rest.contains(start) || rest.contains(end)))) break;
+      rest.remove();
+    }
+  }
+  editor.replaceChildren(out);
+  if (!editor.firstChild) editor.innerHTML = "<p><br></p>";
+  const result = document.createRange();
+  if (start.isConnected && end.isConnected) { result.setStartAfter(start); result.setEndBefore(end); }
+  else { result.selectNodeContents(editor); result.collapse(false); }
+  start.remove(); end.remove();
+  return result;
+}
+
+function selectedBlocks(editor: HTMLElement, range: Range): HTMLElement[] {
+  const blocks = [...editor.querySelectorAll<HTMLElement>(BLOCKS)];
+  return blocks.filter((b) => range.intersectsNode(b));
+}
+
+/** Après un collage depuis Word : ramène les retraits négatifs (débords dans la marge) à l'intérieur de la zone. */
+function clampIndents(editor: HTMLElement): void {
+  const blocks = [...editor.querySelectorAll<HTMLElement>("p")];
+  const shift = -Math.min(0, ...blocks.map((p) => Math.min(lengthToCm(p.style.marginLeft), lengthToCm(p.style.marginLeft) + lengthToCm(p.style.textIndent))));
+  if (shift > 0) blocks.forEach((p) => { p.style.marginLeft = `${Math.round((lengthToCm(p.style.marginLeft) + shift) * 100) / 100}cm`; });
+}
 
 /** Active tous les éditeurs de zone de texte présents sous `root` (idempotent). */
 export function initTextAreas(root: ParentNode, hooks: TextAreaHooks = {}, widgetIdOf: (el: HTMLElement) => string | null = (el) => el.closest<HTMLElement>("[data-widget]")?.dataset.widget ?? null): void {
@@ -221,13 +319,15 @@ function bindEditor(root: HTMLElement, id: string | null, hooks: TextAreaHooks, 
     if (html) {
       const clean = sanitizeRichHtml(html).replace(/[\r\n]+\s*/g, " ");
       const selected = [...(window.getSelection()?.toString() ?? "")].length;
-      if (!cfg.maxLength || length() - selected + [...htmlToPlainText(clean)].length <= cfg.maxLength) { document.execCommand("insertHTML", false, clean); update(); return; }
+      if (!cfg.maxLength || length() - selected + [...htmlToPlainText(clean)].length <= cfg.maxLength) { document.execCommand("insertHTML", false, clean); clampIndents(editor); update(); return; }
     }
     insertText(text.replace(/\r\n?/g, "\n"));
   });
   editor.addEventListener("drop", (e) => e.preventDefault());
 
   const inList = () => { const n = window.getSelection()?.anchorNode; const el = n instanceof Element ? n : n?.parentElement; return Boolean(el?.closest("li")); };
+  // Dans un paragraphe, Entrée en crée un nouveau qui garde les mêmes retraits (comme Word) ; Maj+Entrée : simple saut de ligne.
+  const inParagraph = () => { const n = window.getSelection()?.anchorNode; const el = n instanceof Element ? n : n?.parentElement; const p = el?.closest("p"); return Boolean(p && editor.contains(p)); };
   const outdent = () => {
     const sel = window.getSelection();
     if (!sel?.isCollapsed || sel.anchorNode?.nodeType !== 3) return;
@@ -244,7 +344,7 @@ function bindEditor(root: HTMLElement, id: string | null, hooks: TextAreaHooks, 
       if (unit === null) return; // « Passe au champ suivant » : comportement normal du navigateur
       e.preventDefault();
       if (e.shiftKey) outdent(); else insertText(unit);
-    } else if (e.key === "Enter" && !e.ctrlKey && !e.altKey && !e.metaKey && cfg.rich && !inList()) {
+    } else if (e.key === "Enter" && !e.ctrlKey && !e.altKey && !e.metaKey && cfg.rich && !inList() && (e.shiftKey || !inParagraph())) {
       e.preventDefault(); // un seul modèle de ligne : <br> (au lieu de <div> selon le navigateur)
       insertText("\n");
     }
@@ -280,6 +380,63 @@ function bindEditor(root: HTMLElement, id: string | null, hooks: TextAreaHooks, 
     if (saved) { const s = window.getSelection(); s?.removeAllRanges(); s?.addRange(saved); }
   };
   const selectionText = () => window.getSelection()?.toString() ?? "";
+
+  // ── Paragraphes ──
+  const panel = root.querySelector<HTMLElement>(".ta-para");
+  const targets = (): HTMLElement[] => {
+    let range = saved;
+    if (!range || !within(range.startContainer)) { range = document.createRange(); range.selectNodeContents(editor); range.collapse(false); }
+    range = ensureParagraphs(editor, range);
+    saved = range.cloneRange();
+    return selectedBlocks(editor, range);
+  };
+  const keepSelection = () => { if (saved && document.activeElement === editor) { const s = window.getSelection(); s?.removeAllRanges(); s?.addRange(saved); } };
+  const fillPanel = () => {
+    const first = saved && selectedBlocks(editor, saved)[0];
+    const format = readParagraphFormat((first || document.createElement("p")).style);
+    panel?.querySelectorAll<HTMLInputElement>("[data-ta-para]").forEach((i) => { if (i !== document.activeElement) i.value = String(format[i.dataset.taPara as keyof ParagraphFormat]); });
+    const line = panel?.querySelector<HTMLSelectElement>("[data-ta-line]");
+    if (line) line.value = (first && first.style.lineHeight) || "";
+  };
+  const format = (change: Partial<ParagraphFormat>) => {
+    for (const block of targets()) for (const [prop, value] of Object.entries(paragraphCss(readParagraphFormat(block.style), change))) block.style.setProperty(prop, value);
+    keepSelection(); update();
+  };
+  panel?.addEventListener("input", (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset.taPara && t.value.trim() !== "") format({ [t.dataset.taPara]: Number(t.value) });
+  });
+  panel?.addEventListener("change", (e) => {
+    const t = e.target as HTMLSelectElement;
+    if (!t.matches("[data-ta-line]")) return;
+    for (const block of targets()) block.style.lineHeight = t.value;
+    keepSelection(); update();
+  });
+  panel?.addEventListener("mousedown", (e) => { if ((e.target as HTMLElement).closest("button")) e.preventDefault(); });
+  panel?.addEventListener("click", (e) => {
+    const key = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-ta-preset]")?.dataset.taPreset;
+    const preset = PARA_PRESETS.find(([k]) => k === key);
+    if (preset) { format(preset[2]); fillPanel(); }
+  });
+  editor.addEventListener("focus", () => { try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch { /* ignoré */ } });
+  editor.addEventListener("keyup", () => { if (panel && !panel.hidden) fillPanel(); });
+  editor.addEventListener("mouseup", () => { if (panel && !panel.hidden) window.setTimeout(() => { entry.refresh(); fillPanel(); }); });
+
+  const ALIGN: Record<string, string> = { justifyLeft: "left", justifyCenter: "center", justifyRight: "right", justifyFull: "justify" };
+  const docx = toolbar.querySelector<HTMLInputElement>("[data-ta-docx]");
+  docx?.addEventListener("change", async () => {
+    const file = docx.files?.[0];
+    docx.value = "";
+    if (!file) return;
+    try {
+      const html = sanitizeRichHtml(await docxToHtml(new Uint8Array(await file.arrayBuffer())));
+      if (html.length > 200_000) { hooks.notify?.("Document trop long pour une zone de texte."); return; }
+      editor.innerHTML = html;
+      saved = null;
+      update(); fillPanel();
+      hooks.notify?.("Document Word importé.");
+    } catch (error) { hooks.notify?.(error instanceof Error ? error.message : "Import impossible."); }
+  });
   const run = (cmd: string, value?: string) => {
     restore();
     try { document.execCommand("styleWithCSS", false, "true"); } catch { /* ignoré */ }
@@ -309,7 +466,19 @@ function bindEditor(root: HTMLElement, id: string | null, hooks: TextAreaHooks, 
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-ta-cmd]");
     if (!btn || btn.disabled) return;
     const cmd = btn.dataset.taCmd || "";
-    if (cmd === "highlight") {
+    if (cmd === "paragraph") {
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      btn.setAttribute("aria-pressed", String(!panel.hidden));
+      if (!panel.hidden) fillPanel();
+    } else if (cmd === "importDocx") {
+      docx?.click();
+    } else if (ALIGN[cmd]) {
+      // Alignement des seuls paragraphes sélectionnés.
+      for (const block of targets()) block.style.textAlign = ALIGN[cmd];
+      restore(); update();
+      toolbar.querySelectorAll<HTMLButtonElement>('[data-ta-cmd^="justify"]').forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    } else if (cmd === "highlight") {
       const color = toolbar.querySelector<HTMLInputElement>("[data-ta-hl]")?.value || cfg.highlightColor;
       let current = ""; try { restore(); current = document.queryCommandValue("hiliteColor"); } catch { /* ignoré */ }
       if (!selectionText() && !saved) { hooks.notify?.("Sélectionnez d’abord le texte à surligner."); return; }

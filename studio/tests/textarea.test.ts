@@ -1,3 +1,4 @@
+import { paragraphCss } from "../src/model/paragraph.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -127,4 +128,16 @@ test("la configuration survit à l'enregistrement du projet et le HTML dangereux
     assert.equal(t.vAlign, "bottom"); assert.equal(t.orientation, "vertical-lr"); assert.equal(t.textEffect, "glow"); assert.equal(t.borderStyle, "dotted");
     assert.equal(t.html, "<b>Bonjour</b>");
   }
+});
+
+// ── Paragraphes et import Word ──
+test("paragraphes : retraits conservés par le nettoyage, y compris la forme courte de Word", () => {
+  assert.equal(sanitizeRichHtml('<p style="margin:0cm 0cm 6pt 1.5cm;text-indent:-.5in;position:fixed">a</p>'),
+    '<p style="margin-top:0cm;margin-right:0cm;margin-bottom:6pt;margin-left:1.5cm;text-indent:-.5in">a</p>');
+});
+
+test("paragraphes : 1re ligne et lignes suivantes -> margin-left + text-indent", () => {
+  const zero = { first: 0, following: 0, right: 0, before: 0, after: 0 };
+  assert.deepEqual(paragraphCss(zero, { first: 1.25 }), { "margin-left": "0cm", "text-indent": "1.25cm" });
+  assert.deepEqual(paragraphCss(zero, { first: 0, following: 1 }), { "margin-left": "1cm", "text-indent": "-1cm" });
 });

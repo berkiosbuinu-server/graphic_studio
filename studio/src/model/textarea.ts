@@ -158,7 +158,7 @@ const DROP_WITH_CONTENT = new Set(["script", "style", "iframe", "object", "embed
 const STYLE_TAGS = new Set(["span", "mark", "div", "p", "li", "ul", "ol"]);
 
 const COLOR = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}(\.\d+)?%?\s*,\s*\d{1,3}(\.\d+)?%?\s*,\s*\d{1,3}(\.\d+)?%?\s*(,\s*(0|1|0?\.\d+)\s*)?\)|[a-z]{3,20})$/i;
-const LENGTH = /^-?\d{1,3}(\.\d{1,2})?(px|pt|em|rem|%)?$/;
+const LENGTH = /^-?(\d{1,3}(\.\d{1,3})?|\.\d{1,3})(px|pt|cm|mm|in|em|rem|%)?$/;
 const SAFE_LIST = /^[#a-z0-9.,%()\s-]{1,200}$/i;
 const FORBIDDEN_VALUE = /url\s*\(|expression|javascript|@import|\\|\/\*|<|>/i;
 
@@ -179,6 +179,9 @@ function cleanDeclaration(prop: string, value: string): string | null {
     case "text-align": return /^(left|right|center|justify|start|end)$/i.test(v) ? `${p}:${v}` : null;
     case "vertical-align": return /^(baseline|sub|super)$/i.test(v) ? `${p}:${v}` : null;
     case "letter-spacing": case "line-height": return LENGTH.test(v) ? `${p}:${v}` : null;
+    // Mise en forme par paragraphe (retraits et espacements).
+    case "text-indent": case "margin-left": case "margin-right": case "margin-top": case "margin-bottom":
+      return LENGTH.test(v) ? `${p}:${v}` : null;
     case "font-family": { const f = v.replace(/"/g, "'"); return /^[A-Za-z0-9 ,'_-]{1,80}$/.test(f) ? `${p}:${f}` : null; }
     case "text-shadow": case "-webkit-text-stroke": case "text-stroke": case "paint-order":
       return SAFE_LIST.test(v) ? `${p === "text-stroke" ? "-webkit-text-stroke" : p}:${v}` : null;
@@ -191,7 +194,17 @@ function cleanStyle(style: string): string {
   for (const decl of style.split(";")) {
     const i = decl.indexOf(":");
     if (i < 1) continue;
-    const clean = cleanDeclaration(decl.slice(0, i), decl.slice(i + 1));
+    const prop = decl.slice(0, i).trim().toLowerCase(), value = decl.slice(i + 1).trim();
+    if (prop === "margin") {
+      // Forme courte (collage depuis Word) : haut droite bas gauche.
+      const [t, r = t, b = t, l = r] = value.split(/\s+/);
+      for (const [side, v] of [["top", t], ["right", r], ["bottom", b], ["left", l]]) {
+        const clean = cleanDeclaration(`margin-${side}`, v ?? "");
+        if (clean) out.push(clean);
+      }
+      continue;
+    }
+    const clean = cleanDeclaration(prop, value);
     if (clean) out.push(clean);
   }
   return out.join(";");

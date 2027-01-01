@@ -1,0 +1,23 @@
+Patch « Paragraphes + import Word » pour la zone de texte multiligne.
+Copier les dossiers studio/ et bridge/ dans le projet (remplacer les fichiers existants). Gardez une copie avant.
+
+Nouveaux  : studio/src/model/paragraph.ts, studio/src/model/docx-import.ts, studio/tests/docx-import.test.ts
+Modifiés  : studio/src/model/textarea.ts, studio/src/textarea-view.ts, studio/src/textarea.css,
+            studio/tests/textarea.test.ts, bridge/engines/site/textarea.generated.mjs (fichier généré)
+
+Présenter l'avant-propos dans une application
+ 1. Ajouter le composant « Zone de texte multiligne (TextArea) ».
+ 2. Dans les propriétés, « Contenu initial » : bouton « Word… » et choisir Avant.docx.
+ 3. Régler un paragraphe : cliquer dedans (ou en sélectionner plusieurs), bouton ¶.
+      1re ligne / Lignes suivantes : distance depuis le bord gauche, en cm.
+      Alinéa = 1re ligne 1,25 ; Suspendu = lignes suivantes 1,25.
+      Les boutons d'alignement agissent sur les paragraphes sélectionnés.
+ 4. Pour un affichage seul : cocher « Lecture seule ».
+ Entrée = nouveau paragraphe (dans un texte déjà en paragraphes) ; Maj+Entrée = simple saut de ligne.
+
+Limites
+ - Ctrl+Z n'annule pas les réglages du panneau ¶ ni l'import Word.
+ - L'import Word ne reprend ni les images, ni les colonnes, ni les en-têtes ; les tableaux deviennent des paragraphes.
+   Les retraits négatifs (débord dans la marge) sont ramenés dans la zone.
+ - Site web : la mise en forme est conservée à l'affichage ; le bouton ¶ n'est pas proposé aux visiteurs.
+ - Export Flutter (Android / bureau) : la zone reste en texte brut, sans retraits ni gras.
