@@ -1,6 +1,6 @@
 {
   "name": "berkios-bridge",
-  "version": "0.7.344",
+  "version": "0.7.354",
   "private": true,
   "type": "module",
   "description": "BERKIOS Bridge — moteur local sécurisé et services de données BERKIOS SQL",

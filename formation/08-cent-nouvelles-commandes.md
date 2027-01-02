@@ -288,13 +288,15 @@ Ces commandes complètent celles de la [leçon 4](04-commandes-et-calculs.md) po
 |---|---|---|
 | `convertir "Valeur" "km" "mi" "Résultat"` | `convert` | Convertit des unités (longueur, masse, volume, durée, surface, vitesse, données, température). |
 
-## Interface (11)
+## Interface (13)
 
 | Syntaxe | Alias | Rôle |
 |---|---|---|
 | `basculer-barre-laterale` | `basculer-barre-latérale`, `toggle-sidebar`, `toggle-sidebar-navigation` | Affiche ou masque la barre latérale du shell et agrandit automatiquement la zone de contenu. |
 | `theme "clair\|sombre\|auto\|basculer"` | `thème`, `mode-theme` | Change le thème de l'application : clair, sombre, celui du système (auto) ou bascule. $theme reçoit « clair » ou « sombre ». |
 | `theme-actuel "Cible"` | `thème-actuel`, `current-theme` | Écrit « clair » ou « sombre » (thème actif) dans la cible. |
+| `style-lettres "Composant" "positions" propriété "valeur"` |  | Style lettre par lettre. Ex. : style-lettres "Titre" "1" taille "40". |
+| `image-texte "Composant" propriété "valeur"` |  | Déplace ou redimensionne l'image du texte. Ex. : image-texte "Titre" position "droite". |
 | `theme-bouton "Bouton" propriété "valeur"` | `thème-bouton`, `theme-button` | Règle un bouton de bascule de thème par code (style, initial, memoriser, suivre-systeme, animation, texte, taille, couleur, texte-clair, texte-sombre, action-clair, action-sombre, icone-clair, icone-sombre). Ex. : theme-bouton "Thème" style interrupteur. |
 | `activer "Cible"` | `enable` | Rend un composant utilisable. |
 | `desactiver "Cible"` | `désactiver`, `disable` | Rend un composant inutilisable (grisé). |

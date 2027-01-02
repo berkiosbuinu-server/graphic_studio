@@ -37,3 +37,15 @@ Le Bridge prépare le lecteur et le sert sur une adresse `127.0.0.1` éphémère
 ## Prérequis Android (moteur Flutter)
 
 La compilation APK/AAB exige Flutter, un JDK compatible, Android SDK (Platform-Tools et Build-Tools), Android SDK Command-line Tools et licences Android acceptées. Vérifier avec `flutter doctor -v` et `flutter doctor --android-licenses`.
+
+## Moteur Tauri 2 (`engine: "tauri"`, choix par défaut du Studio)
+
+`engines/tauri/index.mjs` embarque le lecteur BERKIOS et le projet dans un projet Tauri 2, sans traduction en Dart.
+
+| Cible | Où compiler | Prérequis |
+|---|---|---|
+| Windows, Linux, macOS | sur le même système | Rust, `cargo install tauri-cli --version "^2" --locked`, dépendances système de Tauri |
+| Android (APK, AAB) | Windows, Linux ou macOS | en plus : JDK, Android SDK et NDK (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`), cibles Rust Android |
+| Web | partout | aucun |
+
+Si la chaîne d'outils manque, le projet est créé avec les commandes à lancer. Non couverts : RunApp (VBA), iOS, runtime Python, et les fonctions qui passent par le Bridge (SQL serveur, commandes système).

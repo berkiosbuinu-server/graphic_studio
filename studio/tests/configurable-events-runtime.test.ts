@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -46,7 +47,7 @@ test("les événements prennent en charge les messages localisés et les actions
 
 
 test("les dix exemples d’événements sont importables et fournissent cinq langues", () => {
-  const folder = resolve(new URL("../../examples/visuel/1.3/evenements/", import.meta.url).pathname);
+  const folder = resolve(fileURLToPath(new URL("../../examples/visuel/1.3/evenements/", import.meta.url)));
   const files = readdirSync(folder).filter((name: string) => name.endsWith(".berkios.json"));
   assert.equal(files.length, 10);
   for (const file of files) {

@@ -10,6 +10,6 @@
     "./src": "./src/index.mjs",
     "./node": "./src/node.mjs"
   },
-  "scripts": { "build": "node tools/build-bundle.mjs", "test": "node --test tests/mdlab.test.mjs" },
+  "scripts": { "build": "node tools/build-bundle.mjs", "test": "node tools/build-bundle.mjs && node --test tests/mdlab.test.mjs" },
   "license": "MIT"
 }

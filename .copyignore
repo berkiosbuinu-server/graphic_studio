@@ -1,0 +1,15 @@
+@'
+venv/
+.venv/
+*.log
+*.tmp
+.git/
+.github/
+.gitignore
+.gitattributes
+node_modules/
+__pycache__/
+*.egg-info/
+/berkios-installer/build/
+/python/build/
+'@ | Set-Content -LiteralPath "C:\BERKIOS GRAPHIC STUDIO\.copyignore" -Encoding UTF8

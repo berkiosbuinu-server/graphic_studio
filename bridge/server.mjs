@@ -47,6 +47,7 @@ import { buildSiteArchive } from "./site-archive.mjs";
 import { startRunAppHost, runCompat } from "./runapp-host.mjs";
 import { resolveRuntimeConfig } from "./runapp-cloud.mjs";
 import { buildRunAppPackage } from "../excel_engine/src/runapp-package.mjs";
+import { buildWithTauriEngine, ENGINE_VERSION as TAURI_ENGINE_VERSION, SUPPORTED_TARGETS as TAURI_ENGINE_TARGETS } from "./engines/tauri/index.mjs";
 import { buildWithSiteEngine, ENGINE_VERSION as SITE_ENGINE_VERSION, SUPPORTED_TARGETS as SITE_ENGINE_TARGETS } from "./engines/site/index.mjs";
 import { buildWithNativeEngine, resolveNativeHost, ENGINE_VERSION as NATIVE_ENGINE_VERSION, SUPPORTED_TARGETS as NATIVE_ENGINE_TARGETS } from "./engines/native/index.mjs";
 
@@ -135,8 +136,8 @@ async function refreshOfflineLease(accountApi, accountToken, accountMachineId = 
   return null;
 }
 const BUILD_TIMEOUT_MS = Math.max(60_000, Number(process.env.BERKIOS_BUILD_TIMEOUT_MS) || 45 * 60 * 1000);
-const BRIDGE_VERSION = "0.7.344";
-const ENGINES = ["flutter", "native", "site"];
+const BRIDGE_VERSION = "0.7.354";
+const ENGINES = ["flutter", "native", "site", "tauri"];
 // Dossiers que le Bridge a lui-même validés/produits pendant cette session : seuls ceux-là
 // peuvent être ouverts dans l'explorateur (jamais un chemin arbitraire reçu du réseau).
 const knownDirs = new Set();
@@ -675,6 +676,7 @@ const server = http.createServer(async (req, res) => {
         flutter: { available: flutterStatus.available, checked: flutterStatus.checked, version: flutterStatus.version, targets: ["windows", "linux", "macos", "android-apk", "android-aab", "web"] },
         native: { version: NATIVE_ENGINE_VERSION, targets: NATIVE_ENGINE_TARGETS, host: nativeHost.ok ? "ready" : nativeHost.reason, player: player.ok ? "ready" : player.reason },
         site: { version: SITE_ENGINE_VERSION, targets: SITE_ENGINE_TARGETS },
+        tauri: { version: TAURI_ENGINE_VERSION, targets: TAURI_ENGINE_TARGETS, player: player.ok ? "ready" : player.reason },
       },
     }, cors);
   }
@@ -1323,12 +1325,12 @@ const server = http.createServer(async (req, res) => {
     if (!v.ok) return send(res, 400, v, cors);
     baseDir = v.path; knownDirs.add(v.path);
   }
-  if (engine === "native" || engine === "site") {
+  if (engine === "native" || engine === "site" || engine === "tauri") {
     if (!requestedBuild) return send(res, 400, { error: "build_target_required", message: "Ce moteur génère directement l’application : indiquez la cible (buildTarget)." }, cors);
     try {
-      const builder = engine === "native" ? buildWithNativeEngine : buildWithSiteEngine;
+      const builder = engine === "native" ? buildWithNativeEngine : engine === "tauri" ? buildWithTauriEngine : buildWithSiteEngine;
       const runtime = engine === "site" ? await resolveRuntimeConfig(verified.project, body?.runtime) : null;
-      const r = await builder({ project: verified.project, envelope: body?.package || body, outputDir: baseDir, target: requestedBuild, siteUrl: typeof body?.siteUrl === "string" ? body.siteUrl : undefined, ...(engine === "site" ? { runtime } : {}) });
+      const r = await builder({ project: verified.project, envelope: body?.package || body, outputDir: baseDir, target: requestedBuild, buildMode, siteUrl: typeof body?.siteUrl === "string" ? body.siteUrl : undefined, ...(engine === "site" ? { runtime } : {}) });
       if (!r.ok) return send(res, r.status || 500, { error: r.error, message: r.message, engine }, cors);
       knownDirs.add(r.outputDirectory);
       const { ok: _ok, status: _status, ...rest } = r;

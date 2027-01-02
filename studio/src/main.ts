@@ -145,7 +145,7 @@ import { createWorkbookHost } from "../../excel_engine/src/excel-script-host.mjs
 import { initBerkiosSqlWorkspace } from "./berkios-sql-workspace.ts";
 
 // ───────────────────────── Constantes ─────────────────────────
-const STUDIO_VERSION = "0.7.344";
+const STUDIO_VERSION = "0.7.354";
 /** Documentation en ligne, affichée dans l'onglet « Aide » du Studio. */
 const DOCS_URL = "https://docs.berkios.online";
 const STORAGE_KEY = "berkios.graphic.autosave.v1";
@@ -9524,15 +9524,15 @@ function handleField(e: Event, final: boolean) {
 }
 // ───────────────────────── Génération d'applications : moteur + dossier de sortie ─────────────────────────
 type BuildTarget = "windows" | "linux" | "macos" | "android-apk" | "android-aab" | "web";
-type EngineId = "native" | "flutter" | "site";
+type EngineId = "tauri" | "native" | "flutter" | "site";
 interface BuildOutcome { ok: boolean; title: string; lines: string[]; folder?: string; /** Dossier d'une application web compilée (bouton « Ouvrir dans le navigateur »). */ webDir?: string; /** Dossier contenant le .bksp et le Setup.exe (bouton « Publier sur BERKIOS Store »). */ storeFolder?: string; log?: string }
 const BRIDGE_URL = window.berkiosDesktop?.bridgeUrl || "http://127.0.0.1:3000";
-const ENGINE_KEY = "berkios.graphic.deploy.engine.v1";
+const ENGINE_KEY = "berkios.graphic.deploy.engine.v2";
 const SITEURL_KEY = "berkios.graphic.deploy.siteurl.v1";
 const OUTDIR_KEY = "berkios.graphic.deploy.outputDir.v1";
 const TARGET_LABELS: Record<BuildTarget, string> = { "windows": "Windows · EXE", "linux": "Linux · App", "macos": "macOS · App", "android-apk": "Android · APK", "android-aab": "Android · AAB", "web": "Web · navigateur" };
-/** Le moteur Rust est l'unique générateur d'applications Windows natif. */
-const ENGINE_TARGETS: Record<EngineId, BuildTarget[]> = { native: ["windows"], flutter: ["windows", "linux", "macos", "android-apk", "android-aab", "web"], site: ["web"] };
+/** Tauri est le moteur par défaut : toutes les cibles, sans traduction en Dart. */
+const ENGINE_TARGETS: Record<EngineId, BuildTarget[]> = { tauri: ["windows", "linux", "macos", "android-apk", "android-aab", "web"], native: ["windows"], flutter: ["windows", "linux", "macos", "android-apk", "android-aab", "web"], site: ["web"] };
 
 function lsGet(key: string): string { try { return localStorage.getItem(key) || ""; } catch { return ""; } }
 function lsSet(key: string, value: string) { try { localStorage.setItem(key, value); } catch { /* stockage indisponible : ignoré */ } }
@@ -9886,6 +9886,13 @@ async function performBuild(target: BuildTarget, engine: EngineId, outputDir: st
     for (const w of result.warnings || []) lines.push(`⚠ ${w}`);
     return { ok: true, title: "Site web créé", lines, folder: result.outputDirectory, webDir: result.webDirectory };
   }
+  if (engine === "tauri") {
+    const lines: string[] = [result.message];
+    if (result.artifactsDirectory) lines.push(`Fichiers compilés : ${result.artifactsDirectory}`);
+    else if (!result.webDirectory) lines.push(`Projet : ${result.outputDirectory}`, ...(result.commands || []));
+    for (const w of result.warnings || []) lines.push(`⚠ ${w}`);
+    return { ok: true, title: result.compiled ? "Application créée" : "Projet Tauri créé (à compiler)", lines, folder: result.outputDirectory, webDir: result.webDirectory, log: result.logTail };
+  }
   if (engine === "native") {
     const lines = [`Application : ${result.exePath}`];
     if (engine === "native" && result.exeSizeBytes) lines.push(`Exécutable unique de ${(result.exeSizeBytes / 1048576).toFixed(1)} Mo (WebView2 du système requis).`);
@@ -9925,9 +9932,9 @@ function openBuildDialog(target: BuildTarget) {
   }
   document.querySelector("#build-dialog")?.remove();
   const savedEngine = lsGet(ENGINE_KEY);
-  let engine: EngineId = savedEngine === "flutter" || savedEngine === "native" || savedEngine === "site" ? savedEngine : (target === "windows" ? "native" : "flutter");
+  let engine: EngineId = savedEngine === "tauri" || savedEngine === "flutter" || savedEngine === "native" || savedEngine === "site" ? savedEngine : "tauri";
   let siteUrl = lsGet(SITEURL_KEY);
-  if (!ENGINE_TARGETS[engine].includes(target)) engine = "flutter";
+  if (!ENGINE_TARGETS[engine].includes(target)) engine = "tauri";
   let outputDir = lsGet(OUTDIR_KEY);
   let running = false;
   let health: Record<string, any> | null = null;
@@ -9941,6 +9948,7 @@ function openBuildDialog(target: BuildTarget) {
   const engineStatus = (id: EngineId): string => {
     if (!health) return "Bridge non joignable";
     if (id === "flutter") return health.engines?.flutter?.available ? `Flutter détecté${health.engines.flutter.version ? ` (${escapeHtml(health.engines.flutter.version)})` : ""}` : health.engines?.flutter?.checked ? "Flutter introuvable dans le PATH" : "Détection de Flutter…";
+    if (id === "tauri") return !health.engines?.tauri ? "Indisponible (Bridge plus ancien)" : health.engines.tauri.player === "ready" ? "Prêt à générer (Rust et Tauri CLI requis pour compiler)" : "Le lecteur sera compilé au premier build";
     if (id === "site") return health.engines?.site ? "Prêt (aucun outil externe)" : "Indisponible (Bridge plus ancien)";
     if (id === "native") { const n = health.engines?.native; if (!n) return "Indisponible (Bridge plus ancien)"; return n.host === "ready" && n.player === "ready" ? "Prêt" : n.host !== "ready" ? "Hôte natif préparé automatiquement au premier build (Rust requis)" : "Le lecteur sera compilé au premier build"; }
     return "Indisponible";
@@ -9950,6 +9958,8 @@ function openBuildDialog(target: BuildTarget) {
     modal.innerHTML = `<div class="bg-modal-card build-card" role="dialog" aria-modal="true" aria-labelledby="bd-title">
       <header><div><small>GÉNÉRER L’APPLICATION</small><h2 id="bd-title">${escapeHtml(TARGET_LABELS[target])}</h2><p>${escapeHtml(project.name)} · version ${version}</p></div><button type="button" data-bd-close ${running ? "disabled" : ""}>✕</button></header>
       <fieldset class="bd-engines" ${running ? "disabled" : ""}><legend>Moteur</legend>
+        <label class="bd-engine ${engine === "tauri" ? "on" : ""}"><input type="radio" name="bd-engine" value="tauri" ${engine === "tauri" ? "checked" : ""}>
+          <span><b>Tauri 2</b> <em>toutes les plateformes</em><small>Windows, Linux, macOS, Android et Web, sans traduction en Dart. <i>${engineStatus("tauri")}</i></small></span></label>
         <label class="bd-engine ${engine === "native" ? "on" : ""}"><input type="radio" name="bd-engine" value="native" ${engine === "native" ? "checked" : ""}>
           <span><b>Hôte natif (Rust)</b> <em>moteur Windows officiel</em><small>Un seul .exe compact (WebView2 du système, sans Electron). <i>${engineStatus("native")}</i></small></span></label>
         <label class="bd-engine ${engine === "site" ? "on" : ""} ${supports("site") ? "" : "off"}"><input type="radio" name="bd-engine" value="site" ${engine === "site" ? "checked" : ""} ${supports("site") ? "" : "disabled"}>
@@ -9963,7 +9973,7 @@ function openBuildDialog(target: BuildTarget) {
       <div class="bd-folder"><label for="bd-dir">Dossier de sortie</label>
         <div class="bd-folder-row"><input id="bd-dir" type="text" spellcheck="false" placeholder="${escapeHtml(health?.defaultOutputDirectory || "Choisissez un dossier…")}" value="${escapeHtml(outputDir)}" ${running ? "disabled" : ""}><button type="button" data-bd-browse ${running ? "disabled" : ""}>Parcourir…</button></div>
         <small id="bd-dir-msg">Un nouveau sous-dossier est créé à chaque génération : aucun fichier existant n’est écrasé.</small></div>
-      ${running ? `<div class="bd-run"><span class="bd-spin"></span> Génération en cours… ${engine === "site" ? "Génération des pages du site…" : engine === "native" ? "Assemblage de l’exécutable natif…" : "La compilation Flutter peut durer plusieurs minutes."} Ne fermez pas cette fenêtre.</div>` : ""}
+      ${running ? `<div class="bd-run"><span class="bd-spin"></span> Génération en cours… ${engine === "site" ? "Génération des pages du site…" : engine === "native" ? "Assemblage de l’exécutable natif…" : engine === "tauri" ? "La compilation Tauri peut durer plusieurs minutes." : "La compilation Flutter peut durer plusieurs minutes."} Ne fermez pas cette fenêtre.</div>` : ""}
       ${outcome ? `<div class="bd-result ${outcome.ok ? "ok" : "ko"}"><b>${outcome.ok ? "✓" : "✕"} ${escapeHtml(outcome.title)}</b>${outcome.lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}${outcome.log ? `<details><summary>Journal</summary><pre>${escapeHtml(outcome.log)}</pre></details>` : ""}</div>` : ""}
       <footer>${outcome?.webDir ? `<button type="button" class="primary" data-bd-web>Ouvrir dans le navigateur</button>` : ""}${outcome?.ok && engine === "site" ? `<button type="button" data-bd-publish>Publier en ligne</button>` : ""}${outcome?.storeFolder ? `<button type="button" class="primary" data-bd-store>Publier sur BERKIOS Store</button>` : ""}${outcome?.folder ? `<button type="button" data-bd-open>Ouvrir le dossier</button>` : ""}<button type="button" data-bd-close ${running ? "disabled" : ""}>${outcome ? "Fermer" : "Annuler"}</button><button type="button" class="primary" data-bd-go ${running ? "disabled" : ""}>${outcome ? "Régénérer" : "Générer"}</button></footer>
     </div>`;

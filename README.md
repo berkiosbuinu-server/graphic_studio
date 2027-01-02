@@ -1,6 +1,8 @@
+> **v0.7.354 :** texte multiligne, zone de contenu défilante dans l'éditeur, BERKIOS SETUP et BERKIOS Store.
+
 > **v0.7.310 :** nouvelle édition commerciale **BERKIOS GRAPHIC STUDIO 2026** livrée en Desktop Tauri ; offres annuelles Free, Starter, Pro et Premium harmonisées ; droits de build, Mode Excel et création de sites vérifiés par le Bridge en production. Voir `RELEASE_NOTES_v0.7.310_annual_desktop.md`.
 
-# BERKIOS GRAPHIC — v0.7.310
+# BERKIOS GRAPHIC — v0.7.354
 
 > **v0.7.305 :** un seul numéro de version pour le Studio et le projet (pied du Studio, `studio/package.json`, Bridge, README, manifeste Office : `node scripts/sync-version.mjs` les réaligne et `check-consistency.mjs` le vérifie) ; nouvel onglet **Aide** du ruban qui affiche la documentation `https://docs.berkios.online` dans le Studio ; accueil façon Android Studio, pied du Studio et onglet Design. Voir `RELEASE_NOTES_v0.7.305_accueil_style_android_studio.md`.
 

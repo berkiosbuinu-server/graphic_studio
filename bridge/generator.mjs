@@ -5323,6 +5323,17 @@ function normalizeProgressStyleName(value, componentId) {
   return componentId === "layout.circularprogress" ? "circular" : componentId === "layout.gaugechart" ? "gauge" : "linear";
 }
 
+// Flutter refuse un pubspec.yaml qui déclare deux fois le même paquet (« Duplicate mapping key »).
+// Une extension peut redéclarer un paquet du socle : sa contrainte, écrite en dernier, est conservée.
+export function dedupePubspecDependencies(pubspec) {
+  const pattern = /^(dependencies:\n)((?:[ \t]+.*\n)+)/m;
+  return pubspec.replace(pattern, (_, header, body) => {
+    const entries = new Map();
+    for (const block of body.split(/^(?=  \S)/m).filter(Boolean)) entries.set(block.slice(2, block.indexOf(":")), block);
+    return header + [...entries.values()].join("");
+  });
+}
+
 export async function generateFlutterProject(project, outputDir, bundledResources = null, options = {}) {
   project = await embedProjectImages(project);
   const analysis = analyzeProject(project);
@@ -5381,7 +5392,7 @@ export async function generateFlutterProject(project, outputDir, bundledResource
   const filePickerConstraint = resolvedExtensions.dependencies.file_picker || "^8.1.7";
   const hasAndroidPngIcon = true; // toujours une icône : celle du projet ou le logo BERKIOS GRAPHIC
   for (const entry of await copyProjectAssets(outputDir, project.assetsDir)) if (!bundled.assetEntries.includes(entry)) bundled.assetEntries.push(entry);
-  const pubspec = `name: ${appId}\ndescription: ${JSON.stringify(String(project.description || "Application générée par BERKIOS BRIDGE").replace(/[\r\n]+/g, " ").trim())}\npublish_to: none\nversion: ${String(project.appVersion || "1.0.0").replace(/[^0-9.+-]/g, "")}\nenvironment:\n  sdk: '>=3.3.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  cupertino_icons: ^1.0.8\n  sqflite: ^2.4.2\n  sqflite_common_ffi: ^2.3.6\n  path: ^1.9.1\n  path_provider: ^2.1.5\n  pdf: ^3.11.1\n  printing: ^5.13.1\n  flutter_tts: ^4.2.0\n  crypto: ^3.0.3\n  window_manager: ^0.5.1
+  const pubspec = `name: ${appId}\ndescription: ${JSON.stringify(String(project.description || "Application générée par BERKIOS BRIDGE").replace(/[\r\n]+/g, " ").trim())}\npublish_to: none\nversion: ${String(project.appVersion || "1.0.0").replace(/[^0-9.+-]/g, "")}\nenvironment:\n  sdk: '>=3.3.0 <4.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  cupertino_icons: ^1.0.8\n  sqflite: ^2.4.2\n  sqflite_common_ffi: ^2.3.6\n  path: ^1.9.1\n  path_provider: ^2.1.5\n  pdf: ^3.11.1\n  printing: ^5.13.1\n  flutter_tts: ^4.2.0\n  window_manager: ^0.5.1
   file_picker: ${filePickerConstraint}
   image_picker: ^1.1.2
   audioplayers: ^6.1.0
@@ -5413,7 +5424,7 @@ export async function generateFlutterProject(project, outputDir, bundledResource
   for (const dartFile of ["berkios_pdf.dart", "berkios_runapp.dart", "berkios_app_host.dart", "berkios_workbook.dart", "berkios_formula_values.dart", "berkios_formula_parser.dart", "berkios_formula_functions.dart", "berkios_formula_engine.dart", "berkios_excel_host.dart", "berkios_sheet_pdf.dart", "berkios_datatable.dart", "berkios_progress.dart", "berkios_builder.dart", "berkios_rest_api.dart", "berkios_rest_server.dart"]) {
     await copyFile(path.join(path.dirname(fileURLToPath(import.meta.url)), "runtime", dartFile), path.join(outputDir, "lib", dartFile));
   }
-  await writeFile(path.join(outputDir, "pubspec.yaml"), pubspec, "utf8");
+  await writeFile(path.join(outputDir, "pubspec.yaml"), dedupePubspecDependencies(pubspec), "utf8");
   const extensionLock = {
     format: "berkios-lock/1",
     generator: DISTRIBUTION_VERSION,

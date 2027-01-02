@@ -1,3 +1,12 @@
+## v0.7.354 — Texte multiligne, BERKIOS SETUP et BERKIOS Store
+
+- Texte affiché et titres sur plusieurs lignes (éditeur, aperçu, site exporté, Flutter).
+- Nouvel installateur `berkios_setup/` (Rust) et marché en ligne `store/`.
+
+## v0.7.353 — Zone de contenu défilante dans l'éditeur
+
+- Le canevas permet de travailler au-delà de la fenêtre quand le défilement est activé.
+
 ## v0.7.352 — Défilement de l'interface (propriété + commandes de code)
 
 - Nouvelle propriété d'interface « Défilement » (`windowSettings.scrollable` + `scrollDirection`) dans le panneau des propriétés : désactivé = interface ajustée à la fenêtre (inchangé) ; activé = taille naturelle avec barres de défilement vertical, horizontal ou les deux.

@@ -210,6 +210,8 @@ function exactVectorIndex(range, byRow) {
 function indexedExactHits(range, criterion, test) {
   if (typeof criterion === 'string' && /^(<=|>=|<>|=|<|>)/.test(criterion)) return null;
   if (typeof criterion === 'string' && /[*?~]/.test(criterion)) return null;
+  // L'index ne distingue pas 5 de "5" : les critères numériques ou booléens passent par le test complet.
+  if (typeof criterion !== 'string' || criterion.trim() === '' || Number.isFinite(Number(criterion)) || /^(true|false|vrai|faux)$/i.test(criterion)) return null;
   const candidates = exactIndex(range).map.get(indexKey(criterion)) || [];
   return candidates.filter(([r, c]) => test(range.rows[r][c]));
 }
@@ -547,7 +549,9 @@ function tableLookup(key, table, index, approximate, byRow) {
   if (n < 1) return ERR.VALUE; if (n > limit) return ERR.REF;
   const vec = byRow ? t.rows[0] : t.rows.map(row => row[0]);
   let i = -1;
-  if (!approx) {
+  if (!approx && typeof k === 'string' && /[*?~]/.test(k)) {
+    const test = makeCriteria(k); i = vec.findIndex(v => typeof v === 'string' && test(v));
+  } else if (!approx) {
     const candidates = exactVectorIndex(t, byRow).get(indexKey(k)) || [];
     for (const candidateIndex of candidates) {
       const candidate = vec[candidateIndex];

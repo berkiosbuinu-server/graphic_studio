@@ -1,10 +1,11 @@
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadProjectModules } from '../src/project-modules.mjs';
 import { buildAppBundle, APP_BUNDLE_FORMAT } from '../src/app-bundle.mjs';
 
-const root = new URL('../../examples/berkios-core/offline-first/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../../examples/berkios-core/offline-first/', import.meta.url));
 
 function exampleProject() {
   const manifest = JSON.parse(readFileSync(`${root}berkios.project.json`, 'utf8'));

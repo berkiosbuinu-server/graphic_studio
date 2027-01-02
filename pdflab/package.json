@@ -5,6 +5,6 @@
   "type": "module",
   "main": "dist/pdflab.mjs",
   "browser": "dist/pdflab.js",
-  "scripts": { "build": "node tools/build-bundle.mjs", "test": "node --test tests/" },
+  "scripts": { "build": "node tools/build-bundle.mjs", "test": "node --test tests/*.test.mjs" },
   "license": "MIT"
 }

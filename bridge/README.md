@@ -1,4 +1,4 @@
-# BERKIOS BRIDGE v0.7.310 — analyse, génération Flutter, Berkios Engine et compilation
+# BERKIOS BRIDGE v0.7.354 — analyse, génération Flutter, Berkios Engine et compilation
 
 BERKIOS BRIDGE est un orchestrateur local. Cette version vérifie les paquets `.berkios`, analyse leur schéma et génère un projet Flutter source. La compilation Windows est optionnelle et désactivée par défaut.
 
